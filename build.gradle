@@ -198,6 +198,48 @@ tasks.register('testTranslationUpdater', JavaExec) {
 }
 check.dependsOn testTranslationUpdater
 
+tasks.register('testHadesRelay', JavaExec) {
+    dependsOn marqueeTestClasses
+    classpath = sourceSets.marqueeTest.runtimeClasspath + sourceSets.main.compileClasspath
+    mainClass = 'com.WynnRunica.HadesRelayTest'
+}
+check.dependsOn testHadesRelay
+
+tasks.register('testVersionChecker', JavaExec) {
+    dependsOn marqueeTestClasses
+    classpath = sourceSets.marqueeTest.runtimeClasspath + sourceSets.main.compileClasspath
+    mainClass = 'com.WynnRunica.VersionCheckerTest'
+}
+check.dependsOn testVersionChecker
+
+tasks.register('testMapTranslator', JavaExec) {
+    dependsOn marqueeTestClasses
+    classpath = sourceSets.marqueeTest.runtimeClasspath + sourceSets.main.compileClasspath
+    mainClass = 'com.WynnRunica.MapTranslatorTest'
+}
+check.dependsOn testMapTranslator
+
+tasks.register('testBossBarTranslator', JavaExec) {
+    dependsOn marqueeTestClasses
+    classpath = sourceSets.marqueeTest.runtimeClasspath + sourceSets.main.compileClasspath
+    mainClass = 'com.WynnRunica.BossBarTranslatorTest'
+}
+check.dependsOn testBossBarTranslator
+
+tasks.register('testContentBookTranslator', JavaExec) {
+    dependsOn marqueeTestClasses
+    classpath = sourceSets.marqueeTest.runtimeClasspath + sourceSets.main.compileClasspath
+    mainClass = 'com.WynnRunica.ContentBookTranslatorTest'
+}
+check.dependsOn testContentBookTranslator
+
+tasks.register('testTelemetryPipeline', JavaExec) {
+    dependsOn marqueeTestClasses
+    classpath = sourceSets.marqueeTest.runtimeClasspath + sourceSets.main.compileClasspath
+    mainClass = 'com.WynnRunica.TelemetryPipelineTest'
+}
+check.dependsOn testTelemetryPipeline
+
 // Оценка объёма снимков подсказок по правилам мода. В сборку не входит.
 tasks.register('checkSnapshotVolume', JavaExec) {
     dependsOn marqueeTestClasses

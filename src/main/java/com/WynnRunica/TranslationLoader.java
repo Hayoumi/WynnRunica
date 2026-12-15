@@ -11,6 +11,7 @@ import java.net.URISyntaxException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Enumeration;
@@ -34,10 +35,50 @@ public final class TranslationLoader {
 
     public static int loadAll(Path root) {
         brokenFiles = 0;
+        syncBundledIfNewer(root);
         loadQuests(root.resolve("quests"));
         loadGui(root.resolve("gui"));
         loadNpc(root.resolve("npc"));
         return brokenFiles;
+    }
+
+    static void syncBundledIfNewer(Path root) {
+        try {
+            Path jar = Paths.get(TranslationLoader.class.getProtectionDomain().getCodeSource().getLocation().toURI());
+            if (!Files.isRegularFile(jar)) return;
+            try (ZipFile zip = new ZipFile(jar.toFile())) {
+                ZipEntry manifestEntry = zip.getEntry("translations-manifest.json");
+                if (manifestEntry == null) return;
+                byte[] bundledManifest;
+                try (InputStream input = zip.getInputStream(manifestEntry)) {
+                    bundledManifest = input.readAllBytes();
+                }
+                long bundledRevision = TranslationUpdater.readRevision(bundledManifest);
+                long localRevision = TranslationUpdater.readRevision(root.resolve("translations-manifest.json"));
+                if (bundledRevision <= localRevision) return;
+                Files.createDirectories(root);
+                Enumeration<? extends ZipEntry> entries = zip.entries();
+                while (entries.hasMoreElements()) {
+                    ZipEntry entry = entries.nextElement();
+                    String name = entry.getName();
+                    if (entry.isDirectory() || !name.endsWith(".json")) continue;
+                    boolean allowed = name.startsWith("quests/") || name.startsWith("gui/")
+                            || name.startsWith("npc/") || name.startsWith("chat/");
+                    if (!allowed) continue;
+                    Path target = root.resolve(name).normalize();
+                    if (!target.startsWith(root)) continue;
+                    Files.createDirectories(target.getParent());
+                    try (InputStream input = zip.getInputStream(entry)) {
+                        Files.copy(input, target, StandardCopyOption.REPLACE_EXISTING);
+                    }
+                }
+                Files.write(root.resolve("translations-manifest.json"), bundledManifest);
+                System.out.println("[WynnRunica] Installed bundled translations rev " + bundledRevision
+                        + " (was " + localRevision + ")");
+            }
+        } catch (IOException | URISyntaxException error) {
+            System.out.println("[WynnRunica] Cannot sync bundled translations: " + error.getMessage());
+        }
     }
 
     private static void loadQuests(Path folder) {
@@ -179,7 +220,61 @@ public final class TranslationLoader {
         } catch (Exception error) {
             skip(overrides, error);
         }
+        Path mapFile = folder.resolve("map.json");
+        if (Files.isRegularFile(mapFile)) {
+            try {
+                loadMapFile(read(mapFile, "gui-map"));
+            } catch (Exception error) {
+                skip(mapFile, error);
+            }
+        } else {
+            try (var stream = TranslationLoader.class.getResourceAsStream("/gui/map.json")) {
+                if (stream != null) {
+                    String text = new String(stream.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8);
+                    loadMapFile(JsonParser.parseString(text).getAsJsonObject());
+                }
+            } catch (Exception error) {
+                skip(mapFile, error);
+            }
+        }
+        Path questsFile = folder.resolve("quests.json");
+        if (Files.isRegularFile(questsFile)) {
+            try {
+                loadQuestNamesFile(read(questsFile, "gui-quests"));
+            } catch (Exception error) {
+                skip(questsFile, error);
+            }
+        } else {
+            try (var stream = TranslationLoader.class.getResourceAsStream("/gui/quests.json")) {
+                if (stream != null) {
+                    String text = new String(stream.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8);
+                    loadQuestNamesFile(JsonParser.parseString(text).getAsJsonObject());
+                }
+            } catch (Exception error) {
+                skip(questsFile, error);
+            }
+        }
         System.out.println("[WynnRunica] Loaded JSON v2 GUI: " + gui.size());
+    }
+
+    private static void loadQuestNamesFile(JsonObject root) {
+        QuestNameTranslator.clear();
+        for (String section : new String[]{"quests", "miniquests"}) {
+            for (JsonObject entry : objects(root, section)) {
+                QuestNameTranslator.put(string(entry, "en", ""), string(entry, "ru", ""));
+            }
+        }
+        System.out.println("[WynnRunica] Loaded JSON v2 quest names: " + QuestNameTranslator.size());
+    }
+
+    private static void loadMapFile(JsonObject root) {
+        MapTranslator.clear();
+        for (String section : new String[]{"provinces", "cities", "territories", "services", "combat"}) {
+            for (JsonObject entry : objects(root, section)) {
+                MapTranslator.put(string(entry, "en", ""), string(entry, "ru", ""));
+            }
+        }
+        System.out.println("[WynnRunica] Loaded JSON v2 map labels: " + MapTranslator.size());
     }
 
     private static void loadAbilityFile(JsonObject root) {

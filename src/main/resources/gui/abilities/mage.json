@@ -550,7 +550,7 @@
         },
         {
           "en": "§7from items, gain §f<num>s§7 Mana Regen (Max <num>s)",
-          "ru": "§7от предметов вы получаете §f<num>с§7 Восстановления Маны. (Максимум <num>с)",
+          "ru": "§7от предметов вы получаете §f<num>с§7 Восстановления Маны (Максимум <num>с)",
           "id": "propertie-002"
         },
         {
@@ -1251,6 +1251,26 @@
           "en": "§7Required Ability: §fHeal",
           "ru": "§7Требуется Способность: §fЛечение",
           "id": "descriptio-006"
+        },
+        {
+          "en": "§7damaging nearby enemies",
+          "ru": "§7нанося урон ближайшим врагам",
+          "id": "descriptio-007"
+        },
+        {
+          "en": "§7every §f<num>s§7.",
+          "ru": "§7каждые §f<num>с§7.",
+          "id": "descriptio-008"
+        },
+        {
+          "en": "§7enemies when transferring §f<num>+ §7Mana,",
+          "ru": "§7врагам при передаче §f<num>+ §7Маны,",
+          "id": "descriptio-009"
+        },
+        {
+          "en": "§7and deals §f<num>s§7 worth of damage instantly.",
+          "ru": "§7и мгновенно наносит урон за §f<num>с§7.",
+          "id": "descriptio-010"
         }
       ],
       "properties": [
@@ -1635,6 +1655,16 @@
           "en": "§7Min Light Bender Archetype: §f<num>",
           "ru": "§7Мин. Архетип Светоносца: §f<num>",
           "id": "descriptio-011"
+        },
+        {
+          "en": "§7When casting §nMeteor§7, instead summon §f<num> §7orbs",
+          "ru": "§7При применении §nМетеора§7 призывает §f<num> §7сферы",
+          "id": "descriptio-009"
+        },
+        {
+          "en": "§7of light with §f<num>% §7of your max health that will",
+          "ru": "§7света с §f<num>% §7от вашего макс. здоровья, которые",
+          "id": "descriptio-010"
         }
       ],
       "properties": [
@@ -4053,6 +4083,21 @@
           "en": "§7Min Riftwalker Archetype: §f<num>",
           "ru": "§7Мин. Архетип Странника Разлома: §f<num>",
           "id": "descriptio-010"
+        },
+        {
+          "en": "§7The rift damages enemies every §f<num>s§7 and",
+          "ru": "§7Разрыв ранит врагов каждые §f<num>с§7 и",
+          "id": "update-2611-3"
+        },
+        {
+          "en": "§7increases your §bDistortion §#D599FF<em>§7 gain",
+          "ru": "§7ускоряет накопление §bИскажения §#D599FF<em>§7",
+          "id": "update-2611-4"
+        },
+        {
+          "en": "§7by §f<num>%§7 while standing in it.",
+          "ru": "§7на §f<num>%§7, пока вы стоите в нём.",
+          "id": "update-2611-5"
         }
       ],
       "properties": [
@@ -4180,6 +4225,26 @@
           "en": "§7Required Ability: §fHeal",
           "ru": "§7Требуется Способность: §fЛечение",
           "id": "descriptio-004"
+        },
+        {
+          "en": "§7You gain a stacking walk speed buff",
+          "ru": "§7Каждое заклинание даёт накапливаемый",
+          "id": "update-2611-0"
+        },
+        {
+          "en": "§7each time you cast a spell. (Max <num>%)",
+          "ru": "§7бонус к Скорости Ходьбы. (Макс. <num>%)",
+          "id": "update-2611-1"
+        },
+        {
+          "en": "§e<em> §7Effects: §f<num>% §7Walk Speed per Cast",
+          "ru": "§e<em> §7Эффекты: §f<num>% §7Скорости Ходьбы за заклинание",
+          "id": "update-2611-2"
+        },
+        {
+          "en": "§d<em> §7Duration: §f<num>s §8(Per Stack)",
+          "ru": "§d<em> §7Длительность: §f<num>с §8(на заряд)",
+          "id": "update-2611-3"
         }
       ],
       "properties": [
@@ -5105,6 +5170,16 @@
           "en": "§7Required Ability: §fSunshower",
           "ru": "§7Требуется Способность: §fСолнечный Ливень",
           "id": "descriptio-003"
+        },
+        {
+          "en": "§7§nSunshower§7 now deals damage every §f<num>s§7,",
+          "ru": "§7§nСолнечный Ливень§7 наносит урон каждые §f<num>с§7,",
+          "id": "descriptio-004"
+        },
+        {
+          "en": "§7but only lasts for §f<num>%§7 of §nHeal§7's duration.",
+          "ru": "§7но длится лишь §f<num>%§7 от длительности §nИсцеления§7.",
+          "id": "descriptio-005"
         }
       ],
       "properties": [
@@ -5290,6 +5365,11 @@
           "en": "§7Required Ability: §fArcane Transfer",
           "ru": "§7Требуется Способность: §fАрканная Передача",
           "id": "descriptio-006"
+        },
+        {
+          "en": "§7§nFrost Dragon's Breath will add §f§n<num> Mana.",
+          "ru": "§7§nДыхание Ледяного Дракона§7 добавляет §f<num>§7 Маны.",
+          "id": "update-2611-3"
         }
       ],
       "properties": [
@@ -5364,6 +5444,21 @@
           "en": "§7Required Ability: §fResilient Light",
           "ru": "§7Требуется Способность: §fСтойкий Свет",
           "id": "descriptio-004"
+        },
+        {
+          "en": "§7Increase the health of your orbs from",
+          "ru": "§7Увеличивает здоровье сфер от",
+          "id": "descriptio-005"
+        },
+        {
+          "en": "§7§nOphanim§7 by §f<num>%§7 and reduce the damage",
+          "ru": "§7§nОфанима§7 на §f<num>%§7 и снижает урон,",
+          "id": "descriptio-006"
+        },
+        {
+          "en": "§7they take when attacking by §f<num>%§7.",
+          "ru": "§7получаемый ими при атаке, на §f<num>%§7.",
+          "id": "descriptio-007"
         }
       ],
       "properties": [
@@ -5785,6 +5880,11 @@
           "en": "§7Required Ability: §fMeteor",
           "ru": "§7Требуется Способность: §fМетеор",
           "id": "descriptio-004"
+        },
+        {
+          "en": "§7Increase §nOphanim§7's damage and increase its speed by §f<num>%§7.",
+          "ru": "§7Увеличивает урон §nОфанима§7 и его скорость на §f<num>%§7.",
+          "id": "descriptio-004"
         }
       ],
       "properties": [
@@ -5812,6 +5912,16 @@
           "en": "§7Ability Points: §f<num>",
           "ru": "§7Очки Способностей: §f<num>",
           "id": "propertie-005"
+        },
+        {
+          "en": "§7<em> §7Total Damage: §f<num>% §8(of your DPS, for Meteor)",
+          "ru": "§7<em> §7Общий Урон: §f<num>% §8(от вашего DPS, для Метеора)",
+          "id": "propertie-006"
+        },
+        {
+          "en": "§7<em> §7Total Damage: §f<num>% §8(of your DPS, for Ophanim)",
+          "ru": "§7<em> §7Общий Урон: §f<num>% §8(от вашего DPS, для Офанима)",
+          "id": "propertie-007"
         }
       ],
       "requirements": [
@@ -6895,6 +7005,21 @@
           "en": "§7Required Ability: §fIce Snake",
           "ru": "§7Требуется Способность: §fЛедяная Змея",
           "id": "descriptio-005"
+        },
+        {
+          "en": "§7§nFrost Dragon's Breath§7 attacks §f<num>s§7 faster",
+          "ru": "§7§nДыхание Ледяного Дракона§7 атакует на §f<num>с§7 быстрее,",
+          "id": "update-2611-5"
+        },
+        {
+          "en": "§7but gains §f<num>s§7 duration per cast and §f<num>",
+          "ru": "§7получает §f<num>с§7 длительности за применение и §f<num>",
+          "id": "update-2611-6"
+        },
+        {
+          "en": "§bMana Bank ✺§7 per hit.",
+          "ru": "§bБанка Маны ✺§7 за попадание.",
+          "id": "update-2611-7"
         }
       ],
       "properties": [
@@ -7699,6 +7824,16 @@
           "en": "§7Min Light Bender Archetype: §f<num>",
           "ru": "§7Мин. Архетип Светоносца: §f<num>",
           "id": "descriptio-008"
+        },
+        {
+          "en": "§8(Wisp can only hit the same",
+          "ru": "§8(Огонёк может поразить одного и того же",
+          "id": "update-2611-6"
+        },
+        {
+          "en": "§8enemy once every <num>s.)",
+          "ru": "§8врага лишь раз в <num>с.)",
+          "id": "update-2611-7"
         }
       ],
       "properties": [
@@ -8107,6 +8242,162 @@
         },
         "format": "attribute"
       }
+    },
+    {
+      "id": "runicSearing",
+      "name": {
+        "en": "Runic Searing",
+        "ru": "Рунический Ожог",
+        "id": "name"
+      },
+      "page": 5,
+      "description": [
+        {
+          "en": "§nBurning Sigil§7 will deal damage §f<num>%",
+          "ru": "§nОгненная Сигила§7 наносит урон на §f<num>%",
+          "id": "descriptio-001"
+        },
+        {
+          "en": "§7faster and deal more damage.",
+          "ru": "§7быстрее и бьёт сильнее.",
+          "id": "descriptio-002"
+        }
+      ],
+      "properties": [
+        {
+          "en": "§c<em> §7Total Damage: §f+<num>% §8(of your DPS)",
+          "ru": "§c<em> §7Общий Урон: §f+<num>% §8(от вашего DPS)",
+          "id": "propertie-001"
+        },
+        {
+          "en": "§7  §8(§6<em> §8Damage: +<num>%)",
+          "ru": "§7  §8(§6<em> §8Физический: +<num>%)",
+          "id": "propertie-002"
+        },
+        {
+          "en": "§7  §8(§c<em> §8Fire: +<num>%)",
+          "ru": "§7  §8(§c<em> §8Огонь: +<num>%)",
+          "id": "propertie-003"
+        },
+        {
+          "en": "§7Ability Points: §f<num>",
+          "ru": "§7Очки Способностей: §f<num>",
+          "id": "propertie-004"
+        },
+        {
+          "en": "§7  §8(§6<em> §8Damage: <num>%)",
+          "ru": "§7  §8(§6<em> §8Физический: <num>%)",
+          "id": "propertie-005"
+        },
+        {
+          "en": "§7  §8(§c<em> §8Fire: <num>%)",
+          "ru": "§7  §8(§c<em> §8Огонь: <num>%)",
+          "id": "propertie-006"
+        }
+      ]
+    },
+    {
+      "id": "iceBreath",
+      "name": {
+        "en": "Frost Dragon's Breath",
+        "ru": "Дыхание Ледяного Дракона",
+        "id": "name"
+      },
+      "page": 6,
+      "description": [
+        {
+          "en": "§nIce Snake§7 being casted by §nChaos Explosion",
+          "ru": "§nЛедяная Змея§7, вызванная §nХаотическим Взрывом§7,",
+          "id": "descriptio-001"
+        },
+        {
+          "en": "§7will instead spew forth a cone of icy breath,",
+          "ru": "§7вместо этого выпускает конус ледяного дыхания,",
+          "id": "descriptio-002"
+        },
+        {
+          "en": "§7dealing damage and granting §f+<num> §bMana Bank ✺",
+          "ru": "§7нанося урон и давая §f+<num> §bБанка Маны ✺",
+          "id": "descriptio-003"
+        },
+        {
+          "en": "§7per hit every §f<num>s§7.",
+          "ru": "§7за попадание каждые §f<num>с§7.",
+          "id": "descriptio-004"
+        },
+        {
+          "en": "§7The duration increases by §f+<num>s§7 with each",
+          "ru": "§7Длительность увеличивается на §f+<num>с§7 с каждым",
+          "id": "descriptio-005"
+        },
+        {
+          "en": "§7subsequent cast.",
+          "ru": "§7последующим применением.",
+          "id": "descriptio-006"
+        },
+        {
+          "en": "§7dealing damage and granting §f<num> §bMana Bank ✺",
+          "ru": "§7нанося урон и давая §f<num> §bв Банк Маны ✺",
+          "id": "descriptio-007"
+        },
+        {
+          "en": "§7The duration increases by §f<num>s§7 with each",
+          "ru": "§7Длительность растёт на §f<num>с§7 с каждым",
+          "id": "descriptio-008"
+        }
+      ],
+      "properties": [
+        {
+          "en": "§c<em> §7Total Damage: §f+<num>% §8(of your DPS)",
+          "ru": "§c<em> §7Общий Урон: §f+<num>% §8(от вашего DPS)",
+          "id": "propertie-001"
+        },
+        {
+          "en": "§7  §8(§6<em> §8Damage: +<num>%)",
+          "ru": "§7  §8(§6<em> §8Физический: +<num>%)",
+          "id": "propertie-002"
+        },
+        {
+          "en": "§7  §8(§b<em> §8Water: +<num>)",
+          "ru": "§7  §8(§b<em> §8Вода: +<num>)",
+          "id": "propertie-003"
+        },
+        {
+          "en": "§d<em> §7Duration: §f<num>s §8(Max <num>s)",
+          "ru": "§d<em> §7Длительность: §f<num>с §8(Макс. <num>с)",
+          "id": "propertie-004"
+        },
+        {
+          "en": "§3<em> §7Area of Effect: §f<num>-<num> Blocks §7(Cone-Shaped)",
+          "ru": "§3<em> §7Зона Поражения: §f<num>-<num> Блок<pl:|а|ов> §7(Конус)",
+          "id": "propertie-005"
+        },
+        {
+          "en": "§2<em> §7Range: §f<num> Blocks",
+          "ru": "§2<em> §7Дальность: §f<num> Блок<pl:|а|ов>",
+          "id": "propertie-006"
+        },
+        {
+          "en": "§7Ability Points: §f<num>",
+          "ru": "§7Очки Способностей: §f<num>",
+          "id": "propertie-007"
+        },
+        {
+          "en": "§7  §8(§6<em> §8Damage: <num>%)",
+          "ru": "§7  §8(§6<em> §8Физический: <num>%)",
+          "id": "propertie-008"
+        },
+        {
+          "en": "§7  §8(§b<em> §8Water: <num>%)",
+          "ru": "§7  §8(§b<em> §8Вода: <num>%)",
+          "id": "propertie-009"
+        },
+        {
+          "en": "§7<em> §7Area of Effect: §f<num><num> Blocks §7(Cone-Shaped)",
+          "ru": "§7<em> §7Зона Поражения: §f<num><num> Блоков §7(Конус)",
+          "id": "propertie-010"
+        }
+      ]
     }
   ],
   "schemaVersion": 2,

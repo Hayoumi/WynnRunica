@@ -60,5 +60,24 @@ public final class AbilityStyleTest {
                 "16.10: a same-titled cosmetic with a high hub priority does not hide the ability node");
         expect(TranslationLoader.hasCyrillic(TranslationManager.getGuiTranslation("§7§a✔ §7Required Ability: §fSurprise Strike")),
                 "16.10: a required ability is named even when an event item shares its title");
+
+        Text darkGrayOrig = Text.empty()
+                .append(Text.literal("§7").setStyle(Style.EMPTY.withColor(0xAA00AA)))
+                .append(Text.literal("(Max 5 flints per main attack)").setStyle(Style.EMPTY.withColor(0x555555)));
+        GuiScope arsenalScope = TranslationManager.findScopeByTitle("Arsenal Synergy",
+                List.of("§7(Max 5 flints per main attack)"), "", "");
+        var arsenalEx = TextEmojiUtils.extractTooltip(darkGrayOrig);
+        String arsenalRu = TranslationManager.getGuiTranslation(arsenalEx.key, arsenalScope);
+        Text arsenalBuilt = TooltipNumberColors.preserve(darkGrayOrig,
+                TextEmojiUtils.rebuild(arsenalRu, arsenalEx.icons, arsenalEx.contentStyle, arsenalEx.key));
+        for (Style st : styles(arsenalBuilt)) {
+            expect(st.getColor() != null && st.getColor().getRgb() == 0x555555,
+                    "Arsenal Synergy parenthetical must remain uniformly dark gray #555555, got: " + st.getColor());
+        }
+
+        GuiScope snifferScope = TranslationManager.findScopeByTitle("Sniffer Dogs",
+                List.of("§7Your Hounds dig up Explosive Traps"), "", "");
+        expect(snifferScope != null && "Ищейки".equals(snifferScope.nameRu),
+                "Sniffer Dogs ability is registered and translated");
     }
 }

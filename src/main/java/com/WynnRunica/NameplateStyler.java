@@ -196,8 +196,10 @@ public final class NameplateStyler {
             cut = lineStart;
         }
         if (cut == 0 || cut == whole.length()) return null;
+        return splitAt(text, cut);
+    }
 
-        int end = cut;
+    public static Text[] splitAt(Text text, int end) {
         MutableText name = Text.empty();
         MutableText below = Text.empty();
         int[] at = {0};

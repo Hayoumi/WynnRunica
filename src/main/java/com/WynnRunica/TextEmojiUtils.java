@@ -108,6 +108,34 @@ public class TextEmojiUtils {
         return null;
     }
 
+    public static Text[] splitTrailingBanner(Text line) {
+        List<String> parts = new ArrayList<>();
+        List<Style> styles = new ArrayList<>();
+        line.visit((style, value) -> {
+            if (!value.isEmpty()) {
+                parts.add(value);
+                styles.add(style);
+            }
+            return java.util.Optional.empty();
+        }, Style.EMPTY);
+        int cut = parts.size();
+        boolean banner = false;
+        while (cut > 0) {
+            Style style = styles.get(cut - 1);
+            boolean isBanner = style.getFont() instanceof StyleSpriteSource.Font font && font.id().getPath().startsWith("banner/");
+            if (!isBanner && !parts.get(cut - 1).isBlank()) break;
+            banner |= isBanner;
+            cut--;
+        }
+        if (!banner || cut == 0) return null;
+        MutableText core = Text.empty();
+        MutableText badge = Text.empty();
+        for (int i = 0; i < parts.size(); i++) {
+            (i < cut ? core : badge).append(Text.literal(parts.get(i)).setStyle(styles.get(i)));
+        }
+        return new Text[] {core, badge};
+    }
+
     public static boolean isIconFont(Style style) {
         StyleSpriteSource font = style.getFont();
         String fontStr = font == null ? "" : font.toString();

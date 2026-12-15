@@ -91,14 +91,154 @@ public final class ChatCardLayoutTest {
         Text list = Text.literal("    - Reward");
         check(!ChatReflow.hasCardColumns(list, ChatCardLayoutTest::width), "ordinary indented lists stay outside card processing");
         check(ChatReflow.recenter(list, list, ChatCardLayoutTest::width).getString().equals(list.getString()), "ordinary list layout stays unchanged");
+
+        Style pill = Style.EMPTY.withFont(new StyleSpriteSource.Font(Identifier.of("minecraft:banner/pill")));
+        String pillGlyphs = "\ue060" + new String(Character.toChars(0xCFFFF)) + "\ue037"
+                + new String(Character.toChars(0xCFFFF)) + "\ue062"
+                + new String(Character.toChars(0xCFFE6)) + "\ue007\ue004"
+                + new String(Character.toChars(0xD0002));
+        Text pillOriginal = Text.empty()
+                .append(shift(10))
+                .append(Text.literal(pillGlyphs).setStyle(pill))
+                .append(Text.literal(" 2.7M/4.3M (64.44%)"))
+                .append(shift(30))
+                .append(Text.literal("160 Raid Experience"));
+        var pillExtracted = TextEmojiUtils.extract(pillOriginal);
+        String pillRuKey = pillExtracted.key.replace("160 Raid Experience", "160 Опыта Рейда + Бонус");
+        Text pillRebuilt = TextEmojiUtils.rebuildChat(pillRuKey, pillExtracted.icons, pillExtracted.contentStyle, pillExtracted.key);
+        Text pillFixed = ChatReflow.recenter(pillRebuilt, pillOriginal, 320, ChatCardLayoutTest::width);
+        List<Column> pillEnCols = columnsWithPills(pillOriginal);
+        List<Column> pillRuCols = columnsWithPills(pillFixed);
+        check(pillEnCols.size() == 2 && pillRuCols.size() == 2, "raid progress pill stays 2 columns after rebuildChat");
+        check(pillRuCols.getFirst().left() >= 0 && pillRuCols.getLast().left() + pillRuCols.getLast().width() <= 320, "raid progress pill fits inside chat");
+        check(pillRuCols.getFirst().left() + pillRuCols.getFirst().width() < pillRuCols.getLast().left(), "raid progress pill columns do not overlap");
+        check(Math.abs(pillRuCols.getLast().center() - pillEnCols.getLast().center()) <= 2, "raid progress pill right column keeps its centre");
+
+        Text negPillOriginal = Text.empty()
+                .append(shift(-10))
+                .append(Text.literal(pillGlyphs).setStyle(pill))
+                .append(Text.literal(" 1887M/2653M (71.13%)"))
+                .append(shift(14))
+                .append(Text.literal("100 Raid Experience"));
+        var negExtracted = TextEmojiUtils.extract(negPillOriginal);
+        Text negRebuilt = TextEmojiUtils.rebuildChat(
+                negExtracted.key.replace("100 Raid Experience", "100 Опыта Рейда"),
+                negExtracted.icons, negExtracted.contentStyle, negExtracted.key);
+        Text negFixed = ChatReflow.recenter(negRebuilt, negPillOriginal, 320, ChatCardLayoutTest::width);
+        for (Column c : columnsWithPills(negFixed)) {
+            check(c.left() >= 0 && c.left() + c.width() <= 320, "negative-indent pill row clamps inside [0, 320]");
+        }
+
+        Style prefix = Style.EMPTY.withFont(new StyleSpriteSource.Font(Identifier.of("minecraft:chat/prefix")));
+        String barStr = new String(Character.toChars(0xCFFFC)) + "\ue001" + new String(Character.toChars(0xD0006));
+        Text guildEn = Text.empty()
+                .append(Text.literal(barStr).setStyle(prefix))
+                .append(Text.literal(" "))
+                .append(shift(54))
+                .append(Text.literal("Guild Season 33 rewards Arrived!"));
+        var guildExtracted = TextEmojiUtils.extract(guildEn);
+        Text guildRebuilt = TextEmojiUtils.rebuildChat(
+                guildExtracted.key.replace("Guild Season 33 rewards Arrived!", "Награды 33-го сезона гильдий уже прибыли!"),
+                guildExtracted.icons, guildExtracted.contentStyle, guildExtracted.key);
+        Text guildFixed = ChatReflow.recenter(guildRebuilt, guildEn, 320, ChatCardLayoutTest::width);
+        List<Column> guildEnCols = columnsWithPills(guildEn);
+        List<Column> guildRuCols = columnsWithPills(guildFixed);
+        check(Math.abs(guildRuCols.getLast().center() - guildEnCols.getLast().center()) <= 2, "chat/prefix centered banner keeps its centre");
+
+        Text wideBannerEn = Text.empty().append(shift(8)).append(Text.literal("A".repeat(50)));
+        Text wideBannerRu = Text.empty().append(shift(8)).append(Text.literal("Длинное русское уведомление которое шире всей ширины чата и должно аккуратно перенестись"));
+        Text wideBannerFixed = ChatReflow.recenter(wideBannerRu, wideBannerEn, 320, ChatCardLayoutTest::width);
+        check(wideBannerFixed.getString().contains("\n"), "overflowing centered line wraps cleanly");
+        for (Column c : columns(wideBannerFixed)) {
+            check(c.left() >= 0 && c.left() + c.width() <= 320, "wrapped centered line stays inside [0, 320]");
+        }
+
+        Text threeColEn = Text.empty()
+                .append(shift(30)).append(Text.literal("Alpha"))
+                .append(shift(85)).append(Text.literal("Middle"))
+                .append(shift(75)).append(Text.literal("Omega"));
+        Text threeColRu = Text.empty()
+                .append(shift(30)).append(Text.literal("Альфа"))
+                .append(shift(85)).append(Text.literal("Середина"))
+                .append(shift(75)).append(Text.literal("Омега"));
+        List<Column> threeEnCols = columns(threeColEn);
+        List<Column> threeRuCols = columns(ChatReflow.recenter(threeColRu, threeColEn, 320, ChatCardLayoutTest::width));
+        check(threeRuCols.size() == 3, "3-column row stays 3 columns");
+        for (int i = 0; i < 3; i++) {
+            check(Math.abs(threeRuCols.get(i).center() - threeEnCols.get(i).center()) <= 1, "3-column keeps centre " + i);
+            if (i > 0) check(threeRuCols.get(i - 1).left() + threeRuCols.get(i - 1).width() < threeRuCols.get(i).left(), "3-column no overlap");
+        }
+
+        Text hexEn = Text.literal("§#FFFF55" + " ".repeat(30) + "Level Up!");
+        Text hexRu = Text.literal("§#FFFF55" + " ".repeat(30) + "Новый уровень!");
+        Text hexFixed = ChatReflow.recenter(hexRu, hexEn, 320, ChatCardLayoutTest::width);
+        check(hexFixed.getString().contains("§#FFFF55"), "leading §#RRGGBB survives recentering");
+
+        var layouts = ChatReflow.captureLayouts(original, 320, ChatCardLayoutTest::width);
+        check(layouts.size() == 1 && layouts.getFirst().get("chatWidth").getAsInt() == 320
+                && layouts.getFirst().getAsJsonArray("columns").size() == 2, "captureLayouts exports column geometry");
+    }
+
+    private static List<Column> columnsWithPills(Text text) {
+        List<Column> out = new ArrayList<>();
+        int[] x = {0}, left = {0}, size = {0};
+        boolean[] hasContent = {false};
+        StringBuilder body = new StringBuilder();
+        Runnable flush = () -> {
+            if (!body.isEmpty()) {
+                out.add(new Column(body.toString(), left[0], size[0]));
+                body.setLength(0);
+                size[0] = 0;
+                hasContent[0] = false;
+            }
+        };
+        text.visit((style, value) -> {
+            value.codePoints().forEach(cp -> {
+                if (cp == '\n') {
+                    flush.run();
+                    x[0] = 0;
+                } else if (spacer(cp, style)) {
+                    int delta = cp - 0xD0000;
+                    if (!hasContent[0] || delta >= 5) {
+                        flush.run();
+                        x[0] += delta;
+                    } else {
+                        x[0] += delta;
+                        size[0] += delta;
+                    }
+                } else {
+                    if (!hasContent[0]) {
+                        if (cp == ' ') {
+                            x[0] += 4;
+                            return;
+                        }
+                        left[0] = x[0];
+                        hasContent[0] = true;
+                    }
+                    body.appendCodePoint(cp);
+                    int advance = width(new String(Character.toChars(cp)), style);
+                    x[0] += advance;
+                    size[0] += advance;
+                }
+            });
+            return Optional.empty();
+        }, Style.EMPTY);
+        flush.run();
+        return out;
     }
 
     private static boolean spacer(int cp, Style style) {
         return cp >= 0xC0000 && cp <= 0xDFFFF && style.getFont().equals(SPACE.getFont());
     }
 
+    private static boolean kerningFont(Style style) {
+        String font = style.getFont().toString();
+        return font.contains("minecraft:space") || font.contains("banner/pill") || font.contains("chat/prefix");
+    }
+
     private static int width(String value, Style style) {
-        return value.codePoints().map(cp -> spacer(cp, style) ? cp - 0xD0000 : cp == ' ' ? 4 : 6).sum();
+        boolean kern = kerningFont(style);
+        return value.codePoints().map(cp -> (cp >= 0xC0000 && cp <= 0xDFFFF && kern) ? cp - 0xD0000 : cp == ' ' ? 4 : 6).sum();
     }
 
     private static Text shift(int pixels) {

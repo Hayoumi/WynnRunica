@@ -1,12 +1,13 @@
 package com.WynnRunica;
 
+import com.google.gson.JsonArray;
+import com.google.gson.JsonObject;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.hud.ChatHud;
+import net.minecraft.text.Text;
+import net.minecraft.text.StyleSpriteSource;
 import net.minecraft.text.MutableText;
 import net.minecraft.text.Style;
-import net.minecraft.text.StyleSpriteSource;
-import net.minecraft.text.Text;
-
 import net.minecraft.util.Identifier;
 
 import java.util.ArrayList;
@@ -16,16 +17,25 @@ import java.util.function.ToIntBiFunction;
 
 public final class ChatReflow {
     private record Cell(int codePoint, Style style) {}
-    private record Column(List<Cell> body, int center) {}
+    private record Column(List<Cell> body, List<Cell> leadingCodes, int left, int width) {
+        int center() { return left + width / 2; }
+    }
 
-    private static final int CHAT_CENTER = 160;
-    private static final int CENTER_TOLERANCE = 30;
-    private static final int CARD_CENTER_TOLERANCE = 40;
-    private static final int MIN_CENTER_LEAD = 16;
+    static final int DEFAULT_CHAT_WIDTH = 320;
+    private static final int SERVER_CENTER = 160;
+    private static final int CENTER_TOLERANCE = 32;
+    private static final int CARD_CENTER_TOLERANCE = 44;
+    private static final int COLUMN_GAP = 4;
+    private static final int MIN_COLUMN_WIDTH = 24;
     private static final Style SPACE = Style.EMPTY.withFont(
             new StyleSpriteSource.Font(Identifier.of("minecraft", "space")));
 
     public record Parts(Text firstPrefix, Text nextPrefix, Text body) {}
+
+    private static int lastLineLead = -1;
+    private static int lastLineBody;
+    private static boolean lastLineSingle;
+    private static long lastLineAt;
 
     private ChatReflow() {}
 
@@ -76,8 +86,7 @@ public final class ChatReflow {
 
     public static Text join(Parts parts, Text body) {
         MinecraftClient client = MinecraftClient.getInstance();
-        int width = (int) Math.floor(ChatHud.getWidth(client.options.getChatWidth().getValue())
-                / client.options.getChatScale().getValue());
+        int width = currentChatWidth(client);
         return join(parts, body, width,
                 (text, style) -> client.textRenderer.getWidth(Text.literal(text).setStyle(style)));
     }
@@ -87,7 +96,7 @@ public final class ChatReflow {
         if (parts.nextPrefix() == null) return result.append(body);
 
         List<Cell> cells = cells(body);
-        int room = maxWidth - measure(cells(parts.firstPrefix()), width);
+        int room = Math.max(24, maxWidth - measure(cells(parts.firstPrefix()), width));
         int start = 0;
         while (start < cells.size()) {
             int end = start;
@@ -104,7 +113,7 @@ public final class ChatReflow {
             while (start < cells.size() && cells.get(start).codePoint() == ' ') start++;
             if (start < cells.size()) {
                 result.append(Text.literal("\n")).append(parts.nextPrefix());
-                room = maxWidth - measure(cells(parts.nextPrefix()), width);
+                room = Math.max(24, maxWidth - measure(cells(parts.nextPrefix()), width));
             }
         }
         return result;
@@ -112,8 +121,103 @@ public final class ChatReflow {
 
     public static Text recenter(Text translated, Text original) {
         MinecraftClient client = MinecraftClient.getInstance();
-        return recenter(translated, original,
+        int chatWidth = currentChatWidth(client);
+        return recenter(translated, original, chatWidth,
                 (text, style) -> client.textRenderer.getWidth(Text.literal(text).setStyle(style)));
+    }
+
+    public static Text recenter(Text translated, Text original, ToIntBiFunction<String, Style> width) {
+        return recenter(translated, original, DEFAULT_CHAT_WIDTH, width);
+    }
+
+    public static Text recenter(Text translated, Text original, int chatWidth,
+                                     ToIntBiFunction<String, Style> width) {
+        int effectiveWidth = Math.max(120, chatWidth);
+        List<List<Cell>> ru = lines(translated);
+        List<List<Cell>> en = lines(original);
+        if (ru.size() != en.size()) return translated;
+
+        int[] leads = new int[en.size()];
+        int[] bodies = new int[en.size()];
+        boolean[] single = new boolean[en.size()];
+        int[] origins = new int[en.size()];
+        List<List<Column>> enAllCols = new ArrayList<>(en.size());
+        for (int i = 0; i < en.size(); i++) {
+            List<Cell> line = en.get(i);
+            int barEnd = prefixBarEnd(line);
+            origins[i] = barEnd > 0 ? measure(line.subList(0, barEnd), width) : 0;
+            List<Cell> slice = barEnd > 0 ? line.subList(barEnd, line.size()) : line;
+            List<Column> cols = columns(slice, origins[i], width);
+            enAllCols.add(cols);
+            single[i] = cols.size() == 1 && barEnd == 0;
+            if (cols.size() == 1) {
+                leads[i] = cols.getFirst().left();
+                bodies[i] = cols.getFirst().width();
+            } else {
+                int lead = leadEnd(line);
+                leads[i] = measure(line.subList(0, lead), width);
+                bodies[i] = measure(line.subList(lead, line.size()), width);
+            }
+        }
+        long now = System.nanoTime();
+        boolean afterRecent = now - lastLineAt < 1_500_000_000L;
+
+        MutableText result = Text.empty();
+        for (int i = 0; i < ru.size(); i++) {
+            if (i > 0) result.append(Text.literal("\n"));
+            List<Cell> ruLine = ru.get(i);
+            List<Cell> enLine = en.get(i);
+            List<Column> enCols = enAllCols.get(i);
+
+            boolean listed = leads[i] > 0 && single[i]
+                    && (i > 0 && single[i - 1] && leads[i - 1] == leads[i] && bodies[i - 1] != bodies[i]
+                    || i + 1 < leads.length && single[i + 1] && leads[i + 1] == leads[i] && bodies[i + 1] != bodies[i]
+                    || i == 0 && afterRecent && lastLineSingle && lastLineLead == leads[i] && lastLineBody != bodies[i]);
+            if (listed) {
+                appendListedLine(result, ruLine, leads[i], effectiveWidth, width);
+                continue;
+            }
+
+            int enBarEnd = prefixBarEnd(enLine);
+            int ruBarEnd = enBarEnd > 0 ? prefixBarEnd(ruLine) : 0;
+            Text prefixBar = (enBarEnd > 0 && ruBarEnd > 0) ? text(enLine.subList(0, enBarEnd)) : null;
+            int originX = prefixBar != null ? origins[i] : 0;
+            List<Cell> enSlice = prefixBar != null ? enLine.subList(enBarEnd, enLine.size()) : enLine;
+            List<Cell> ruSlice = prefixBar != null ? ruLine.subList(ruBarEnd, ruLine.size()) : ruLine;
+            List<Column> ruCols = columns(ruSlice, originX, width);
+
+            if (enCols.size() >= 2 && ruCols.size() == enCols.size()) {
+                appendColumns(result, prefixBar, originX, effectiveWidth, enCols, ruCols, width);
+                continue;
+            }
+
+            if (enCols.size() == 1 && ruCols.size() == 1 && cardColumns(enSlice, enCols)) {
+                appendSingleCardColumn(result, prefixBar, originX, effectiveWidth, enCols.getFirst(), ruCols.getFirst(), width);
+                continue;
+            }
+
+            if (enCols.size() == 1 && ruCols.size() == 1) {
+                Column enCol = enCols.getFirst();
+                Column ruCol = ruCols.getFirst();
+                boolean hasIndent = enCol.left() > originX || hasLeadingSpaceFont(enSlice);
+                int center = enCol.center();
+                boolean centered = hasIndent && Math.abs(center - SERVER_CENTER) <= CENTER_TOLERANCE;
+                if (centered && ruCol.width() > 0) {
+                    appendCenteredSingle(result, prefixBar, originX, effectiveWidth, center, ruCol, width);
+                    continue;
+                }
+            }
+
+            result.append(text(ruLine));
+        }
+
+        if (leads.length > 0) {
+            lastLineLead = leads[leads.length - 1];
+            lastLineBody = bodies[leads.length - 1];
+            lastLineSingle = single[leads.length - 1];
+            lastLineAt = now;
+        }
+        return result;
     }
 
     static boolean hasCardColumns(Text original) {
@@ -124,169 +228,433 @@ public final class ChatReflow {
 
     static boolean hasCardColumns(Text original, ToIntBiFunction<String, Style> width) {
         for (List<Cell> line : lines(original)) {
-            if (cardColumns(line, columns(line, width))) return true;
+            int barEnd = prefixBarEnd(line);
+            int originX = barEnd > 0 ? measure(line.subList(0, barEnd), width) : 0;
+            List<Cell> slice = barEnd > 0 ? line.subList(barEnd, line.size()) : line;
+            List<Column> cols = columns(slice, originX, width);
+            if (cols.size() >= 2 || cardColumns(slice, cols)) return true;
         }
         return false;
     }
 
+    static List<JsonObject> captureLayouts(Text original) {
+        MinecraftClient client = MinecraftClient.getInstance();
+        if (client == null || client.textRenderer == null) return List.of();
+        int chatWidth = currentChatWidth(client);
+        ToIntBiFunction<String, Style> width =
+                (value, style) -> client.textRenderer.getWidth(Text.literal(value).setStyle(style));
+        return captureLayouts(original, chatWidth, width);
+    }
+
+    static List<JsonObject> captureLayouts(Text original, int chatWidth, ToIntBiFunction<String, Style> width) {
+        List<JsonObject> out = new ArrayList<>();
+        for (List<Cell> line : lines(original)) {
+            int barEnd = prefixBarEnd(line);
+            int originX = barEnd > 0 ? measure(line.subList(0, barEnd), width) : 0;
+            List<Cell> slice = barEnd > 0 ? line.subList(barEnd, line.size()) : line;
+            List<Column> cols = columns(slice, originX, width);
+            JsonObject obj = new JsonObject();
+            obj.addProperty("chatWidth", chatWidth);
+            obj.addProperty("originX", originX);
+            if (!cols.isEmpty()) {
+                obj.addProperty("leadWidth", cols.getFirst().left());
+                int rightEdge = cols.getLast().left() + cols.getLast().width();
+                obj.addProperty("textWidth", Math.max(0, rightEdge - cols.getFirst().left()));
+            } else {
+                obj.addProperty("leadWidth", 0);
+                obj.addProperty("textWidth", 0);
+            }
+            JsonArray colArray = new JsonArray();
+            for (Column col : cols) {
+                JsonObject c = new JsonObject();
+                c.addProperty("left", col.left());
+                c.addProperty("width", col.width());
+                c.addProperty("center", col.center());
+                colArray.add(c);
+            }
+            obj.add("columns", colArray);
+            out.add(obj);
+        }
+        return out;
+    }
+
+    static int currentChatWidth(MinecraftClient client) {
+        if (client == null || client.options == null) return DEFAULT_CHAT_WIDTH;
+        double scale = client.options.getChatScale().getValue();
+        if (scale <= 0.0) return DEFAULT_CHAT_WIDTH;
+        int w = (int) Math.floor(ChatHud.getWidth(client.options.getChatWidth().getValue()) / scale);
+        return Math.max(160, Math.min(640, w));
+    }
+
     private static boolean cardColumns(List<Cell> line, List<Column> columns) {
-        return cardColumns(line, columns, CARD_CENTER_TOLERANCE);
-    }
-
-    private static boolean cardColumns(List<Cell> line, List<Column> columns, int tolerance) {
-        if (columns.size() == 2) {
-            return Math.abs(columns.getFirst().center() - CHAT_CENTER / 2) <= tolerance
-                    && Math.abs(columns.getLast().center() - CHAT_CENTER * 3 / 2) <= tolerance;
-        }
-        if (columns.size() != 1 || line.stream().noneMatch(ChatReflow::layoutCell)) return false;
+        if (columns.size() >= 2) return true;
+        if (columns.size() != 1 || !hasAnySpaceFont(line)) return false;
         int center = columns.getFirst().center();
-        return Math.abs(center - CHAT_CENTER / 2) <= tolerance
-                || Math.abs(center - CHAT_CENTER * 3 / 2) <= tolerance;
+        return Math.abs(center - SERVER_CENTER / 2) <= CARD_CENTER_TOLERANCE
+                || Math.abs(center - SERVER_CENTER * 3 / 2) <= CARD_CENTER_TOLERANCE;
     }
 
-    public static Text recenter(Text translated, Text original, ToIntBiFunction<String, Style> width) {
-        List<List<Cell>> ru = lines(translated);
-        List<List<Cell>> en = lines(original);
-        if (ru.size() != en.size()) return translated;
-
-        int[] leads = new int[en.size()];
-        int[] bodies = new int[en.size()];
-        boolean[] single = new boolean[en.size()];
-        for (int i = 0; i < en.size(); i++) {
-            List<Cell> line = en.get(i);
-            int lead = leadEnd(line);
-            leads[i] = measure(line.subList(0, lead), width);
-            bodies[i] = measure(line.subList(lead, line.size()), width);
-            single[i] = columns(line, width).size() == 1;
+    private static void appendListedLine(MutableText result, List<Cell> ruLine, int leftEdge,
+                                         int chatWidth, ToIntBiFunction<String, Style> width) {
+        List<Column> ruCols = columns(ruLine, 0, width);
+        if (ruCols.size() != 1) {
+            result.append(text(ruLine));
+            return;
         }
-        long now = System.nanoTime();
-        boolean afterRecent = now - lastLineAt < 1_500_000_000L;
-
-        MutableText result = Text.empty();
-        for (int i = 0; i < ru.size(); i++) {
-            if (i > 0) result.append(Text.literal("\n"));
-            List<Cell> ruLine = ru.get(i);
-            List<Cell> enLine = en.get(i);
-            boolean listed = leads[i] > 0 && single[i]
-                    && (i > 0 && single[i - 1] && leads[i - 1] == leads[i] && bodies[i - 1] != bodies[i]
-                    || i + 1 < leads.length && single[i + 1] && leads[i + 1] == leads[i] && bodies[i + 1] != bodies[i]
-                    || i == 0 && afterRecent && lastLineSingle && lastLineLead == leads[i] && lastLineBody != bodies[i]);
-            if (listed) {
-                result.append(text(ruLine));
-                continue;
-            }
-            List<Column> enColumns = columns(enLine, width);
-            List<Column> ruColumns = columns(ruLine, width);
-            if (cardColumns(enLine, enColumns) && enColumns.size() == 2 && ruColumns.size() == 2) {
-                int boundary = (enColumns.getFirst().center() + enColumns.getLast().center()) / 2;
-                if (appendColumns(result, enColumns, ruColumns, boundary, width,
-                        cardColumns(enLine, enColumns, CENTER_TOLERANCE))) continue;
-            }
-            if (cardColumns(enLine, enColumns) && enColumns.size() == 1 && ruColumns.size() == 1) {
-                if (appendColumns(result, enColumns, ruColumns, CHAT_CENTER, width,
-                        cardColumns(enLine, enColumns, CENTER_TOLERANCE))) continue;
-            }
-            int ruLead = leadEnd(ruLine);
-            int enLead = leadEnd(enLine);
-            int leadWidth = measure(enLine.subList(0, enLead), width);
-            int enWidth = measure(enLine.subList(enLead, enLine.size()), width);
-            int ruWidth = measure(ruLine.subList(ruLead, ruLine.size()), width);
-            int center = leadWidth + enWidth / 2;
-            boolean centered = leadWidth >= MIN_CENTER_LEAD && Math.abs(center - CHAT_CENTER) <= CENTER_TOLERANCE;
-            if (!centered || ruWidth == 0) {
-                result.append(text(ruLine));
-                continue;
-            }
-            result.append(text(enLine.subList(0, enLead)));
-            int shift = (enWidth - ruWidth) / 2;
-            if (shift != 0) {
-                result.append(Text.literal(new String(Character.toChars(0xD0000 + shift))).setStyle(SPACE));
-            }
-            result.append(text(ruLine.subList(ruLead, ruLine.size())));
+        Column col = ruCols.getFirst();
+        if (leftEdge + col.width() <= chatWidth) {
+            result.append(text(ruLine));
+            return;
         }
-        if (leads.length > 0) {
-            lastLineLead = leads[leads.length - 1];
-            lastLineBody = bodies[leads.length - 1];
-            lastLineSingle = single[leads.length - 1];
-            lastLineAt = now;
+        int room = Math.max(MIN_COLUMN_WIDTH, chatWidth - leftEdge);
+        List<List<Cell>> rows = wrapColumn(col.body(), room, width);
+        for (int r = 0; r < rows.size(); r++) {
+            if (r > 0) result.append(Text.literal("\n"));
+            appendShift(result, leftEdge);
+            if (!col.leadingCodes().isEmpty()) result.append(text(col.leadingCodes()));
+            result.append(text(rows.get(r)));
         }
-        return result;
     }
 
-    private static int lastLineLead = -1;
-    private static int lastLineBody;
-    private static boolean lastLineSingle;
-    private static long lastLineAt;
-
-    private static boolean layoutCell(Cell cell) {
-        return cell.codePoint() >= 0xC0000 && cell.codePoint() <= 0xDFFFF
-                && cell.style().getFont().toString().contains("minecraft:space");
+    private static void appendCenteredSingle(MutableText result, Text prefixBar, int originX,
+                                             int chatWidth, int targetCenter, Column ruCol,
+                                             ToIntBiFunction<String, Style> width) {
+        int minLeft = prefixBar != null ? originX + 2 : originX;
+        int avail = Math.max(MIN_COLUMN_WIDTH, chatWidth - minLeft);
+        List<List<Cell>> rows = ruCol.width() <= avail
+                ? List.of(ruCol.body())
+                : wrapColumn(ruCol.body(), avail, width);
+        for (int r = 0; r < rows.size(); r++) {
+            if (r > 0) result.append(Text.literal("\n"));
+            if (prefixBar != null) result.append(prefixBar.copy());
+            List<Cell> body = rows.get(r);
+            int rowWidth = measure(body, width);
+            int idealLeft = targetCenter - rowWidth / 2;
+            int clampedLeft = Math.max(minLeft, Math.min(chatWidth - rowWidth, idealLeft));
+            clampedLeft = Math.max(minLeft, clampedLeft);
+            appendShift(result, clampedLeft - originX);
+            if (!ruCol.leadingCodes().isEmpty()) result.append(text(ruCol.leadingCodes()));
+            result.append(text(body));
+        }
     }
 
-    private static List<Column> columns(List<Cell> line, ToIntBiFunction<String, Style> width) {
-        List<Column> result = new ArrayList<>();
-        int start = 0;
-        while (start < line.size()) {
-            while (start < line.size() && layoutCell(line.get(start))) start++;
-            int end = start;
-            while (end < line.size() && !layoutCell(line.get(end))) end++;
-            List<Cell> body = line.subList(start, end);
-            if (!string(body).replaceAll("§(?:#[0-9a-fA-F]{6}|.)", "").isBlank()) {
-                int lead = 0;
-                while (lead < body.size()) {
-                    if (body.get(lead).codePoint() == ' ') lead++;
-                    else break;
+    private static void appendSingleCardColumn(MutableText result, Text prefixBar, int originX,
+                                               int chatWidth, Column enCol, Column ruCol,
+                                               ToIntBiFunction<String, Style> width) {
+        int minLeft = prefixBar != null ? originX + 2 : originX;
+        int center = enCol.center();
+        int slotLeft = center >= SERVER_CENTER + CENTER_TOLERANCE ? Math.max(minLeft, SERVER_CENTER + COLUMN_GAP / 2) : minLeft;
+        int slotRight = center <= SERVER_CENTER - CENTER_TOLERANCE ? Math.min(chatWidth, SERVER_CENTER - COLUMN_GAP / 2) : chatWidth;
+        if (slotRight - slotLeft < MIN_COLUMN_WIDTH) {
+            slotLeft = minLeft;
+            slotRight = chatWidth;
+        }
+        int slotWidth = slotRight - slotLeft;
+        List<List<Cell>> rows;
+        if (ruCol.width() <= slotWidth) {
+            rows = List.of(ruCol.body());
+        } else {
+            int symRoom = 2 * Math.min(center - slotLeft, slotRight - center);
+            int wrapWidth = (symRoom >= 48 && symRoom >= slotWidth / 2) ? symRoom : slotWidth;
+            rows = wrapColumn(ruCol.body(), Math.max(MIN_COLUMN_WIDTH, wrapWidth), width);
+        }
+        for (int r = 0; r < rows.size(); r++) {
+            if (r > 0) result.append(Text.literal("\n"));
+            if (prefixBar != null) result.append(prefixBar.copy());
+            List<Cell> body = rows.get(r);
+            int size = measure(body, width);
+            int left = Math.max(slotLeft, Math.min(slotRight - size, center - size / 2));
+            left = Math.max(minLeft, left);
+            appendShift(result, left - originX);
+            if (!ruCol.leadingCodes().isEmpty()) result.append(text(ruCol.leadingCodes()));
+            result.append(text(body));
+        }
+    }
+
+    private static void appendColumns(MutableText result, Text prefixBar, int originX,
+                                      int chatWidth, List<Column> original, List<Column> translated,
+                                      ToIntBiFunction<String, Style> width) {
+        int count = original.size();
+        int minLeft = prefixBar != null ? originX + 2 : originX;
+        int[] centers = new int[count];
+        int[] ruWidths = new int[count];
+        for (int i = 0; i < count; i++) {
+            centers[i] = original.get(i).center();
+            ruWidths[i] = translated.get(i).width();
+        }
+
+        int[] boundaries = new int[count - 1];
+        for (int i = 0; i < count - 1; i++) {
+            boundaries[i] = (centers[i] + centers[i + 1]) / 2;
+        }
+        for (int i = 0; i < count - 1; i++) {
+            int leftBound = i == 0 ? minLeft : boundaries[i - 1] + COLUMN_GAP / 2;
+            int rightBound = i + 1 == count - 1 ? chatWidth : boundaries[i + 1] - COLUMN_GAP / 2;
+            int idealLeftL = Math.max(leftBound, centers[i] - ruWidths[i] / 2);
+            int idealRightL = idealLeftL + ruWidths[i];
+            int idealLeftR = Math.min(rightBound - ruWidths[i + 1], centers[i + 1] - ruWidths[i + 1] / 2);
+            int low = idealRightL + COLUMN_GAP / 2;
+            int high = idealLeftR - COLUMN_GAP / 2;
+            if (low <= high) {
+                boundaries[i] = Math.max(low, Math.min(high, boundaries[i]));
+            } else {
+                int minBoundary = leftBound + MIN_COLUMN_WIDTH;
+                int maxBoundary = rightBound - MIN_COLUMN_WIDTH;
+                if (minBoundary <= maxBoundary) {
+                    boundaries[i] = Math.max(minBoundary, Math.min(maxBoundary, boundaries[i]));
                 }
-                int tail = body.size();
-                while (tail > lead && body.get(tail - 1).codePoint() == ' ') tail--;
-                body = body.subList(lead, tail);
-                int left = measure(line.subList(0, start + lead), width);
-                result.add(new Column(body, left + measure(body, width) / 2));
             }
-            start = end;
         }
-        return result;
-    }
 
-    private static boolean appendColumns(MutableText result, List<Column> original, List<Column> translated,
-                                      int boundary, ToIntBiFunction<String, Style> width, boolean allowWrap) {
-        List<List<List<Cell>>> wrapped = new ArrayList<>();
+        int[] slotLefts = new int[count];
+        int[] slotRights = new int[count];
+        List<List<List<Cell>>> wrapped = new ArrayList<>(count);
         int height = 1;
-        int rightEdge = CHAT_CENTER * 2;
-        if (original.size() == 2) {
-            int firstCenter = original.getFirst().center();
-            int lastCenter = original.getLast().center();
-            int firstWidth = Math.min(measure(translated.getFirst().body(), width), firstCenter * 2);
-            int lastWidth = Math.min(measure(translated.getLast().body(), width), (rightEdge - lastCenter) * 2);
-            int low = firstCenter + (firstWidth + 1) / 2 + 2;
-            int high = lastCenter - (lastWidth + 1) / 2 - 2;
-            if (low <= high) boundary = Math.max(low, Math.min(high, boundary));
-        }
-        for (int i = 0; i < original.size(); i++) {
-            int center = original.get(i).center();
-            int left = original.size() == 1 || center < boundary ? 0 : boundary + 2;
-            int right = original.size() == 1 || center >= boundary ? rightEdge : boundary - 2;
-            int room = Math.max(1, 2 * Math.min(center - left, right - center));
-            List<List<Cell>> rows = wrapColumn(translated.get(i).body(), room, width);
+        for (int i = 0; i < count; i++) {
+            int slotLeft = i == 0 ? minLeft : boundaries[i - 1] + COLUMN_GAP / 2;
+            int slotRight = i == count - 1 ? chatWidth : boundaries[i] - COLUMN_GAP / 2;
+            if (slotRight - slotLeft < MIN_COLUMN_WIDTH) {
+                slotRight = Math.min(chatWidth, slotLeft + MIN_COLUMN_WIDTH);
+            }
+            slotLefts[i] = slotLeft;
+            slotRights[i] = slotRight;
+            int slotWidth = Math.max(MIN_COLUMN_WIDTH, slotRight - slotLeft);
+            List<List<Cell>> rows;
+            if (ruWidths[i] <= slotWidth) {
+                rows = List.of(translated.get(i).body());
+            } else {
+                int symRoom = 2 * Math.min(centers[i] - slotLeft, slotRight - centers[i]);
+                int wrapWidth = (symRoom >= 48 && symRoom >= slotWidth / 2) ? symRoom : slotWidth;
+                rows = wrapColumn(translated.get(i).body(), Math.max(MIN_COLUMN_WIDTH, wrapWidth), width);
+            }
             wrapped.add(rows);
             height = Math.max(height, rows.size());
         }
-        if (height > 1 && !allowWrap) return false;
+
         for (int row = 0; row < height; row++) {
             if (row > 0) result.append(Text.literal("\n"));
-            int cursor = 0;
-            for (int i = 0; i < original.size(); i++) {
+            if (prefixBar != null) result.append(prefixBar.copy());
+            int cursor = originX;
+            for (int i = 0; i < count; i++) {
                 if (row >= wrapped.get(i).size()) continue;
                 List<Cell> body = wrapped.get(i).get(row);
                 int size = measure(body, width);
-                int left = original.get(i).center() - size / 2;
-                int shift = left - cursor;
-                if (shift != 0) result.append(Text.literal(new String(Character.toChars(0xD0000 + shift))).setStyle(SPACE));
+                int idealLeft = centers[i] - size / 2;
+                int left = Math.max(slotLefts[i], Math.min(slotRights[i] - size, idealLeft));
+                left = Math.max(i == 0 ? minLeft : cursor + 2, left);
+                appendShift(result, left - cursor);
+                if (!translated.get(i).leadingCodes().isEmpty()) {
+                    result.append(text(translated.get(i).leadingCodes()));
+                }
                 result.append(text(body));
                 cursor = left + size;
             }
         }
+    }
+
+    private static void appendShift(MutableText result, int pixels) {
+        if (pixels == 0) return;
+        int clamped = Math.max(-65535, Math.min(65535, pixels));
+        result.append(Text.literal(new String(Character.toChars(0xD0000 + clamped))).setStyle(SPACE));
+    }
+
+    private static boolean isSpaceCell(Cell cell) {
+        return cell.codePoint() >= 0xC0000 && cell.codePoint() <= 0xDFFFF
+                && cell.style().getFont().toString().contains("minecraft:space");
+    }
+
+    private static boolean isBadgeOrIconCell(Cell cell) {
+        String font = cell.style().getFont().toString();
+        if (font.contains("banner/") || font.contains("chat/prefix")) return true;
+        int cp = cell.codePoint();
+        return (cp >= 0xE000 && cp <= 0xF8FF) || cp >= 0xF0000;
+    }
+
+    private static boolean isColumnGap(List<Cell> line, int index, boolean hasContent) {
+        Cell cell = line.get(index);
+        if (!isSpaceCell(cell)) return false;
+        if (!hasContent) return true;
+        int delta = cell.codePoint() - 0xD0000;
+        if (delta < 0) return false;
+        if (delta <= 4 && isAdjacentToBadge(line, index)) return false;
         return true;
+    }
+
+    private static boolean isAdjacentToBadge(List<Cell> line, int index) {
+        for (int i = index - 1; i >= 0; i--) {
+            Cell c = line.get(i);
+            if (isSpaceCell(c)) continue;
+            if (isBadgeOrIconCell(c)) return true;
+            break;
+        }
+        for (int i = index + 1; i < line.size(); i++) {
+            Cell c = line.get(i);
+            if (isSpaceCell(c)) continue;
+            if (isBadgeOrIconCell(c)) return true;
+            break;
+        }
+        return false;
+    }
+
+    private static boolean hasAnySpaceFont(List<Cell> line) {
+        for (Cell cell : line) {
+            if (isSpaceCell(cell)) return true;
+        }
+        return false;
+    }
+
+    private static boolean hasLeadingSpaceFont(List<Cell> line) {
+        int i = 0;
+        while (i < line.size()) {
+            int step = formattingLength(line, i);
+            if (step > 0) {
+                i += step;
+                continue;
+            }
+            Cell cell = line.get(i);
+            if (isSpaceCell(cell)) return true;
+            if (cell.codePoint() == ' ') {
+                i++;
+                continue;
+            }
+            break;
+        }
+        return false;
+    }
+
+    private static int prefixBarEnd(List<Cell> line) {
+        int i = 0;
+        boolean sawPrefix = false;
+        while (i < line.size()) {
+            int step = formattingLength(line, i);
+            if (step > 0) {
+                i += step;
+                continue;
+            }
+            Cell cell = line.get(i);
+            String font = cell.style().getFont().toString();
+            if (font.contains("chat/prefix")) {
+                sawPrefix = true;
+                i++;
+            } else if (!sawPrefix && isSpaceCell(cell) && cell.codePoint() < 0xD0000) {
+                i++;
+            } else if (sawPrefix && cell.codePoint() == ' ') {
+                i++;
+            } else if (sawPrefix && isSpaceCell(cell) && cell.codePoint() <= 0xD0008
+                    && hasTrailingSpaceCell(line, i + 1)) {
+                i++;
+            } else {
+                break;
+            }
+        }
+        if (!sawPrefix) return 0;
+        return hasTrailingSpaceCell(line, i) ? i : 0;
+    }
+
+    private static boolean hasTrailingSpaceCell(List<Cell> line, int start) {
+        int probe = start;
+        while (probe < line.size()) {
+            int step = formattingLength(line, probe);
+            if (step > 0) {
+                probe += step;
+                continue;
+            }
+            if (isSpaceCell(line.get(probe))) return true;
+            if (line.get(probe).codePoint() == ' ') {
+                probe++;
+                continue;
+            }
+            break;
+        }
+        return false;
+    }
+
+    private static List<Column> columns(List<Cell> line, int originX, ToIntBiFunction<String, Style> width) {
+        List<Column> result = new ArrayList<>();
+        int index = 0;
+        while (index < line.size()) {
+            int gapStart = index;
+            List<Cell> leadCodes = new ArrayList<>();
+            while (index < line.size()) {
+                int step = formattingLength(line, index);
+                if (step > 0) {
+                    leadCodes.addAll(line.subList(index, index + step));
+                    index += step;
+                    continue;
+                }
+                if (isColumnGap(line, index, false)) {
+                    index++;
+                    continue;
+                }
+                break;
+            }
+            if (index >= line.size()) break;
+
+            int bodyStart = index;
+            while (index < line.size() && !isColumnGap(line, index, true)) {
+                index++;
+            }
+            int bodyEnd = index;
+
+            List<Cell> rawBody = line.subList(bodyStart, bodyEnd);
+            if (isVisible(rawBody)) {
+                int trimStart = 0;
+                while (trimStart < rawBody.size()) {
+                    int step = formattingLength(rawBody, trimStart);
+                    if (step > 0) {
+                        leadCodes.addAll(rawBody.subList(trimStart, trimStart + step));
+                        trimStart += step;
+                    } else if (rawBody.get(trimStart).codePoint() == ' ') {
+                        trimStart++;
+                    } else {
+                        break;
+                    }
+                }
+                int trimEnd = rawBody.size();
+                while (trimEnd > trimStart && rawBody.get(trimEnd - 1).codePoint() == ' ') {
+                    trimEnd--;
+                }
+                List<Cell> body = rawBody.subList(trimStart, trimEnd);
+                if (!body.isEmpty()) {
+                    int left = originX + measure(line.subList(0, bodyStart + trimStart), width);
+                    int bodyWidth = measure(body, width);
+                    result.add(new Column(body, leadCodes, left, bodyWidth));
+                }
+            } else if (index == gapStart) {
+                index++;
+            }
+        }
+        return result;
+    }
+
+    private static boolean isVisible(List<Cell> cells) {
+        for (int i = 0; i < cells.size(); ) {
+            int step = formattingLength(cells, i);
+            if (step > 0) {
+                i += step;
+                continue;
+            }
+            int cp = cells.get(i).codePoint();
+            if (!Character.isWhitespace(cp) && !isSpaceCell(cells.get(i))) return true;
+            i++;
+        }
+        return false;
+    }
+
+    private static int formattingLength(List<Cell> cells, int index) {
+        if (cells.get(index).codePoint() != '§' || index + 1 >= cells.size()) return 0;
+        if (cells.get(index + 1).codePoint() == '#' && index + 7 < cells.size()) {
+            boolean hex = true;
+            for (int k = 2; k <= 7; k++) {
+                int cp = cells.get(index + k).codePoint();
+                if (!((cp >= '0' && cp <= '9') || (cp >= 'a' && cp <= 'f') || (cp >= 'A' && cp <= 'F'))) {
+                    hex = false;
+                    break;
+                }
+            }
+            if (hex) return 8;
+        }
+        return 2;
     }
 
     private static List<List<Cell>> wrapColumn(List<Cell> body, int room, ToIntBiFunction<String, Style> width) {
@@ -348,10 +716,10 @@ public final class ChatReflow {
     private static int leadEnd(List<Cell> line) {
         int end = 0;
         while (end < line.size()) {
-            int codePoint = line.get(end).codePoint();
-            if (codePoint == '§' && end + 1 < line.size()) {
-                end += 2;
-            } else if (codePoint == ' ' || (codePoint >= 0xC0000 && codePoint <= 0xDFFFF)) {
+            int step = formattingLength(line, end);
+            if (step > 0) {
+                end += step;
+            } else if (line.get(end).codePoint() == ' ' || isSpaceCell(line.get(end))) {
                 end++;
             } else {
                 break;

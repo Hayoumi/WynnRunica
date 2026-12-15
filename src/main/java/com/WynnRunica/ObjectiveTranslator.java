@@ -59,7 +59,8 @@ public final class ObjectiveTranslator {
         if (translated == null) {
             String stageName = quest.stage();
             if (stageName.isEmpty() && !stageNumber.isEmpty()) stageName = "Stage " + stageNumber;
-            TelemetrySender.recordObjective(objective, quest.name(), stageName, null);
+            TelemetrySender.recordObjective(objective, quest.name(), stageName,
+                    TextEmojiUtils.rebuild(original, List.of(), Style.EMPTY));
             return translateStage(original);
         }
 
@@ -107,6 +108,42 @@ public final class ObjectiveTranslator {
                 if (translated == null) return line;
                 return Text.literal(coded(line).replace(goal, translated));
             }
+        }
+
+        if (clean.startsWith("Quest:") || clean.startsWith("Tracking:")) {
+            int colon = clean.indexOf(':');
+            String prefixLabel = clean.substring(0, colon);
+            String questName = clean.substring(colon + 1).trim();
+            String ruPrefix = prefixLabel.equals("Quest") ? "Квест" : "Отслеживается";
+            String ruName = QuestNameTranslator.translate(questName);
+            String codedLine = coded(line);
+            String replaced = codedLine.replaceFirst(Pattern.quote(prefixLabel) + ":", ruPrefix + ":");
+            if (!ruName.equals(questName) && !questName.isEmpty()) {
+                int qIdx = replaced.lastIndexOf(questName);
+                if (qIdx >= 0) {
+                    replaced = replaced.substring(0, qIdx) + ruName + replaced.substring(qIdx + questName.length());
+                }
+            }
+            return Text.literal(replaced).setStyle(getEffectiveStyle(line));
+        }
+
+        if (clean.startsWith("[") && clean.endsWith("]") && clean.length() > 2) {
+            String inner = clean.substring(1, clean.length() - 1).trim();
+            if (QuestNameTranslator.isKnown(inner)) {
+                String ruName = QuestNameTranslator.translate(inner);
+                if (!ruName.equals(inner)) {
+                    return Text.literal(coded(line).replace(inner, ruName)).setStyle(getEffectiveStyle(line));
+                }
+                return line;
+            }
+        }
+
+        if (QuestNameTranslator.isKnown(clean)) {
+            String ruName = QuestNameTranslator.translate(clean);
+            if (!ruName.equals(clean)) {
+                return Text.literal(coded(line).replace(clean, ruName)).setStyle(getEffectiveStyle(line));
+            }
+            return line;
         }
 
         if (!STAGE.matcher(clean).matches()) {

@@ -72,6 +72,7 @@ public final class ServerNotificationTranslator {
         Style base = extracted.contentStyle;
         String translation = ChatMessageCatalog.translate(key, colorCodes(extracted.styles));
         if (translation != null) {
+            translation = QuestNameTranslator.translateBannerValue(key, translation);
             base = base.withColor((TextColor) null).withBold(false).withItalic(false)
                     .withUnderline(false).withStrikethrough(false);
         }
@@ -80,16 +81,14 @@ public final class ServerNotificationTranslator {
             if (!eligible(message.getString(), false)) {
                 ChatCaptureContext.boundary();
             } else if (send) {
-                capture(parts, source, key);
+                capture(parts, source, message, key);
             }
             return message;
         }
         ChatCaptureContext.boundary();
         if (!translate || translation.equals(key)) return message;
 
-        Text rebuilt = ChatReflow.hasCardColumns(message)
-                ? TextEmojiUtils.rebuildChat(translation, extracted.icons, base, extracted.key)
-                : TextEmojiUtils.rebuild(translation, extracted.icons, base, extracted.key);
+        Text rebuilt = TextEmojiUtils.rebuildChat(translation, extracted.icons, base, extracted.key);
         Text withLinks = restoreLinks(rebuilt, source);
         if (withLinks == null) return message;
         Text result = withLinks;
@@ -132,9 +131,16 @@ public final class ServerNotificationTranslator {
 
     static String questTitle(String key) {
         String name = INVISIBLE.matcher(key).replaceAll("").strip();
+        if (name.isEmpty()) return null;
+        String ruDirect = QuestNameTranslator.translate(name);
+        if (ruDirect != null && !ruDirect.equals(name)) {
+            return key.replace(name, ruDirect);
+        }
         String banner = TranslationManager.translations.get(TranslationManager.lookupKey("New Quest Started: " + name));
-        if (name.isEmpty() || banner == null || !banner.contains("§#FFFF55")) return null;
-        return key.replace(name, banner.substring(banner.lastIndexOf("§#FFFF55") + "§#FFFF55".length()));
+        if (banner == null || !banner.contains("§#FFFF55")) return null;
+        String extractedTitle = banner.substring(banner.lastIndexOf("§#FFFF55") + "§#FFFF55".length());
+        String translatedTitle = QuestNameTranslator.translate(extractedTitle);
+        return key.replace(name, translatedTitle != null ? translatedTitle : extractedTitle);
     }
 
     static boolean onWynncraft() {
@@ -261,10 +267,11 @@ public final class ServerNotificationTranslator {
         return runs;
     }
 
-    private static void capture(ChatReflow.Parts parts, Text source, String key) {
+    private static void capture(ChatReflow.Parts parts, Text source, Text original, String key) {
         var segments = TelemetrySender.serialize(source);
         if (segments.size() > 256) return;
         List<String> names = knownNames();
+        List<JsonObject> layouts = ChatReflow.captureLayouts(original);
 
         JsonArray lines = new JsonArray();
         StringBuilder family = new StringBuilder("chat");
@@ -286,6 +293,11 @@ public final class ServerNotificationTranslator {
             line.add("segments", GSON.toJsonTree(shown));
             if (i == 0 && parts != null) {
                 line.add("prefixSegments", GSON.toJsonTree(TelemetrySender.serialize(parts.firstPrefix())));
+            }
+            if (i < layouts.size()) {
+                line.add("layout", layouts.get(i));
+            } else if (keys.length == 1 && !layouts.isEmpty()) {
+                line.add("layout", layouts.getFirst());
             }
             lines.add(line);
         }

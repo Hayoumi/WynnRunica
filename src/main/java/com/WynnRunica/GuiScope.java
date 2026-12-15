@@ -106,6 +106,9 @@ public class GuiScope {
         List<String> was = colors(stored);
         List<String> now = colors(actual);
         if (was.equals(now) || was.size() != now.size()) return translated;
+        if (now.size() == 1 && now.getFirst().equals("§7") && !was.getFirst().equals("§7")) {
+            return translated;
+        }
 
         List<String> own = colors(translated);
         Map<String, String> swap = new HashMap<>();

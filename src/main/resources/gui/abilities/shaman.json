@@ -216,6 +216,11 @@
           "en": "§7Ability Points: §f<num>",
           "ru": "§7Очки Способностей: §f<num>",
           "id": "propertie-003"
+        },
+        {
+          "en": "§7  ÀÀÀÀ§8(Damage is split between beams)",
+          "ru": "§7  ÀÀÀÀ§8(Урон делится между лучами)",
+          "id": "propertie-004"
         }
       ],
       "requirements": [
@@ -1338,6 +1343,36 @@
           "en": "§7Required Ability: §fHaul",
           "ru": "§7Требуется Способность: §fРывок",
           "id": "descriptio-004"
+        },
+        {
+          "en": "§7summons a log that barrels forward,",
+          "ru": "§7призывает бревно, которое катится вперёд,",
+          "id": "update-2611-1"
+        },
+        {
+          "en": "§7damaging and slowing enemies it hits.",
+          "ru": "§7раня и замедляя врагов на пути.",
+          "id": "update-2611-2"
+        },
+        {
+          "en": "§e<em> §7Effect: §f<num>% Slowness §7to Enemies",
+          "ru": "§e<em> §7Эффект: §f<num>% Замедление §7врагам",
+          "id": "update-2611-6"
+        },
+        {
+          "en": "§d<em> §7Duration: §f<num>s",
+          "ru": "§d<em> §7Длительность: §f<num>с",
+          "id": "update-2611-7"
+        },
+        {
+          "en": "§3<em> §7Area of Effect: §f<num> Blocks §7(Rectangle-Shaped)",
+          "ru": "§3<em> §7Зона Поражения: §f<num> Блок<pl:|а|ов> §7(Прямоугольник)",
+          "id": "update-2611-8"
+        },
+        {
+          "en": "§2<em> §7Range: §f<num> Blocks",
+          "ru": "§2<em> §7Дальность: §f<num> Блок<pl:|а|ов>",
+          "id": "update-2611-9"
         }
       ],
       "properties": [
@@ -1979,6 +2014,21 @@
           "en": "§7Ability Points: §f<num>",
           "ru": "§7Очки Способностей: §f<num>",
           "id": "propertie-008"
+        },
+        {
+          "en": "§7  ÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀ §c<num>%§f §7Resistance Bonus to Self",
+          "ru": "§7  ÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀ §c<num>%§f §7Сопротивления для Себя",
+          "id": "propertie-009"
+        },
+        {
+          "en": "§7  ÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀ §c<num>%§f §7Damage Bonus to Self",
+          "ru": "§7  ÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀ §c<num>%§f §7Бонуса Урона для Себя",
+          "id": "propertie-010"
+        },
+        {
+          "en": "§7  ÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀ §c<num>%§7 Walk Speed to Self",
+          "ru": "§7  ÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀ §c<num>%§7 Скорости Ходьбы для Себя",
+          "id": "propertie-011"
         }
       ],
       "requirements": [
@@ -2199,8 +2249,8 @@
     {
       "id": "stagnation",
       "name": {
-        "en": "Stagnation",
-        "ru": "Стагнация",
+        "en": "Rollback",
+        "ru": "Обратный Ход",
         "id": "name"
       },
       "page": 4,
@@ -2230,6 +2280,36 @@
           "en": "§7Required Ability: §fNature's Jolt",
           "ru": "§7Требуется способность: §fУдар Природы",
           "id": "descriptio-003"
+        },
+        {
+          "en": "§7§nNature's Jolt rolls back after hitting",
+          "ru": "§7§nУдар Природы§7 катится обратно, врезавшись",
+          "id": "update-2611-0"
+        },
+        {
+          "en": "§7a block or reaching maximum range,",
+          "ru": "§7в блок или достигнув предельной дальности,",
+          "id": "update-2611-1"
+        },
+        {
+          "en": "§7hitting enemies on the way back.",
+          "ru": "§7и ранит врагов на обратном пути.",
+          "id": "update-2611-2"
+        },
+        {
+          "en": "§c<em> §8Total Damage: §c<num>% §8(of your DPS)",
+          "ru": "§c<em> §8Общий Урон: §c<num>% §8(от вашего DPS)",
+          "id": "update-2611-3"
+        },
+        {
+          "en": "§7  §8(§6<em> §8Damage: <num>%)",
+          "ru": "§7  §8(§6<em> §8Физический: <num>%)",
+          "id": "update-2611-4"
+        },
+        {
+          "en": "§7  §8(§2<em> §8Earth: <num>%)",
+          "ru": "§7  §8(§2<em> §8Земля: <num>%)",
+          "id": "update-2611-5"
         }
       ],
       "properties": [
@@ -3044,6 +3124,11 @@
           "en": "§7Ability Points: §f<num>",
           "ru": "§7Очки Способностей: §f<num>",
           "id": "propertie-008"
+        },
+        {
+          "en": "§7   §8(§e<em>§8Thunder: <num>%)",
+          "ru": "§7   §8(§e<em>§8Молния: <num>%)",
+          "id": "propertie-009"
         }
       ],
       "requirements": [
@@ -3724,6 +3809,41 @@
           "en": "§7Required Ability: §fMystic Masks",
           "ru": "§7Требуется Способность: §fМистические Маски",
           "id": "descriptio-008"
+        },
+        {
+          "en": "§7While wearing the §#FFC251Mask of the Fanatic <em>§7,",
+          "ru": "§7В §#FFC251Маске Фанатика <em>§7",
+          "id": "update-2611-0"
+        },
+        {
+          "en": "§7the ground, rapidly triggering §f<num>s§7 worth",
+          "ru": "§7о землю и разом выдаёт эффекты, рассчитанные на §f<num>с§7",
+          "id": "update-2611-2"
+        },
+        {
+          "en": "§7of its effects.",
+          "ru": "§7его работы.",
+          "id": "update-2611-3"
+        },
+        {
+          "en": "§7§nRegeneration§7 will only heal §f<num>%§7 of its",
+          "ru": "§7§nРегенерация§7 при этом лечит лишь на §f<num>%§7 от",
+          "id": "update-2611-4"
+        },
+        {
+          "en": "§7usual amount.",
+          "ru": "§7обычного.",
+          "id": "update-2611-5"
+        },
+        {
+          "en": "§7Additionally, §7§nAura§7 will radiate from",
+          "ru": "§7Кроме того, §nАура§7 исходит",
+          "id": "update-2611-6"
+        },
+        {
+          "en": "§7yourself instead of your §7§nTotem§7.",
+          "ru": "§7от вас, а не от §nТотема§7.",
+          "id": "update-2611-7"
         }
       ],
       "properties": [
@@ -4042,6 +4162,31 @@
           "en": "§7Min Ritualist Archetype: §f<num>",
           "ru": "§7Мин. Архетип Ритуалиста: §f<num>",
           "id": "descriptio-006"
+        },
+        {
+          "en": "§7Entering the §#99E9FF<em> §bMask of the Heretic§7 restores §f<num>%",
+          "ru": "§7Надев §#99E9FF<em> §bМаску Еретика§7, вы восстанавливаете §f<num>%",
+          "id": "update-2611-0"
+        },
+        {
+          "en": "§7of your Mana and grants a walk speed boost",
+          "ru": "§7Маны и получаете ускорение,",
+          "id": "update-2611-1"
+        },
+        {
+          "en": "§7that starts decaying over §f<num>s§7 after §f<num>s§7.",
+          "ru": "§7которое спадает за §f<num>с§7, начиная через §f<num>с§7.",
+          "id": "update-2611-2"
+        },
+        {
+          "en": "§d<em> §7Duration: §f<num>s",
+          "ru": "§d<em> §7Длительность: §f<num>с",
+          "id": "update-2611-4"
+        },
+        {
+          "en": "§#4DFFC3<em> §7Cooldown: §f<num>s",
+          "ru": "§#4DFFC3<em> §7Перезарядка: §f<num>с",
+          "id": "update-2611-5"
         }
       ],
       "properties": [
@@ -4532,6 +4677,31 @@
           "en": "§7Min Ritualist Archetype: §f<num>",
           "ru": "§7Мин. Архетип Ритуалиста: §f<num>",
           "id": "descriptio-005"
+        },
+        {
+          "en": "§7While not worn, each §7§nMystic Masks§7 positive effect",
+          "ru": "§7Положительный эффект каждой из §nМистических Масок§7, пока она не надета,",
+          "id": "update-2611-0"
+        },
+        {
+          "en": "§7gradually charges by §f<num>%§7 every §f<num>s§7.",
+          "ru": "§7постепенно заряжается на §f<num>%§7 каждые §f<num>с§7.",
+          "id": "update-2611-1"
+        },
+        {
+          "en": "§7While worn, extra charge decays by §f<num>%",
+          "ru": "§7Когда маска надета, избыточный заряд тает на §f<num>%",
+          "id": "update-2611-2"
+        },
+        {
+          "en": "§7every §f<num>s§7, after a §f<num>s§7 grace period.",
+          "ru": "§7каждые §f<num>с§7 после отсрочки в §f<num>с§7.",
+          "id": "update-2611-3"
+        },
+        {
+          "en": "§7The grace period persists when swapping masks.",
+          "ru": "§7Отсрочка сохраняется при смене масок.",
+          "id": "update-2611-4"
         }
       ],
       "properties": [
@@ -4652,6 +4822,26 @@
           "en": "§7Min Acolyte Archetype: §f<num>",
           "ru": "§7Мин. Архетип Аколита: §f<num>",
           "id": "descriptio-010"
+        },
+        {
+          "en": "§7additional §f<num>§7 blocks away. §bBleeding§7 §#F93131<em>§7 enemies",
+          "ru": "§7на §f<num>§7 блок<pl:|а|ов> дальше. Враги с §bКровотечением§7 §#F93131<em>§7",
+          "id": "update-2611-5"
+        },
+        {
+          "en": "§7additionally deal less damage when in range",
+          "ru": "§7к тому же наносят меньше урона, пока находятся",
+          "id": "update-2611-6"
+        },
+        {
+          "en": "§7of the tentacles.",
+          "ru": "§7в зоне досягаемости щупалец.",
+          "id": "update-2611-7"
+        },
+        {
+          "en": "§e<em> §7Effect: §f<num>% §7Damage Bonus (§c<em>§7) to Enemies",
+          "ru": "§e<em> §7Эффект: §f<num>% §7Бонус к Урону (§c<em>§7) на врагов",
+          "id": "update-2611-14"
         }
       ],
       "properties": [
@@ -4786,6 +4976,11 @@
           "en": "§7Ability Points: §f<num>",
           "ru": "§7Очки Способностей: §f<num>",
           "id": "propertie-004"
+        },
+        {
+          "en": "§7  ÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀ §f<num>% §7Bullwhip Damage Bonus",
+          "ru": "§7  ÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀ §f<num>% §7Бонус Урона Кнута",
+          "id": "propertie-005"
         }
       ],
       "requirements": [
@@ -4964,6 +5159,11 @@
           "en": "§7Required Ability: §fMystic Masks",
           "ru": "§7Требуется Способность: §fМистические Маски",
           "id": "descriptio-007"
+        },
+        {
+          "en": "§#99E9FF<em> Heretic§7: Grants §f<num>§7 §bStatic§7 per beam",
+          "ru": "§#99E9FF<em> Еретик§7: даёт §f<num>§7 §bСтатики§7 за луч",
+          "id": "update-2611-3"
         }
       ],
       "properties": [
@@ -5571,6 +5771,21 @@
           "en": "§7Min Ritualist Archetype: §f<num>",
           "ru": "§7Мин. Архетип Ритуалиста: §f<num>",
           "id": "descriptio-007"
+        },
+        {
+          "en": "§7When wearing the §#F4557D<em> Mask of the Lunatic§7, §7§nAura§7 and",
+          "ru": "§7В §#F4557D<em> Маске Лунатика§7 §nАура§7 и",
+          "id": "update-2611-2"
+        },
+        {
+          "en": "§7§nZealot's Bolt§7 will detonate up to §f<num>§b Static§7, damaging",
+          "ru": "§7§nРазряды Зилота§7 подрывают до §f<num>§b Статики§7 и ранят",
+          "id": "update-2611-3"
+        },
+        {
+          "en": "§7them per§b Static§7 consumed.",
+          "ru": "§7врагов за каждый потраченный заряд§b Статики§7.",
+          "id": "update-2611-4"
         }
       ],
       "properties": [
@@ -5603,6 +5818,11 @@
           "en": "§7Ability Points: §f<num>",
           "ru": "§7Очки Способностей: §f<num>",
           "id": "propertie-006"
+        },
+        {
+          "en": "§7   §8(§e<em>§8Thunder: <num>%)",
+          "ru": "§7   §8(§e<em>§8Молния: <num>%)",
+          "id": "propertie-007"
         }
       ],
       "requirements": [
@@ -5831,6 +6051,16 @@
           "en": "§7Required Ability: §fCharged Ritual",
           "ru": "§7Требуется Способность: §fЗаряженный Ритуал",
           "id": "descriptio-003"
+        },
+        {
+          "en": "§7Increase §7§nEye of the Storm§7's damage and",
+          "ru": "§7Увеличивает урон §nОка Бури§7 и",
+          "id": "update-2611-0"
+        },
+        {
+          "en": "§7Maximum §bSurge§7 by §f<num>§7.",
+          "ru": "§7на §f<num>§7 повышает максимум §bВсплесков§7.",
+          "id": "update-2611-1"
         }
       ],
       "properties": [
@@ -6476,6 +6706,21 @@
           "en": "§7Min Ritualist Archetype: §f<num>",
           "ru": "§7Мин. Архетип Ритуалиста: §f<num>",
           "id": "descriptio-009"
+        },
+        {
+          "en": "§7rain from §7§nRain Dance§7 to turn into §7§nAcid Rain",
+          "ru": "§7дождь от §nТанца Дождя§7 становится §nКислотным Дождём",
+          "id": "update-2611-1"
+        },
+        {
+          "en": "§7which lasts for §f<num>s§7.",
+          "ru": "§7на §f<num>с§7.",
+          "id": "update-2611-2"
+        },
+        {
+          "en": "§7§nAcid Rain§7 and §7§nTotemic Shatter§7, will inflict §f<num>s",
+          "ru": "§7§nКислотный Дождь§7 и §nТотемный Разлом§7 накладывают §f<num>с",
+          "id": "update-2611-3"
         }
       ],
       "properties": [
@@ -6486,13 +6731,18 @@
         },
         {
           "en": "§d⌛ §7Max Duration: §f<num>s",
-          "ru": "§d⌛ §7Max Длительность: §f<num>с",
+          "ru": "§d⌛ §7Макс. Длительность: §f<num>с",
           "id": "propertie-002"
         },
         {
           "en": "§7Ability Points: §f<num>",
           "ru": "§7Очки Способностей: §f<num>",
           "id": "propertie-003"
+        },
+        {
+          "en": "§7<em> §7Max Duration: §f<num>s",
+          "ru": "§7<em> §7Макс. Длительность: §f<num>с",
+          "id": "propertie-004"
         }
       ],
       "requirements": [
@@ -6569,6 +6819,11 @@
           "en": "§7also adds §f<num>§7 points to your §bBlood Pool§7 §4<em>§7.",
           "ru": "§7также даёт §f<num>§7 очка в §bКровяной Резервуар§7 §4<em>§7.",
           "id": "descriptio-005"
+        },
+        {
+          "en": "§7with §cBleeding §c<em>§7 for §f<num>s§7. §8(Max <num>s)",
+          "ru": "§7§cКровотечением §c<em>§7 на §f<num>с§7. §8(Макс. <num>с)",
+          "id": "descriptio-006"
         }
       ],
       "properties": [
@@ -6742,6 +6997,11 @@
           "en": "§7Ability Points: §f<num>",
           "ru": "§7Очки Способностей: §f<num>",
           "id": "propertie-002"
+        },
+        {
+          "en": "§7  ÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀ §f<num> §7Jump Height to Self",
+          "ru": "§7  ÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀÀ §f<num> §7Высоты Прыжка для Себя",
+          "id": "propertie-003"
         }
       ],
       "requirements": [
@@ -7204,6 +7464,11 @@
           "en": "§7Required Ability: §fSacrificial Shrine",
           "ru": "§7Требуется Способность: §fЖертвенный Алтарь",
           "id": "descriptio-003"
+        },
+        {
+          "en": "§7Reduce §7§nEldritch Call's §b§nBlood Pool §4§n<em>§7§n cost by §f§n<num>§7§n.",
+          "ru": "§7Снижает затраты §bКровяного Резервуара §4<em>§7 у §nПотустороннего Призывания§7 на §f<num>§7.",
+          "id": "update-2611-2"
         }
       ],
       "properties": [
@@ -7863,8 +8128,8 @@
     {
       "id": "overcharge",
       "name": {
-        "en": "Overcharge",
-        "ru": "Перегрузка",
+        "en": "Encore",
+        "ru": "На Бис",
         "id": "name"
       },
       "page": 8,
@@ -7894,6 +8159,16 @@
           "en": "§7Required Ability: §fMantra",
           "ru": "§7Требуется Способность: §fМантра",
           "id": "descriptio-003"
+        },
+        {
+          "en": "§bMask§7 to §f<num>%§7 §7§nMantra§7.",
+          "ru": "§bМаска§7 сразу получит §f<num>%§7 §nМантры§7.",
+          "id": "update-2611-2"
+        },
+        {
+          "en": "§#4DFFC3<em> §7Cooldown: §f<num>s",
+          "ru": "§#4DFFC3<em> §7Перезарядка: §f<num>с",
+          "id": "update-2611-3"
         }
       ],
       "properties": [
@@ -7987,6 +8262,11 @@
           "en": "§7Min Ritualist Archetype: §f<num>",
           "ru": "§7Мин. Архетип Ритуалиста: §f<num>",
           "id": "descriptio-005"
+        },
+        {
+          "en": "§d<em> §7Duration: §f<num>s §8(Per Stack)",
+          "ru": "§d<em> §7Длительность: §f<num>с §8(на заряд)",
+          "id": "update-2611-6"
         }
       ],
       "properties": [
@@ -8342,6 +8622,11 @@
           "en": "§7Ability Points: §f<num>",
           "ru": "§7Очки Способностей: §f<num>",
           "id": "propertie-004"
+        },
+        {
+          "en": "§7§c✖ §7Required Ability: §fFrog Dance",
+          "ru": "§7§c✖ §7Требуется Способность: §fТанец Лягушки",
+          "id": "propertie-005"
         }
       ],
       "requirements": [
@@ -8957,6 +9242,97 @@
         },
         "format": "attribute"
       }
+    },
+    {
+      "id": "zealotsBolts",
+      "name": {
+        "en": "Zealot's Bolts",
+        "ru": "Разряды Зилота",
+        "id": "name"
+      },
+      "page": 4,
+      "description": [
+        {
+          "en": "§7While wearing the §#F4557D<em> Mask of the Lunatic§7, casting §nAura",
+          "ru": "§7В §#F4557D<em> Маске Лунатика§7 применение §nАуры",
+          "id": "descriptio-001"
+        },
+        {
+          "en": "§7will fire §f<num> §7homing bolts that ricochet between",
+          "ru": "§7выпускает §f<num> §7самонаводящихся разряда, рикошетящих между",
+          "id": "descriptio-002"
+        },
+        {
+          "en": "§7nearby enemies up to §f<num> §7times.",
+          "ru": "§7ближайшими врагами до §f<num> §7раз.",
+          "id": "descriptio-003"
+        }
+      ],
+      "properties": [
+        {
+          "en": "§c⚔ §7Total Damage: §f<num>% §8(per Bolt)",
+          "ru": "§c⚔ §7Общий Урон: §f<num>% §8(за разряд)",
+          "id": "propertie-001"
+        },
+        {
+          "en": "§7   §8(§6✣ §8Damage: <num>%)",
+          "ru": "§7   §8(§6✣ §8Физический: <num>%)",
+          "id": "propertie-002"
+        },
+        {
+          "en": "§7   §8(§e✦ §8Thunder: <num>%)",
+          "ru": "§7   §8(§e✦ §8Молния: <num>%)",
+          "id": "propertie-003"
+        },
+        {
+          "en": "§2➼ §7Ricochet Range: §f<num> Blocks",
+          "ru": "§2➼ §7Дальность Рикошета: §f<num> Блок<pl:|а|ов>",
+          "id": "propertie-004"
+        },
+        {
+          "en": "§7Ability Points: §f<num>",
+          "ru": "§7Очки Способностей: §f<num>",
+          "id": "propertie-005"
+        },
+        {
+          "en": "§7   §8(§e<em>§8Thunder: <num>%)",
+          "ru": "§7   §8(§e<em>§8Молния: <num>%)",
+          "id": "propertie-006"
+        }
+      ]
+    },
+    {
+      "id": "hammer",
+      "name": {
+        "en": "Totemic Hammer",
+        "ru": "Тотемный Молот",
+        "id": "name"
+      },
+      "page": 6,
+      "description": [
+        {
+          "en": "§7When wearing the §#FFC251<em> Mask of the Fanatic§7,",
+          "ru": "§7В §#FFC251<em> Маске Фанатика",
+          "id": "descriptio-001"
+        },
+        {
+          "en": "§7casting §nTotem§7 will make it instantly",
+          "ru": "§7применение §nТотема§7 заставляет его мгновенно",
+          "id": "descriptio-002"
+        },
+        {
+          "en": "§7smash on the ground.",
+          "ru": "§7обрушиться на землю.",
+          "id": "descriptio-003"
+        }
+      ],
+      "properties": [
+        {
+          "en": "§7Ability Points: §f<num>",
+          "ru": "§7Очки Способностей: §f<num>",
+          "id": "propertie-001"
+        }
+      ]
     }
   ],
   "schemaVersion": 2,

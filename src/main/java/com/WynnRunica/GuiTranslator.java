@@ -43,6 +43,12 @@ public class GuiTranslator {
             if (!found.equals(masked)) translated = found.replace("<playername>", name);
         }
         if (translated.equals(ex.key)) {
+            String questTitle = QuestNameTranslator.translate(ex.key);
+            if (!questTitle.equals(ex.key)) translated = questTitle;
+        } else {
+            translated = QuestNameTranslator.translateBannerValue(ex.key, translated);
+        }
+        if (translated.equals(ex.key)) {
             TelemetrySender.recordTitle(ex.key, text);
             return text;
         }
@@ -100,6 +106,12 @@ public class GuiTranslator {
                     finalName = TooltipNumberColors.preserve(name,
                             TextEmojiUtils.rebuild(translated, ex.icons, style, ex.key));
                     nameChanged = true;
+                } else {
+                    Text header = ContentBookTranslator.translateHeaderLine(name);
+                    if (header != null && header != name) {
+                        finalName = header;
+                        nameChanged = true;
+                    }
                 }
             }
         }
@@ -127,9 +139,15 @@ public class GuiTranslator {
                     }
                     continue;
                 }
-                String translated = TranslationManager.getGuiTranslation(ex.key, guiScope);
+                String translated = ex.key.contains("Quest Req:")
+                        ? QuestNameTranslator.translateRequirementLine(ex.key)
+                        : ex.key;
+                if (translated.equals(ex.key)) {
+                    translated = TranslationManager.getGuiTranslation(ex.key, guiScope);
+                }
                 if (!translated.equals(ex.key)) {
-                    boolean centered = translated.startsWith(CENTER_MARKER) || profilePage || profilePager;
+                    boolean centered = translated.startsWith(CENTER_MARKER) || profilePage || profilePager
+                            || isServerCenteredLine(line);
                     if (centered) {
                         if (translated.startsWith(CENTER_MARKER)) {
                             translated = translated.substring(CENTER_MARKER.length());
@@ -151,6 +169,16 @@ public class GuiTranslator {
                     newLines.add(line);
                     if (profilePage || profilePager) {
                         centeredLines.add(newLines.size() - 1);
+                    }
+                }
+            }
+            if (name != null && Config.isEnabled("Задачи квестов")) {
+                String activityName = ContentBookTranslator.extractActivityName(name);
+                if (activityName != null) {
+                    List<Text> withObjectives = ContentBookTranslator.translateObjectiveParagraphs(newLines, 0, activityName);
+                    if (withObjectives != newLines) {
+                        newLines = withObjectives;
+                        loreChanged = true;
                     }
                 }
             }
@@ -217,6 +245,40 @@ public class GuiTranslator {
         return Text.empty()
                 .append(Text.literal(spacer).setStyle(Style.EMPTY.withFont(SPACE_FONT)))
                 .append(content);
+    }
+
+    static boolean isServerCenteredLine(Text line) {
+        if (line == null) return false;
+        int[] leadShift = {0};
+        boolean[] sawContent = {false};
+        boolean[] hasInnerSpace = {false};
+        line.visit((style, value) -> {
+            if (value.isEmpty()) return java.util.Optional.empty();
+            boolean spaceFont = isMinecraftSpaceStyle(style);
+            for (int i = 0; i < value.length(); ) {
+                int cp = value.codePointAt(i);
+                i += Character.charCount(cp);
+                if (spaceFont && cp >= 0xC0000 && cp <= 0xDFFFF) {
+                    if (!sawContent[0]) {
+                        leadShift[0] += cp - 0xD0000;
+                    } else {
+                        hasInnerSpace[0] = true;
+                    }
+                } else if (!Character.isWhitespace(cp)) {
+                    sawContent[0] = true;
+                }
+            }
+            return java.util.Optional.empty();
+        }, Style.EMPTY);
+        return sawContent[0] && !hasInnerSpace[0] && leadShift[0] >= 8;
+    }
+
+    static Text recenterTooltipLine(Text line, int tooltipWidth, net.minecraft.client.font.TextRenderer textRenderer) {
+        return centerLine(line, tooltipWidth, textRenderer, false);
+    }
+
+    static int measureVisibleTooltipWidth(Text line, net.minecraft.client.font.TextRenderer textRenderer) {
+        return visibleTextWidth(line, textRenderer);
     }
 
     private static int visibleTextWidth(Text line, net.minecraft.client.font.TextRenderer textRenderer) {
@@ -404,19 +466,128 @@ public class GuiTranslator {
                 && WYNNTILS_CONTAINER_BUTTONS.matcher(key).matches();
     }
 
+    private static final int ORDERED_CACHE_LIMIT = 64;
+    private static final java.util.LinkedHashMap<String, List<OrderedText>> ORDERED_CACHE =
+            new java.util.LinkedHashMap<>(ORDERED_CACHE_LIMIT + 1, 0.75f, true) {
+                @Override
+                protected boolean removeEldestEntry(java.util.Map.Entry<String, List<OrderedText>> eldest) {
+                    return size() > ORDERED_CACHE_LIMIT;
+                }
+            };
+    private static OrderedText[] lastOrderedRefs;
+    private static List<OrderedText> lastOrderedResult;
+    private static Text[] lastPixelRefs;
+    private static List<Text> lastPixelResult;
+
+    public static void clearCaches() {
+        widenedKey = null;
+        widenedValue = null;
+        lastOrderedRefs = null;
+        lastOrderedResult = null;
+        lastPixelRefs = null;
+        lastPixelResult = null;
+        ORDERED_CACHE.clear();
+    }
+
     public static List<Text> translatePixelTooltip(List<Text> tooltip) {
         if (!Config.isTranslationEnabled() || !Config.isEnabled("Предметы") || tooltip == null || tooltip.isEmpty())
             return tooltip;
 
+        Text[] prev = lastPixelRefs;
+        if (prev != null && prev.length == tooltip.size()) {
+            boolean same = true;
+            for (int i = 0; i < prev.length; i++) {
+                if (tooltip.get(i) != prev[i]) {
+                    same = false;
+                    break;
+                }
+            }
+            if (same) return lastPixelResult;
+        }
+
+        List<Text> source = tooltip;
+        Text[] badges = null;
+        for (int i = 0; i < tooltip.size(); i++) {
+            Text[] split = TextEmojiUtils.splitTrailingBanner(tooltip.get(i));
+            if (split == null) continue;
+            if (badges == null) {
+                badges = new Text[tooltip.size()];
+                source = new ArrayList<>(tooltip);
+            }
+            source.set(i, split[0]);
+            badges[i] = split[1];
+        }
         List<Text> result = FabricLoader.getInstance().isModLoaded("wynntils")
-                ? translateWynntilsPixelTooltip(tooltip) : translateVanillaPixelTooltip(tooltip);
+                ? translateWynntilsPixelTooltip(source) : translateVanillaPixelTooltip(source);
+        if (badges != null) {
+            List<Text> merged = new ArrayList<>(tooltip);
+            boolean changed = false;
+            for (int i = 0; i < tooltip.size() && i < result.size(); i++) {
+                if (result.get(i) == source.get(i)) continue;
+                merged.set(i, badges[i] == null ? result.get(i) : result.get(i).copy().append(badges[i]));
+                changed = true;
+            }
+            result = changed ? merged : tooltip;
+        }
         if (Config.DEBUG) TooltipCaptureLogger.dumpFinal(tooltip, result);
+        lastPixelRefs = tooltip.toArray(new Text[0]);
+        lastPixelResult = result;
         return result;
     }
 
+    @SuppressWarnings("unchecked")
     public static <T extends OrderedText> List<T> translateOrderedTooltip(List<T> tooltip) {
-        if (!Config.isTranslationEnabled() || !Config.isEnabled("Предметы")) return tooltip;
-        return translateOrdered(tooltip, GuiTranslator::translatePixelTooltip, GuiTranslator::captureWynntilsTooltip);
+        if (!Config.isTranslationEnabled() || !Config.isEnabled("Предметы") || tooltip == null || tooltip.isEmpty())
+            return tooltip;
+
+        OrderedText[] prev = lastOrderedRefs;
+        if (prev != null && prev.length == tooltip.size()) {
+            boolean same = true;
+            for (int i = 0; i < prev.length; i++) {
+                if (tooltip.get(i) != prev[i]) {
+                    same = false;
+                    break;
+                }
+            }
+            if (same) return (List<T>) lastOrderedResult;
+        }
+
+        String key = orderedFingerprint(tooltip);
+        List<OrderedText> cached = ORDERED_CACHE.get(key);
+        if (cached != null) {
+            lastOrderedRefs = tooltip.toArray(new OrderedText[0]);
+            lastOrderedResult = cached;
+            return (List<T>) cached;
+        }
+
+        long started = Config.DEBUG ? System.nanoTime() : 0L;
+        List<T> result = translateOrdered(tooltip, GuiTranslator::translatePixelTooltip, GuiTranslator::captureWynntilsTooltip);
+        if (Config.DEBUG) {
+            long micros = (System.nanoTime() - started) / 1000L;
+            if (micros > 4000L) System.out.println("[WynnRunica] slow tooltip " + micros / 1000.0 + " ms, " + tooltip.size() + " lines");
+        }
+        List<OrderedText> stored = result == tooltip ? List.copyOf(tooltip) : (List<OrderedText>) result;
+        ORDERED_CACHE.put(key, stored);
+        lastOrderedRefs = tooltip.toArray(new OrderedText[0]);
+        lastOrderedResult = stored;
+        return result;
+    }
+
+    private static String orderedFingerprint(List<? extends OrderedText> tooltip) {
+        StringBuilder sb = new StringBuilder(tooltip.size() * 48);
+        for (OrderedText line : tooltip) {
+            Style[] last = {null};
+            line.accept((index, style, codePoint) -> {
+                if (style != last[0]) {
+                    sb.append('\u0001').append(style.hashCode()).append('\u0002');
+                    last[0] = style;
+                }
+                sb.appendCodePoint(codePoint);
+                return true;
+            });
+            sb.append('\n');
+        }
+        return sb.toString();
     }
 
     private static void captureWynntilsTooltip(List<Text> lines) {

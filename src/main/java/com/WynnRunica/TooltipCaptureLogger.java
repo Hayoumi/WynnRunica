@@ -90,7 +90,25 @@ public final class TooltipCaptureLogger {
                                 String tooltipStyle, long capturedAt,
                                 List<TooltipLine> lines) {}
 
+    private static final java.util.concurrent.ExecutorService WORKER = java.util.concurrent.Executors.newSingleThreadExecutor(task -> {
+        Thread thread = new Thread(task, "WynnRunica tooltip capture");
+        thread.setDaemon(true);
+        return thread;
+    });
+
     private TooltipCaptureLogger() {}
+
+    private static void saveLater(String itemId, String tooltipStyleId, List<Text> tooltip, List<Text> displayed, Text screenTitle) {
+        List<String> names = ServerNotificationTranslator.knownNames();
+        List<Text> tooltipCopy = List.copyOf(tooltip);
+        List<Text> displayedCopy = displayed == null ? null : List.copyOf(displayed);
+        WORKER.execute(() -> {
+            try {
+                save(itemId, tooltipStyleId, tooltipCopy, displayedCopy, screenTitle, names);
+            } catch (RuntimeException ignored) {
+            }
+        });
+    }
 
     public static void capture(ItemStack stack, List<Text> tooltip, Text screenTitle) {
         capture(stack, tooltip, tooltip, screenTitle);
@@ -110,7 +128,7 @@ public final class TooltipCaptureLogger {
         lastScreen = screenTitle;
 
         var tooltipStyle = stack.get(DataComponentTypes.TOOLTIP_STYLE);
-        save(Registries.ITEM.getId(stack.getItem()).toString(),
+        saveLater(Registries.ITEM.getId(stack.getItem()).toString(),
                 tooltipStyle == null ? "minecraft:default" : tooltipStyle.toString(), tooltip, displayed, screenTitle);
     }
 
@@ -121,11 +139,11 @@ public final class TooltipCaptureLogger {
         lastTooltip = List.copyOf(tooltip);
         lastDisplayed = null;
         lastScreen = screenTitle;
-        save(itemId, "minecraft:default", tooltip, tooltip, screenTitle);
+        saveLater(itemId, "minecraft:default", tooltip, tooltip, screenTitle);
     }
 
     private static void save(String itemId, String tooltipStyleId, List<Text> tooltip, List<Text> displayed,
-                               Text screenTitle) {
+                               Text screenTitle, List<String> names) {
         List<TooltipLine> lines = new ArrayList<>(tooltip.size());
         java.util.TreeSet<String> missingKeys = new java.util.TreeSet<>();
         boolean anyMissing = false;
@@ -162,7 +180,6 @@ public final class TooltipCaptureLogger {
         }
 
         boolean abilityTree = isAbilityTree(screen, lines);
-        List<String> names = ServerNotificationTranslator.knownNames();
         screen = ServerNotificationTranslator.hideNames(screen, names);
         scopeTitle = ServerNotificationTranslator.hideNames(scopeTitle, names);
         anchors.replaceAll(anchor -> ServerNotificationTranslator.hideNames(anchor, names));
@@ -229,13 +246,15 @@ public final class TooltipCaptureLogger {
         entry.addProperty("source", "final");
         entry.add("lines", dumpLines(tooltip));
         entry.add("result", dumpLines(result));
-        try {
-            Path file = FabricLoader.getInstance().getConfigDir().resolve("WynnRunica/tooltip-final-debug.jsonl");
-            Files.writeString(file, GSON.toJson(entry) + "\n", StandardCharsets.UTF_8,
-                    java.nio.file.StandardOpenOption.CREATE, java.nio.file.StandardOpenOption.APPEND);
-        } catch (IOException error) {
-            System.out.println("[WynnRunica] отладочная запись подсказки не удалась: " + error.getMessage());
-        }
+        Path file = FabricLoader.getInstance().getConfigDir().resolve("WynnRunica/tooltip-final-debug.jsonl");
+        WORKER.execute(() -> {
+            try {
+                Files.writeString(file, GSON.toJson(entry) + "\n", StandardCharsets.UTF_8,
+                        java.nio.file.StandardOpenOption.CREATE, java.nio.file.StandardOpenOption.APPEND);
+            } catch (IOException error) {
+                System.out.println("[WynnRunica] отладочная запись подсказки не удалась: " + error.getMessage());
+            }
+        });
     }
 
     private static com.google.gson.JsonArray dumpLines(List<Text> lines) {

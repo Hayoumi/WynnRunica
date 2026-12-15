@@ -6,8 +6,11 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.text.MutableText;
+import net.minecraft.text.Style;
 import net.minecraft.text.Text;
+import net.minecraft.util.Formatting;
 
+import java.awt.Color;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
@@ -15,23 +18,24 @@ import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.util.Collections;
-import java.util.HashSet;
+import java.util.LinkedHashMap;
+import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
-import net.minecraft.text.Style;
-import net.minecraft.util.Formatting;
-import java.awt.Color;
 
 public class ChatManager {
 
     private static final String SEND_URL = "https://transcript.shyutarque.site/hub/chat/send";
     private static final String PRESENCE_URL = "https://transcript.shyutarque.site/hub/chat/presence";
     private static final String MESSAGES_URL = "https://transcript.shyutarque.site/hub/chat/messages";
+    private static final String ONLINE_URL = "https://transcript.shyutarque.site/hub/chat/online";
     private static final String AUTH_START_URL = "https://transcript.shyutarque.site/hub/chat/auth/start";
     private static final String AUTH_FINISH_URL = "https://transcript.shyutarque.site/hub/chat/auth/finish";
+    private static final long[] POLL_BACKOFF_MS = {1_000L, 5_000L, 15_000L, 30_000L};
+    private static final int MAX_SEEN_IDS = 1000;
 
     private static final HttpClient HTTP_CLIENT = HttpClient.newBuilder()
             .connectTimeout(Duration.ofSeconds(5))
@@ -44,11 +48,21 @@ public class ChatManager {
     });
 
     private static final AtomicBoolean IS_POLLING = new AtomicBoolean(false);
-    private static final Set<Long> SEEN_IDS = Collections.synchronizedSet(new HashSet<>());
+    private static final Set<Long> SEEN_IDS = Collections.synchronizedSet(
+            Collections.newSetFromMap(new LinkedHashMap<>(256, 0.75f, false) {
+                @Override
+                protected boolean removeEldestEntry(Map.Entry<Long, Boolean> eldest) {
+                    return size() > MAX_SEEN_IDS;
+                }
+            })
+    );
     private static long lastMessageId = 0;
     private static boolean initialized = false;
     private static volatile boolean joined;
     private static volatile String token;
+    private static volatile int pollFailures = 0;
+    private static volatile long nextPollAtMs = 0L;
+    private static volatile long lastErrorNoticeAtMs = 0L;
 
     public static synchronized void init() {
         if (initialized) return;
@@ -74,12 +88,53 @@ public class ChatManager {
                 HttpResponse<String> res = post(SEND_URL, message, token);
                 if (res.statusCode() == 401 && authenticate()) res = post(SEND_URL, message, token);
                 int code = res.statusCode();
-                if (code == 200) pollMessages();
-                if (code == 403) notice(client, "§cВы заблокированы в общем чате.");
-                if (code == 429) notice(client, "§cСлишком часто! Подождите немного.");
+                if (code == 200) {
+                    pollFailures = 0;
+                    nextPollAtMs = 0L;
+                    pollMessages();
+                } else if (code == 403) {
+                    notice(client, "§cВы заблокированы в общем чате.");
+                } else if (code == 429) {
+                    notice(client, "§cСлишком часто! Подождите немного.");
+                } else {
+                    notifyServerUnavailable(client);
+                }
             } catch (Exception ignored) {
+                notifyServerUnavailable(client);
             }
         });
+    }
+
+    public static void requestOnlineCount(MinecraftClient client) {
+        if (client == null || client.player == null) return;
+        SCHEDULER.execute(() -> {
+            try {
+                HttpRequest req = HttpRequest.newBuilder()
+                        .uri(URI.create(ONLINE_URL))
+                        .timeout(Duration.ofSeconds(4))
+                        .GET()
+                        .build();
+                HttpResponse<String> res = HTTP_CLIENT.send(req, HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8));
+                if (res.statusCode() != 200) {
+                    notice(client, "§cНе удалось узнать онлайн (сервер временно недоступен).");
+                    return;
+                }
+                JsonObject json = JsonParser.parseString(res.body()).getAsJsonObject();
+                JsonArray online = json.has("online") && json.get("online").isJsonArray()
+                        ? json.getAsJsonArray("online") : null;
+                int count = online != null ? online.size() : 0;
+                notice(client, "§7Игроков с модом онлайн: §a" + count);
+            } catch (Exception ignored) {
+                notice(client, "§cНе удалось узнать онлайн (сервер временно недоступен).");
+            }
+        });
+    }
+
+    private static void notifyServerUnavailable(MinecraftClient client) {
+        long now = System.currentTimeMillis();
+        if (now - lastErrorNoticeAtMs < 30_000L) return;
+        lastErrorNoticeAtMs = now;
+        notice(client, "§cСервер общего чата временно недоступен.");
     }
 
     private static void notice(MinecraftClient client, String text) {
@@ -126,6 +181,7 @@ public class ChatManager {
     public static void pollMessages() {
         MinecraftClient client = MinecraftClient.getInstance();
         if (client.player == null || !joined || !Config.isEnabled("Общий чат")) return;
+        if (System.currentTimeMillis() < nextPollAtMs) return;
         if (!IS_POLLING.compareAndSet(false, true)) return;
 
         try {
@@ -136,7 +192,12 @@ public class ChatManager {
                     .build();
 
             HttpResponse<String> res = HTTP_CLIENT.send(req, HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8));
-            if (res.statusCode() != 200) return;
+            if (res.statusCode() != 200) {
+                registerPollFailure();
+                return;
+            }
+            pollFailures = 0;
+            nextPollAtMs = 0L;
 
             JsonObject json = JsonParser.parseString(res.body()).getAsJsonObject();
             JsonArray msgs = json.getAsJsonArray("messages");
@@ -167,9 +228,16 @@ public class ChatManager {
                 });
             }
         } catch (Exception ignored) {
+            registerPollFailure();
         } finally {
             IS_POLLING.set(false);
         }
+    }
+
+    private static void registerPollFailure() {
+        int step = Math.min(pollFailures + 1, POLL_BACKOFF_MS.length - 1);
+        pollFailures = step;
+        nextPollAtMs = System.currentTimeMillis() + POLL_BACKOFF_MS[step];
     }
 
     static Text formatMessage(JsonObject obj) {
@@ -188,11 +256,13 @@ public class ChatManager {
 
     public static void join(MinecraftClient client) {
         joined = ServerNotificationTranslator.onWynncraft();
+        pollFailures = 0;
+        nextPollAtMs = 0L;
         SCHEDULER.execute(ChatManager::sendPresence);
     }
 
     private static void sendPresence() {
-        if (!joined) return;
+        if (!joined || !Config.isEnabled("Общий чат")) return;
         try {
             if (token == null && !authenticate()) return;
             if (post(PRESENCE_URL, new JsonObject(), token).statusCode() == 401) token = null;
@@ -204,6 +274,8 @@ public class ChatManager {
     public static void reset() {
         joined = false;
         lastMessageId = 0;
+        pollFailures = 0;
+        nextPollAtMs = 0L;
         SEEN_IDS.clear();
     }
 

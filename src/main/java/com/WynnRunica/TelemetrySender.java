@@ -40,6 +40,8 @@ public final class TelemetrySender {
             String speaker,
             String quest,
             String questId,
+            String possibleQuest,
+            String trackedObjective,
             String stage,
             String kind,
             String choiceSetId,
@@ -102,7 +104,7 @@ public final class TelemetrySender {
     private TelemetrySender() {}
 
     static boolean allowed() {
-        return Config.isEnabled("Отправка строк") && ServerNotificationTranslator.onWynncraft();
+        return ServerNotificationTranslator.onWynncraft() && Config.isEnabled("Отправка строк");
     }
 
     private static void recordDialogue(String rawText, String rawSpeaker, String rawQuest,
@@ -117,15 +119,19 @@ public final class TelemetrySender {
         String stage = rawStage == null ? "" : singleLine(rawStage);
         String possibleQuest = "";
         QuestTracker.QuestInfo qInfo = QuestTracker.detect();
-        String tracked = qInfo.name();
+        String tracked = questName(qInfo.name());
+        String trackedObjective = qInfo.objective() == null || qInfo.objective().isBlank()
+                ? "" : normalize(qInfo.objective(), true);
         if (quest.isEmpty()) {
-            if (!speaker.isEmpty() && !tracked.isEmpty() && TranslationManager.isSpeakerInQuest(tracked, speaker)) {
+            if (!tracked.isEmpty() && (!TranslationManager.isKnownQuest(tracked)
+                    || (!speaker.isEmpty() && TranslationManager.isSpeakerInQuest(tracked, speaker)))) {
                 quest = tracked;
                 if (stage.isEmpty()) stage = qInfo.stage();
             } else if (!tracked.isEmpty()) {
                 possibleQuest = tracked;
             }
-        } else if (!speaker.isEmpty() && !TranslationManager.isSpeakerInQuest(quest, speaker)) {
+        } else if (!speaker.isEmpty() && TranslationManager.isKnownQuest(quest)
+                && !TranslationManager.isSpeakerInQuest(quest, speaker)) {
             possibleQuest = quest;
             quest = "";
             stage = "";
@@ -137,8 +143,8 @@ public final class TelemetrySender {
         if (!SESSION_CAPTURE_IDS.add(captureId)) return;
 
         List<Segment> segments = dialogueSegments(visual);
-        QUEUE.add(new TelemetryItem("quests", norm, speaker, quest, questId, stage, "dialogue", "", 0, "", "",
-                SESSION_ID, getPlayerUuid(), segments, "", "", 0, 0, captureId));
+        QUEUE.add(new TelemetryItem("quests", norm, speaker, quest, questId, possibleQuest, trackedObjective, stage,
+                "dialogue", "", 0, "", "", SESSION_ID, getPlayerUuid(), segments, "", "", 0, 0, captureId));
 
         ensureWorkerStarted();
         triggerFlush();
@@ -154,8 +160,10 @@ public final class TelemetrySender {
         String speaker = rawSpeaker == null ? "" : singleLine(rawSpeaker);
         String quest = rawQuest == null ? "" : questName(rawQuest);
         String stage = rawStage == null ? "" : singleLine(rawStage);
+        QuestTracker.QuestInfo qInfo = QuestTracker.detect();
+        String trackedObjective = qInfo.objective() == null || qInfo.objective().isBlank()
+                ? "" : normalize(qInfo.objective(), true);
         if (quest.isEmpty()) {
-            QuestTracker.QuestInfo qInfo = QuestTracker.detect();
             quest = questName(qInfo.name());
             if (stage.isEmpty()) stage = qInfo.stage();
         }
@@ -169,7 +177,8 @@ public final class TelemetrySender {
                 + "\u001e" + choiceSetId + "\u001e" + choiceIndex + "\u001e" + norm);
         if (!SESSION_CAPTURE_IDS.add(captureId)) return;
 
-        QUEUE.add(new TelemetryItem("quests", norm, "", quest, questId, stage, "choice", choiceSetId, Math.max(0, choiceIndex), parentOriginal, "",
+        QUEUE.add(new TelemetryItem("quests", norm, speaker, quest, questId, "", trackedObjective, stage, "choice",
+                choiceSetId, Math.max(0, choiceIndex), parentOriginal, "",
                 SESSION_ID, getPlayerUuid(), dialogueSegments(visual), "", "", 0, 0, captureId));
 
         ensureWorkerStarted();
@@ -182,8 +191,21 @@ public final class TelemetrySender {
         if (!isUsefulText(norm)) return;
         String captureId = captureHash("gui", "title", "", "", "", "", "", "", List.of(), norm);
         if (!SESSION_CAPTURE_IDS.add(captureId)) return;
-        QUEUE.add(new TelemetryItem("gui", norm, "", "", "", "", "title", "", 0, "", "",
+        QUEUE.add(new TelemetryItem("gui", norm, "", "", "", "", "", "", "title", "", 0, "", "",
                 SESSION_ID, getPlayerUuid(), dialogueSegments(visual), "", "", 0, 0, captureId));
+        ensureWorkerStarted();
+        triggerFlush();
+    }
+
+    public static void recordBossBar(String rawText, Text visual) {
+        if (!allowed() || rawText == null || rawText.isBlank()) return;
+        String norm = normalize(rawText, true);
+        if (!isUsefulText(norm)) return;
+        String captureId = captureHash("gui", "bossbar", "", "", "", "bossbar", "", "", List.of(), norm);
+        if (!SESSION_CAPTURE_IDS.add(captureId)) return;
+        List<Segment> segments = visual == null ? List.of() : serialize(visual);
+        QUEUE.add(new TelemetryItem("gui", norm, "", "", "", "", "", "", "bossbar", "", 0, "", "bossbar",
+                SESSION_ID, getPlayerUuid(), segments, "", "", 0, 0, captureId));
         ensureWorkerStarted();
         triggerFlush();
     }
@@ -205,8 +227,9 @@ public final class TelemetrySender {
         String questId = TranslationManager.getQuestId(quest);
         String captureId = captureHash("quests", "objective", questId, stage, "", "", "", "", List.of(), norm);
         if (!SESSION_CAPTURE_IDS.add(captureId)) return;
-        QUEUE.add(new TelemetryItem("quests", norm, "", quest, questId, stage, "objective", "", 0, "", "",
-                SESSION_ID, getPlayerUuid(), dialogueSegments(visual), "", "", 0, 0, captureId));
+        Text segVisual = visual != null ? visual : TextEmojiUtils.rebuild(rawText, List.of(), Style.EMPTY);
+        QUEUE.add(new TelemetryItem("quests", norm, "", quest, questId, "", "", stage, "objective", "", 0, "", "",
+                SESSION_ID, getPlayerUuid(), dialogueSegments(segVisual), "", "", 0, 0, captureId));
         ensureWorkerStarted();
         triggerFlush();
     }
@@ -256,7 +279,7 @@ public final class TelemetrySender {
         String questId = TranslationManager.getQuestId(quest);
         String captureId = khash("format\u001e" + entryId + "\u001e" + formattingSignature(segments));
         if (!SESSION_CAPTURE_IDS.add(captureId)) return;
-        QUEUE.add(new TelemetryItem("quests", norm, speaker, quest, questId, stage,
+        QUEUE.add(new TelemetryItem("quests", norm, speaker, quest, questId, "", "", stage,
                 "dialogue_format", "", 0, "", "", SESSION_ID,
                 getPlayerUuid(), segments, entryId, rawTranslation,
                 colorRuns, icons, captureId));
@@ -299,7 +322,7 @@ public final class TelemetrySender {
         String norm = normalize(key);
         String captureId = captureHash("npc", "npc_nameplate", "", "", "", "", "nameplate", "", List.of(), norm);
         if (!SESSION_CAPTURE_IDS.add(captureId)) return;
-        QUEUE.add(new TelemetryItem("npc", norm, "", "", "", "", "npc_nameplate", "", 0,
+        QUEUE.add(new TelemetryItem("npc", norm, "", "", "", "", "", "", "npc_nameplate", "", 0,
                 "", "nameplate", SESSION_ID, getPlayerUuid(), segments,
                 "", "", 0, 0, captureId));
         ensureWorkerStarted();
@@ -453,6 +476,8 @@ public final class TelemetrySender {
             if (!it.speaker().isEmpty()) obj.addProperty("speaker", it.speaker());
             if (!it.quest().isEmpty()) obj.addProperty("quest", it.quest());
             if (!it.questId().isEmpty()) obj.addProperty("questId", it.questId());
+            if (!it.possibleQuest().isEmpty()) obj.addProperty("possibleQuest", it.possibleQuest());
+            if (!it.trackedObjective().isEmpty()) obj.addProperty("trackedObjective", it.trackedObjective());
             if (!it.stage().isEmpty()) obj.addProperty("stage", it.stage());
             obj.addProperty("kind", it.kind());
             if ("dialogue".equals(it.kind()) || "dialogue_format".equals(it.kind())) obj.addProperty("complete", true);
@@ -526,15 +551,38 @@ public final class TelemetrySender {
         return segments;
     }
 
-    private static List<Segment> dialogueSegments(Text text) {
-        String name = MinecraftClient.getInstance().getSession().getUsername();
-        List<Segment> result = new ArrayList<>();
-        for (Segment segment : serialize(text)) {
-            result.add(new Segment(segment.text().replace(name, "<playername>"), segment.color(), segment.font(),
+    static List<Segment> dialogueSegments(Text text) {
+        if (text == null) return List.of();
+        String name = MinecraftClient.getInstance() != null && MinecraftClient.getInstance().getSession() != null
+                ? MinecraftClient.getInstance().getSession().getUsername() : "";
+        List<Segment> all = serialize(text);
+        List<Segment> filtered = new ArrayList<>(all.size());
+        for (Segment segment : all) {
+            if (isHudChromeFont(segment.font())) continue;
+            String masked = name.isEmpty() ? segment.text() : segment.text().replace(name, "<playername>");
+            filtered.add(new Segment(masked, segment.color(), segment.font(),
                     segment.bold(), segment.italic(), segment.underlined(), segment.strikethrough(),
                     segment.obfuscated(), segment.icon()));
         }
-        return result;
+        if (!filtered.isEmpty()) return filtered;
+        List<Segment> fallback = new ArrayList<>(all.size());
+        for (Segment segment : all) {
+            String masked = name.isEmpty() ? segment.text() : segment.text().replace(name, "<playername>");
+            fallback.add(new Segment(masked, segment.color(), segment.font(),
+                    segment.bold(), segment.italic(), segment.underlined(), segment.strikethrough(),
+                    segment.obfuscated(), segment.icon()));
+        }
+        return fallback;
+    }
+
+    private static boolean isHudChromeFont(String font) {
+        if (font == null || font.isEmpty()) return false;
+        return font.contains("hud/gameplay/")
+                || font.contains("hud/hotbar")
+                || font.contains("hud/health")
+                || font.contains("hud/mana")
+                || font.contains("hud/xp")
+                || font.contains("hud/overlay");
     }
 
     private static void walk(Text node, Style parentStyle, List<Segment> out) {
@@ -639,7 +687,9 @@ public final class TelemetrySender {
     private static final Pattern QUEST_TIMER = Pattern.compile("\\s*\\((?:\\d+\\s*[dhms]\\s*)+left\\)\\s*$");
 
     static String questName(String raw) {
-        return QUEST_TIMER.matcher(singleLine(raw)).replaceFirst("");
+        if (raw == null || raw.isBlank()) return "";
+        String stripped = QUEST_TIMER.matcher(singleLine(raw)).replaceFirst("");
+        return QuestTracker.sanitizeQuestName(stripped);
     }
 
     private static String singleLine(String text) {
