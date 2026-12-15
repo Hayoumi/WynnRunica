@@ -330,6 +330,11 @@
           "en": "§7will shatter its heart and deal additional damage.",
           "ru": "§7разбивает сердце врага и наносит дополнительный урон.",
           "id": "descriptio-002"
+        },
+        {
+          "en": "§7will deal additional damage.",
+          "ru": "§7нанесут дополнительный урон.",
+          "id": "descriptio-003"
         }
       ],
       "properties": [
@@ -774,6 +779,26 @@
           "en": "§7§7charge of the shield. Enemies that get too close",
           "ru": "§7заряд щита. Враги поблизости",
           "id": "descriptio-003"
+        },
+        {
+          "en": "§7Forms a shield around you that reduces the",
+          "ru": "§7Создаёт вокруг вас щит, который снижает",
+          "id": "descriptio-004"
+        },
+        {
+          "en": "§7damage you take and pushes enemies away.",
+          "ru": "§7получаемый урон и отталкивает врагов.",
+          "id": "descriptio-005"
+        },
+        {
+          "en": "§7Starts with §f<num> §7charges and loses a charge",
+          "ru": "§7Имеет §f<num> §7заряд<pl:|а|ов> и теряет заряд",
+          "id": "descriptio-006"
+        },
+        {
+          "en": "§7when getting hit or pushing enemies.",
+          "ru": "§7при получении урона или отталкивании врагов.",
+          "id": "descriptio-007"
         }
       ],
       "properties": [
@@ -1681,6 +1706,26 @@
           "en": "§7into it take damage every §f<num>s§7.",
           "ru": "§7в него, получают урон каждые §f<num>с§r§7.",
           "id": "descriptio-003"
+        },
+        {
+          "en": "§7§nArrow Bomb§7 will leave a trail of fire for §f<num>s§7.",
+          "ru": "§7§nВзрывная Стрела§7 оставляет огненный след на §f<num>с§7.",
+          "id": "update-2611-0"
+        },
+        {
+          "en": "§7Enemies that walk into it or get hit by the bomb",
+          "ru": "§7Враги, которые заходят в огонь или попадают под бомбу,",
+          "id": "update-2611-1"
+        },
+        {
+          "en": "§7are ignited, taking damage every §f<num>s§7.",
+          "ru": "§7загораются и получают урон каждые §f<num>с§7.",
+          "id": "update-2611-2"
+        },
+        {
+          "en": "§3<em> §7Area of Effect: §f<num> Blocks §7(Circle-Shaped)",
+          "ru": "§3<em> §7Зона Поражения: §f<num> Блок<pl:|а|ов> §7(Круг)",
+          "id": "update-2611-6"
         }
       ],
       "properties": [
@@ -1889,6 +1934,21 @@
           "en": "§7Min Boltslinger Archetype: §f<num>",
           "ru": "§7Мин. Архетип Стрелка: §f<num>",
           "id": "descriptio-006"
+        },
+        {
+          "en": "§7with §f<num>§7 ammunition. Recasts add ammo, up to §f<num>§7.",
+          "ru": "§7с §f<num>§7 зарядами. Повторное применение добавляет до §f<num>§7.",
+          "id": "descriptio-007"
+        },
+        {
+          "en": "§8(Arrow Shield will no longer pushes",
+          "ru": "§8(Щит Стрел больше не отталкивает",
+          "id": "descriptio-008"
+        },
+        {
+          "en": "§8enemies away or provide resistance)",
+          "ru": "§8врагов и не даёт сопротивление)",
+          "id": "descriptio-009"
         }
       ],
       "properties": [
@@ -1994,6 +2054,16 @@
           "en": "§7Min Trapper Archetype: §f<num>",
           "ru": "§7Мин. Архетип Ловчего: §f<num>",
           "id": "descriptio-003"
+        },
+        {
+          "en": "§7an §bExplosive Trap§7 that damages enemies. §8(Max <num> Traps)",
+          "ru": "§bВзрывная Ловушка§7, которая ранит врагов. §8(Макс. <num> Ловуш<pl:ка|ки|ек>)",
+          "id": "update-2611-1"
+        },
+        {
+          "en": "§d<em> §7Duration: §f<num>s",
+          "ru": "§d<em> §7Длительность: §f<num>с",
+          "id": "update-2611-6"
         }
       ],
       "properties": [
@@ -2104,6 +2174,21 @@
           "en": "§7Min Sharpshooter Archetype: §f<num>",
           "ru": "§7Мин. Архетип Снайпера: §f<num>",
           "id": "descriptio-005"
+        },
+        {
+          "en": "§7Your spells, sharpshooter abilities,",
+          "ru": "§7Ваши заклинания, способности снайпера",
+          "id": "descriptio-005"
+        },
+        {
+          "en": "§7and §nMain Attacks§7 deal more damage",
+          "ru": "§7и §nОсновные Атаки§7 наносят больше урона",
+          "id": "descriptio-006"
+        },
+        {
+          "en": "§7for each §bFocus §e<em>§7 you have.",
+          "ru": "§7за каждый заряд §bФокуса §e<em>§7.",
+          "id": "descriptio-007"
         }
       ],
       "properties": [
@@ -2361,6 +2446,26 @@
           "en": "§#87DD47§lTrapper Archetype",
           "ru": "§#87DD47§lАрхетип: Ловчий",
           "id": "descriptio-005"
+        },
+        {
+          "en": "§7§nArrow Bomb§7 pulls enemies together.",
+          "ru": "§7§nВзрывная Стрела§7 стягивает врагов в одну точку.",
+          "id": "update-2611-0"
+        },
+        {
+          "en": "§7If an §bExplosive Trap§7 is nearby,",
+          "ru": "§7Если рядом есть §bВзрывная Ловушка§7,",
+          "id": "update-2611-1"
+        },
+        {
+          "en": "§7enemies are pulled towards it instead.",
+          "ru": "§7враги стягиваются к ней.",
+          "id": "update-2611-2"
+        },
+        {
+          "en": "§7Increases §7§nArrow Bomb§7's damage.",
+          "ru": "§7Увеличивает урон §nВзрывной Стрелы§7.",
+          "id": "update-2611-3"
         }
       ],
       "properties": [
@@ -2676,6 +2781,21 @@
           "en": "§7Required Ability: §fBasaltic Trap",
           "ru": "§7Требуется Способность: §fБазальтовая Ловушка",
           "id": "descriptio-003"
+        },
+        {
+          "en": "§7Your §bExplosive Traps§7 will deal §f<num>%§7 more damage",
+          "ru": "§7Ваши §bВзрывные Ловушки§7 получают §f<num>%§7 к урону",
+          "id": "update-2611-0"
+        },
+        {
+          "en": "§7for every second they are active. §8(Max <num>%)",
+          "ru": "§7за каждую секунду работы. §8(Макс. <num>%)",
+          "id": "update-2611-1"
+        },
+        {
+          "en": "§7Increase your maximum §bExplosive Traps§7 by §f<num>§7.",
+          "ru": "§7Увеличивает максимум §bВзрывных Ловушек§7 на §f<num>§7.",
+          "id": "update-2611-2"
         }
       ],
       "properties": [
@@ -2761,6 +2881,16 @@
           "en": "§#87DD47§lTrapper Archetype",
           "ru": "§#87DD47§lАрхетип: Ловчий",
           "id": "descriptio-005"
+        },
+        {
+          "en": "§7Sneaking while casting will",
+          "ru": "§7Если применить в приседе, крюк",
+          "id": "update-2611-3"
+        },
+        {
+          "en": "§7pull any enemy you hit.",
+          "ru": "§7притянет врага, в которого попадёт.",
+          "id": "update-2611-4"
         }
       ],
       "properties": [
@@ -3339,6 +3469,36 @@
           "en": "§7Min Trapper Archetype: §f<num>",
           "ru": "§7Мин. Архетип Ловчего: §f<num>",
           "id": "descriptio-006"
+        },
+        {
+          "en": "§7disappearing that will spit venom at",
+          "ru": "§7которая плюётся ядом в",
+          "id": "update-2611-1"
+        },
+        {
+          "en": "§7aggressive enemies every §f<num>s§7. §8(Max <num>)",
+          "ru": "§7агрессивных врагов каждые §f<num>с§7. §8(Макс. <num>)",
+          "id": "update-2611-2"
+        },
+        {
+          "en": "§7Enemies splashed by the venom will be weakened",
+          "ru": "§7Враги, забрызганные ядом, ослабевают",
+          "id": "update-2611-3"
+        },
+        {
+          "en": "§7and take increased poison damage for §f<num>s§7.",
+          "ru": "§7и получают больше урона от яда в течение §f<num>с§7.",
+          "id": "update-2611-4"
+        },
+        {
+          "en": "§7             §f<num>% §7Poison Resistance (§c<em>§7) to Enemies",
+          "ru": "§7             §f<num>% §7Сопротивление Яду (§c<em>§7) на врагов",
+          "id": "update-2611-9"
+        },
+        {
+          "en": "§3<em> §7Splash Radius: §f<num> Blocks §7(Circle-Shaped)",
+          "ru": "§3<em> §7Радиус Брызг: §f<num> Блок<pl:|а|ов> §7(Круг)",
+          "id": "update-2611-12"
         }
       ],
       "properties": [
@@ -3381,6 +3541,11 @@
           "en": "§7Ability Points: §f<num>",
           "ru": "§7Очки Способностей: §f<num>",
           "id": "propertie-008"
+        },
+        {
+          "en": "§7             ÀÀÀÀ§f<num>% §7Poison Resistance (§c<em>§7) to Enemies",
+          "ru": "§7             ÀÀÀÀ§f<num>% §7Сопр. Яду (§c<em>§7) Врагам",
+          "id": "propertie-009"
         }
       ],
       "requirements": [
@@ -3550,6 +3715,26 @@
           "en": "§#DAE069§lBoltslinger Archetype",
           "ru": "§#DAE069§lАрхетип: Стрелок",
           "id": "descriptio-002"
+        },
+        {
+          "en": "§7Hitting an enemy will give you a brief buff of",
+          "ru": "§7Каждое попадание по врагу ненадолго даёт",
+          "id": "update-2611-0"
+        },
+        {
+          "en": "§f<num>% §7Walk Speed, up to §f<num>§7 times per second. §8(Max <num>%)",
+          "ru": "§f<num>% §7к Скорости Ходьбы, до §f<num>§7 раз в секунду. §8(Макс. <num>%)",
+          "id": "update-2611-1"
+        },
+        {
+          "en": "§7Lose §f<num>%§7 of the bonus each second after",
+          "ru": "§7Бонус уменьшается на §f<num>%§7 в секунду, если",
+          "id": "update-2611-2"
+        },
+        {
+          "en": "§7not hitting enemies for §f<num>§7 seconds.",
+          "ru": "§7вы не попадаете по врагам §f<num>§7 секунд<pl:у|ы|>.",
+          "id": "update-2611-3"
         }
       ],
       "properties": [
@@ -3627,6 +3812,11 @@
           "en": "§7Min Boltslinger Archetype: §f<num>",
           "ru": "§7Мин. Архетип Стрелка: §f<num>",
           "id": "descriptio-004"
+        },
+        {
+          "en": "§8(Each enemy can only be hit by four shrapnel)",
+          "ru": "§8(В каждого врага попадает не более четырёх осколков)",
+          "id": "descriptio-005"
         }
       ],
       "properties": [
@@ -3785,6 +3975,16 @@
           "en": "§7Required Ability: §fFire Creep",
           "ru": "§7Требуется Способность: §fОгненный След",
           "id": "descriptio-003"
+        },
+        {
+          "en": "§7§nFire Creep§7 deals more damage and covers a larger area.",
+          "ru": "§7§nОгненный След§7 наносит больше урона и занимает большую площадь.",
+          "id": "update-2611-0"
+        },
+        {
+          "en": "§3<em> §7Area of Effect: §f<num> Blocks §7(Circle-Shaped)",
+          "ru": "§3<em> §7Зона Поражения: §f<num> Блок<pl:|а|ов> §7(Круг)",
+          "id": "update-2611-4"
         }
       ],
       "properties": [
@@ -3973,6 +4173,21 @@
           "en": "§7Min Boltslinger Archetype: §f<num>",
           "ru": "§7Мин. Архетип Стрелка: §f<num>",
           "id": "descriptio-009"
+        },
+        {
+          "en": "§7§nGuardian Angels§7 gain §f<num>§7 additional ammunition",
+          "ru": "§7§nАнгелы-Хранители§7 получают §f<num>§7 доп. боезапаса",
+          "id": "descriptio-010"
+        },
+        {
+          "en": "§7and §f<num>§7 maximum ammunition.",
+          "ru": "§7и §f<num>§7 к максимальному боезапасу.",
+          "id": "descriptio-011"
+        },
+        {
+          "en": "§7shoot §f<num>x §7faster while §nArrow Storm§7 is active.",
+          "ru": "§7стреляют в §f<num> раза §7быстрее, пока активен §nШторм Стрел§7.",
+          "id": "descriptio-012"
         }
       ],
       "properties": [
@@ -4336,6 +4551,16 @@
           "en": "§7Required Ability: §fWindy Feet",
           "ru": "§7Требуется Способность: §fВетряные Ноги",
           "id": "descriptio-004"
+        },
+        {
+          "en": "§7speed buff to you.",
+          "ru": "§7ускорение.",
+          "id": "update-2611-1"
+        },
+        {
+          "en": "§e<em> §7Effect: §f<num>% §7Speed Bonus (§3➲§7) to Self",
+          "ru": "§e<em> §7Эффект: §f<num>% §7Скорость (§3➲§7) на себя",
+          "id": "update-2611-2"
         }
       ],
       "properties": [
@@ -4642,6 +4867,21 @@
           "en": "§7Min Trapper Archetype: §f<num>",
           "ru": "§7Мин. Архетип Ловчего: §f<num>",
           "id": "descriptio-007"
+        },
+        {
+          "en": "§7Your §bTraps§7 will give you §f<num> §7Mana when they",
+          "ru": "§7Ваши §bЛовушки§7 дают §f<num> §7Маны при",
+          "id": "update-2611-0"
+        },
+        {
+          "en": "§7activate, scaling with §7§nPatient Hunter§7.",
+          "ru": "§7срабатывании, с усилением от §nТерпеливого Охотника§7.",
+          "id": "update-2611-1"
+        },
+        {
+          "en": "§7Increase your maximum §bExplosive Traps§7 by §f<num>§7.",
+          "ru": "§7Увеличивает максимум §bВзрывных Ловушек§7 на §f<num>§7.",
+          "id": "update-2611-2"
         }
       ],
       "properties": [
@@ -5096,6 +5336,11 @@
           "en": "§7Min Trapper Archetype: §f<num>",
           "ru": "§7Мин. Архетип Ловчего: §f<num>",
           "id": "descriptio-006"
+        },
+        {
+          "en": "§7§nArrow Storm§7 summons a §bHound§7 that will",
+          "ru": "§7§nШторм Стрел§7 призывает §bГончую§7,",
+          "id": "update-2611-0"
         }
       ],
       "properties": [
@@ -5281,6 +5526,11 @@
           "en": "§7Required Ability: §fTwain's Arc",
           "ru": "§7Требуется способность: §fДуга Твейна",
           "id": "descriptio-004"
+        },
+        {
+          "en": "§7dealing §c<num>%§7 less damage to secondary targets.",
+          "ru": "§7но по следующим целям наносит на §c<num>%§7 меньше урона.",
+          "id": "update-2611-2"
         }
       ],
       "properties": [
@@ -5521,6 +5771,11 @@
           "en": "§#DAE069§lBoltslinger Archetype",
           "ru": "§#DAE069§lАрхетип: Стрелок",
           "id": "descriptio-002"
+        },
+        {
+          "en": "§7§nImplosion§7's pull is §f<num>%§7 weaker.",
+          "ru": "§7Притяжение §nИмплозии§7 слабее на §f<num>%§7.",
+          "id": "update-2611-2"
         }
       ],
       "properties": [
@@ -6017,6 +6272,11 @@
           "en": "§7Min Trapper Archetype: §f<num>",
           "ru": "§7Мин. Архетип Ловчего: §f<num>",
           "id": "descriptio-008"
+        },
+        {
+          "en": "§7Increase your maximum §bHounds§7 by §f<num>§7.",
+          "ru": "§7Увеличивает максимум §bГончих§7 на §f<num>§7.",
+          "id": "update-2611-2"
         }
       ],
       "properties": [
@@ -6062,99 +6322,6 @@
           "customModelData": {
             "rangeDispatch": [
               100
-            ]
-          }
-        },
-        "format": "attribute"
-      }
-    },
-    {
-      "id": "triangulation",
-      "name": {
-        "en": "Tangled Traps",
-        "ru": "Сцепленные Ловушки",
-        "id": "name"
-      },
-      "page": 7,
-      "slot": 14,
-      "coordinates": {
-        "x": 6,
-        "y": 2
-      },
-      "links": [
-        "iceTrap",
-        "beastLore"
-      ],
-      "locks": [],
-      "has_blocked_variant": false,
-      "description": [
-        {
-          "en": "§7§7Your §bTraps§7 will be connected by a rope",
-          "ru": "§7§bЛовушки§r§7 соединяются верёвкой,",
-          "id": "descriptio-001"
-        },
-        {
-          "en": "§7§7that deals damage to enemies every §f<num>s§7.",
-          "ru": "§7наносящей урон врагам каждые §f<num>с§r§7.",
-          "id": "descriptio-002"
-        },
-        {
-          "en": "§7§7§nGrape Bomb§7 gains §f<num>§7 grape.",
-          "ru": "§7§nШрапнельная Бомба§r§7 получает §f<num>§7 осколок.",
-          "id": "descriptio-003"
-        },
-        {
-          "en": "§#87DD47§lTrapper Archetype",
-          "ru": "§#87DD47§lАрхетип: Ловчий",
-          "id": "descriptio-004"
-        },
-        {
-          "en": "§7Required Ability: §fBasaltic Trap",
-          "ru": "§7Требуется Способность: §fБазальтовая Ловушка",
-          "id": "descriptio-005"
-        }
-      ],
-      "properties": [
-        {
-          "en": "§c<em> §7Total Damage: §f<num>% §8(of your DPS)",
-          "ru": "§7<em> §7Общий Урон: §f<num>% §8(от вашего DPS)",
-          "id": "propertie-001"
-        },
-        {
-          "en": "§7  §8(§6<em> §8Damage: <num>%)",
-          "ru": "§7  §8(§6<em> §8Физический: <num>%)",
-          "id": "propertie-002"
-        },
-        {
-          "en": "§7  §8(§f<em> §8Air: <num>%)",
-          "ru": "§7  §8(§f<em> §8Воздух: <num>%)",
-          "id": "propertie-003"
-        },
-        {
-          "en": "§7Ability Points: §f<num>",
-          "ru": "§7Очки Способностей: §f<num>",
-          "id": "propertie-004"
-        }
-      ],
-      "requirements": [
-        {
-          "type": "NODE",
-          "value": [
-            "explodingTrap"
-          ]
-        },
-        {
-          "type": "ABILITY_POINTS",
-          "value": 2
-        }
-      ],
-      "icon": {
-        "value": {
-          "id": "minecraft:potion",
-          "name": "abilityTree.nodePurple",
-          "customModelData": {
-            "rangeDispatch": [
-              86
             ]
           }
         },
@@ -8052,6 +8219,11 @@
           "en": "§7Required Ability: §fTwain's Arc",
           "ru": "§7Требуется способность: §fДуга Твейна",
           "id": "descriptio-004"
+        },
+        {
+          "en": "§e<em> §7Effect: §f<num>% §7Walk Speed to Self",
+          "ru": "§e<em> §7Эффект: §f<num>% §7Скорости Ходьбы на себя",
+          "id": "update-2611-2"
         }
       ],
       "properties": [
@@ -8177,6 +8349,11 @@
           "en": "§7Min Boltslinger Archetype: §f<num>",
           "ru": "§7Мин. Архетип Стрелка: §f<num>",
           "id": "descriptio-013"
+        },
+        {
+          "en": "§7§nGuardian Angels§7 will have §f<num>§7 additional range",
+          "ru": "§7§nАнгелы-Хранители§7 бьют на §f<num>§7 блок<pl:|а|ов> дальше,",
+          "id": "update-2611-10"
         }
       ],
       "properties": [
@@ -8482,6 +8659,11 @@
           "en": "§7Min Trapper Archetype: §f<num>",
           "ru": "§7Мин. Архетип Ловчего: §f<num>",
           "id": "descriptio-008"
+        },
+        {
+          "en": "§7and occasionally §7§nRusted Maws§7.",
+          "ru": "§7и иногда §nРжавые Пасти§7.",
+          "id": "update-2611-5"
         }
       ],
       "properties": [
@@ -8555,6 +8737,461 @@
         },
         "format": "attribute"
       }
+    },
+    {
+      "id": "targetedDetonation",
+      "name": {
+        "en": "Controlled Blast",
+        "ru": "Контролируемый Взрыв",
+        "id": "name"
+      },
+      "page": 4,
+      "description": [
+        {
+          "en": "§7Your §bExplosive Traps§7 will not be triggered by",
+          "ru": "§7Ваши §bВзрывные Ловушки§7 не срабатывают от",
+          "id": "descriptio-001"
+        },
+        {
+          "en": "§7enemies until §nPatient Hunter§7 is fully charged",
+          "ru": "§7врагов, пока §nТерпеливый Охотник§7 не заряжен полностью,",
+          "id": "descriptio-002"
+        },
+        {
+          "en": "§7and will not get replaced by new ones.",
+          "ru": "§7и не заменяются новыми ловушками.",
+          "id": "descriptio-003"
+        },
+        {
+          "en": "§7Sneaking will allow you to select an area.",
+          "ru": "§7Приседание позволяет выбрать область.",
+          "id": "descriptio-004"
+        },
+        {
+          "en": "§7Cast §nArrow Bomb§7 while sneaking to",
+          "ru": "§7Примените §nВзрывную Стрелу§7 в приседе, чтобы",
+          "id": "descriptio-005"
+        },
+        {
+          "en": "§7detonate all §bExplosive Traps§7 inside of it.",
+          "ru": "§7подорвать все §bВзрывные Ловушки§7 внутри неё.",
+          "id": "descriptio-006"
+        },
+        {
+          "en": "§7§nPatient Hunter§7 is §f<num>x§7 as effective and",
+          "ru": "§7§nТерпеливый Охотник§7 в §f<num> раза§7 эффективнее и",
+          "id": "descriptio-007"
+        },
+        {
+          "en": "§7prevents your §bExplosive Traps§7 from being",
+          "ru": "§7не даёт §bВзрывным Ловушкам§7 сработать",
+          "id": "descriptio-008"
+        },
+        {
+          "en": "§7triggered by enemies until it's fully charged.",
+          "ru": "§7от врагов, пока они не зарядятся полностью.",
+          "id": "descriptio-009"
+        },
+        {
+          "en": "§7Cast §nArrow Bomb§7 while sneaking to detonate",
+          "ru": "§7Примените §nВзрывную Стрелу§7 в приседе, чтобы",
+          "id": "descriptio-010"
+        },
+        {
+          "en": "§7all §bExplosive Traps§7 inside of it. §bExplosive Traps",
+          "ru": "§7подорвать все §bВзрывные Ловушки§7 внутри. §bЛовушки",
+          "id": "descriptio-011"
+        },
+        {
+          "en": "§7within range do not get replaced by new ones.",
+          "ru": "§7в радиусе не заменяются новыми.",
+          "id": "descriptio-012"
+        }
+      ],
+      "properties": [
+        {
+          "en": "§d<em> §7Trap Duration: §c-<num>s",
+          "ru": "§d<em> §7Длительность Ловушки: §c-<num>с",
+          "id": "propertie-001"
+        },
+        {
+          "en": "§2<em> §7Range: §f<num> Blocks",
+          "ru": "§2<em> §7Дальность: §f<num> Блок<pl:|а|ов>",
+          "id": "propertie-002"
+        },
+        {
+          "en": "§3<em> §7Area of Effect: §f<num> Blocks §7(Circle-Shaped)",
+          "ru": "§3<em> §7Зона Поражения: §f<num> Блок<pl:|а|ов> §7(Круг)",
+          "id": "propertie-003"
+        },
+        {
+          "en": "§#87dd47§lTrapper Archetype",
+          "ru": "§#87dd47§lАрхетип: Ловчий",
+          "id": "propertie-004"
+        },
+        {
+          "en": "§7Ability Points: §f<num>",
+          "ru": "§7Очки Способностей: §f<num>",
+          "id": "propertie-005"
+        }
+      ]
+    },
+    {
+      "id": "rustedMaw",
+      "name": {
+        "en": "Rusted Maw",
+        "ru": "Ржавая Пасть",
+        "id": "name"
+      },
+      "page": 6,
+      "description": [
+        {
+          "en": "§7Casting §nArrow Shield§7 launches a §bBear Trap",
+          "ru": "§7Применение §nЩита Стрел§7 бросает §bКапкан§7,",
+          "id": "descriptio-001"
+        },
+        {
+          "en": "§7that clamps down on enemies when activated,",
+          "ru": "§7который при срабатывании смыкается на врагах,",
+          "id": "descriptio-002"
+        },
+        {
+          "en": "§7locking them in place, damaging them and",
+          "ru": "§7обездвиживает их, наносит урон и",
+          "id": "descriptio-003"
+        },
+        {
+          "en": "§7inflicting §f+<num>s§7 of §bBleeding §#F93131<em> §8(Max <num>s)",
+          "ru": "§7накладывает §f+<num>с§7 §bКровотечения §#F93131<em> §8(Макс. <num>с)",
+          "id": "descriptio-004"
+        },
+        {
+          "en": "§8(Max <num> Trap)",
+          "ru": "§8(Макс. <num> Капкан)",
+          "id": "descriptio-005"
+        },
+        {
+          "en": "§bBleeding §#F93131<em>§7 enemies take damage every §f<num>s§7.",
+          "ru": "§7Враги с §bКровотечением §#F93131<em>§7 получают урон каждые §f<num>с§7.",
+          "id": "descriptio-006"
+        },
+        {
+          "en": "§7inflicting §f<num>s§7 of §cBleeding §c<em> §8(Max <num>s)",
+          "ru": "§7накладывая §f<num>с§7 §cКровотечения §c<em> §8(Макс. <num>с)",
+          "id": "descriptio-007"
+        }
+      ],
+      "properties": [
+        {
+          "en": "§c<em> §7Total Damage: §f<num>% §8(of your DPS)",
+          "ru": "§c<em> §7Общий Урон: §f<num>% §8(от вашего DPS)",
+          "id": "propertie-001"
+        },
+        {
+          "en": "§7  §8(§6<em> §8Damage: <num>%)",
+          "ru": "§7  §8(§6<em> §8Физический: <num>%)",
+          "id": "propertie-002"
+        },
+        {
+          "en": "§7  §8(§2<em> §8Earth: <num>%)",
+          "ru": "§7  §8(§2<em> §8Земля: <num>%)",
+          "id": "propertie-003"
+        },
+        {
+          "en": "§c<em> §7Total Damage: §f<num>% §8(of your DPS, from Bleeding)",
+          "ru": "§c<em> §7Общий Урон: §f<num>% §8(от вашего DPS, Кровотечение)",
+          "id": "propertie-004"
+        },
+        {
+          "en": "§e<em> §7Effect: §f<num>% §7Slowness (§c<em>§7) to Enemies",
+          "ru": "§e<em> §7Эффект: §f<num>% §7Замедление (§c<em>§7) врагам",
+          "id": "propertie-005"
+        },
+        {
+          "en": "§d<em> §7Duration: §f<num>s",
+          "ru": "§d<em> §7Длительность: §f<num>с",
+          "id": "propertie-006"
+        },
+        {
+          "en": "§3<em> §7Area of Effect: §f<num> Blocks §7(Circle-Shaped)",
+          "ru": "§3<em> §7Зона Поражения: §f<num> Блок<pl:|а|ов> §7(Круг)",
+          "id": "propertie-007"
+        },
+        {
+          "en": "§#4dffc3<em> §7Cooldown: §f<num>s",
+          "ru": "§#4dffc3<em> §7Перезарядка: §f<num>с",
+          "id": "propertie-008"
+        },
+        {
+          "en": "§7Ability Points: §f<num>",
+          "ru": "§7Очки Способностей: §f<num>",
+          "id": "propertie-009"
+        }
+      ]
+    },
+    {
+      "id": "minefield",
+      "name": {
+        "en": "Minefield",
+        "ru": "Минное Поле",
+        "id": "name"
+      },
+      "page": 7,
+      "description": [
+        {
+          "en": "§7Increases your maximum §bExplosive Traps",
+          "ru": "§7Увеличивает максимум §bВзрывных Ловушек",
+          "id": "descriptio-001"
+        },
+        {
+          "en": "§7by §f+<num>§7 and maximum §bBear Traps§7 by §f+<num>§7.",
+          "ru": "§7на §f+<num>§7 и максимум §bКапканов§7 на §f+<num>§7.",
+          "id": "descriptio-002"
+        },
+        {
+          "en": "§nGrape Bomb§7 gains §f+<num>§7 grape.",
+          "ru": "§nШрапнельная Бомба§7 получает §f+<num>§7 снаряд.",
+          "id": "descriptio-003"
+        },
+        {
+          "en": "§7by §f<num>§7 and maximum §bBear Traps§7 by §f<num>§7.",
+          "ru": "§7на §f<num>§7, а максимум §bКапканов§7 на §f<num>§7.",
+          "id": "update-2611-1"
+        },
+        {
+          "en": "§7§nGrape Bomb§7 gains §f<num>§7 grape.",
+          "ru": "§7§nКассетная Бомба§7 получает §f<num>§7 снаряд.",
+          "id": "descriptio-005"
+        }
+      ],
+      "properties": [
+        {
+          "en": "§7Ability Points: §f<num>",
+          "ru": "§7Очки Способностей: §f<num>",
+          "id": "propertie-001"
+        }
+      ]
+    },
+    {
+      "id": "tangledTraps",
+      "name": {
+        "en": "Tangled Traps",
+        "ru": "Сцепленные Ловушки",
+        "id": "name"
+      },
+      "page": 7,
+      "description": [
+        {
+          "en": "§7Your §bExplosive Traps§7 will be connected by barbed wires",
+          "ru": "§7Ваши §bВзрывные Ловушки§7 соединяются колючей проволокой,",
+          "id": "descriptio-001"
+        },
+        {
+          "en": "§7that gradually slow and damage enemies every §f<num>s§7.",
+          "ru": "§7постепенно замедляя и раня врагов каждые §f<num>с§7.",
+          "id": "descriptio-002"
+        },
+        {
+          "en": "§7The wires scale with §nPatient Hunter§7 and will",
+          "ru": "§7Проволока усиливается от §nТерпеливого Охотника§7 и",
+          "id": "descriptio-003"
+        },
+        {
+          "en": "§7linger for §f<num>s§7 after the trap is detonated.",
+          "ru": "§7остаётся на §f<num>с§7 после подрыва ловушки.",
+          "id": "descriptio-004"
+        },
+        {
+          "en": "§7  §8(§6<em> §8Damage: <num>%)",
+          "ru": "§7  §8(§6<em> §8Физический: <num>%)",
+          "id": "update-2611-5"
+        },
+        {
+          "en": "§7  §8(§f<em> §8Damage: <num>%)",
+          "ru": "§7  §8(§f<em> §8Физический: <num>%)",
+          "id": "update-2611-6"
+        }
+      ],
+      "properties": [
+        {
+          "en": "§c<em> §7Total Damage: §f<num>% §8(of your DPS)",
+          "ru": "§c<em> §7Общий Урон: §f<num>% §8(от вашего DPS)",
+          "id": "propertie-001"
+        },
+        {
+          "en": "§e<em> §7Effect: §f<num>% §7Slowness (§c<em>§7) to Enemies §8(Max <num>%)",
+          "ru": "§e<em> §7Эффект: §f<num>% §7Замедление (§c<em>§7) врагам §8(Макс. <num>%)",
+          "id": "propertie-002"
+        },
+        {
+          "en": "§3<em> §7Area of Effect: §f<num> Block",
+          "ru": "§3<em> §7Зона Поражения: §f<num> Блок",
+          "id": "propertie-003"
+        },
+        {
+          "en": "§7Ability Points: §f<num>",
+          "ru": "§7Очки Способностей: §f<num>",
+          "id": "propertie-004"
+        },
+        {
+          "en": "§7  §8(§f<em> §8Air: <num>%)",
+          "ru": "§7  §8(§f<em> §8Воздух: <num>%)",
+          "id": "propertie-005"
+        }
+      ]
+    },
+    {
+      "id": "barbedBarrage",
+      "name": {
+        "en": "Barbed Barrage",
+        "ru": "Колючий Шквал",
+        "id": "name"
+      },
+      "page": 7,
+      "description": [
+        {
+          "en": "§7Your §nArrow Storm§7 now inflicts enemies",
+          "ru": "§7Ваш §nШторм Стрел§7 теперь накладывает на врагов",
+          "id": "descriptio-001"
+        },
+        {
+          "en": "§7with §bBleeding §#F93131<em> §7for §f+<num>s§7 per hit. §8(Max <num>s).",
+          "ru": "§bКровотечение §#F93131<em> §7на §f+<num>с§7 за попадание. §8(Макс. <num>с).",
+          "id": "descriptio-002"
+        },
+        {
+          "en": "§bBleeding §#F93131<em> §7enemies take damage every §f<num>s§7,",
+          "ru": "§7Враги с §bКровотечением §#F93131<em> §7получают урон каждые §f<num>с§7,",
+          "id": "descriptio-003"
+        },
+        {
+          "en": "§7take increased damage from your §bBeasts§7,",
+          "ru": "§7получают повышенный урон от ваших §bЗверей§7",
+          "id": "descriptio-004"
+        },
+        {
+          "en": "§7and are prioritized by them.",
+          "ru": "§7и становятся их приоритетной целью.",
+          "id": "descriptio-005"
+        },
+        {
+          "en": "§7  §8(§6<em> §8Damage: <num>%)",
+          "ru": "§7  §8(§6<em> §8Физический: <num>%)",
+          "id": "update-2611-6"
+        },
+        {
+          "en": "§7with §cBleeding §c<em>§7 for §f<num>s§7 per hit. §8(Max <num>s).",
+          "ru": "§7§cКровотечением §c<em>§7 на §f<num>с§7 за удар. §8(Макс. <num>с).",
+          "id": "descriptio-007"
+        }
+      ],
+      "properties": [
+        {
+          "en": "§c<em> §7Total Damage: §f<num>% §8(of your DPS, from Bleeding)",
+          "ru": "§c<em> §7Общий Урон: §f<num>% §8(от вашего DPS, Кровотечение)",
+          "id": "propertie-001"
+        },
+        {
+          "en": "§e<em> §7Effect: §f+<num>% §7Damage Bonus to Pets",
+          "ru": "§e<em> §7Эффект: §f+<num>% §7Бонус к урону питомцев",
+          "id": "propertie-002"
+        },
+        {
+          "en": "§7Ability Points: §f<num>",
+          "ru": "§7Очки Способностей: §f<num>",
+          "id": "propertie-003"
+        },
+        {
+          "en": "§7<em> §7Effect: §f<num>% §7Damage Bonus to Beasts",
+          "ru": "§7<em> §7Эффект: §f<num>% §7Бонус Урона для Зверей",
+          "id": "propertie-004"
+        }
+      ]
+    },
+    {
+      "id": "garrote",
+      "name": {
+        "en": "Garrote",
+        "ru": "Гаррота",
+        "id": "name"
+      },
+      "page": 8,
+      "description": [
+        {
+          "en": "§7Enemies take §f<num>%§7 increased damage from",
+          "ru": "§7Враги получают на §f<num>%§7 больше урона от",
+          "id": "descriptio-001"
+        },
+        {
+          "en": "§nTangled Traps§7 when it reaches maximum slow.",
+          "ru": "§nСцепленных Ловушек§7 при максимальном замедлении.",
+          "id": "descriptio-002"
+        },
+        {
+          "en": "§7Increase your maximum §bExplosive Traps§7 by §f+<num>§7.",
+          "ru": "§7Увеличивает максимум §bВзрывных Ловушек§7 на §f+<num>§7.",
+          "id": "descriptio-003"
+        },
+        {
+          "en": "§7Increase your maximum §bExplosive Traps§7 by §f<num>§7.",
+          "ru": "§7Увеличивает максимум §bВзрывных Ловушек§7 на §f<num>§7.",
+          "id": "descriptio-004"
+        }
+      ],
+      "properties": [
+        {
+          "en": "§7Ability Points: §f<num>",
+          "ru": "§7Очки Способностей: §f<num>",
+          "id": "propertie-001"
+        }
+      ]
+    },
+    {
+      "id": "snifferDogs",
+      "name": {
+        "en": "Sniffer Dogs",
+        "ru": "Ищейки",
+        "id": "name"
+      },
+      "page": 8,
+      "slot": 0,
+      "coordinates": {
+        "x": 0,
+        "y": 0
+      },
+      "links": [],
+      "locks": [],
+      "has_blocked_variant": false,
+      "description": [
+        {
+          "en": "§7Your §bHounds §7dig up §bExplosive Traps",
+          "ru": "§7Ваши §bГончие §7выкапывают §bВзрывные Ловушки",
+          "id": "descriptio-001"
+        },
+        {
+          "en": "§7when attacking enemies.",
+          "ru": "§7при атаке врагов.",
+          "id": "descriptio-002"
+        }
+      ],
+      "properties": [
+        {
+          "en": "§7<em> §7Cooldown: §f<num>s",
+          "ru": "§7<em> §7Перезарядка: §f<num>с",
+          "id": "propertie-001"
+        },
+        {
+          "en": "§7Ability Points: §f<num>",
+          "ru": "§7Очки Способностей: §f<num>",
+          "id": "propertie-002"
+        }
+      ],
+      "requirements": [
+        {
+          "type": "ABILITY_POINTS",
+          "value": 1
+        }
+      ]
     }
   ],
   "schemaVersion": 2,

@@ -38,9 +38,15 @@ public final class TranslationCatalogTest {
         check(raid != null && raid.contains("проходят рейд") && raid.contains(" и MrRightieTime")
                 && !raid.contains(" and ") && raid.contains("Nest of the Grootslangs") && raid.contains("330"),
                 "24.10: a party raid line keeps every name and value and speaks of the whole party: " + raid);
+        QuestNameTranslator.setEnabledForTest(false);
         String title = ServerNotificationTranslator.questTitle("§e                           §lMushroom Man");
         check(title == null || title.contains("Mushroom Man"),
-                "quest names stay English in the completion line: " + title);
+                "quest names stay English when questNamesRu is off: " + title);
+        QuestNameTranslator.setEnabledForTest(true);
+        String ruTitle = ServerNotificationTranslator.questTitle("§e                           §lMushroom Man");
+        check(ruTitle != null && ruTitle.contains("Грибной человек"),
+                "quest names translate when questNamesRu is on: " + ruTitle);
+        QuestNameTranslator.resetForTest();
         check(ServerNotificationTranslator.questTitle("§e§lNot A Real Quest") == null, "other bold lines are left alone");
         check(TranslationManager.statNames.size() > 200, "stat names are loaded from their own file, got " + TranslationManager.statNames.size());
         String[] fire = TranslationManager.statNames.get("Fire Defence");

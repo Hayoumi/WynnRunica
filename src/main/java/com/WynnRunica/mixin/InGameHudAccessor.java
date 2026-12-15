@@ -1,22 +1,22 @@
 package com.WynnRunica.mixin;
 
-import net.minecraft.client.gui.hud.InGameHud;
-import net.minecraft.text.Text;
+import net.minecraft.client.gui.Hud;
+import net.minecraft.network.chat.Component;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;
 
-@Mixin(InGameHud.class)
+@Mixin(Hud.class)
 public interface InGameHudAccessor {
 
-    @Accessor("overlayMessage")
-    Text getOverlayMessage();
+    @Accessor("overlayMessageString")
+    Component getOverlayMessage();
 
-    @Accessor("overlayMessage")
-    void setOverlayMessage(Text message);
+    @Accessor("overlayMessageString")
+    void setOverlayMessage(Component message);
 
-    @Accessor("overlayRemaining")
+    @Accessor("overlayMessageTime")
     int getOverlayRemaining();
 
-    @Accessor("overlayRemaining")
+    @Accessor("overlayMessageTime")
     void setOverlayRemaining(int overlayRemaining);
 }

@@ -17,32 +17,55 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.security.MessageDigest;
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.HexFormat;
 import java.util.List;
 
 public final class TranslationUpdater {
+    public enum Status { UPDATED, UP_TO_DATE, DISABLED, FAILED }
+
+    public record UpdateResult(Status status, int changedFiles, int totalFiles, String error) {}
+
     private static final String GITHUB = "https://raw.githubusercontent.com/Hayoumi/WynnRunica/main/src/main/resources/";
     private static final String MANIFEST = "translations-manifest.json";
     private static final HttpClient CLIENT = HttpClient.newBuilder()
-            .followRedirects(HttpClient.Redirect.NORMAL).build();
+            .connectTimeout(Duration.ofSeconds(8))
+            .followRedirects(HttpClient.Redirect.NORMAL)
+            .build();
 
     private static boolean isUpdate = true;
 
     private TranslationUpdater() {}
 
     public static boolean update() {
-        if (isUpdate == false) return false;
-        return update(GITHUB, FabricLoader.getInstance().getConfigDir().resolve("WynnRunica"));
+        return updateWithResult().status() == Status.UPDATED;
+    }
+
+    public static UpdateResult updateWithResult() {
+        if (!isUpdate) return new UpdateResult(Status.DISABLED, 0, 0, "");
+        return updateWithResult(GITHUB, FabricLoader.getInstance().getConfigDir().resolve("WynnRunica"));
     }
 
     static boolean update(String source, Path root) {
+        return updateWithResult(source, root).status() == Status.UPDATED;
+    }
+
+    static UpdateResult updateWithResult(String source, Path root) {
         Path staging = root.resolveSibling(root.getFileName() + ".update-staging");
         try {
             byte[] manifestBytes = download(source, MANIFEST);
-            JsonArray files = readVersion2(manifestBytes, MANIFEST).getAsJsonArray("files");
+            JsonObject remoteManifest = readVersion2(manifestBytes, MANIFEST);
+            JsonArray files = remoteManifest.getAsJsonArray("files");
             if (files == null || files.isEmpty()) {
                 throw new IOException("translation manifest is empty");
+            }
+            long remoteRevision = readRevision(remoteManifest);
+            long localRevision = readRevision(root.resolve(MANIFEST));
+            if (remoteRevision < localRevision) {
+                System.out.println("[WynnRunica] Translation update skipped; local rev " + localRevision
+                        + " is newer than remote rev " + remoteRevision);
+                return new UpdateResult(Status.UP_TO_DATE, 0, files.size(), "");
             }
 
             List<String> folders = new ArrayList<>();
@@ -67,7 +90,9 @@ public final class TranslationUpdater {
             Path currentManifest = root.resolve(MANIFEST);
             boolean sameManifest = Files.isRegularFile(currentManifest)
                     && java.util.Arrays.equals(Files.readAllBytes(currentManifest), manifestBytes);
-            if (changed.isEmpty() && sameManifest) return false;
+            if (changed.isEmpty() && sameManifest) {
+                return new UpdateResult(Status.UP_TO_DATE, 0, files.size(), "");
+            }
 
             deleteFolder(staging);
             for (JsonElement element : files) {
@@ -89,13 +114,42 @@ public final class TranslationUpdater {
             Files.write(staging.resolve(MANIFEST), manifestBytes);
             replaceFolders(root, staging, folders);
             System.out.println("[WynnRunica] Updated JSON v2 translations: " + changed.size() + " of " + files.size() + " files");
-            return true;
+            return new UpdateResult(Status.UPDATED, changed.size(), files.size(), "");
         } catch (Exception error) {
             System.out.println("[WynnRunica] Translation update skipped; current catalog kept: " + error.getMessage());
             try {
                 deleteFolder(staging);
             } catch (IOException ignored) {}
-            return false;
+            return new UpdateResult(Status.FAILED, 0, 0, error.getMessage() == null ? "network error" : error.getMessage());
+        }
+    }
+
+    static long readRevision(Path manifestFile) {
+        if (manifestFile == null || !Files.isRegularFile(manifestFile)) return 0L;
+        try {
+            return readRevision(Files.readAllBytes(manifestFile));
+        } catch (Exception ignored) {
+            return 0L;
+        }
+    }
+
+    static long readRevision(byte[] bytes) {
+        if (bytes == null || bytes.length == 0) return 0L;
+        try {
+            JsonElement parsed = JsonParser.parseString(new String(bytes, StandardCharsets.UTF_8));
+            if (!parsed.isJsonObject()) return 0L;
+            return readRevision(parsed.getAsJsonObject());
+        } catch (Exception ignored) {
+            return 0L;
+        }
+    }
+
+    private static long readRevision(JsonObject manifest) {
+        if (manifest == null || !manifest.has("revision") || !manifest.get("revision").isJsonPrimitive()) return 0L;
+        try {
+            return manifest.get("revision").getAsLong();
+        } catch (Exception ignored) {
+            return 0L;
         }
     }
 
@@ -134,7 +188,9 @@ public final class TranslationUpdater {
 
     private static byte[] download(String source, String path) throws IOException, InterruptedException {
         HttpRequest request = HttpRequest.newBuilder(URI.create(source + path))
-                .header("User-Agent", "WynnRunica/2").build();
+                .timeout(Duration.ofSeconds(12))
+                .header("User-Agent", "WynnRunica/2")
+                .build();
         HttpResponse<byte[]> response = CLIENT.send(request, HttpResponse.BodyHandlers.ofByteArray());
         if (response.statusCode() != 200) {
             throw new IOException("HTTP " + response.statusCode() + " for " + path);

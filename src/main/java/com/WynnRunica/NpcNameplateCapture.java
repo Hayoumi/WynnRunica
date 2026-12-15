@@ -1,13 +1,13 @@
 package com.WynnRunica;
 
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.text.Text;
+import net.minecraft.client.Minecraft;
+import net.minecraft.network.chat.Component;
 import java.util.regex.Pattern;
 
 public final class NpcNameplateCapture {
     private NpcNameplateCapture() {}
 
-    public static void record(Text text) {
+    public static void record(Component text) {
         if (!ServerNotificationTranslator.onWynncraft()) return;
         var segments = TelemetrySender.serialize(text);
         String key = captureKey(segments);
@@ -44,9 +44,9 @@ public final class NpcNameplateCapture {
     }
 
     private static boolean mentionsOnlinePlayer(String key) {
-        var handler = MinecraftClient.getInstance().getNetworkHandler();
+        var handler = Minecraft.getInstance().getConnection();
         if (handler == null) return false;
-        for (var player : handler.getPlayerList()) {
+        for (var player : handler.getOnlinePlayers()) {
             String name = player.getProfile().name();
             if (name == null || name.length() < 4) continue;
             int at = key.indexOf(name);

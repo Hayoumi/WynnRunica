@@ -1,9 +1,9 @@
 package com.WynnRunica;
 
-import net.minecraft.text.MutableText;
-import net.minecraft.text.Style;
-import net.minecraft.text.Text;
-import net.minecraft.util.Formatting;
+import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.network.chat.Style;
+import net.minecraft.network.chat.Component;
+import net.minecraft.ChatFormatting;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -59,7 +59,8 @@ public final class ObjectiveTranslator {
         if (translated == null) {
             String stageName = quest.stage();
             if (stageName.isEmpty() && !stageNumber.isEmpty()) stageName = "Stage " + stageNumber;
-            TelemetrySender.recordObjective(objective, quest.name(), stageName, null);
+            Component visual = TextEmojiUtils.rebuild(original, List.of(), Style.EMPTY);
+            TelemetrySender.recordObjective(objective, quest.name(), stageName, visual);
             return translateStage(original);
         }
 
@@ -94,7 +95,7 @@ public final class ObjectiveTranslator {
         return original.replace(goal, translated);
     }
 
-    public static MutableText translateScoreboardLine(MutableText line) {
+    public static MutableComponent translateScoreboardLine(MutableComponent line) {
         if (line == null) return null;
         String raw = line.getString();
         String clean = COLOR_CODE.matcher(raw).replaceAll("").trim();
@@ -105,15 +106,51 @@ public final class ObjectiveTranslator {
             if (goal != null) {
                 String translated = translateGoal(goal);
                 if (translated == null) return line;
-                return Text.literal(coded(line).replace(goal, translated));
+                return Component.literal(coded(line).replace(goal, translated));
             }
+        }
+
+        if (clean.startsWith("Quest:") || clean.startsWith("Tracking:")) {
+            int colon = clean.indexOf(':');
+            String prefixLabel = clean.substring(0, colon);
+            String questName = clean.substring(colon + 1).trim();
+            String ruPrefix = prefixLabel.equals("Quest") ? "Квест" : "Отслеживается";
+            String ruName = QuestNameTranslator.translate(questName);
+            String codedLine = coded(line);
+            String replaced = codedLine.replaceFirst(Pattern.quote(prefixLabel) + ":", ruPrefix + ":");
+            if (!ruName.equals(questName) && !questName.isEmpty()) {
+                int qIdx = replaced.lastIndexOf(questName);
+                if (qIdx >= 0) {
+                    replaced = replaced.substring(0, qIdx) + ruName + replaced.substring(qIdx + questName.length());
+                }
+            }
+            return Component.literal(replaced).setStyle(getEffectiveStyle(line));
+        }
+
+        if (clean.startsWith("[") && clean.endsWith("]") && clean.length() > 2) {
+            String inner = clean.substring(1, clean.length() - 1).trim();
+            if (QuestNameTranslator.isKnown(inner)) {
+                String ruName = QuestNameTranslator.translate(inner);
+                if (!ruName.equals(inner)) {
+                    return Component.literal(coded(line).replace(inner, ruName)).setStyle(getEffectiveStyle(line));
+                }
+                return line;
+            }
+        }
+
+        if (QuestNameTranslator.isKnown(clean)) {
+            String ruName = QuestNameTranslator.translate(clean);
+            if (!ruName.equals(clean)) {
+                return Component.literal(coded(line).replace(clean, ruName)).setStyle(getEffectiveStyle(line));
+            }
+            return line;
         }
 
         if (!STAGE.matcher(clean).matches()) {
             QuestTracker.QuestInfo quest = QuestTracker.detect();
             String translated = findTranslation(clean, quest.name());
             if (translated != null) {
-                return Text.literal(bracketColors(coded(line), translated)).setStyle(getEffectiveStyle(line));
+                return Component.literal(bracketColors(coded(line), translated)).setStyle(getEffectiveStyle(line));
             }
 
             if (clean.length() >= 5 && Character.isUpperCase(clean.charAt(0))
@@ -125,7 +162,7 @@ public final class ObjectiveTranslator {
         }
 
         if (!STAGE.matcher(raw).find()) return line;
-        return Text.literal(translateStage(raw)).setStyle(getEffectiveStyle(line));
+        return Component.literal(translateStage(raw)).setStyle(getEffectiveStyle(line));
     }
 
     private static String findTranslation(String text, String quest) {
@@ -203,13 +240,14 @@ public final class ObjectiveTranslator {
         return result.append(translated.substring(last)).toString();
     }
 
-    private static String coded(Text line) {
+    private static String coded(Component line) {
         StringBuilder result = new StringBuilder();
-        line.visit((style, value) -> {
+        line.visitUnbounded((style, value) -> {
             if (style.getColor() != null) {
-                for (Formatting formatting : Formatting.values()) {
-                    if (formatting.isColor() && formatting.getColorValue() == style.getColor().getRgb()) {
-                        result.append('§').append(formatting.getCode());
+                for (ChatFormatting formatting : ChatFormatting.values()) {
+                    net.minecraft.network.chat.TextColor legacyColor = net.minecraft.network.chat.TextColor.fromLegacyFormat(formatting);
+                    if (legacyColor != null && legacyColor.getValue() == style.getColor().getValue()) {
+                        result.append(formatting);
                     }
                 }
             }
@@ -223,9 +261,9 @@ public final class ObjectiveTranslator {
         return STAGE.matcher(text).replaceAll("Этап $1");
     }
 
-    private static Style getEffectiveStyle(Text text) {
+    private static Style getEffectiveStyle(Component text) {
         if (text.getStyle().getColor() != null) return text.getStyle();
-        for (Text sibling : text.getSiblings()) {
+        for (Component sibling : text.getSiblings()) {
             if (sibling.getStyle().getColor() != null) return sibling.getStyle();
         }
         return text.getStyle();

@@ -1,6 +1,6 @@
 package com.WynnRunica;
 
-import net.minecraft.text.Text;
+import net.minecraft.network.chat.Component;
 
 import java.util.HashMap;
 import java.util.Iterator;
@@ -19,7 +19,7 @@ public final class ChoiceFrameStitcher {
         final String quest;
         final String speaker;
         final String stage;
-        final Text originalMessage;
+        final Component originalMessage;
         final String choiceSetKey;
         final int choiceIndex;
 
@@ -32,7 +32,7 @@ public final class ChoiceFrameStitcher {
         long lastUpdated;
         long lastChanged;
 
-        SlotState(String quest, String speaker, String stage, Text originalMessage,
+        SlotState(String quest, String speaker, String stage, Component originalMessage,
                   String choiceSetKey, int choiceIndex) {
             this.quest = quest;
             this.speaker = speaker;
@@ -49,7 +49,7 @@ public final class ChoiceFrameStitcher {
 
     public static void observe(String choiceSetKey, int choiceIndex, String frameText,
                                String speaker, String quest, String stage,
-                               Text originalMessage, int sourceWidth) {
+                               Component originalMessage, int sourceWidth) {
         if (choiceSetKey == null || frameText == null || frameText.isBlank()) return;
 
         cleanupIfSetChanged(choiceSetKey);

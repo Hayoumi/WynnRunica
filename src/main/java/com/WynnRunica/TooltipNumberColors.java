@@ -1,9 +1,9 @@
 package com.WynnRunica;
 
-import net.minecraft.text.MutableText;
-import net.minecraft.text.Style;
-import net.minecraft.text.Text;
-import net.minecraft.util.Formatting;
+import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.network.chat.Style;
+import net.minecraft.network.chat.Component;
+import net.minecraft.ChatFormatting;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -17,31 +17,39 @@ public final class TooltipNumberColors {
 
     private TooltipNumberColors() {}
 
-    public static Text preserve(Text original, Text translated) {
+    public static Component preserve(Component original, Component translated) {
         return preserve(original, translated, true);
     }
 
-    static Text preserve(Text original, Text translated, boolean symbols) {
+    static Component preserve(Component original, Component translated, boolean symbols) {
         translated = sameMark(original, translated);
         StyledString source = collect(original, true);
         StyledString target = collect(translated, false);
         List<Replacement> replacements = new ArrayList<>();
+        if (monochromeColor(source, target, replacements)) {
+            if (replacements.isEmpty()) return translated;
+            return applyReplacements(translated, replacements);
+        }
         leadColor(source, target, replacements);
         if (hasNumber(target.text)) numberColors(source, target, replacements);
         barColors(source, target, replacements);
         if (symbols) symbolColors(source, target, replacements);
         if (replacements.isEmpty()) return translated;
+        return applyReplacements(translated, replacements);
+    }
+
+    private static Component applyReplacements(Component translated, List<Replacement> replacements) {
         replacements.sort((first, second) -> Integer.compare(first.position, second.position));
-        MutableText result = Text.empty();
+        MutableComponent result = Component.empty();
         int[] offset = {0};
         int[] cursor = {0};
-        translated.visit((style, text) -> {
+        translated.visitUnbounded((style, text) -> {
             int start = 0;
             while (cursor[0] < replacements.size()
                     && replacements.get(cursor[0]).position < offset[0] + text.length()) {
                 Replacement change = replacements.get(cursor[0]);
                 int local = change.position - offset[0];
-                if (local > start) result.append(Text.literal(text.substring(start, local)).setStyle(style));
+                if (local > start) result.append(Component.literal(text.substring(start, local)).setStyle(style));
                 int end = local + 1;
                 cursor[0]++;
                 while (cursor[0] < replacements.size()) {
@@ -51,26 +59,55 @@ public final class TooltipNumberColors {
                     end++;
                     cursor[0]++;
                 }
-                result.append(Text.literal(text.substring(local, end)).setStyle(style.withColor(change.color)));
+                result.append(Component.literal(text.substring(local, end)).setStyle(style.withColor(change.color)));
                 start = end;
             }
-            if (start < text.length()) result.append(Text.literal(text.substring(start)).setStyle(style));
+            if (start < text.length()) result.append(Component.literal(text.substring(start)).setStyle(style));
             offset[0] += text.length();
             return Optional.empty();
         }, Style.EMPTY);
         return result;
     }
 
-    private static Text sameMark(Text original, Text translated) {
+    private static boolean monochromeColor(StyledString source, StyledString target, List<Replacement> out) {
+        int sourceColor = uniformVisibleColor(source);
+        if (sourceColor != 0x555555) return false;
+        for (int i = 0; i < target.text.length(); i++) {
+            char c = target.text.charAt(i);
+            if (Character.isWhitespace(c) || isIconChar(c)) continue;
+            if (target.colors[i] != sourceColor) {
+                out.add(new Replacement(i, sourceColor));
+            }
+        }
+        return true;
+    }
+
+    private static int uniformVisibleColor(StyledString value) {
+        int color = -1;
+        for (int i = 0; i < value.text.length(); i++) {
+            char c = value.text.charAt(i);
+            if (Character.isWhitespace(c) || isIconChar(c)) continue;
+            int current = value.colors[i];
+            if (color < 0) color = current;
+            else if (color != current) return -1;
+        }
+        return color;
+    }
+
+    private static boolean isIconChar(char c) {
+        return Character.isSurrogate(c) || (c >= '\uE000' && c <= '\uF8FF');
+    }
+
+    private static Component sameMark(Component original, Component translated) {
         String before = original.getString();
         String after = translated.getString();
         int from = markAt(before);
         int to = markAt(after);
         if (from < 0 || to < 0 || before.charAt(from) == after.charAt(to)) return translated;
         char mark = before.charAt(from);
-        MutableText result = Text.empty();
-        translated.visit((style, text) -> {
-            result.append(Text.literal(text.replace('✔', mark).replace('✖', mark)).setStyle(style));
+        MutableComponent result = Component.empty();
+        translated.visitUnbounded((style, text) -> {
+            result.append(Component.literal(text.replace('✔', mark).replace('✖', mark)).setStyle(style));
             return Optional.empty();
         }, Style.EMPTY);
         return result;
@@ -218,11 +255,11 @@ public final class TooltipNumberColors {
         return false;
     }
 
-    private static StyledString collect(Text value, boolean parseCodes) {
+    private static StyledString collect(Component value, boolean parseCodes) {
         StringBuilder text = new StringBuilder();
         int[] colors = new int[value.getString().length()];
-        value.visit((style, content) -> {
-            int base = style.getColor() == null ? 0xFFFFFF : style.getColor().getRgb();
+        value.visitUnbounded((style, content) -> {
+            int base = style.getColor() == null ? 0xFFFFFF : style.getColor().getValue();
             int color = base;
             for (int i = 0; i < content.length(); i++) {
                 char c = content.charAt(i);
@@ -235,10 +272,10 @@ public final class TooltipNumberColors {
                             continue;
                         } catch (NumberFormatException ignored) {}
                     }
-                    Formatting format = Formatting.byCode(code);
+                    ChatFormatting format = ChatFormatting.getByCode(code);
                     if (format != null) {
-                        if (format == Formatting.RESET) color = base;
-                        else if (format.getColorValue() != null) color = format.getColorValue();
+                        if (format == ChatFormatting.RESET) color = base;
+                        else if (net.minecraft.network.chat.TextColor.fromLegacyFormat(format) != null) color = net.minecraft.network.chat.TextColor.fromLegacyFormat(format).getValue();
                         i++;
                         continue;
                     }

@@ -66,6 +66,16 @@ public final class TranslationUpdaterTest {
                     "08.10: a checksum mismatch leaves the catalog on disk untouched");
             check(!Files.exists(work.resolve("WynnRunica.update-backup")),
                     "08.10: no leftover folders after a failed update");
+
+            write(root.resolve("translations-manifest.json"),
+                    "{\"schemaVersion\": 2, \"revision\": 20261216, \"files\": []}\n");
+            write(remote.resolve("gui/shared.json"), "{\"schemaVersion\": 2, \"name\": \"stale\"}\n");
+            writeManifest(remote, names);
+            requested.clear();
+            var skipRes = TranslationUpdater.updateWithResult(source, root);
+            check(skipRes.status() == TranslationUpdater.Status.UP_TO_DATE
+                            && requested.equals(List.of("translations-manifest.json")),
+                    "older remote revision without revision field must not downgrade local rev 20261216");
         } finally {
             server.stop(0);
         }

@@ -1953,6 +1953,11 @@
           "en": "§7Required Ability: §fWar Scream",
           "ru": "§7Требуется Способность: §fБоевой Крик",
           "id": "descriptio-004"
+        },
+        {
+          "en": "§c<em> §7Total Damage: §f<num>% §8(of your DPS)",
+          "ru": "§c<em> §7Общий Урон: §f<num>% §8(от вашего DPS)",
+          "id": "update-2611-2"
         }
       ],
       "properties": [
@@ -3215,6 +3220,11 @@
           "en": "§7§7Deals damage to all nearby enemies every",
           "ru": "§7Наносит урон всем ближним врагам каждый раз,",
           "id": "descriptio-001"
+        },
+        {
+          "en": "§8(Max <num> activations within <num>s)",
+          "ru": "§8(Макс. <num> срабатыван<pl:ие|ия|ий> за <num>с)",
+          "id": "update-2611-2"
         }
       ],
       "properties": [
@@ -5770,6 +5780,11 @@
           "en": "§7Ability Points: §f<num>",
           "ru": "§7Очки Способностей: §f<num>",
           "id": "propertie-006"
+        },
+        {
+          "en": "§7  ÀÀÀÀ§8(§2<em>§e<em>§b<em>§c<em>§f<em> §8Damage: <num>%)",
+          "ru": "§7  ÀÀÀÀ§8(§2<em>§e<em>§b<em>§c<em>§f<em> §8Урон: <num>%)",
+          "id": "propertie-007"
         }
       ],
       "requirements": [
@@ -6519,7 +6534,63 @@
       ],
       "locks": [],
       "has_blocked_variant": false,
-      "description": [],
+      "description": [
+        {
+          "en": "§7Taking lethal damage while §bCorrupted §4<em>",
+          "ru": "§7Смертельный урон в §bСкверне §4<em>",
+          "id": "update-2611-0"
+        },
+        {
+          "en": "§7grants resistance, disables §bCorrupted §4<em>",
+          "ru": "§7даёт сопротивление, отключает §bСкверну §4<em>",
+          "id": "update-2611-1"
+        },
+        {
+          "en": "§7and allows you to take additional damage",
+          "ru": "§7и позволяет выдержать дополнительный урон",
+          "id": "update-2611-2"
+        },
+        {
+          "en": "§7up to §f<num>%§7 of your maximum health.",
+          "ru": "§7до §f<num>%§7 от максимального здоровья.",
+          "id": "update-2611-3"
+        },
+        {
+          "en": "§7Ending the effect with no stored damage",
+          "ru": "§7Если эффект закончится без накопленного урона,",
+          "id": "update-2611-4"
+        },
+        {
+          "en": "§7activates effects that happen",
+          "ru": "§7срабатывают эффекты, которые бывают",
+          "id": "update-2611-5"
+        },
+        {
+          "en": "§7when leaving §bCorrupted §4<em>§7,",
+          "ru": "§7при выходе из §bСкверны §4<em>§7,",
+          "id": "update-2611-6"
+        },
+        {
+          "en": "§7otherwise you die.",
+          "ru": "§7иначе вы погибаете.",
+          "id": "update-2611-7"
+        },
+        {
+          "en": "§e<em> §7Effect: §f<num>% §7Resistance Bonus (§a❁§7) to Self",
+          "ru": "§e<em> §7Эффект: §f<num>% §7Бонус к Сопротивлению (§a❁§7) на себя",
+          "id": "update-2611-8"
+        },
+        {
+          "en": "§d<em> §7Duration: §f<num>s",
+          "ru": "§d<em> §7Длительность: §f<num>с",
+          "id": "update-2611-9"
+        },
+        {
+          "en": "§#4DFFC3<em> §7Cooldown: §f<num>s",
+          "ru": "§#4DFFC3<em> §7Перезарядка: §f<num>с",
+          "id": "update-2611-10"
+        }
+      ],
       "properties": [
         {
           "en": "§7§7You gain a §f<num>%§7 Resistance buff",
@@ -7099,7 +7170,7 @@
         },
         {
           "en": "§7§7(Max <num>%)",
-          "ru": "§7§7(Максимум <num>%)",
+          "ru": "§8(Максимум <num>%)",
           "id": "propertie-002"
         },
         {
@@ -8316,6 +8387,11 @@
           "en": "§7Min Battle Monk Archetype: §f<num>",
           "ru": "§7Мин. Архетип Боевого Монаха: §f<num>",
           "id": "descriptio-010"
+        },
+        {
+          "en": "§7Casting §dT§7 switches them",
+          "ru": "§7Применение §dT§7 переключает их",
+          "id": "descriptio-011"
         }
       ],
       "properties": [

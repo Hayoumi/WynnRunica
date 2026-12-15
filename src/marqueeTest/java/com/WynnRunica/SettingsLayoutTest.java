@@ -4,27 +4,20 @@ import com.WynnRunica.gui.SettingsLayout;
 
 public final class SettingsLayoutTest {
     public static void main(String[] args) {
-        for (int[] size : new int[][] {{320, 240}, {427, 240}, {640, 360}, {960, 540}, {1920, 1080}}) {
-            for (int content : new int[] {32, 104, 212, 800}) {
-                SettingsLayout layout = SettingsLayout.fit(size[0], size[1], content);
-                require(layout.x() >= 12 && layout.y() >= 12, "window margin");
-                require(layout.x() + layout.width() <= size[0] - 12, "right edge");
-                require(layout.y() + layout.height() <= size[1] - 12, "bottom edge");
-                require(layout.left() > layout.sidebarRight(), "list starts right of the sidebar");
-                require(layout.right() > layout.left(), "list has width");
-                require(layout.viewportHeight() > 0, "visible content");
-                require(layout.clampScroll(-100) == 0, "top clamp");
-                require(layout.clampScroll(10000) == layout.maxScroll(), "bottom clamp");
-                require(layout.contentHeight() - layout.maxScroll() <= layout.viewportHeight(), "last row reachable");
-                require(!layout.containsContent(layout.left(), layout.top() - 1), "title rejects row clicks");
-                require(!layout.containsContent(layout.left(), layout.bottom()), "footer rejects row clicks");
-                require(!layout.containsContent(layout.sidebarRight(), layout.top()), "sidebar rejects row clicks");
-                require(layout.containsContent(layout.left(), layout.top()), "first row clickable");
-            }
+        for (int[] size : new int[][] {{480, 320}, {640, 360}, {949, 533}, {1280, 720}, {1428, 803}, {1600, 900}}) {
+            SettingsLayout layout = SettingsLayout.fit(size[0], size[1]);
+            float s = layout.scale();
+            require(s > 0f && s <= 1f, "scale in range");
+            require(layout.x() * s >= SettingsLayout.MARGIN - 1, "left margin " + size[0]);
+            require(layout.y() * s >= SettingsLayout.MARGIN - 1, "top margin " + size[1]);
+            require(layout.right() * s <= size[0] - SettingsLayout.MARGIN + 1, "right edge " + size[0]);
+            require(layout.bottom() * s <= size[1] - SettingsLayout.MARGIN + 1, "bottom edge " + size[1]);
+            require(Math.abs(size[0] / s - SettingsLayout.WIDTH - 2 * layout.x()) <= 1, "centred horizontally");
+            require(Math.abs(size[1] / s - SettingsLayout.HEIGHT - 2 * layout.y()) <= 1, "centred vertically");
         }
-        require(SettingsLayout.fit(960, 540, 212).maxScroll() == 0, "six rows fit without scrolling");
-        require(SettingsLayout.fit(960, 540, 248).maxScroll() > 0, "longer lists scroll instead of growing");
-        require(SettingsLayout.fit(427, 240, 212).maxScroll() > 0, "small screens scroll");
+        require(SettingsLayout.fit(1600, 900).scale() == 1f, "full size on 1080p");
+        require(SettingsLayout.fit(1428, 803).scale() == 1f, "full size on 1440p with large GUI");
+        require(SettingsLayout.fit(640, 360).scale() < 1f, "small screen shrinks the window");
         System.out.println("Settings layout checks passed");
     }
 

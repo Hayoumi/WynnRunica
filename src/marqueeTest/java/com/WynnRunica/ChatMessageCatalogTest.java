@@ -1,7 +1,7 @@
 package com.WynnRunica;
 
-import net.minecraft.text.Style;
-import net.minecraft.text.Text;
+import net.minecraft.network.chat.Style;
+import net.minecraft.network.chat.Component;
 
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -90,32 +90,32 @@ public final class ChatMessageCatalogTest {
                     "multiline capture retains style and order");
 
             Style red = Style.EMPTY.withColor(0xFF5555);
-            Text wrapped = Text.empty()
-                    .append(Text.literal(" ").setStyle(red))
-                    .append(Text.literal("Hanqiru set XP Seeking bonus to level 9 on Roots\n").setStyle(red))
-                    .append(Text.literal(" ").setStyle(red))
-                    .append(Text.literal("of Corruption").setStyle(red));
+            Component wrapped = Component.empty()
+                    .append(Component.literal(" ").setStyle(red))
+                    .append(Component.literal("Hanqiru set XP Seeking bonus to level 9 on Roots\n").setStyle(red))
+                    .append(Component.literal(" ").setStyle(red))
+                    .append(Component.literal("of Corruption").setStyle(red));
             ChatReflow.Parts parts = ChatReflow.split(wrapped);
             check(parts.body().getString().equals("Hanqiru set XP Seeking bonus to level 9 on Roots of Corruption"),
                     "server line wrap is glued back into one line");
             check(parts.firstPrefix().getString().equals(" ") && parts.nextPrefix().getString().equals(" "),
                     "both markers are kept apart from the text");
 
-            Text spaced = Text.empty()
-                    .append(Text.literal(" ").setStyle(red))
-                    .append(Text.literal("Watch the trailers at \n").setStyle(red))
-                    .append(Text.literal(" ").setStyle(red))
-                    .append(Text.literal("wynn.gg/youtube").setStyle(red));
+            Component spaced = Component.empty()
+                    .append(Component.literal(" ").setStyle(red))
+                    .append(Component.literal("Watch the trailers at \n").setStyle(red))
+                    .append(Component.literal(" ").setStyle(red))
+                    .append(Component.literal("wynn.gg/youtube").setStyle(red));
             check(ChatReflow.split(spaced).body().getString().equals("Watch the trailers at wynn.gg/youtube"),
                     "02.10: a line that ends with a space is glued with one space, not two");
 
-            ChatReflow.Parts single =ChatReflow.split(Text.literal("You are already in this area"));
+            ChatReflow.Parts single =ChatReflow.split(Component.literal("You are already in this area"));
             check(single.nextPrefix() == null && single.body().getString().equals("You are already in this area"),
                     "a plain line is one paragraph without markers");
-            check(ChatReflow.split(Text.literal("Territory Captured\n\n- Captured Detlas")) == null,
+            check(ChatReflow.split(Component.literal("Territory Captured\n\n- Captured Detlas")) == null,
                     "a block without markers stays line by line");
 
-            Text ru = Text.literal("Эта территория на перезарядке! Пожалуйста, подождите 49 секунд прежде чем атаковать.")
+            Component ru = Component.literal("Эта территория на перезарядке! Пожалуйста, подождите 49 секунд прежде чем атаковать.")
                     .setStyle(red);
             ToIntBiFunction<String, Style> six = (text, style) -> text.codePointCount(0, text.length()) * 6;
             String[] flowed = ChatReflow.join(parts, ru, 240, six).getString().split("\n");
@@ -127,8 +127,8 @@ public final class ChatMessageCatalogTest {
                     "no word is lost or split");
             check(ChatReflow.join(parts, ru, 1000, six).getString().equals(" " + ru.getString()),
                     "a translation that fits stays on one line");
-            Text title = Text.literal(" ".repeat(34) + "Level Up!\n" + " ".repeat(12) + "- Reward");
-            Text titleRu = Text.literal(" ".repeat(34) + "Новый уровень!\n" + " ".repeat(12) + "- Награда");
+            Component title = Component.literal(" ".repeat(34) + "Level Up!\n" + " ".repeat(12) + "- Reward");
+            Component titleRu = Component.literal(" ".repeat(34) + "Новый уровень!\n" + " ".repeat(12) + "- Награда");
             ToIntBiFunction<String, Style> cell = (text, style) -> {
                 int total = 0;
                 for (int i = 0; i < text.length(); ) {

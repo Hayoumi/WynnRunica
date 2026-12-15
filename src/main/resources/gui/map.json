@@ -1,0 +1,3643 @@
+{
+  "schemaVersion": 2,
+  "domain": "gui-map",
+  "id": "gui-map",
+  "provinces": [
+    {
+      "en": "Canyon of the Lost",
+      "ru": "Каньон Потерянных"
+    },
+    {
+      "en": "Corkus Island",
+      "ru": "Остров Коркус"
+    },
+    {
+      "en": "Dark Forest",
+      "ru": "Тёмный Лес"
+    },
+    {
+      "en": "Dernel Jungle",
+      "ru": "Джунгли Дернела"
+    },
+    {
+      "en": "Durum Isles",
+      "ru": "Острова Дурум"
+    },
+    {
+      "en": "Ice Islands",
+      "ru": "Ледяные Острова"
+    },
+    {
+      "en": "Kander Forest",
+      "ru": "Лес Кандер"
+    },
+    {
+      "en": "Light Forest",
+      "ru": "Светлый Лес"
+    },
+    {
+      "en": "Molten Heights",
+      "ru": "Раскалённые Высоты"
+    },
+    {
+      "en": "Nivla Woods",
+      "ru": "Лес Нивла"
+    },
+    {
+      "en": "Ocean",
+      "ru": "Океан"
+    },
+    {
+      "en": "Pre-Light Forest",
+      "ru": "Предсветлый Лес"
+    },
+    {
+      "en": "Roots of Corruption",
+      "ru": "Корни Порчи"
+    },
+    {
+      "en": "Sky Islands",
+      "ru": "Небесные Острова"
+    },
+    {
+      "en": "The Province of Fruma",
+      "ru": "Провинция Фрума"
+    },
+    {
+      "en": "The Province of Gavel",
+      "ru": "Провинция Гавел"
+    },
+    {
+      "en": "The Province of Wynn",
+      "ru": "Провинция Винн"
+    },
+    {
+      "en": "The Realm of Light",
+      "ru": "Царство Света"
+    },
+    {
+      "en": "The Silent Expanse",
+      "ru": "Безмолвная Пустошь"
+    },
+    {
+      "en": "Time Valley",
+      "ru": "Долина Времени"
+    },
+    {
+      "en": "Volcanic Isles",
+      "ru": "Вулканические Острова"
+    }
+  ],
+  "cities": [
+    {
+      "en": "Abandoned Mines",
+      "ru": "Заброшенные шахты"
+    },
+    {
+      "en": "Aelumia Citadel",
+      "ru": "Цитадель Аэлумии"
+    },
+    {
+      "en": "Ahmsord",
+      "ru": "Амсорд"
+    },
+    {
+      "en": "Aldorei",
+      "ru": "Альдорей"
+    },
+    {
+      "en": "Aldwell",
+      "ru": "Алдвелл"
+    },
+    {
+      "en": "Alekin Village",
+      "ru": "Деревня Алекин"
+    },
+    {
+      "en": "Almuj",
+      "ru": "Алмудж"
+    },
+    {
+      "en": "Ancient Nemract",
+      "ru": "Древний Немракт"
+    },
+    {
+      "en": "Auburn Forest",
+      "ru": "Аубёрнский лес"
+    },
+    {
+      "en": "Avos Territory",
+      "ru": "Территория Авосов"
+    },
+    {
+      "en": "Bantisu Air Temple",
+      "ru": "Храм Воздуха Бантису"
+    },
+    {
+      "en": "Black Road",
+      "ru": "Чёрная Дорога"
+    },
+    {
+      "en": "Bremminglar",
+      "ru": "Бремминглар"
+    },
+    {
+      "en": "Bremmyn-Hierra",
+      "ru": "Бреммин-Хиерра"
+    },
+    {
+      "en": "Bucie",
+      "ru": "Бьюси"
+    },
+    {
+      "en": "Caritat Mansion",
+      "ru": "Особняк Каритата"
+    },
+    {
+      "en": "Cinfras",
+      "ru": "Синфрас"
+    },
+    {
+      "en": "Coastal Trail",
+      "ru": "Прибрежная тропа"
+    },
+    {
+      "en": "Corkus City",
+      "ru": "Город Коркус"
+    },
+    {
+      "en": "Corrupted Village",
+      "ru": "Заражённая деревня"
+    },
+    {
+      "en": "Dead Island",
+      "ru": "Мёртвый остров"
+    },
+    {
+      "en": "Detlas",
+      "ru": "Детлас"
+    },
+    {
+      "en": "Detlas Suburb",
+      "ru": "Пригород Детласа"
+    },
+    {
+      "en": "Devastated Swamp",
+      "ru": "Разорённое болото"
+    },
+    {
+      "en": "Door of Time",
+      "ru": "Врата Времени"
+    },
+    {
+      "en": "Dujgon Nation",
+      "ru": "Народ дуджгонов"
+    },
+    {
+      "en": "Dullahan Castle",
+      "ru": "Замок Дуллахана"
+    },
+    {
+      "en": "Efilim",
+      "ru": "Эфилим"
+    },
+    {
+      "en": "Elkurn",
+      "ru": "Элкурн"
+    },
+    {
+      "en": "Eltom",
+      "ru": "Эльтом"
+    },
+    {
+      "en": "Emerald Trail",
+      "ru": "Изумрудная тропа"
+    },
+    {
+      "en": "Espren",
+      "ru": "Эспрен"
+    },
+    {
+      "en": "Eyeball Forest",
+      "ru": "Лес Глаз"
+    },
+    {
+      "en": "Fallen Meteor",
+      "ru": "Упавший метеорит"
+    },
+    {
+      "en": "Fort Hegea",
+      "ru": "Форт Хегея"
+    },
+    {
+      "en": "Fort Tericen",
+      "ru": "Форт Терисен"
+    },
+    {
+      "en": "Fort Torann",
+      "ru": "Форт Торанн"
+    },
+    {
+      "en": "Frog Bog",
+      "ru": "Лягушачье болото"
+    },
+    {
+      "en": "Gelibord",
+      "ru": "Гелиборд"
+    },
+    {
+      "en": "Gert Camp",
+      "ru": "Лагерь гертов"
+    },
+    {
+      "en": "Ghost Ship",
+      "ru": "Корабль-призрак"
+    },
+    {
+      "en": "Guild Hall",
+      "ru": "Зал гильдий"
+    },
+    {
+      "en": "Half Moon Island",
+      "ru": "Остров Полумесяца"
+    },
+    {
+      "en": "Highlands",
+      "ru": "Нагорье"
+    },
+    {
+      "en": "House of Twain",
+      "ru": "Дом Твейнов"
+    },
+    {
+      "en": "Hyloch",
+      "ru": "Хайлок"
+    },
+    {
+      "en": "Iboju Village",
+      "ru": "Деревня Ибоджу"
+    },
+    {
+      "en": "Industrial District",
+      "ru": "Промышленный округ"
+    },
+    {
+      "en": "Invaded Barracks",
+      "ru": "Захваченные казармы"
+    },
+    {
+      "en": "Isle of Fiction",
+      "ru": "Остров Вымысла"
+    },
+    {
+      "en": "Jofash Dock",
+      "ru": "Джофашские доки"
+    },
+    {
+      "en": "Kandon-Beda",
+      "ru": "Кандон-Беда"
+    },
+    {
+      "en": "Karoc Quarry",
+      "ru": "Карьер Карок"
+    },
+    {
+      "en": "Katoa Ranch",
+      "ru": "Ранчо Катоа"
+    },
+    {
+      "en": "Lake Gylia",
+      "ru": "Озеро Гилия"
+    },
+    {
+      "en": "Legendary Island",
+      "ru": "Легендарный остров"
+    },
+    {
+      "en": "Letvus Airbase",
+      "ru": "Воздушная база Летвус"
+    },
+    {
+      "en": "Lexdale",
+      "ru": "Лексдейл"
+    },
+    {
+      "en": "Light's Secret",
+      "ru": "Тайна Света"
+    },
+    {
+      "en": "Llevigar",
+      "ru": "Ллевигар"
+    },
+    {
+      "en": "Lusuco",
+      "ru": "Лусуко"
+    },
+    {
+      "en": "Lutho",
+      "ru": "Лутхо"
+    },
+    {
+      "en": "Maex",
+      "ru": "Маэкс"
+    },
+    {
+      "en": "Mage Island",
+      "ru": "Остров Магов"
+    },
+    {
+      "en": "Maltic",
+      "ru": "Малтик"
+    },
+    {
+      "en": "Market Square",
+      "ru": "Рыночная площадь"
+    },
+    {
+      "en": "Maro Peaks",
+      "ru": "Пики Маро"
+    },
+    {
+      "en": "Mistwoods",
+      "ru": "Туманный лес"
+    },
+    {
+      "en": "Mt. Wynn",
+      "ru": "Гора Винн"
+    },
+    {
+      "en": "Mummy's Tomb",
+      "ru": "Гробница Мумии"
+    },
+    {
+      "en": "Nemract",
+      "ru": "Немракт"
+    },
+    {
+      "en": "Nesaak",
+      "ru": "Несаак"
+    },
+    {
+      "en": "Nodguj Nation",
+      "ru": "Народ нодгуджей"
+    },
+    {
+      "en": "Olux",
+      "ru": "Олукс"
+    },
+    {
+      "en": "Outer Void",
+      "ru": "Внешняя Бездна"
+    },
+    {
+      "en": "Overtaken Outpost",
+      "ru": "Захваченный аванпост"
+    },
+    {
+      "en": "Ozoth's Spire",
+      "ru": "Шпиль Озота"
+    },
+    {
+      "en": "Path to Darkness",
+      "ru": "Путь во Тьму"
+    },
+    {
+      "en": "Pigmen's Ravines",
+      "ru": "Ущелья свинолюдов"
+    },
+    {
+      "en": "Pirate Bay",
+      "ru": "Пиратская бухта"
+    },
+    {
+      "en": "Pirate Town",
+      "ru": "Пиратский город"
+    },
+    {
+      "en": "Qira Hive",
+      "ru": "Улей Киры"
+    },
+    {
+      "en": "Ragni",
+      "ru": "Рагни"
+    },
+    {
+      "en": "Relos",
+      "ru": "Релос"
+    },
+    {
+      "en": "Rodoroc",
+      "ru": "Родорок"
+    },
+    {
+      "en": "Rooster Island",
+      "ru": "Петушиный остров"
+    },
+    {
+      "en": "Royal Dam",
+      "ru": "Королевская плотина"
+    },
+    {
+      "en": "Ruined Olmic City",
+      "ru": "Руины города олмов"
+    },
+    {
+      "en": "Rymek",
+      "ru": "Римек"
+    },
+    {
+      "en": "Saint's Row",
+      "ru": "Святой Ряд"
+    },
+    {
+      "en": "Seavale Reef",
+      "ru": "Риф Сивейл"
+    },
+    {
+      "en": "Selchar",
+      "ru": "Селчар"
+    },
+    {
+      "en": "Skiens Island",
+      "ru": "Остров Скиена"
+    },
+    {
+      "en": "Swamp",
+      "ru": "Болото"
+    },
+    {
+      "en": "Temple of Legends",
+      "ru": "Храм Легенд"
+    },
+    {
+      "en": "Tempo Town",
+      "ru": "Темпо-Таун"
+    },
+    {
+      "en": "Ternaves",
+      "ru": "Тернавес"
+    },
+    {
+      "en": "Thanos",
+      "ru": "Танос"
+    },
+    {
+      "en": "The Bear Zoo",
+      "ru": "Медвежий зоопарк"
+    },
+    {
+      "en": "The Colossus",
+      "ru": "Колосс"
+    },
+    {
+      "en": "The Eldritch Outlook",
+      "ru": "Зловещий Бастион"
+    },
+    {
+      "en": "The Forgery",
+      "ru": "Форджери"
+    },
+    {
+      "en": "The Great Bridge",
+      "ru": "Великий мост"
+    },
+    {
+      "en": "The Maiden Tower",
+      "ru": "Девичья башня"
+    },
+    {
+      "en": "The Tower of Amnesia",
+      "ru": "Башня Амнезии"
+    },
+    {
+      "en": "Thesead",
+      "ru": "Тесеад"
+    },
+    {
+      "en": "Timasca",
+      "ru": "Тимаска"
+    },
+    {
+      "en": "Tower of Ascension",
+      "ru": "Башня Вознесения"
+    },
+    {
+      "en": "Toxic Wastes",
+      "ru": "Токсичные Пустоши"
+    },
+    {
+      "en": "Troms",
+      "ru": "Тромс"
+    },
+    {
+      "en": "Underground Squid Village",
+      "ru": "Подземная деревня спрутов"
+    },
+    {
+      "en": "Underwater Route",
+      "ru": "Подводный путь"
+    },
+    {
+      "en": "Void Valley",
+      "ru": "Долина Бездны"
+    },
+    {
+      "en": "Void Village",
+      "ru": "Деревня Бездны"
+    },
+    {
+      "en": "Wellspring of Eternity",
+      "ru": "Источник Вечности"
+    },
+    {
+      "en": "Xima Valley",
+      "ru": "Долина Ксима"
+    },
+    {
+      "en": "Zhight Island",
+      "ru": "Остров Зайт"
+    }
+  ],
+  "services": [
+    {
+      "en": "Alchemism Station",
+      "ru": "Станция алхимии"
+    },
+    {
+      "en": "Armour Merchant",
+      "ru": "Торговец бронёй"
+    },
+    {
+      "en": "Armouring Station",
+      "ru": "Станция бронника"
+    },
+    {
+      "en": "Bank",
+      "ru": "Банк"
+    },
+    {
+      "en": "Blacksmith",
+      "ru": "Кузнец"
+    },
+    {
+      "en": "Booth Shop",
+      "ru": "Торговая лавка"
+    },
+    {
+      "en": "Boss Altars",
+      "ru": "Алтари боссов"
+    },
+    {
+      "en": "Caves",
+      "ru": "Пещеры"
+    },
+    {
+      "en": "Cooking Station",
+      "ru": "Кулинарная станция"
+    },
+    {
+      "en": "Dungeon Merchant",
+      "ru": "Торговец подземелья"
+    },
+    {
+      "en": "Dungeon Scroll Merchant",
+      "ru": "Торговец свитками подземелий"
+    },
+    {
+      "en": "Dungeons",
+      "ru": "Подземелья"
+    },
+    {
+      "en": "Emerald Merchant",
+      "ru": "Изумрудный торговец"
+    },
+    {
+      "en": "Fast Travel",
+      "ru": "Быстрое перемещение"
+    },
+    {
+      "en": "Grind Spots",
+      "ru": "Места фарма"
+    },
+    {
+      "en": "Housing Balloon",
+      "ru": "Шар к дому"
+    },
+    {
+      "en": "Item Identifier",
+      "ru": "Идентификатор предметов"
+    },
+    {
+      "en": "Item Upgrader",
+      "ru": "Улучшатель предметов"
+    },
+    {
+      "en": "Jeweling Station",
+      "ru": "Ювелирная станция"
+    },
+    {
+      "en": "Liquid Merchant",
+      "ru": "Торговец жидкими изумрудами"
+    },
+    {
+      "en": "Lootrun Camps",
+      "ru": "Лагеря лутранов"
+    },
+    {
+      "en": "Mount Enclosure",
+      "ru": "Стойло скакунов"
+    },
+    {
+      "en": "Mount Merchant",
+      "ru": "Торговец скакунами"
+    },
+    {
+      "en": "Party Finder",
+      "ru": "Поиск группы"
+    },
+    {
+      "en": "Potion Merchant",
+      "ru": "Торговец зельями"
+    },
+    {
+      "en": "Powder Master",
+      "ru": "Мастер порошков"
+    },
+    {
+      "en": "Raids",
+      "ru": "Рейды"
+    },
+    {
+      "en": "Rune Shrines",
+      "ru": "Святилища рун"
+    },
+    {
+      "en": "Scribing Station",
+      "ru": "Станция начертания"
+    },
+    {
+      "en": "Scroll Merchant",
+      "ru": "Торговец свитками"
+    },
+    {
+      "en": "Seaskipper",
+      "ru": "Морской капитан"
+    },
+    {
+      "en": "Tailoring Station",
+      "ru": "Портняжная станция"
+    },
+    {
+      "en": "Tool Merchant",
+      "ru": "Торговец инструментами"
+    },
+    {
+      "en": "Trade Market",
+      "ru": "Торговый рынок"
+    },
+    {
+      "en": "Weapon Merchant",
+      "ru": "Торговец оружием"
+    },
+    {
+      "en": "Weaponsmithing Station",
+      "ru": "Станция оружейника"
+    },
+    {
+      "en": "Woodworking Station",
+      "ru": "Столярная станция"
+    }
+  ],
+  "combat": [
+    {
+      "en": "Abandoned Passage",
+      "ru": "Заброшенный проход"
+    },
+    {
+      "en": "Abandoned Steelworks",
+      "ru": "Заброшенный Сталелитейный Завод"
+    },
+    {
+      "en": "Abyssal Aerobatics",
+      "ru": "Акробатика Бездны"
+    },
+    {
+      "en": "Abyssal Shine",
+      "ru": "Сияние Бездны"
+    },
+    {
+      "en": "Aelumia Chemical Plant",
+      "ru": "Химический Завод Аэлумии"
+    },
+    {
+      "en": "Aelumia Metalmill",
+      "ru": "Металлургический завод Аэлумии"
+    },
+    {
+      "en": "Aelumia Weaveworks",
+      "ru": "Ткацкая Фабрика Аэлумии"
+    },
+    {
+      "en": "Aerie of the Recluse",
+      "ru": "Гнездо Отшельника"
+    },
+    {
+      "en": "Altar of Sanctification",
+      "ru": "Алтарь Освящения"
+    },
+    {
+      "en": "Ancestor Grotto",
+      "ru": "Грот Предков"
+    },
+    {
+      "en": "Ancient Arthropods",
+      "ru": "Древние Членистоногие"
+    },
+    {
+      "en": "Ancient Nemract",
+      "ru": "Древний Немракт"
+    },
+    {
+      "en": "Angel Cave",
+      "ru": "Пещера Ангелов"
+    },
+    {
+      "en": "Angel Falls",
+      "ru": "Ангельские Водопады"
+    },
+    {
+      "en": "Aquaculture Aquifer",
+      "ru": "Водоносный горизонт"
+    },
+    {
+      "en": "Arena of the Legends",
+      "ru": "Арена Легенд"
+    },
+    {
+      "en": "Auburn Lumbermill",
+      "ru": "Лесопилка Аубёрна"
+    },
+    {
+      "en": "Autumnal Athletics",
+      "ru": "Осенняя атлетика"
+    },
+    {
+      "en": "Avos Animation Totem",
+      "ru": "Тотем оживления Авосов"
+    },
+    {
+      "en": "Azer Athenaeum",
+      "ru": "Библиотека Азеров"
+    },
+    {
+      "en": "Azurite Island",
+      "ru": "Азуритовый Остров"
+    },
+    {
+      "en": "Bandit Groundbreaking",
+      "ru": "Раскопки разбойников"
+    },
+    {
+      "en": "Bandit's Base",
+      "ru": "База разбойников"
+    },
+    {
+      "en": "Basalt Basin",
+      "ru": "Базальтовая Котловина"
+    },
+    {
+      "en": "Basalt Cave",
+      "ru": "Базальтовая пещера"
+    },
+    {
+      "en": "Bat Cave",
+      "ru": "Пещера летучих мышей"
+    },
+    {
+      "en": "Bird Sanctuary",
+      "ru": "Птичий заповедник"
+    },
+    {
+      "en": "Black Road Runaround",
+      "ru": "Петля Чёрной Дороги"
+    },
+    {
+      "en": "Blaze Springs",
+      "ru": "Пламенные Источники"
+    },
+    {
+      "en": "Blazing Oasis",
+      "ru": "Пылающий оазис"
+    },
+    {
+      "en": "Blind Burrow",
+      "ru": "Слепая нора"
+    },
+    {
+      "en": "Boar Burrow",
+      "ru": "Кабанья нора"
+    },
+    {
+      "en": "Bottomless Pit",
+      "ru": "Бездонная яма"
+    },
+    {
+      "en": "Bovine Barn",
+      "ru": "Коровий амбар"
+    },
+    {
+      "en": "Bovine Bedrock",
+      "ru": "Коровья Твердыня"
+    },
+    {
+      "en": "Breaking Ice",
+      "ru": "Разбитый Лёд"
+    },
+    {
+      "en": "Bremmyn Bustle",
+      "ru": "Суета Бреммина"
+    },
+    {
+      "en": "Broodmother's Bestiary",
+      "ru": "Бестиарий Матери выводка"
+    },
+    {
+      "en": "Builder-Bot Central",
+      "ru": "Центр Строительных Ботов"
+    },
+    {
+      "en": "Burning Bog",
+      "ru": "Горящая топь"
+    },
+    {
+      "en": "Caged Creatures",
+      "ru": "Пленённые твари"
+    },
+    {
+      "en": "Canyon of the Lost Excursion (North)",
+      "ru": "Экспедиция в Каньон Потерянных (Север)"
+    },
+    {
+      "en": "Canyon of the Lost Excursion (South)",
+      "ru": "Экспедиция в Каньон Потерянных (Юг)"
+    },
+    {
+      "en": "Captain's Quarters",
+      "ru": "Каюта капитана"
+    },
+    {
+      "en": "Carnadile Den",
+      "ru": "Логово Карнадилов"
+    },
+    {
+      "en": "Cave Springs",
+      "ru": "Пещерные Источники"
+    },
+    {
+      "en": "Cave of Doom",
+      "ru": "Пещера Рока"
+    },
+    {
+      "en": "Cave of the Seasons",
+      "ru": "Пещера Времён года"
+    },
+    {
+      "en": "Challenge of the Blades",
+      "ru": "Испытание Клинков"
+    },
+    {
+      "en": "Chiseler's Cavern",
+      "ru": "Пещера Резчика"
+    },
+    {
+      "en": "Citadel Catacombs",
+      "ru": "Катакомбы Цитадели"
+    },
+    {
+      "en": "Citadel Lighthouse",
+      "ru": "Маяк Цитадели"
+    },
+    {
+      "en": "Colossi Infection",
+      "ru": "Заражение Колоссов"
+    },
+    {
+      "en": "Corkus Quarry",
+      "ru": "Карьер Коркуса"
+    },
+    {
+      "en": "Corrupt Time Warp",
+      "ru": "Искажённый временной разлом"
+    },
+    {
+      "en": "Corrupted Decrepit Sewers",
+      "ru": "Искажённая Ветхая канализация"
+    },
+    {
+      "en": "Corrupted Galleon's Graveyard",
+      "ru": "Искажённое Кладбище галеонов"
+    },
+    {
+      "en": "Corrupted Ice Barrows",
+      "ru": "Искажённые Ледяные курганы"
+    },
+    {
+      "en": "Corrupted Infested Pit",
+      "ru": "Искажённая Кишащая яма"
+    },
+    {
+      "en": "Corrupted Lost Sanctuary",
+      "ru": "Искажённое Забытое святилище"
+    },
+    {
+      "en": "Corrupted Passageway",
+      "ru": "Заражённый проход"
+    },
+    {
+      "en": "Corrupted Sand-Swept Tomb",
+      "ru": "Искажённая Занесённая песками гробница"
+    },
+    {
+      "en": "Corrupted Undergrowth Ruins",
+      "ru": "Искажённые Заросшие руины"
+    },
+    {
+      "en": "Corrupted Underworld Crypt",
+      "ru": "Искажённый Склеп Преисподней"
+    },
+    {
+      "en": "Corruption Mines",
+      "ru": "Шахты Порчи"
+    },
+    {
+      "en": "Crab Fighters",
+      "ru": "Крабы-Бойцы"
+    },
+    {
+      "en": "Cryovern Covert",
+      "ru": "Укрытие Криовернов"
+    },
+    {
+      "en": "Crypt Excavation",
+      "ru": "Раскопки Склепа"
+    },
+    {
+      "en": "Crystal Caverns",
+      "ru": "Кристальные пещеры"
+    },
+    {
+      "en": "Crystalline Polynya",
+      "ru": "Кристальная Полынья"
+    },
+    {
+      "en": "Cultists Passage",
+      "ru": "Проход культистов"
+    },
+    {
+      "en": "Cyclonic Spirit Trap",
+      "ru": "Циклонная ловушка духов"
+    },
+    {
+      "en": "Cyclopes' Shrine",
+      "ru": "Святилище циклопов"
+    },
+    {
+      "en": "Dash Across the Dunes",
+      "ru": "Рывок через дюны"
+    },
+    {
+      "en": "Dead Man's Dugout",
+      "ru": "Землянка мертвеца"
+    },
+    {
+      "en": "Decrepit Sewers",
+      "ru": "Ветхая канализация"
+    },
+    {
+      "en": "Defiled Cave",
+      "ru": "Осквернённая пещера"
+    },
+    {
+      "en": "Demolition Derby",
+      "ru": "Смертельное дерби"
+    },
+    {
+      "en": "Demon Cave",
+      "ru": "Пещера демонов"
+    },
+    {
+      "en": "Derelict Mine",
+      "ru": "Заброшенная Шахта"
+    },
+    {
+      "en": "Desert Altar",
+      "ru": "Пустынный алтарь"
+    },
+    {
+      "en": "Deserter's Camp",
+      "ru": "Лагерь дезертиров"
+    },
+    {
+      "en": "Deserter's Refuge",
+      "ru": "Убежище дезертиров"
+    },
+    {
+      "en": "Detlas Salt Mine",
+      "ru": "Соляная Шахта Детласа"
+    },
+    {
+      "en": "Dragon Delta",
+      "ru": "Драконья Дельта"
+    },
+    {
+      "en": "Dragonkin Nest",
+      "ru": "Гнездо Драконидов"
+    },
+    {
+      "en": "Dragonling Nest",
+      "ru": "Гнездо дракончиков"
+    },
+    {
+      "en": "Drone's Retreat",
+      "ru": "Убежище дронов"
+    },
+    {
+      "en": "Dullahan Gardens",
+      "ru": "Сады Дуллахана"
+    },
+    {
+      "en": "Dullahan's Castle",
+      "ru": "Замок Дуллахана"
+    },
+    {
+      "en": "Dust Bowl",
+      "ru": "Пыльная Котловина"
+    },
+    {
+      "en": "Earth Eaters",
+      "ru": "Пожиратели Земли"
+    },
+    {
+      "en": "Eldritch Outlook",
+      "ru": "Зловещий Бастион"
+    },
+    {
+      "en": "Electrifying Outpost",
+      "ru": "Грозовой Аванпост"
+    },
+    {
+      "en": "Element Temple",
+      "ru": "Храм Стихий"
+    },
+    {
+      "en": "Elemental Hollow",
+      "ru": "Лощина стихий"
+    },
+    {
+      "en": "Emerald Knives Hideout",
+      "ru": "Убежище Изумрудных Клинков"
+    },
+    {
+      "en": "Entozoon Takeover",
+      "ru": "Нашествие паразитов"
+    },
+    {
+      "en": "Estalis Gallery",
+      "ru": "Галерея Эсталиса"
+    },
+    {
+      "en": "Evergreen Cave",
+      "ru": "Вечнозелёная пещера"
+    },
+    {
+      "en": "Eyeball Gauntlet",
+      "ru": "Испытание Глаз"
+    },
+    {
+      "en": "Fallen Factory",
+      "ru": "Павшая фабрика"
+    },
+    {
+      "en": "Fallen Passage",
+      "ru": "Павший проход"
+    },
+    {
+      "en": "Fallen Salient",
+      "ru": "Павший выступ"
+    },
+    {
+      "en": "Fast-Paced Pilgrimage",
+      "ru": "Стремительное паломничество"
+    },
+    {
+      "en": "Fire & Water",
+      "ru": "Огонь и Вода"
+    },
+    {
+      "en": "Fire Swamp",
+      "ru": "Огненное Болото"
+    },
+    {
+      "en": "Flesh Mesh",
+      "ru": "Сплетение плоти"
+    },
+    {
+      "en": "Forgotten Excavation",
+      "ru": "Забытые Раскопки"
+    },
+    {
+      "en": "Fortress Catacombs",
+      "ru": "Катакомбы Крепости"
+    },
+    {
+      "en": "Freight Interchange",
+      "ru": "Грузовая Развязка"
+    },
+    {
+      "en": "Frozen Fort",
+      "ru": "Замёрзший форт"
+    },
+    {
+      "en": "Fungas Log",
+      "ru": "Грибное Бревно"
+    },
+    {
+      "en": "Galleon's Graveyard",
+      "ru": "Кладбище галеонов"
+    },
+    {
+      "en": "Gargoyle Fortress",
+      "ru": "Крепость горгулий"
+    },
+    {
+      "en": "Gator Range",
+      "ru": "Земли аллигаторов"
+    },
+    {
+      "en": "Geodesic",
+      "ru": "Геодезик"
+    },
+    {
+      "en": "Geyser Pit",
+      "ru": "Гейзерная Яма"
+    },
+    {
+      "en": "Glacier Tunnels",
+      "ru": "Ледниковые тоннели"
+    },
+    {
+      "en": "Gold Rush",
+      "ru": "Золотая Лихорадка"
+    },
+    {
+      "en": "Gorgon Gorge",
+      "ru": "Ущелье Горгон"
+    },
+    {
+      "en": "Guardians Cove",
+      "ru": "Бухта Стражей"
+    },
+    {
+      "en": "Half Moon Island",
+      "ru": "Остров Полумесяца"
+    },
+    {
+      "en": "Hazardous Hike",
+      "ru": "Опасный подъём"
+    },
+    {
+      "en": "Haze Cave",
+      "ru": "Туманная пещера"
+    },
+    {
+      "en": "Headless Hollow",
+      "ru": "Безголовый Полый"
+    },
+    {
+      "en": "Hegea Training Grounds",
+      "ru": "Тренировочная Площадка Хегеи"
+    },
+    {
+      "en": "Herb Cave",
+      "ru": "Травяная пещера"
+    },
+    {
+      "en": "Hex Keep Gateway",
+      "ru": "Врата Крепости Проклятий"
+    },
+    {
+      "en": "Hill Hovel",
+      "ru": "Лачуга на Холме"
+    },
+    {
+      "en": "Holehold Orc Camp",
+      "ru": "Лагерь Орков Хоулхолда"
+    },
+    {
+      "en": "Hyloch Hustle",
+      "ru": "Суета Хайлока"
+    },
+    {
+      "en": "Ice Barrows",
+      "ru": "Ледяные курганы"
+    },
+    {
+      "en": "Ice Doors",
+      "ru": "Ледяные Врата"
+    },
+    {
+      "en": "Ice Wraith Cave",
+      "ru": "Пещера ледяных призраков"
+    },
+    {
+      "en": "Idol Cave",
+      "ru": "Пещера Идола"
+    },
+    {
+      "en": "Infested Pit",
+      "ru": "Кишащая яма"
+    },
+    {
+      "en": "Interconnected Incomprehensibility",
+      "ru": "Сплетение Непостижимого"
+    },
+    {
+      "en": "Irtitack Infestation",
+      "ru": "Нашествие иртитаков"
+    },
+    {
+      "en": "Jade Well",
+      "ru": "Нефритовый Колодец"
+    },
+    {
+      "en": "Jungle Fetish Camp",
+      "ru": "Лагерь Джунглевых Идолов"
+    },
+    {
+      "en": "Jungle Horrors",
+      "ru": "Ужасы Джунглей"
+    },
+    {
+      "en": "Jungle Labyrinth",
+      "ru": "Лабиринт Джунглей"
+    },
+    {
+      "en": "Junk Pit",
+      "ru": "Мусорная яма"
+    },
+    {
+      "en": "Kander Crypt",
+      "ru": "Склеп Кандера"
+    },
+    {
+      "en": "Krisa Manor",
+      "ru": "Поместье Крисы"
+    },
+    {
+      "en": "Lake Pit",
+      "ru": "Озёрная яма"
+    },
+    {
+      "en": "Lamprophis Lair",
+      "ru": "Логово Лампрофиса"
+    },
+    {
+      "en": "Ledant Hill",
+      "ru": "Холм Леданта"
+    },
+    {
+      "en": "Lexdale Lumber",
+      "ru": "Лесозаготовка Лексдейла"
+    },
+    {
+      "en": "Liftal Castle",
+      "ru": "Замок Лифталь"
+    },
+    {
+      "en": "Lily Pad Parkour",
+      "ru": "Паркур по Кувшинкам"
+    },
+    {
+      "en": "Lion's Lair",
+      "ru": "Логово Льва"
+    },
+    {
+      "en": "Living Scrap Waterfall",
+      "ru": "Водопад живого металлолома"
+    },
+    {
+      "en": "Llevigar Leg Day",
+      "ru": "День ног в Ллевигаре"
+    },
+    {
+      "en": "Llevigar Spider Nest",
+      "ru": "Паучье гнездо Ллевигара"
+    },
+    {
+      "en": "Loot Symposium",
+      "ru": "Симпозиум добычи"
+    },
+    {
+      "en": "Lovers' Cavern",
+      "ru": "Пещера Влюблённых"
+    },
+    {
+      "en": "Lower Abandoned Mines",
+      "ru": "Нижние Заброшенные Шахты"
+    },
+    {
+      "en": "Lush Grotto",
+      "ru": "Пышный грот"
+    },
+    {
+      "en": "Maddening Mud",
+      "ru": "Безумная Трясина"
+    },
+    {
+      "en": "Magmastream Core",
+      "ru": "Ядро магмового потока"
+    },
+    {
+      "en": "Mesquis Tower",
+      "ru": "Башня Мескиса"
+    },
+    {
+      "en": "Mirror Cave",
+      "ru": "Зеркальная пещера"
+    },
+    {
+      "en": "Mistwood March",
+      "ru": "Марш Туманного леса"
+    },
+    {
+      "en": "Molten Heights Hike",
+      "ru": "Поход по Раскалённым Высотам"
+    },
+    {
+      "en": "Mossy Grotto",
+      "ru": "Мшистый грот"
+    },
+    {
+      "en": "Mt. Wynn Spider Pit",
+      "ru": "Паучья яма горы Винн"
+    },
+    {
+      "en": "Muddy Cavern",
+      "ru": "Грязная Пещера"
+    },
+    {
+      "en": "Mushroom Plain",
+      "ru": "Грибная равнина"
+    },
+    {
+      "en": "Mycolite Mountain",
+      "ru": "Гора Миколитов"
+    },
+    {
+      "en": "Myconid Cave",
+      "ru": "Пещера миконидов"
+    },
+    {
+      "en": "Mystifying Stump",
+      "ru": "Загадочный пень"
+    },
+    {
+      "en": "Naga Dugout",
+      "ru": "Землянка Наг"
+    },
+    {
+      "en": "Natural Sanctuary",
+      "ru": "Природное святилище"
+    },
+    {
+      "en": "Nest & Bones",
+      "ru": "Гнездо и Кости"
+    },
+    {
+      "en": "Nest of the Grootslangs",
+      "ru": "Гнездо Грутслангов"
+    },
+    {
+      "en": "Nesting Place",
+      "ru": "Гнездовье"
+    },
+    {
+      "en": "Northern Outpost",
+      "ru": "Северный аванпост"
+    },
+    {
+      "en": "Nymph Towers",
+      "ru": "Башни Нимф"
+    },
+    {
+      "en": "Old Growth Rot",
+      "ru": "Гниль Древнего Леса"
+    },
+    {
+      "en": "Orphion's Nexus of Light",
+      "ru": "Узел Света Орфиона"
+    },
+    {
+      "en": "Overgrown Rubble",
+      "ru": "Заросшие Обломки"
+    },
+    {
+      "en": "Ovine Spire",
+      "ru": "Овечий Шпиль"
+    },
+    {
+      "en": "Pigman Barbeque",
+      "ru": "Свинолюд-Барбекю"
+    },
+    {
+      "en": "Pirate Hold",
+      "ru": "Пиратский трюм"
+    },
+    {
+      "en": "Pirate Lattice",
+      "ru": "Пиратские решётки"
+    },
+    {
+      "en": "Pirate Sloop",
+      "ru": "Пиратский Шлюп"
+    },
+    {
+      "en": "Plague Laboratory",
+      "ru": "Лаборатория Чумы"
+    },
+    {
+      "en": "Plasmatic Gouge",
+      "ru": "Плазменная расщелина"
+    },
+    {
+      "en": "Prison of Souls",
+      "ru": "Тюрьма Душ"
+    },
+    {
+      "en": "Quicksand Carvers' Den",
+      "ru": "Логово Резчиков Зыбучих Песков"
+    },
+    {
+      "en": "Raging Survivor",
+      "ru": "Яростный выживший"
+    },
+    {
+      "en": "Raging Tower",
+      "ru": "Неистовая Башня"
+    },
+    {
+      "en": "Raiders' Hideout",
+      "ru": "Убежище рейдеров"
+    },
+    {
+      "en": "Raiders' Rockhill",
+      "ru": "Скалистый холм рейдеров"
+    },
+    {
+      "en": "Recluse Nest",
+      "ru": "Гнездо Отшельника"
+    },
+    {
+      "en": "Rocky Peril",
+      "ru": "Скалистая опасность"
+    },
+    {
+      "en": "Root Slingers' Rut",
+      "ru": "Колея корнеметателей"
+    },
+    {
+      "en": "Roots of Infestation",
+      "ru": "Корни Заражения"
+    },
+    {
+      "en": "Rotten Altar",
+      "ru": "Гнилой Алтарь"
+    },
+    {
+      "en": "Rotten Passage",
+      "ru": "Гнилой проход"
+    },
+    {
+      "en": "Rush Around the Ruins",
+      "ru": "Забег по руинам"
+    },
+    {
+      "en": "Saltpetre Mine",
+      "ru": "Селитряная Шахта"
+    },
+    {
+      "en": "Sand-Swept Tomb",
+      "ru": "Занесённая песками гробница"
+    },
+    {
+      "en": "Scarred Ingress",
+      "ru": "Повреждённый Вход"
+    },
+    {
+      "en": "Scorched Earth",
+      "ru": "Выжженная Земля"
+    },
+    {
+      "en": "Secret Mine",
+      "ru": "Тайная шахта"
+    },
+    {
+      "en": "Seismic Bore Hole",
+      "ru": "Сейсмическая Скважина"
+    },
+    {
+      "en": "Sewer Herps",
+      "ru": "Канализационные Пресмыкающиеся"
+    },
+    {
+      "en": "Shadow Altar",
+      "ru": "Теневой Алтарь"
+    },
+    {
+      "en": "Shadow Spears Refuge",
+      "ru": "Убежище Теневых Копий"
+    },
+    {
+      "en": "Shineridge Orc Camp",
+      "ru": "Лагерь орков Светлого хребта"
+    },
+    {
+      "en": "Shock Shrine",
+      "ru": "Святилище Молнии"
+    },
+    {
+      "en": "Shroom Sleeper Dugout",
+      "ru": "Землянка Грибного Сони"
+    },
+    {
+      "en": "Silent Expanse Expedition",
+      "ru": "Экспедиция в Безмолвную Пустошь"
+    },
+    {
+      "en": "Siltswimmer Den",
+      "ru": "Логово Илоплавов"
+    },
+    {
+      "en": "Sink Hole",
+      "ru": "Карстовая Воронка"
+    },
+    {
+      "en": "Skien's Prison Block",
+      "ru": "Тюремный Блок Скиена"
+    },
+    {
+      "en": "Sky Islands Exploration",
+      "ru": "Исследование Небесных островов"
+    },
+    {
+      "en": "Sky Shroom",
+      "ru": "Небесный Гриб"
+    },
+    {
+      "en": "Sky-High Soar",
+      "ru": "Высокий полёт"
+    },
+    {
+      "en": "Sol Hive",
+      "ru": "Солнечный улей"
+    },
+    {
+      "en": "South Canyon Competition",
+      "ru": "Состязание Южного каньона"
+    },
+    {
+      "en": "Spider Mother Grove",
+      "ru": "Роща Паучьей Матки"
+    },
+    {
+      "en": "Spiteful Crossing",
+      "ru": "Злобный перекрёсток"
+    },
+    {
+      "en": "Spore Spiral",
+      "ru": "Споровая Спираль"
+    },
+    {
+      "en": "Statue Opening",
+      "ru": "Проход под статуей"
+    },
+    {
+      "en": "Steamworks",
+      "ru": "Паровой завод"
+    },
+    {
+      "en": "Stygian Sprint",
+      "ru": "Стигийский спринт"
+    },
+    {
+      "en": "Submerged Coal Mine",
+      "ru": "Затопленная угольная шахта"
+    },
+    {
+      "en": "Subterranean Mire",
+      "ru": "Подземная Трясина"
+    },
+    {
+      "en": "Sundial Sanctum",
+      "ru": "Святилище Солнечных Часов"
+    },
+    {
+      "en": "Sunken Ship",
+      "ru": "Затонувший корабль"
+    },
+    {
+      "en": "Sunrise Canyon",
+      "ru": "Каньон Рассвета"
+    },
+    {
+      "en": "Swamp Hill",
+      "ru": "Болотный Холм"
+    },
+    {
+      "en": "Swampyard Scramble",
+      "ru": "Болотная схватка"
+    },
+    {
+      "en": "Teak Cave",
+      "ru": "Тиковая пещера"
+    },
+    {
+      "en": "Temple Entrance",
+      "ru": "Вход в храм"
+    },
+    {
+      "en": "Tericen Stables",
+      "ru": "Конюшни Терисена"
+    },
+    {
+      "en": "Termite Mounds",
+      "ru": "Термитники"
+    },
+    {
+      "en": "The Alcazar",
+      "ru": "Алькасар"
+    },
+    {
+      "en": "The Barracks",
+      "ru": "Казармы"
+    },
+    {
+      "en": "The Canyon Colossus",
+      "ru": "Каньонный Колосс"
+    },
+    {
+      "en": "The Corkus Traversal",
+      "ru": "Путь через Коркус"
+    },
+    {
+      "en": "The Donjon",
+      "ru": "Донжон"
+    },
+    {
+      "en": "The Flush",
+      "ru": "Смыв"
+    },
+    {
+      "en": "The Fruma Foray (East)",
+      "ru": "Вылазка во Фруму (Восток)"
+    },
+    {
+      "en": "The Fruma Foray (West)",
+      "ru": "Вылазка во Фруму (Запад)"
+    },
+    {
+      "en": "The Gwanari",
+      "ru": "Гванари"
+    },
+    {
+      "en": "The Heartwood",
+      "ru": "Сердцевина леса"
+    },
+    {
+      "en": "The Lantern Keeper's Abode",
+      "ru": "Обитель Хранителя Фонаря"
+    },
+    {
+      "en": "The Nameless Anomaly",
+      "ru": "Безымянная Аномалия"
+    },
+    {
+      "en": "The Place Coalesced",
+      "ru": "Слитное Место"
+    },
+    {
+      "en": "The Place Condensed",
+      "ru": "Сгущённое Место"
+    },
+    {
+      "en": "The Place Conglomerated",
+      "ru": "Сплочённое Место"
+    },
+    {
+      "en": "The Sacrificial Altar",
+      "ru": "Жертвенный Алтарь"
+    },
+    {
+      "en": "The Scrapyard",
+      "ru": "Свалка металлолома"
+    },
+    {
+      "en": "The Warehouse",
+      "ru": "Склад"
+    },
+    {
+      "en": "The Wartorn Palace",
+      "ru": "Разрушенный войной дворец"
+    },
+    {
+      "en": "Theatre Royal",
+      "ru": "Королевский Театр"
+    },
+    {
+      "en": "Thunder Grub Nest",
+      "ru": "Гнездо Громовых Личинок"
+    },
+    {
+      "en": "Tidepool Terrace",
+      "ru": "Терраса Приливных Заводей"
+    },
+    {
+      "en": "Time Valley",
+      "ru": "Долина Времени"
+    },
+    {
+      "en": "Time Valley Aquifer",
+      "ru": "Водоносный слой Долины Времени"
+    },
+    {
+      "en": "Timelost Sanctum",
+      "ru": "Затерянное во времени святилище"
+    },
+    {
+      "en": "Toads in a Hole",
+      "ru": "Жабы в Норе"
+    },
+    {
+      "en": "Treasure Tomb",
+      "ru": "Сокровищница в Гробнице"
+    },
+    {
+      "en": "Tree of Light",
+      "ru": "Древо Света"
+    },
+    {
+      "en": "Tribal Sanctuary",
+      "ru": "Племенное Святилище"
+    },
+    {
+      "en": "Tributary Waterfall",
+      "ru": "Приточный водопад"
+    },
+    {
+      "en": "Troll Burrows",
+      "ru": "Норы Троллей"
+    },
+    {
+      "en": "Troll Tower",
+      "ru": "Башня Троллей"
+    },
+    {
+      "en": "Trunk Garrison",
+      "ru": "Стволовой гарнизон"
+    },
+    {
+      "en": "Uncovered Excavation",
+      "ru": "Вскрытые раскопки"
+    },
+    {
+      "en": "Undergrowth Ruins",
+      "ru": "Заросшие руины"
+    },
+    {
+      "en": "Underworld Crypt",
+      "ru": "Склеп Преисподней"
+    },
+    {
+      "en": "Unknown Area",
+      "ru": "Неизвестная область"
+    },
+    {
+      "en": "Uth Shrine",
+      "ru": "Святилище Ут"
+    },
+    {
+      "en": "Visceral Remnant",
+      "ru": "Останки плоти"
+    },
+    {
+      "en": "Volcanic Venture",
+      "ru": "Вулканическая вылазка"
+    },
+    {
+      "en": "Volcanus Pit",
+      "ru": "Яма Волкануса"
+    },
+    {
+      "en": "Voltaic Crag",
+      "ru": "Грозовой утёс"
+    },
+    {
+      "en": "Vortex Complex",
+      "ru": "Вихревой комплекс"
+    },
+    {
+      "en": "Water Tower",
+      "ru": "Водонапорная Башня"
+    },
+    {
+      "en": "Wave Cult Temple",
+      "ru": "Храм Культа Волны"
+    },
+    {
+      "en": "Weapons Factory",
+      "ru": "Оружейный Завод"
+    },
+    {
+      "en": "Weird Wilds",
+      "ru": "Странные дебри"
+    },
+    {
+      "en": "Weirding Ring",
+      "ru": "Странное кольцо"
+    },
+    {
+      "en": "Willow Crypt",
+      "ru": "Ивовый склеп"
+    },
+    {
+      "en": "Windwalker Temple",
+      "ru": "Храм Ходящих по Ветру"
+    },
+    {
+      "en": "Winery Infestation",
+      "ru": "Зараза Винодельни"
+    },
+    {
+      "en": "Witness Church",
+      "ru": "Церковь Свидетелей"
+    },
+    {
+      "en": "Wolf Den",
+      "ru": "Волчье Логово"
+    },
+    {
+      "en": "Zombie Tree",
+      "ru": "Дерево зомби"
+    }
+  ],
+  "territories": [
+    {
+      "en": "Abandoned Farm",
+      "ru": "Заброшенная ферма"
+    },
+    {
+      "en": "Abandoned Lumberyard",
+      "ru": "Заброшенная лесопилка"
+    },
+    {
+      "en": "Abandoned Mines",
+      "ru": "Заброшенные шахты"
+    },
+    {
+      "en": "Abandoned Mines Entrance",
+      "ru": "Вход в Заброшенные шахты"
+    },
+    {
+      "en": "Abandoned Pass",
+      "ru": "Заброшенный перевал"
+    },
+    {
+      "en": "Accursed Dunes",
+      "ru": "Проклятые дюны"
+    },
+    {
+      "en": "Aerial Descent",
+      "ru": "Воздушный спуск"
+    },
+    {
+      "en": "Agricultural Sector",
+      "ru": "Аграрный сектор"
+    },
+    {
+      "en": "Ahmsord",
+      "ru": "Амсорд"
+    },
+    {
+      "en": "Ahmsord Outskirts",
+      "ru": "Окраины Амсорда"
+    },
+    {
+      "en": "Akias Ruins",
+      "ru": "Руины Акиаса"
+    },
+    {
+      "en": "Alder Understory",
+      "ru": "Ольховый подлесок"
+    },
+    {
+      "en": "Aldorei Cliffside Waterfalls",
+      "ru": "Водопады утёсов Альдорея"
+    },
+    {
+      "en": "Aldorei River",
+      "ru": "Река Альдорей"
+    },
+    {
+      "en": "Aldorei Springs",
+      "ru": "Источники Альдорея"
+    },
+    {
+      "en": "Aldorei Valley",
+      "ru": "Долина Альдорей"
+    },
+    {
+      "en": "Aldorei Valley Outskirts",
+      "ru": "Окраины долины Альдорей"
+    },
+    {
+      "en": "Aldwell",
+      "ru": "Алдвелл"
+    },
+    {
+      "en": "Alekin",
+      "ru": "Алекин"
+    },
+    {
+      "en": "Almuj",
+      "ru": "Алмудж"
+    },
+    {
+      "en": "Almuj Slums",
+      "ru": "Трущобы Алмуджа"
+    },
+    {
+      "en": "Ancient Excavation",
+      "ru": "Древние раскопки"
+    },
+    {
+      "en": "Ancient Nemract",
+      "ru": "Древний Немракт"
+    },
+    {
+      "en": "Ancient Waterworks",
+      "ru": "Древний водопровод"
+    },
+    {
+      "en": "Angel Refuge",
+      "ru": "Убежище Ангелов"
+    },
+    {
+      "en": "Apprentice Huts",
+      "ru": "Хижины учеников"
+    },
+    {
+      "en": "Arachnid Woods",
+      "ru": "Паучий лес"
+    },
+    {
+      "en": "Astraulus' Tower",
+      "ru": "Башня Астраулуса"
+    },
+    {
+      "en": "Ava's Workshop",
+      "ru": "Мастерская Авы"
+    },
+    {
+      "en": "Avos Temple",
+      "ru": "Храм Авосов"
+    },
+    {
+      "en": "Avos Territory",
+      "ru": "Территория Авосов"
+    },
+    {
+      "en": "Azure Frontier",
+      "ru": "Лазурный рубеж"
+    },
+    {
+      "en": "Balloon Airbase",
+      "ru": "Воздушная база дирижаблей"
+    },
+    {
+      "en": "Bandit Cave",
+      "ru": "Пещера разбойников"
+    },
+    {
+      "en": "Bandit's Toll",
+      "ru": "Застава разбойников"
+    },
+    {
+      "en": "Bantisu Air Temple",
+      "ru": "Храм Воздуха Бантису"
+    },
+    {
+      "en": "Bantisu Approach",
+      "ru": "Подступы к Бантису"
+    },
+    {
+      "en": "Barren Sands",
+      "ru": "Бесплодные пески"
+    },
+    {
+      "en": "Bear Zoo",
+      "ru": "Медвежий зоопарк"
+    },
+    {
+      "en": "Big Mushroom Cave",
+      "ru": "Большая грибная пещера"
+    },
+    {
+      "en": "Bizarre Passage",
+      "ru": "Странный проход"
+    },
+    {
+      "en": "Black Road",
+      "ru": "Чёрная Дорога"
+    },
+    {
+      "en": "Blackstring Den",
+      "ru": "Логово Чёрной нити"
+    },
+    {
+      "en": "Bloody Beach",
+      "ru": "Кровавый пляж"
+    },
+    {
+      "en": "Bloody Trail",
+      "ru": "Кровавая тропа"
+    },
+    {
+      "en": "Blooming Boulders",
+      "ru": "Цветущие валуны"
+    },
+    {
+      "en": "Bob's Tomb",
+      "ru": "Гробница Боба"
+    },
+    {
+      "en": "Bremminglar",
+      "ru": "Бремминглар"
+    },
+    {
+      "en": "Brigand Outpost",
+      "ru": "Аванпост разбойников"
+    },
+    {
+      "en": "Broken Road",
+      "ru": "Разбитая дорога"
+    },
+    {
+      "en": "Bucie Waterfall",
+      "ru": "Водопад Бьюси"
+    },
+    {
+      "en": "Burning Airship",
+      "ru": "Горящий дирижабль"
+    },
+    {
+      "en": "Burning Farm",
+      "ru": "Горящая ферма"
+    },
+    {
+      "en": "Canyon Dropoff",
+      "ru": "Обрыв каньона"
+    },
+    {
+      "en": "Canyon High Path",
+      "ru": "Верхняя тропа каньона"
+    },
+    {
+      "en": "Canyon Walkway",
+      "ru": "Переход каньона"
+    },
+    {
+      "en": "Caritat Mansion",
+      "ru": "Особняк Каритата"
+    },
+    {
+      "en": "Cascading Basins",
+      "ru": "Каскадные водоёмы"
+    },
+    {
+      "en": "Cascading Oasis",
+      "ru": "Каскадный оазис"
+    },
+    {
+      "en": "Castle Dullahan",
+      "ru": "Замок Дуллахана"
+    },
+    {
+      "en": "Cathedral Harbour",
+      "ru": "Соборная гавань"
+    },
+    {
+      "en": "Celestial Impact",
+      "ru": "Небесный удар"
+    },
+    {
+      "en": "Centerworld Fortress",
+      "ru": "Крепость Срединного мира"
+    },
+    {
+      "en": "Central Islands",
+      "ru": "Центральные острова"
+    },
+    {
+      "en": "Chasm Chokepoint",
+      "ru": "Узкий проход у пропасти"
+    },
+    {
+      "en": "Chasm Overlook",
+      "ru": "Обзор пропасти"
+    },
+    {
+      "en": "Cherry Blossom Grove",
+      "ru": "Вишнёвая роща"
+    },
+    {
+      "en": "Cinfras",
+      "ru": "Синфрас"
+    },
+    {
+      "en": "Cinfras Outskirts",
+      "ru": "Окраины Синфраса"
+    },
+    {
+      "en": "Cinfras's Small Farm",
+      "ru": "Малая ферма Синфраса"
+    },
+    {
+      "en": "Citadel's Shadow",
+      "ru": "Тень Цитадели"
+    },
+    {
+      "en": "Cliffhearth Orc Camp",
+      "ru": "Лагерь орков Утёсного Очага"
+    },
+    {
+      "en": "Cliffside Passage North",
+      "ru": "Северный проход у утёса"
+    },
+    {
+      "en": "Cliffside Passage South",
+      "ru": "Южный проход у утёса"
+    },
+    {
+      "en": "Coastal Trail",
+      "ru": "Прибрежная тропа"
+    },
+    {
+      "en": "Collapsed Bridge",
+      "ru": "Рухнувший мост"
+    },
+    {
+      "en": "Collapsed Emerald Mine",
+      "ru": "Обвалившаяся изумрудная шахта"
+    },
+    {
+      "en": "Colourful Mountaintop",
+      "ru": "Красочная вершина"
+    },
+    {
+      "en": "Contested District",
+      "ru": "Спорный район"
+    },
+    {
+      "en": "Corkus Castle",
+      "ru": "Замок Коркуса"
+    },
+    {
+      "en": "Corkus City",
+      "ru": "Город Коркус"
+    },
+    {
+      "en": "Corkus City Crossroads",
+      "ru": "Перекрёсток города Коркус"
+    },
+    {
+      "en": "Corkus City Mine",
+      "ru": "Шахта города Коркус"
+    },
+    {
+      "en": "Corkus Forest",
+      "ru": "Лес Коркуса"
+    },
+    {
+      "en": "Corkus Outskirts",
+      "ru": "Окраины Коркуса"
+    },
+    {
+      "en": "Corkus Sea Cove",
+      "ru": "Бухта моря Коркуса"
+    },
+    {
+      "en": "Corrupted Orchard",
+      "ru": "Заражённый сад"
+    },
+    {
+      "en": "Corrupted River",
+      "ru": "Заражённая река"
+    },
+    {
+      "en": "Corrupted Road",
+      "ru": "Заражённая дорога"
+    },
+    {
+      "en": "Corrupted Tower",
+      "ru": "Заражённая башня"
+    },
+    {
+      "en": "Corrupted Warfront",
+      "ru": "Заражённый фронт"
+    },
+    {
+      "en": "Cosmic Fissures",
+      "ru": "Космические разломы"
+    },
+    {
+      "en": "Crater Descent",
+      "ru": "Спуск в кратер"
+    },
+    {
+      "en": "Cyclospordial Hazard",
+      "ru": "Споровая угроза"
+    },
+    {
+      "en": "Dark Forest Village",
+      "ru": "Деревня Тёмного Леса"
+    },
+    {
+      "en": "Decayed Basin",
+      "ru": "Гнилая котловина"
+    },
+    {
+      "en": "Deforested Ecotone",
+      "ru": "Вырубленная опушка"
+    },
+    {
+      "en": "Delnar Manor",
+      "ru": "Поместье Делнара"
+    },
+    {
+      "en": "Derelict Mansion",
+      "ru": "Заброшенный особняк"
+    },
+    {
+      "en": "Desolate Valley",
+      "ru": "Пустынная долина"
+    },
+    {
+      "en": "Detlas",
+      "ru": "Детлас"
+    },
+    {
+      "en": "Detlas Suburbs",
+      "ru": "Пригороды Детласа"
+    },
+    {
+      "en": "Displaced Housing",
+      "ru": "Смещённые дома"
+    },
+    {
+      "en": "Disturbed Crypt",
+      "ru": "Потревоженный склеп"
+    },
+    {
+      "en": "Dodegar's Forge",
+      "ru": "Кузница Додегара"
+    },
+    {
+      "en": "Dogun Ritual Site",
+      "ru": "Ритуальное место догунов"
+    },
+    {
+      "en": "Dragonbone Graveyard",
+      "ru": "Кладбище драконьих костей"
+    },
+    {
+      "en": "Dragonling Nests",
+      "ru": "Гнёзда дракончиков"
+    },
+    {
+      "en": "Dreary Docks",
+      "ru": "Мрачные доки"
+    },
+    {
+      "en": "Dujgon Nation",
+      "ru": "Народ дуджгонов"
+    },
+    {
+      "en": "Durum Barley Islet",
+      "ru": "Ячменный островок Дурум"
+    },
+    {
+      "en": "Durum Isles Barn",
+      "ru": "Амбар островов Дурум"
+    },
+    {
+      "en": "Durum Malt Islet",
+      "ru": "Солодовый островок Дурум"
+    },
+    {
+      "en": "Durum Oat Islet",
+      "ru": "Овсяный островок Дурум"
+    },
+    {
+      "en": "Dusty Pit",
+      "ru": "Пыльная яма"
+    },
+    {
+      "en": "Eagle Tribe",
+      "ru": "Племя Орла"
+    },
+    {
+      "en": "Efilim",
+      "ru": "Эфилим"
+    },
+    {
+      "en": "Efilim Crossroads",
+      "ru": "Перекрёсток Эфилима"
+    },
+    {
+      "en": "Elefolk Stomping Grounds",
+      "ru": "Земли элефолков"
+    },
+    {
+      "en": "Elephelk Trail",
+      "ru": "Тропа элефелков"
+    },
+    {
+      "en": "Elkurn",
+      "ru": "Элкурн"
+    },
+    {
+      "en": "Eltom",
+      "ru": "Эльтом"
+    },
+    {
+      "en": "Emerald Trail",
+      "ru": "Изумрудная тропа"
+    },
+    {
+      "en": "Enchanted River",
+      "ru": "Зачарованная река"
+    },
+    {
+      "en": "Entamis Village",
+      "ru": "Деревня Энтамис"
+    },
+    {
+      "en": "Entrance to Almuj",
+      "ru": "Вход в Алмудж"
+    },
+    {
+      "en": "Entrance to Bucie",
+      "ru": "Вход в Бьюси"
+    },
+    {
+      "en": "Entrance to Cinfras",
+      "ru": "Вход в Синфрас"
+    },
+    {
+      "en": "Entrance to Gavel",
+      "ru": "Вход в Гавел"
+    },
+    {
+      "en": "Entrance to Kander",
+      "ru": "Вход в Кандер"
+    },
+    {
+      "en": "Entrance to Molten Heights",
+      "ru": "Вход в Раскалённые Высоты"
+    },
+    {
+      "en": "Entrance to Nivla Woods",
+      "ru": "Вход в лес Нивла"
+    },
+    {
+      "en": "Entrance to Olux",
+      "ru": "Вход в Олукс"
+    },
+    {
+      "en": "Entrance to Thesead",
+      "ru": "Вход в Тесеад"
+    },
+    {
+      "en": "Espren",
+      "ru": "Эспрен"
+    },
+    {
+      "en": "Essren's Hut",
+      "ru": "Хижина Эссрена"
+    },
+    {
+      "en": "Evergreen Outbreak",
+      "ru": "Вечнозелёная вспышка"
+    },
+    {
+      "en": "Fading Forest",
+      "ru": "Угасающий лес"
+    },
+    {
+      "en": "Fallen Factory",
+      "ru": "Павшая фабрика"
+    },
+    {
+      "en": "Fallen Village",
+      "ru": "Павшая деревня"
+    },
+    {
+      "en": "Faltach Manor",
+      "ru": "Поместье Фалтач"
+    },
+    {
+      "en": "Farmers Settlement",
+      "ru": "Поселение фермеров"
+    },
+    {
+      "en": "Featherfall Cliffs",
+      "ru": "Утёсы Перьев"
+    },
+    {
+      "en": "Felroc Fields",
+      "ru": "Поля Фелрока"
+    },
+    {
+      "en": "Festival Grounds",
+      "ru": "Площадь фестиваля"
+    },
+    {
+      "en": "Feuding Houses",
+      "ru": "Враждующие дома"
+    },
+    {
+      "en": "Field of Life",
+      "ru": "Поле Жизни"
+    },
+    {
+      "en": "Final Step",
+      "ru": "Последний шаг"
+    },
+    {
+      "en": "Fleris Cranny",
+      "ru": "Укромный угол флерисов"
+    },
+    {
+      "en": "Fleris Trail",
+      "ru": "Тропа флерисов"
+    },
+    {
+      "en": "Floral Peaks",
+      "ru": "Цветочные пики"
+    },
+    {
+      "en": "Florist's Hut",
+      "ru": "Хижина флориста"
+    },
+    {
+      "en": "Forest of Eyes",
+      "ru": "Лес Глаз"
+    },
+    {
+      "en": "Forgotten Burrows",
+      "ru": "Забытые норы"
+    },
+    {
+      "en": "Forgotten Path",
+      "ru": "Забытая тропа"
+    },
+    {
+      "en": "Forgotten Town",
+      "ru": "Забытый город"
+    },
+    {
+      "en": "Fort Hegea",
+      "ru": "Форт Хегея"
+    },
+    {
+      "en": "Fort Tericen",
+      "ru": "Форт Терисен"
+    },
+    {
+      "en": "Fort Torann",
+      "ru": "Форт Торанн"
+    },
+    {
+      "en": "Forts in Fall",
+      "ru": "Осенние форты"
+    },
+    {
+      "en": "Founder's Statue",
+      "ru": "Статуя Основателя"
+    },
+    {
+      "en": "Fountain of Youth",
+      "ru": "Фонтан молодости"
+    },
+    {
+      "en": "Freezing Heights",
+      "ru": "Морозные высоты"
+    },
+    {
+      "en": "Frigid Crossroads",
+      "ru": "Морозный перекрёсток"
+    },
+    {
+      "en": "Frosty Outpost",
+      "ru": "Морозный аванпост"
+    },
+    {
+      "en": "Frosty Spikes",
+      "ru": "Ледяные шипы"
+    },
+    {
+      "en": "Frozen Fort",
+      "ru": "Замёрзший форт"
+    },
+    {
+      "en": "Frozen Homestead",
+      "ru": "Замёрзшее поместье"
+    },
+    {
+      "en": "Fungal Grove",
+      "ru": "Грибная роща"
+    },
+    {
+      "en": "Gates to Aelumia",
+      "ru": "Врата Аэлумии"
+    },
+    {
+      "en": "Gateway to Nothing",
+      "ru": "Врата в Ничто"
+    },
+    {
+      "en": "Gelibord",
+      "ru": "Гелиборд"
+    },
+    {
+      "en": "Gelibord Watermill",
+      "ru": "Водяная мельница Гелиборда"
+    },
+    {
+      "en": "Gert Camp",
+      "ru": "Лагерь гертов"
+    },
+    {
+      "en": "Gloopy Cave",
+      "ru": "Липкая пещера"
+    },
+    {
+      "en": "Goblin Plains East",
+      "ru": "Восточные равнины гоблинов"
+    },
+    {
+      "en": "Goblin Plains West",
+      "ru": "Западные равнины гоблинов"
+    },
+    {
+      "en": "Great Bridge",
+      "ru": "Великий мост"
+    },
+    {
+      "en": "Grey Ruins",
+      "ru": "Серые руины"
+    },
+    {
+      "en": "Guardian of the Forest",
+      "ru": "Хранитель Леса"
+    },
+    {
+      "en": "Guild Hall",
+      "ru": "Зал гильдий"
+    },
+    {
+      "en": "Gylia Fisherman Camp",
+      "ru": "Лагерь рыбаков Гилии"
+    },
+    {
+      "en": "Gylia Lakehouse",
+      "ru": "Озёрный дом Гилии"
+    },
+    {
+      "en": "Gylia Research Cabin",
+      "ru": "Исследовательский домик Гилии"
+    },
+    {
+      "en": "Gylia Watchtower",
+      "ru": "Сторожевая башня Гилии"
+    },
+    {
+      "en": "Half Moon Island",
+      "ru": "Остров Полумесяца"
+    },
+    {
+      "en": "Harnort Compound",
+      "ru": "Комплекс Харнорта"
+    },
+    {
+      "en": "Harpy's Haunt North",
+      "ru": "Северное гнездовье гарпий"
+    },
+    {
+      "en": "Harpy's Haunt South",
+      "ru": "Южное гнездовье гарпий"
+    },
+    {
+      "en": "Heart of Decay",
+      "ru": "Сердце Разложения"
+    },
+    {
+      "en": "Heavenly Ingress",
+      "ru": "Небесный вход"
+    },
+    {
+      "en": "Herb Cave",
+      "ru": "Травяная пещера"
+    },
+    {
+      "en": "Highlands Gate",
+      "ru": "Врата Нагорья"
+    },
+    {
+      "en": "Hobgoblin's Hoard",
+      "ru": "Сокровищница хобгоблинов"
+    },
+    {
+      "en": "Housing Crisis",
+      "ru": "Жилищный кризис"
+    },
+    {
+      "en": "Hyloch",
+      "ru": "Хайлок"
+    },
+    {
+      "en": "Iboju Village",
+      "ru": "Деревня Ибоджу"
+    },
+    {
+      "en": "Icy Descent",
+      "ru": "Ледяной спуск"
+    },
+    {
+      "en": "Icy Island",
+      "ru": "Ледяной остров"
+    },
+    {
+      "en": "Icy Vigil",
+      "ru": "Ледяной дозор"
+    },
+    {
+      "en": "Illuminant Path",
+      "ru": "Светящийся путь"
+    },
+    {
+      "en": "Industrial Clearing",
+      "ru": "Промышленная поляна"
+    },
+    {
+      "en": "Industrial Sector",
+      "ru": "Промышленный сектор"
+    },
+    {
+      "en": "Infested Sinkhole",
+      "ru": "Кишащая воронка"
+    },
+    {
+      "en": "Inhospitable Mountain",
+      "ru": "Неприветливая гора"
+    },
+    {
+      "en": "Invaded Barracks",
+      "ru": "Захваченные казармы"
+    },
+    {
+      "en": "Iron Road",
+      "ru": "Железный тракт"
+    },
+    {
+      "en": "Jagged Foothills",
+      "ru": "Зубчатые предгорья"
+    },
+    {
+      "en": "Jitak's Farm",
+      "ru": "Ферма Джитака"
+    },
+    {
+      "en": "Jofash Docks",
+      "ru": "Джофашские доки"
+    },
+    {
+      "en": "Jofash Tunnel",
+      "ru": "Тоннель Джофаша"
+    },
+    {
+      "en": "Jungle Entrance",
+      "ru": "Вход в джунгли"
+    },
+    {
+      "en": "Kander Mines",
+      "ru": "Шахты Кандера"
+    },
+    {
+      "en": "Kandon Farm",
+      "ru": "Ферма Кандона"
+    },
+    {
+      "en": "Kandon Ridge",
+      "ru": "Хребет Кандона"
+    },
+    {
+      "en": "Kandon-Beda",
+      "ru": "Кандон-Беда"
+    },
+    {
+      "en": "Karoc Quarry",
+      "ru": "Карьер Карок"
+    },
+    {
+      "en": "Katoa Ranch",
+      "ru": "Ранчо Катоа"
+    },
+    {
+      "en": "Kitrios Armory",
+      "ru": "Оружейная Китриоса"
+    },
+    {
+      "en": "Kitrios Barracks",
+      "ru": "Казармы Китриоса"
+    },
+    {
+      "en": "Krolton's Cave",
+      "ru": "Пещера Кролтона"
+    },
+    {
+      "en": "Lake Gitephe",
+      "ru": "Озеро Гитефе"
+    },
+    {
+      "en": "Lake Rieke",
+      "ru": "Озеро Рике"
+    },
+    {
+      "en": "Lava Lakes",
+      "ru": "Лавовые озёра"
+    },
+    {
+      "en": "Lava Springs",
+      "ru": "Лавовые источники"
+    },
+    {
+      "en": "Legendary Island",
+      "ru": "Легендарный остров"
+    },
+    {
+      "en": "Lexdale",
+      "ru": "Лексдейл"
+    },
+    {
+      "en": "Lexdale Penitentiary",
+      "ru": "Тюрьма Лексдейла"
+    },
+    {
+      "en": "Lifeless Forest",
+      "ru": "Безжизненный лес"
+    },
+    {
+      "en": "Light Peninsula",
+      "ru": "Светлый полуостров"
+    },
+    {
+      "en": "Lighthouse Lookout",
+      "ru": "Смотровая у маяка"
+    },
+    {
+      "en": "Lion Lair",
+      "ru": "Львиное логово"
+    },
+    {
+      "en": "Little Wood",
+      "ru": "Малый лес"
+    },
+    {
+      "en": "Lizardman Camp",
+      "ru": "Лагерь ящеролюдов"
+    },
+    {
+      "en": "Lizardman Lake",
+      "ru": "Озеро ящеролюдов"
+    },
+    {
+      "en": "Llevigar",
+      "ru": "Ллевигар"
+    },
+    {
+      "en": "Llevigar Farm",
+      "ru": "Ферма Ллевигара"
+    },
+    {
+      "en": "Llevigar Gate",
+      "ru": "Врата Ллевигара"
+    },
+    {
+      "en": "Llevigar Stables",
+      "ru": "Конюшни Ллевигара"
+    },
+    {
+      "en": "Loamsprout Orc Camp",
+      "ru": "Лагерь орков Глинороста"
+    },
+    {
+      "en": "Lost Atoll",
+      "ru": "Затерянный атолл"
+    },
+    {
+      "en": "Luminous Plateau",
+      "ru": "Сияющее плато"
+    },
+    {
+      "en": "Lusuco",
+      "ru": "Лусуко"
+    },
+    {
+      "en": "Lutho",
+      "ru": "Лутхо"
+    },
+    {
+      "en": "Luxuriant Pond",
+      "ru": "Цветущий пруд"
+    },
+    {
+      "en": "Mage Island",
+      "ru": "Остров Магов"
+    },
+    {
+      "en": "Maiden Tower",
+      "ru": "Девичья башня"
+    },
+    {
+      "en": "Maltic",
+      "ru": "Малтик"
+    },
+    {
+      "en": "Maltic Coast",
+      "ru": "Побережье Малтика"
+    },
+    {
+      "en": "Mangled Lake",
+      "ru": "Искалеченное озеро"
+    },
+    {
+      "en": "Mantis Nest",
+      "ru": "Гнездо богомолов"
+    },
+    {
+      "en": "Maro Peaks",
+      "ru": "Пики Маро"
+    },
+    {
+      "en": "Mesquis Tower",
+      "ru": "Башня Мескиса"
+    },
+    {
+      "en": "Meteor Crater",
+      "ru": "Метеоритный кратер"
+    },
+    {
+      "en": "Meteor Trail",
+      "ru": "След метеорита"
+    },
+    {
+      "en": "Mine Base Plains",
+      "ru": "Равнины у шахтной базы"
+    },
+    {
+      "en": "Mining Base Camp",
+      "ru": "Базовый лагерь шахтёров"
+    },
+    {
+      "en": "Minotaur Barbecue",
+      "ru": "Барбекю минотавра"
+    },
+    {
+      "en": "Molten Passage",
+      "ru": "Расплавленный проход"
+    },
+    {
+      "en": "Molten Reach",
+      "ru": "Огненный предел"
+    },
+    {
+      "en": "Monte's Village",
+      "ru": "Деревня Монте"
+    },
+    {
+      "en": "Mount Wynn Inn",
+      "ru": "Трактир горы Винн"
+    },
+    {
+      "en": "Mudspring Orc Camp",
+      "ru": "Лагерь орков Грязного ключа"
+    },
+    {
+      "en": "Mummy's Tomb",
+      "ru": "Гробница Мумии"
+    },
+    {
+      "en": "Mushroom Hill",
+      "ru": "Грибной холм"
+    },
+    {
+      "en": "Mycelial Expanse",
+      "ru": "Грибные просторы"
+    },
+    {
+      "en": "Myconid Descent",
+      "ru": "Спуск миконидов"
+    },
+    {
+      "en": "Naga Lake",
+      "ru": "Озеро нагов"
+    },
+    {
+      "en": "Nemract",
+      "ru": "Немракт"
+    },
+    {
+      "en": "Nemract Cathedral",
+      "ru": "Собор Немракта"
+    },
+    {
+      "en": "Nesaak",
+      "ru": "Несаак"
+    },
+    {
+      "en": "Nesaak Transition",
+      "ru": "Перевал Несаака"
+    },
+    {
+      "en": "Nested Cliffside",
+      "ru": "Гнездовой утёс"
+    },
+    {
+      "en": "Nexus of Light",
+      "ru": "Узел Света"
+    },
+    {
+      "en": "Nivla Woods",
+      "ru": "Лес Нивла"
+    },
+    {
+      "en": "Nivla Woods Exit",
+      "ru": "Выход из леса Нивла"
+    },
+    {
+      "en": "Nodguj Nation",
+      "ru": "Народ нодгуджей"
+    },
+    {
+      "en": "Nomads' Refuge",
+      "ru": "Убежище кочевников"
+    },
+    {
+      "en": "Ogre Den",
+      "ru": "Логово огров"
+    },
+    {
+      "en": "Old Coal Mine",
+      "ru": "Старая угольная шахта"
+    },
+    {
+      "en": "Old Crossroads",
+      "ru": "Старый перекрёсток"
+    },
+    {
+      "en": "Olux",
+      "ru": "Олукс"
+    },
+    {
+      "en": "Olux Lumberyard",
+      "ru": "Лесопилка Олукса"
+    },
+    {
+      "en": "Orc Battlegrounds",
+      "ru": "Поля битв орков"
+    },
+    {
+      "en": "Orc Lake",
+      "ru": "Орочье озеро"
+    },
+    {
+      "en": "Orc Road",
+      "ru": "Орочий тракт"
+    },
+    {
+      "en": "Otherworldly Monolith",
+      "ru": "Потусторонний монолит"
+    },
+    {
+      "en": "Outer Aldorei Town",
+      "ru": "Внешний город Альдорей"
+    },
+    {
+      "en": "Overrun Docks",
+      "ru": "Захваченные доки"
+    },
+    {
+      "en": "Overtaken Outpost",
+      "ru": "Захваченный аванпост"
+    },
+    {
+      "en": "Owl Tribe",
+      "ru": "Племя Совы"
+    },
+    {
+      "en": "Panda Kingdom",
+      "ru": "Королевство панд"
+    },
+    {
+      "en": "Panda Path",
+      "ru": "Тропа панд"
+    },
+    {
+      "en": "Paper Trail",
+      "ru": "Бумажный след"
+    },
+    {
+      "en": "Parasitic Slime Mine",
+      "ru": "Шахта паразитической слизи"
+    },
+    {
+      "en": "Path to Ahmsord",
+      "ru": "Путь к Амсорду"
+    },
+    {
+      "en": "Path to Cinfras",
+      "ru": "Путь к Синфрасу"
+    },
+    {
+      "en": "Path to Light",
+      "ru": "Путь к Свету"
+    },
+    {
+      "en": "Path to Light's Secret",
+      "ru": "Путь к Тайне Света"
+    },
+    {
+      "en": "Path to Ozoth's Spire",
+      "ru": "Путь к Шпилю Озота"
+    },
+    {
+      "en": "Path to Talor",
+      "ru": "Путь к Талору"
+    },
+    {
+      "en": "Path to Thanos",
+      "ru": "Путь к Таносу"
+    },
+    {
+      "en": "Path to the Dojo",
+      "ru": "Путь к Додзё"
+    },
+    {
+      "en": "Path to the Forgery",
+      "ru": "Путь к Форджери"
+    },
+    {
+      "en": "Path to the Grootslangs",
+      "ru": "Путь к Гроотслангам"
+    },
+    {
+      "en": "Path to the Penitentiary",
+      "ru": "Путь к тюрьме"
+    },
+    {
+      "en": "Paths of Sludge",
+      "ru": "Тропы жижи"
+    },
+    {
+      "en": "Perilous Grotto",
+      "ru": "Опасный грот"
+    },
+    {
+      "en": "Perilous Passage",
+      "ru": "Опасный проход"
+    },
+    {
+      "en": "Picnic Pond",
+      "ru": "Пруд для пикников"
+    },
+    {
+      "en": "Pigmen Ravines",
+      "ru": "Ущелья свинолюдов"
+    },
+    {
+      "en": "Pine Pillar Forest",
+      "ru": "Сосновый лес столбов"
+    },
+    {
+      "en": "Pirate Town",
+      "ru": "Пиратский город"
+    },
+    {
+      "en": "Plains Lake",
+      "ru": "Равнинное озеро"
+    },
+    {
+      "en": "Primal Fen",
+      "ru": "Первобытная топь"
+    },
+    {
+      "en": "Protector's Pathway",
+      "ru": "Тропа Защитника"
+    },
+    {
+      "en": "Pyroclastic Flow",
+      "ru": "Пирокластический поток"
+    },
+    {
+      "en": "Ragni",
+      "ru": "Рагни"
+    },
+    {
+      "en": "Ragni Countryside North",
+      "ru": "Северные угодья Рагни"
+    },
+    {
+      "en": "Ragni Countryside South",
+      "ru": "Южные угодья Рагни"
+    },
+    {
+      "en": "Ragni Main Entrance",
+      "ru": "Главный Вход в Рагни"
+    },
+    {
+      "en": "Ragni North Entrance",
+      "ru": "Северный вход в Рагни"
+    },
+    {
+      "en": "Ragni South Entrance",
+      "ru": "Южный вход в Рагни"
+    },
+    {
+      "en": "Raiders' Airbase",
+      "ru": "Авиабаза рейдеров"
+    },
+    {
+      "en": "Raiders' Stronghold",
+      "ru": "Цитадель рейдеров"
+    },
+    {
+      "en": "Ranol's Farm",
+      "ru": "Ферма Ранола"
+    },
+    {
+      "en": "Razed Inn",
+      "ru": "Сожжённый трактир"
+    },
+    {
+      "en": "Regular Island",
+      "ru": "Обычный остров"
+    },
+    {
+      "en": "Relos",
+      "ru": "Релос"
+    },
+    {
+      "en": "Residence Sector",
+      "ru": "Жилой сектор"
+    },
+    {
+      "en": "Retrofitted Manufactory",
+      "ru": "Переоборудованная мануфактура"
+    },
+    {
+      "en": "Riverbank Knoll",
+      "ru": "Прибрежный холм"
+    },
+    {
+      "en": "Road to Elkurn",
+      "ru": "Дорога к Элкурну"
+    },
+    {
+      "en": "Road to Light Forest",
+      "ru": "Дорога в Светлый Лес"
+    },
+    {
+      "en": "Road to Mine",
+      "ru": "Дорога к шахте"
+    },
+    {
+      "en": "Road to Time Valley",
+      "ru": "Дорога в Долину Времени"
+    },
+    {
+      "en": "Rocky Bend",
+      "ru": "Скалистая излучина"
+    },
+    {
+      "en": "Rocky Shore",
+      "ru": "Скалистый берег"
+    },
+    {
+      "en": "Rodoroc",
+      "ru": "Родорок"
+    },
+    {
+      "en": "Rooster Island",
+      "ru": "Петушиный остров"
+    },
+    {
+      "en": "Roots of Corruption",
+      "ru": "Корни Порчи"
+    },
+    {
+      "en": "Royal Barracks",
+      "ru": "Королевские казармы"
+    },
+    {
+      "en": "Royal Dam",
+      "ru": "Королевская плотина"
+    },
+    {
+      "en": "Royal Gate",
+      "ru": "Королевские врата"
+    },
+    {
+      "en": "Ruined Houses",
+      "ru": "Разрушенные дома"
+    },
+    {
+      "en": "Ruined Prospect",
+      "ru": "Разрушенный проспект"
+    },
+    {
+      "en": "Ruined Villa",
+      "ru": "Разрушенная вилла"
+    },
+    {
+      "en": "Rymek",
+      "ru": "Римек"
+    },
+    {
+      "en": "Sablestone Orc Camp",
+      "ru": "Лагерь орков Чёрного камня"
+    },
+    {
+      "en": "Sanctuary Bridge",
+      "ru": "Мост Святилища"
+    },
+    {
+      "en": "Sanguine Spider Den",
+      "ru": "Багровое паучье логово"
+    },
+    {
+      "en": "Santa's Hideout",
+      "ru": "Убежище Санты"
+    },
+    {
+      "en": "Savannah Plains",
+      "ru": "Равнины саванны"
+    },
+    {
+      "en": "Scorched Trail",
+      "ru": "Выжженная тропа"
+    },
+    {
+      "en": "Scorpion Nest",
+      "ru": "Гнездо скорпионов"
+    },
+    {
+      "en": "Secluded Ponds",
+      "ru": "Уединённые пруды"
+    },
+    {
+      "en": "Secluded Workshop",
+      "ru": "Уединённая мастерская"
+    },
+    {
+      "en": "Selchar",
+      "ru": "Селчар"
+    },
+    {
+      "en": "Shady Shack",
+      "ru": "Подозрительная лачуга"
+    },
+    {
+      "en": "Shineridge Orc Camp",
+      "ru": "Лагерь орков Светлого хребта"
+    },
+    {
+      "en": "Silent Road",
+      "ru": "Безмолвный тракт"
+    },
+    {
+      "en": "Silverbull Headquarters",
+      "ru": "Штаб Silverbull"
+    },
+    {
+      "en": "Sinister Forest",
+      "ru": "Зловещий лес"
+    },
+    {
+      "en": "Skien's Island",
+      "ru": "Остров Скиена"
+    },
+    {
+      "en": "Sky Castle",
+      "ru": "Небесный замок"
+    },
+    {
+      "en": "Sky Falls",
+      "ru": "Небесные водопады"
+    },
+    {
+      "en": "Sky Island Ascent",
+      "ru": "Восхождение на Небесные острова"
+    },
+    {
+      "en": "Snail Island",
+      "ru": "Улиточный остров"
+    },
+    {
+      "en": "Southern Outpost",
+      "ru": "Южный аванпост"
+    },
+    {
+      "en": "Stonecave Orc Camp",
+      "ru": "Лагерь орков Каменной пещеры"
+    },
+    {
+      "en": "Sulphuric Hollow",
+      "ru": "Серная лощина"
+    },
+    {
+      "en": "Sunrise Plateau",
+      "ru": "Плато Рассвета"
+    },
+    {
+      "en": "Sunset Plateau",
+      "ru": "Плато Заката"
+    },
+    {
+      "en": "Sunspark Orc Camp",
+      "ru": "Лагерь орков Солнечной искры"
+    },
+    {
+      "en": "Swamp Island",
+      "ru": "Болотный остров"
+    },
+    {
+      "en": "Swamp Mountain Arch",
+      "ru": "Арка Болотной горы"
+    },
+    {
+      "en": "Talor Cemetery",
+      "ru": "Кладбище Талора"
+    },
+    {
+      "en": "Temple Island",
+      "ru": "Храмовый остров"
+    },
+    {
+      "en": "Temple of Legends",
+      "ru": "Храм Легенд"
+    },
+    {
+      "en": "Tempo Town",
+      "ru": "Темпо-Таун"
+    },
+    {
+      "en": "Ternaves",
+      "ru": "Тернавес"
+    },
+    {
+      "en": "Ternaves Tunnel",
+      "ru": "Тоннель Тернавеса"
+    },
+    {
+      "en": "Thanos",
+      "ru": "Танос"
+    },
+    {
+      "en": "Thanos Exit",
+      "ru": "Выход из Таноса"
+    },
+    {
+      "en": "Thanos Underpass",
+      "ru": "Подземный ход Таноса"
+    },
+    {
+      "en": "The Forgery",
+      "ru": "Форджери"
+    },
+    {
+      "en": "The Frog Bog",
+      "ru": "Лягушачье болото"
+    },
+    {
+      "en": "The Gate",
+      "ru": "Врата"
+    },
+    {
+      "en": "The Hive",
+      "ru": "Улей"
+    },
+    {
+      "en": "The Lumbermill",
+      "ru": "Лесопилка"
+    },
+    {
+      "en": "The Shiar",
+      "ru": "Шиар"
+    },
+    {
+      "en": "Thesead",
+      "ru": "Тесеад"
+    },
+    {
+      "en": "Thesead Suburbs",
+      "ru": "Пригороды Тесеада"
+    },
+    {
+      "en": "Thesead Underpass",
+      "ru": "Подземный ход Тесеада"
+    },
+    {
+      "en": "Timasca",
+      "ru": "Тимаска"
+    },
+    {
+      "en": "Time Valley",
+      "ru": "Долина Времени"
+    },
+    {
+      "en": "Timeworn Arch",
+      "ru": "Древняя арка времени"
+    },
+    {
+      "en": "Tower of Ascension",
+      "ru": "Башня Вознесения"
+    },
+    {
+      "en": "Toxic Caves",
+      "ru": "Ядовитые пещеры"
+    },
+    {
+      "en": "Toxic Drip",
+      "ru": "Ядовитая Капля"
+    },
+    {
+      "en": "Tree Island",
+      "ru": "Остров Деревьев"
+    },
+    {
+      "en": "Troll Tower",
+      "ru": "Башня Троллей"
+    },
+    {
+      "en": "Troll's Challenge",
+      "ru": "Испытание тролля"
+    },
+    {
+      "en": "Troms",
+      "ru": "Тромс"
+    },
+    {
+      "en": "Troms Lake",
+      "ru": "Озеро Тромса"
+    },
+    {
+      "en": "Trunkstump Goblin Camp",
+      "ru": "Лагерь гоблинов Пня"
+    },
+    {
+      "en": "Turncoat Turnabout",
+      "ru": "Разворот перебежчика"
+    },
+    {
+      "en": "Twain Lake",
+      "ru": "Озеро Твейнов"
+    },
+    {
+      "en": "Twain Mansion",
+      "ru": "Особняк Твейнов"
+    },
+    {
+      "en": "Twisted Housing",
+      "ru": "Искажённые дома"
+    },
+    {
+      "en": "Twisted Ridge",
+      "ru": "Искажённый хребет"
+    },
+    {
+      "en": "Unicorn Trail",
+      "ru": "Тропа единорогов"
+    },
+    {
+      "en": "University Campus",
+      "ru": "Университетский кампус"
+    },
+    {
+      "en": "Upper Thanos",
+      "ru": "Верхний Танос"
+    },
+    {
+      "en": "Verdant Grove",
+      "ru": "Зелёная роща"
+    },
+    {
+      "en": "Viscera Pits",
+      "ru": "Ямы внутренностей"
+    },
+    {
+      "en": "Void Valley",
+      "ru": "Долина Бездны"
+    },
+    {
+      "en": "Volcanic Excavation",
+      "ru": "Вулканические раскопки"
+    },
+    {
+      "en": "Volcanic Isles",
+      "ru": "Вулканические Острова"
+    },
+    {
+      "en": "Wanderer's Way",
+      "ru": "Путь Странника"
+    },
+    {
+      "en": "Water Processing Sector",
+      "ru": "Сектор водоочистки"
+    },
+    {
+      "en": "Waterfall Cave",
+      "ru": "Пещера у водопада"
+    },
+    {
+      "en": "Wayward Split",
+      "ru": "Извилистая развилка"
+    },
+    {
+      "en": "Webbed Fracture",
+      "ru": "Опутанный паутиной разлом"
+    },
+    {
+      "en": "Weird Clearing",
+      "ru": "Странная поляна"
+    },
+    {
+      "en": "Wellspring of Eternity",
+      "ru": "Источник Вечности"
+    },
+    {
+      "en": "Winding Waters",
+      "ru": "Извилистые воды"
+    },
+    {
+      "en": "Witching Road",
+      "ru": "Ведьмин тракт"
+    },
+    {
+      "en": "Wizard Tower",
+      "ru": "Башня Мага"
+    },
+    {
+      "en": "Wizard's Warning",
+      "ru": "Предупреждение мага"
+    },
+    {
+      "en": "Wolves' Den",
+      "ru": "Волчье логово"
+    },
+    {
+      "en": "Wood Sprite Hideaway",
+      "ru": "Убежище лесных духов"
+    },
+    {
+      "en": "Workshop Glade",
+      "ru": "Поляна мастерской"
+    },
+    {
+      "en": "Worm Tunnel",
+      "ru": "Тоннель червя"
+    },
+    {
+      "en": "Wybel Island",
+      "ru": "Остров Вайбелов"
+    },
+    {
+      "en": "Xima Valley",
+      "ru": "Долина Ксима"
+    },
+    {
+      "en": "Zhight Island",
+      "ru": "Остров Зайт"
+    }
+  ]
+}

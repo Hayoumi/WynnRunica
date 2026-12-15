@@ -1,9 +1,9 @@
 package com.WynnRunica;
 
-import net.minecraft.text.Style;
-import net.minecraft.text.StyleSpriteSource;
-import net.minecraft.text.Text;
-import net.minecraft.util.Identifier;
+import net.minecraft.network.chat.Style;
+import net.minecraft.network.chat.FontDescription;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -12,67 +12,67 @@ import java.util.Optional;
 public final class TooltipStyleTest {
     public static void main(String[] args) {
         for (int selected : new int[]{0xFFFFFF, 0xAAAAAA}) {
-            Text source = Text.literal("§6- ").setStyle(Style.EMPTY.withColor(0xAA00AA))
-                    .append(Text.literal("Most Recent").setStyle(Style.EMPTY.withColor(selected)));
+            Component source = Component.literal("§6- ").setStyle(Style.EMPTY.withColor(0xAA00AA))
+                    .append(Component.literal("Most Recent").setStyle(Style.EMPTY.withColor(selected)));
             var extracted = TextEmojiUtils.extractTooltip(source);
-            expect(TextEmojiUtils.extract(source).contentStyle.getColor().getRgb() == 0xAA00AA,
+            expect(TextEmojiUtils.extract(source).contentStyle.getColor().getValue() == 0xAA00AA,
                     "Legacy extraction used by dialogues and chat is unchanged");
-            expect(extracted.contentStyle.getColor().getRgb() == selected, "Caption inherits its own state");
-            Text result = TextEmojiUtils.rebuild("§6- §rСначала новые", extracted.icons,
+            expect(extracted.contentStyle.getColor().getValue() == selected, "Caption inherits its own state");
+            Component result = TextEmojiUtils.rebuild("§6- §rСначала новые", extracted.icons,
                     extracted.contentStyle);
             List<Style> styles = styles(result);
-            expect(styles.getFirst().getColor().getRgb() == 0xFFAA00, "Only the bullet is gold");
-            expect(styles.getLast().getColor().getRgb() == selected, "Selection remains dynamic");
+            expect(styles.getFirst().getColor().getValue() == 0xFFAA00, "Only the bullet is gold");
+            expect(styles.getLast().getColor().getValue() == selected, "Selection remains dynamic");
         }
-        var pixel = new StyleSpriteSource.Font(Identifier.of("minecraft", "language/wynncraft"));
+        var pixel = new FontDescription.Resource(Identifier.fromNamespaceAndPath("minecraft", "language/wynncraft"));
         for (int selected : new int[]{0xFFFFFF, 0xAAAAAA}) {
-            Text currency = Text.literal("- ").setStyle(Style.EMPTY.withColor(0x55FFFF))
-                    .append(Text.literal("Cash").setStyle(Style.EMPTY.withColor(selected)));
+            Component currency = Component.literal("- ").setStyle(Style.EMPTY.withColor(0x55FFFF))
+                    .append(Component.literal("Cash").setStyle(Style.EMPTY.withColor(selected)));
             checkSelector(currency, "§b- §rДеньги", 0x55FFFF, selected);
             for (Style base : new Style[]{Style.EMPTY, Style.EMPTY.withFont(pixel)}) {
                 String code = selected == 0xFFFFFF ? "§f" : "§7";
-                Text camp = Text.literal("§7").setStyle(base.withColor(0xAA00AA))
-                        .append(Text.literal("- " + code + "The Fruma Foray (East)")
+                Component camp = Component.literal("§7").setStyle(base.withColor(0xAA00AA))
+                        .append(Component.literal("- " + code + "The Fruma Foray (East)")
                                 .setStyle(base.withColor(0xFFAA00)));
                 checkSelector(camp, "§6- §rВылазка во Фруму (Восток)", 0xFFAA00, selected);
                 if (base.getFont().equals(pixel)) {
-                    expect(TextEmojiUtils.findWynncraftPixelStyle(camp).getColor().getRgb() == selected,
+                    expect(TextEmojiUtils.findWynncraftPixelStyle(camp).getColor().getValue() == selected,
                             "Pixel caption reads embedded selection color");
                 }
             }
         }
         for (int selected : new int[]{0x55FFFF, 0x00AAAA}) {
             String code = selected == 0x55FFFF ? "§b" : "§3";
-            Text party = Text.literal("§7" + code + "- Social")
+            Component party = Component.literal("§7" + code + "- Social")
                     .setStyle(Style.EMPTY.withColor(0xAA00AA));
             checkSelector(party, "- Общение", selected, selected);
         }
-        Text hex = Text.literal("§#55FFFF- §#FFFFFFCash")
+        Component hex = Component.literal("§#55FFFF- §#FFFFFFCash")
                 .setStyle(Style.EMPTY.withColor(0xAA00AA).withBold(true));
-        expect(TextEmojiUtils.extractTooltip(hex).contentStyle.getColor().getRgb() == 0xFFFFFF,
+        expect(TextEmojiUtils.extractTooltip(hex).contentStyle.getColor().getValue() == 0xFFFFFF,
                 "Hex caption color is read without losing bold");
         expect(TextEmojiUtils.extractTooltip(hex).contentStyle.isBold(), "Source bold is retained");
-        Text reset = Text.literal("§c- §rCash").setStyle(Style.EMPTY.withColor(0xAAAAAA));
-        expect(TextEmojiUtils.extractTooltip(reset).contentStyle.getColor().getRgb() == 0xAAAAAA,
+        Component reset = Component.literal("§c- §rCash").setStyle(Style.EMPTY.withColor(0xAAAAAA));
+        expect(TextEmojiUtils.extractTooltip(reset).contentStyle.getColor().getValue() == 0xAAAAAA,
                 "Source reset returns to component style");
-        var keybind = new StyleSpriteSource.Font(Identifier.of("minecraft", "keybind"));
-        Text source = Text.literal("\uDB80\uDC05").setStyle(Style.EMPTY.withFont(pixel).withColor(0xFFFFFF))
-                .append(Text.literal("\uF000").setStyle(Style.EMPTY.withFont(keybind).withColor(0xFFFFFF)))
-                .append(Text.literal("Left-Click to Buy").setStyle(Style.EMPTY.withFont(pixel).withColor(0x55FF55)));
+        var keybind = new FontDescription.Resource(Identifier.fromNamespaceAndPath("minecraft", "keybind"));
+        Component source = Component.literal("\uDB80\uDC05").setStyle(Style.EMPTY.withFont(pixel).withColor(0xFFFFFF))
+                .append(Component.literal("\uF000").setStyle(Style.EMPTY.withFont(keybind).withColor(0xFFFFFF)))
+                .append(Component.literal("Left-Click to Buy").setStyle(Style.EMPTY.withFont(pixel).withColor(0x55FF55)));
         Style content = TextEmojiUtils.findWynncraftPixelStyle(source);
-        expect(content.getColor().getRgb() == 0x55FF55, "Padding and mouse icons cannot choose caption color");
+        expect(content.getColor().getValue() == 0x55FF55, "Padding and mouse icons cannot choose caption color");
         var extracted = TextEmojiUtils.extractTooltip(source);
         expect(extracted.icons.size() == 2, "Both source icons survive extraction");
-        Text result = TextEmojiUtils.rebuild("<em><em> ЛКМ - купить", extracted.icons, content);
+        Component result = TextEmojiUtils.rebuild("<em><em> ЛКМ - купить", extracted.icons, content);
         List<Style> styles = styles(result);
-        expect(styles.getFirst().getColor().getRgb() == 0xFFFFFF, "Source icon stays white");
-        expect(styles.getLast().getColor().getRgb() == 0x55FF55, "Purchase caption stays green");
-        Text header = Text.literal("§7").setStyle(Style.EMPTY.withColor(0xAA00AA))
-                .append(Text.literal("Static Boon").setStyle(Style.EMPTY.withColor(0xFFFF55).withBold(true)));
+        expect(styles.getFirst().getColor().getValue() == 0xFFFFFF, "Source icon stays white");
+        expect(styles.getLast().getColor().getValue() == 0x55FF55, "Purchase caption stays green");
+        Component header = Component.literal("§7").setStyle(Style.EMPTY.withColor(0xAA00AA))
+                .append(Component.literal("Static Boon").setStyle(Style.EMPTY.withColor(0xFFFF55).withBold(true)));
         var title = TextEmojiUtils.extractTooltip(header);
-        Text translated = TextEmojiUtils.rebuild("Статичный дар", title.icons, title.contentStyle);
+        Component translated = TextEmojiUtils.rebuild("Статичный дар", title.icons, title.contentStyle);
         expect(styles(translated).getLast().isBold(), "Header bold survives an empty formatting prefix");
-        expect(styles(translated).getLast().getColor().getRgb() == 0xFFFF55, "Header keeps source yellow");
+        expect(styles(translated).getLast().getColor().getValue() == 0xFFFF55, "Header keeps source yellow");
         expect(TranslationLoader.loadAll(java.nio.file.Path.of("src/main/resources")) == 0,
                 "Updated translation catalogs load");
         TranslationManager.reloadGuiPatterns();
@@ -150,20 +150,20 @@ public final class TooltipStyleTest {
         checkCatalogSelector("Sort Cosmetics", "Copies", 0xFFAA00, 0xAAAAAA, false, false);
         checkCatalogSelector("Sort Results", "Most Recent", 0xFFAA00, 0xAAAAAA, false, false);
         checkCatalogSelector("Level Filter", "Lv. 100+", 0xFFAA00, 0xAAAAAA, false, false);
-        Text barSource = Text.literal("Tier I ").setStyle(Style.EMPTY.withColor(0xAAAAAA))
-                .append(Text.literal(">>>>>").setStyle(Style.EMPTY.withColor(0x55FF55)))
-                .append(Text.literal(">>>>>").setStyle(Style.EMPTY.withColor(0x555555)))
-                .append(Text.literal(" Tier II").setStyle(Style.EMPTY.withColor(0xFF5555)))
-                .append(Text.literal(" [7/14]").setStyle(Style.EMPTY.withColor(0xAAAAAA)));
-        Text barTranslated = Text.literal("Уровень I >>>>>>>>>> ").setStyle(Style.EMPTY.withColor(0xAAAAAA))
-                .append(Text.literal("Уровень II").setStyle(Style.EMPTY.withColor(0xFF5555)))
-                .append(Text.literal(" [7/14]").setStyle(Style.EMPTY.withColor(0xAAAAAA)));
-        Text barResult = TooltipNumberColors.preserve(barSource, barTranslated);
+        Component barSource = Component.literal("Tier I ").setStyle(Style.EMPTY.withColor(0xAAAAAA))
+                .append(Component.literal(">>>>>").setStyle(Style.EMPTY.withColor(0x55FF55)))
+                .append(Component.literal(">>>>>").setStyle(Style.EMPTY.withColor(0x555555)))
+                .append(Component.literal(" Tier II").setStyle(Style.EMPTY.withColor(0xFF5555)))
+                .append(Component.literal(" [7/14]").setStyle(Style.EMPTY.withColor(0xAAAAAA)));
+        Component barTranslated = Component.literal("Уровень I >>>>>>>>>> ").setStyle(Style.EMPTY.withColor(0xAAAAAA))
+                .append(Component.literal("Уровень II").setStyle(Style.EMPTY.withColor(0xFF5555)))
+                .append(Component.literal(" [7/14]").setStyle(Style.EMPTY.withColor(0xAAAAAA)));
+        Component barResult = TooltipNumberColors.preserve(barSource, barTranslated);
         expect(barResult.getString().equals("Уровень I >>>>>>>>>> Уровень II [7/14]"), "10.10: bar text is kept");
         expect(colorAt(barResult, 10) == 0x55FF55 && colorAt(barResult, 14) == 0x55FF55, "10.10: passed arrows are green");
         expect(colorAt(barResult, 15) == 0x555555 && colorAt(barResult, 19) == 0x555555, "10.10: remaining arrows are dark");
         expect(colorAt(barResult, 0) == 0xAAAAAA && colorAt(barResult, 21) == 0xFF5555, "10.10: words keep their colours");
-        Text shortBar = Text.literal("Уровень I >>>>> Уровень II").setStyle(Style.EMPTY.withColor(0xAAAAAA));
+        Component shortBar = Component.literal("Уровень I >>>>> Уровень II").setStyle(Style.EMPTY.withColor(0xAAAAAA));
         expect(TooltipNumberColors.preserve(barSource, shortBar) == shortBar, "10.10: different bar is left alone");
 
         String answer = ChoiceTranslator.findFullTranslation("I have!", "The Cursed One");
@@ -187,17 +187,17 @@ public final class TooltipStyleTest {
             }
         }
         var currencyScope = TranslationManager.findScopeByTitle("Preferred Currency", List.of(), "", "");
-        var defaultFont = new StyleSpriteSource.Font(Identifier.of("minecraft", "default"));
+        var defaultFont = new FontDescription.Resource(Identifier.fromNamespaceAndPath("minecraft", "default"));
         for (String action : new String[]{"Left-Click to go forward", "Right-Click to go backward"}) {
-            Text actionSource = Text.literal("\uF000").setStyle(Style.EMPTY.withFont(keybind).withColor(0xFFFFFF))
-                    .append(Text.literal(" " + action).setStyle(Style.EMPTY.withFont(defaultFont).withColor(0x55FF55)));
+            Component actionSource = Component.literal("\uF000").setStyle(Style.EMPTY.withFont(keybind).withColor(0xFFFFFF))
+                    .append(Component.literal(" " + action).setStyle(Style.EMPTY.withFont(defaultFont).withColor(0x55FF55)));
             var actionExtracted = TextEmojiUtils.extractTooltip(actionSource);
             String actionTranslation = TranslationManager.getGuiTranslation(actionExtracted.key, currencyScope);
             expect(TranslationLoader.hasCyrillic(actionTranslation), "Currency action is translated");
-            Text actionResult = TextEmojiUtils.rebuild(actionTranslation, actionExtracted.icons,
+            Component actionResult = TextEmojiUtils.rebuild(actionTranslation, actionExtracted.icons,
                     actionExtracted.contentStyle);
-            expect(styles(actionResult).getFirst().getColor().getRgb() == 0xFFFFFF, "Mouse remains white");
-            expect(styles(actionResult).getLast().getColor().getRgb() == 0x55FF55, "Action remains green");
+            expect(styles(actionResult).getFirst().getColor().getValue() == 0xFFFFFF, "Mouse remains white");
+            expect(styles(actionResult).getLast().getColor().getValue() == 0x55FF55, "Action remains green");
         }
         expect(GuiScope.recolor("§8- Classic", "§e- Classic", "§8- Классический").equals("§e- Классический"),
                 "06.10: a selector row follows the state of the source");
@@ -220,34 +220,34 @@ public final class TooltipStyleTest {
         int[] seen = new int[2];
         int[] states = {0xFFFFFF, 0xAAAAAA};
         for (int i = 0; i < 2; i++) {
-            List<Text> english = List.of(Text.literal("Most Recent").setStyle(Style.EMPTY.withColor(states[i])));
-            List<Text> russian = List.of(Text.literal("Сначала Новые").setStyle(Style.EMPTY.withColor(states[i])));
-            seen[i] = styles(GuiTranslator.widenColumns(english, russian).getFirst()).getLast().getColor().getRgb();
+            List<Component> english = List.of(Component.literal("Most Recent").setStyle(Style.EMPTY.withColor(states[i])));
+            List<Component> russian = List.of(Component.literal("Сначала Новые").setStyle(Style.EMPTY.withColor(states[i])));
+            seen[i] = styles(GuiTranslator.widenColumns(english, russian).getFirst()).getLast().getColor().getValue();
         }
         expect(seen[0] == 0xFFFFFF && seen[1] == 0xAAAAAA,
                 "06.10: a tooltip that changed only its colours is laid out again, not taken from the last one");
-        Text duration = Text.literal("3s ").setStyle(Style.EMPTY.withColor(0xFFFFFF))
-                .append(Text.literal("Duration").setStyle(Style.EMPTY.withColor(0xAAAAAA)));
+        Component duration = Component.literal("3s ").setStyle(Style.EMPTY.withColor(0xFFFFFF))
+                .append(Component.literal("Duration").setStyle(Style.EMPTY.withColor(0xAAAAAA)));
         expect(!GuiTranslator.hasUniformLabelStyle(duration, "s Duration"), "Mixed unit and caption cannot share one style");
         expect(GuiTranslator.hasUniformLabelStyle(duration, "Duration"), "Uniform labels retain the aligned replacement");
-        expect(!GuiTranslator.hasUniformLabelStyle(Text.literal("3§fs §7Duration"), "s Duration"),
+        expect(!GuiTranslator.hasUniformLabelStyle(Component.literal("3§fs §7Duration"), "s Duration"),
                 "Embedded colors also prevent flattening the label");
-        Text emphasis = Text.empty().append(Text.literal("Main ").setStyle(Style.EMPTY.withUnderline(true)))
-                .append(Text.literal("Attack").setStyle(Style.EMPTY));
-        expect(!GuiTranslator.hasUniformLabelStyle(emphasis, "Main Attack"), "Formatting differences also prevent flattening");
+        Component emphasis = Component.empty().append(Component.literal("Main ").setStyle(Style.EMPTY.withUnderlined(true)))
+                .append(Component.literal("Attack").setStyle(Style.EMPTY));
+        expect(!GuiTranslator.hasUniformLabelStyle(emphasis, "Main Attack"), "ChatFormatting differences also prevent flattening");
         TextEmojiUtils.width = text -> {
             int total = 0;
             for (int point : text.getString().codePoints().toArray()) total += point >= 0xD0000 ? point - 0xD0000 : 6;
             return total;
         };
-        var space = new StyleSpriteSource.Font(Identifier.of("minecraft", "space"));
-        Text icons = Text.empty()
-                .append(Text.literal(new String(Character.toChars(0xD0000 + 2))).setStyle(Style.EMPTY.withFont(space)))
-                .append(Text.literal("####################"))
-                .append(Text.literal(new String(Character.toChars(0xD0000 + 2))).setStyle(Style.EMPTY.withFont(space)));
-        List<Text> narrow = List.of(Text.literal("12345678901234567890 "), icons);
-        List<Text> wide = List.of(Text.literal("Очень длинная переведённая строка стата"), icons);
-        List<Text> placed = GuiTranslator.widenColumns(narrow, wide);
+        var space = new FontDescription.Resource(Identifier.fromNamespaceAndPath("minecraft", "space"));
+        Component icons = Component.empty()
+                .append(Component.literal(new String(Character.toChars(0xD0000 + 2))).setStyle(Style.EMPTY.withFont(space)))
+                .append(Component.literal("####################"))
+                .append(Component.literal(new String(Character.toChars(0xD0000 + 2))).setStyle(Style.EMPTY.withFont(space)));
+        List<Component> narrow = List.of(Component.literal("12345678901234567890 "), icons);
+        List<Component> wide = List.of(Component.literal("Очень длинная переведённая строка стата"), icons);
+        List<Component> placed = GuiTranslator.widenColumns(narrow, wide);
         int grown = TextEmojiUtils.width.applyAsInt(placed.get(0)) - TextEmojiUtils.width.applyAsInt(narrow.get(0));
         int moved = TextEmojiUtils.width.applyAsInt(placed.get(1)) - TextEmojiUtils.width.applyAsInt(icons);
         expect(grown > 0 && moved == grown / 2,
@@ -255,56 +255,56 @@ public final class TooltipStyleTest {
         System.out.println("Tooltip caption style checks passed");
     }
 
-    private static List<Style> styles(Text text) {
+    private static List<Style> styles(Component text) {
         List<Style> result = new ArrayList<>();
-        text.visit((style, value) -> {
+        text.visitUnbounded((style, value) -> {
             if (!value.isEmpty()) result.add(style);
             return Optional.empty();
         }, Style.EMPTY);
         return result;
     }
 
-    private static void checkSelector(Text source, String translation, int marker, int caption) {
+    private static void checkSelector(Component source, String translation, int marker, int caption) {
         var extracted = TextEmojiUtils.extractTooltip(source);
-        expect(extracted.contentStyle.getColor().getRgb() == caption,
+        expect(extracted.contentStyle.getColor().getValue() == caption,
                 "Caption inherits effective source color: " + source.getString());
-        Text result = TextEmojiUtils.rebuild(translation, extracted.icons, extracted.contentStyle);
+        Component result = TextEmojiUtils.rebuild(translation, extracted.icons, extracted.contentStyle);
         List<Style> values = styles(result);
-        expect(values.getFirst().getColor().getRgb() == marker, "Marker keeps source color");
-        expect(values.getLast().getColor().getRgb() == caption, "Caption follows selection state");
+        expect(values.getFirst().getColor().getValue() == marker, "Marker keeps source color");
+        expect(values.getLast().getColor().getValue() == caption, "Caption follows selection state");
     }
 
     private static void checkWynntilsContentBook() {
         var measure = TextEmojiUtils.width;
         TextEmojiUtils.width = text -> text.getString().length() * 6;
-        Style space = Style.EMPTY.withFont(new StyleSpriteSource.Font(Identifier.of("minecraft", "space")));
+        Style space = Style.EMPTY.withFont(new FontDescription.Resource(Identifier.fromNamespaceAndPath("minecraft", "space")));
         String pad = new String(Character.toChars(0xD000E));
-        List<Text> lines = List.of(
-                Text.empty().append(Text.literal(pad).setStyle(space))
-                        .append(Text.literal("Distance: ").setStyle(Style.EMPTY.withColor(0xAAAAAA)))
-                        .append(Text.literal("Far").setStyle(Style.EMPTY.withColor(0xFF5555)))
-                        .append(Text.literal(" (1000+ Blocks)").setStyle(Style.EMPTY.withColor(0x555555))),
-                Text.empty().append(Text.literal(pad).setStyle(space)).append(Text.literal("Length: Long").setStyle(Style.EMPTY.withColor(0xAAAAAA))),
-                Text.empty().append(Text.literal(pad).setStyle(space)).append(Text.literal("Rewards:").setStyle(Style.EMPTY.withColor(0xFF55FF))),
-                Text.literal("Currently in progress").setStyle(Style.EMPTY.withColor(0x55FF55)),
-                Text.literal("Leaves in the Wind Part III - Currently in progress").setStyle(Style.EMPTY.withColor(0x55FF55)),
-                Text.empty().append(Text.literal("✔À").setStyle(Style.EMPTY.withColor(0x55FF55)))
-                        .append(Text.literal(" Quest: ").setStyle(Style.EMPTY.withColor(0xAAAAAA)))
-                        .append(Text.literal("The Cursed One").setStyle(Style.EMPTY.withColor(0xFFFFFF))),
-                Text.empty().append(Text.literal(new String(Character.toChars(0xD0004))).setStyle(space))
-                        .append(Text.literal("- ").setStyle(Style.EMPTY.withColor(0xFF55FF)))
-                        .append(Text.literal("+24576 Emeralds").setStyle(Style.EMPTY.withColor(0xAAAAAA))),
-                Text.empty().append(Text.literal(new String(Character.toChars(0xD001F))).setStyle(space))
-                        .append(Text.literal("").setStyle(Style.EMPTY.withFont(new StyleSpriteSource.Font(Identifier.of("minecraft", "keybind"))).withColor(0xFFFFFF)))
-                        .append(Text.literal(" ").setStyle(Style.EMPTY.withColor(0xFFFFFF)))
-                        .append(Text.literal("Click To Track").setStyle(Style.EMPTY.withColor(0x29CC96).withBold(true))),
-                Text.empty().append(Text.literal("").setStyle(Style.EMPTY.withFont(new StyleSpriteSource.Font(Identifier.of("minecraft", "keybind"))).withColor(0xFFFFFF)))
-                        .append(Text.literal(" Click to view on map").setStyle(Style.EMPTY.withColor(0xFFFF55).withBold(true))),
-                Text.empty().append(Text.literal("").setStyle(Style.EMPTY.withFont(new StyleSpriteSource.Font(Identifier.of("minecraft", "keybind"))).withColor(0xFFFFFF)))
-                        .append(Text.literal(" Click to open on the wiki").setStyle(Style.EMPTY.withColor(0xFFAA00).withBold(true))));
-        List<net.minecraft.text.OrderedText> ordered = new ArrayList<>();
-        for (Text line : lines) ordered.add(line.asOrderedText());
-        List<net.minecraft.text.OrderedText> shown = GuiTranslator.translateOrdered(ordered,
+        List<Component> lines = List.of(
+                Component.empty().append(Component.literal(pad).setStyle(space))
+                        .append(Component.literal("Distance: ").setStyle(Style.EMPTY.withColor(0xAAAAAA)))
+                        .append(Component.literal("Far").setStyle(Style.EMPTY.withColor(0xFF5555)))
+                        .append(Component.literal(" (1000+ Blocks)").setStyle(Style.EMPTY.withColor(0x555555))),
+                Component.empty().append(Component.literal(pad).setStyle(space)).append(Component.literal("Length: Long").setStyle(Style.EMPTY.withColor(0xAAAAAA))),
+                Component.empty().append(Component.literal(pad).setStyle(space)).append(Component.literal("Rewards:").setStyle(Style.EMPTY.withColor(0xFF55FF))),
+                Component.literal("Currently in progress").setStyle(Style.EMPTY.withColor(0x55FF55)),
+                Component.literal("Leaves in the Wind Part III - Currently in progress").setStyle(Style.EMPTY.withColor(0x55FF55)),
+                Component.empty().append(Component.literal("✔À").setStyle(Style.EMPTY.withColor(0x55FF55)))
+                        .append(Component.literal(" Quest: ").setStyle(Style.EMPTY.withColor(0xAAAAAA)))
+                        .append(Component.literal("The Cursed One").setStyle(Style.EMPTY.withColor(0xFFFFFF))),
+                Component.empty().append(Component.literal(new String(Character.toChars(0xD0004))).setStyle(space))
+                        .append(Component.literal("- ").setStyle(Style.EMPTY.withColor(0xFF55FF)))
+                        .append(Component.literal("+24576 Emeralds").setStyle(Style.EMPTY.withColor(0xAAAAAA))),
+                Component.empty().append(Component.literal(new String(Character.toChars(0xD001F))).setStyle(space))
+                        .append(Component.literal("").setStyle(Style.EMPTY.withFont(new FontDescription.Resource(Identifier.fromNamespaceAndPath("minecraft", "keybind"))).withColor(0xFFFFFF)))
+                        .append(Component.literal(" ").setStyle(Style.EMPTY.withColor(0xFFFFFF)))
+                        .append(Component.literal("Click To Track").setStyle(Style.EMPTY.withColor(0x29CC96).withBold(true))),
+                Component.empty().append(Component.literal("").setStyle(Style.EMPTY.withFont(new FontDescription.Resource(Identifier.fromNamespaceAndPath("minecraft", "keybind"))).withColor(0xFFFFFF)))
+                        .append(Component.literal(" Click to view on map").setStyle(Style.EMPTY.withColor(0xFFFF55).withBold(true))),
+                Component.empty().append(Component.literal("").setStyle(Style.EMPTY.withFont(new FontDescription.Resource(Identifier.fromNamespaceAndPath("minecraft", "keybind"))).withColor(0xFFFFFF)))
+                        .append(Component.literal(" Click to open on the wiki").setStyle(Style.EMPTY.withColor(0xFFAA00).withBold(true))));
+        List<net.minecraft.util.FormattedCharSequence> ordered = new ArrayList<>();
+        for (Component line : lines) ordered.add(line.getVisualOrderText());
+        List<net.minecraft.util.FormattedCharSequence> shown = GuiTranslator.translateOrdered(ordered,
                 tooltip -> GuiTranslator.translatePixelTooltip(tooltip, true), null);
         for (int i = 0; i < shown.size(); i++) {
             StringBuilder plain = new StringBuilder();
@@ -321,7 +321,7 @@ public final class TooltipStyleTest {
             });
             int[] lastColor = {-1};
             shown.get(i).accept((index, style, codePoint) -> {
-                lastColor[0] = style.getColor() == null ? -1 : style.getColor().getRgb();
+                lastColor[0] = style.getColor() == null ? -1 : style.getColor().getValue();
                 return true;
             });
             if (plain.toString().contains("Квест") && lastColor[0] != 0xFFFFFF)
@@ -338,27 +338,27 @@ public final class TooltipStyleTest {
             String code = selected == 0xFFFFFF ? "§f" : selected == 0x55FFFF ? "§b"
                     : selected == 0x00AAAA ? "§3" : selected == 0x555555 ? "§8" : "§7";
             int bullet = wholeRow ? selected : marker;
-            Text row = embedded
-                    ? Text.literal("§7").setStyle(Style.EMPTY.withColor(0xAA00AA))
-                            .append(Text.literal((wholeRow ? code + "- " : "- " + code) + caption)
+            Component row = embedded
+                    ? Component.literal("§7").setStyle(Style.EMPTY.withColor(0xAA00AA))
+                            .append(Component.literal((wholeRow ? code + "- " : "- " + code) + caption)
                                     .setStyle(Style.EMPTY.withColor(marker)))
-                    : Text.literal(marker == 0xFFAA00 ? "§6- " : "- ")
+                    : Component.literal(marker == 0xFFAA00 ? "§6- " : "- ")
                             .setStyle(Style.EMPTY.withColor(marker))
-                            .append(Text.literal(caption).setStyle(Style.EMPTY.withColor(selected)));
-            List<Text> translated = GuiTranslator.translatePixelTooltip(List.of(Text.literal(title), row), false);
+                            .append(Component.literal(caption).setStyle(Style.EMPTY.withColor(selected)));
+            List<Component> translated = GuiTranslator.translatePixelTooltip(List.of(Component.literal(title), row), false);
             expect(TranslationLoader.hasCyrillic(translated.get(1).getString()), "Catalog resolves " + title);
             List<Style> actual = styles(translated.get(1));
-            expect(actual.getFirst().getColor().getRgb() == bullet, "Catalog marker: " + title);
-            expect(actual.getLast().getColor().getRgb() == selected, "Catalog selection: " + title);
+            expect(actual.getFirst().getColor().getValue() == bullet, "Catalog marker: " + title);
+            expect(actual.getLast().getColor().getValue() == selected, "Catalog selection: " + title);
         }
     }
 
-    private static int colorAt(Text text, int index) {
+    private static int colorAt(Component text, int index) {
         int[] position = {0};
         int[] found = {-1};
-        text.visit((style, part) -> {
+        text.visitUnbounded((style, part) -> {
             if (index >= position[0] && index < position[0] + part.length() && style.getColor() != null) {
-                found[0] = style.getColor().getRgb();
+                found[0] = style.getColor().getValue();
             }
             position[0] += part.length();
             return java.util.Optional.empty();

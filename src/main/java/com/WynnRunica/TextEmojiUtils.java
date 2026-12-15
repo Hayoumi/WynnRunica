@@ -1,15 +1,15 @@
 package com.WynnRunica;
 
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.text.MutableText;
-import net.minecraft.text.PlainTextContent;
-import net.minecraft.text.Style;
-import net.minecraft.text.StyleSpriteSource;
-import net.minecraft.text.StringVisitable;
-import net.minecraft.text.Text;
-import net.minecraft.text.TextColor;
-import net.minecraft.util.Formatting;
-import net.minecraft.util.Identifier;
+import net.minecraft.client.Minecraft;
+import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.network.chat.contents.PlainTextContents;
+import net.minecraft.network.chat.Style;
+import net.minecraft.network.chat.FontDescription;
+import net.minecraft.network.chat.FormattedText;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.TextColor;
+import net.minecraft.ChatFormatting;
+import net.minecraft.resources.Identifier;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -18,21 +18,21 @@ import java.util.regex.Pattern;
 
 public class TextEmojiUtils {
 
-    private static final StyleSpriteSource.Font WYNNCRAFT_CYRILLIC_FONT =
-            new StyleSpriteSource.Font(Identifier.of("wynnrunica", "language/wynncraft_cyrillic"));
+    private static final FontDescription.Resource WYNNCRAFT_CYRILLIC_FONT =
+            new FontDescription.Resource(Identifier.fromNamespaceAndPath("wynnrunica", "language/wynncraft_cyrillic"));
     private static final Pattern TRAILING_NUMBER = Pattern.compile("(?:§(?:#[0-9a-fA-F]{6}|.))*[+\\-]?\\d[\\d.,/]*(?:§(?:#[0-9a-fA-F]{6}|.))*\\s*$");
-    private static final StyleSpriteSource.Font SPACE_FONT =
-            new StyleSpriteSource.Font(Identifier.of("minecraft", "space"));
+    private static final FontDescription.Resource SPACE_FONT =
+            new FontDescription.Resource(Identifier.fromNamespaceAndPath("minecraft", "space"));
 
-    static java.util.function.ToIntFunction<Text> width =
-            text -> MinecraftClient.getInstance().textRenderer.getWidth(text);
+    static java.util.function.ToIntFunction<Component> width =
+            text -> Minecraft.getInstance().font.width(text);
 
     public static class Extracted {
         public final String key;
-        public final List<Text> icons;
+        public final List<Component> icons;
         public final Style contentStyle;
         public final List<Style> styles;
-        Extracted(String key, List<Text> icons, Style contentStyle, List<Style> styles) {
+        Extracted(String key, List<Component> icons, Style contentStyle, List<Style> styles) {
             this.key = key;
             this.icons = icons;
             this.contentStyle = contentStyle;
@@ -40,39 +40,39 @@ public class TextEmojiUtils {
         }
     }
 
-    public static Extracted extract(Text source) {
+    public static Extracted extract(Component source) {
         StringBuilder sb = new StringBuilder();
-        List<Text> icons = new ArrayList<>();
+        List<Component> icons = new ArrayList<>();
         Style[] contentStyle = new Style[]{Style.EMPTY};
         List<Style> styles = new ArrayList<>();
         walk(source, Style.EMPTY, sb, icons, contentStyle, styles);
         return new Extracted(sb.toString(), icons, contentStyle[0], styles);
     }
 
-    public static Extracted extractTooltip(Text source) {
+    public static Extracted extractTooltip(Component source) {
         Extracted extracted = extract(source);
-        Style contentStyle = source.visit((style, value) -> isIconFont(style)
+        Style contentStyle = source.visitUnbounded((style, value) -> isIconFont(style)
                 ? java.util.Optional.<Style>empty()
                 : java.util.Optional.ofNullable(firstLetterStyle(value, style)), Style.EMPTY)
                 .orElse(extracted.contentStyle);
         return new Extracted(extracted.key, extracted.icons, contentStyle, extracted.styles);
     }
 
-    public static Style findWynncraftPixelStyle(Text source) {
+    public static Style findWynncraftPixelStyle(Component source) {
         Style content = findWynncraftPixelStyle(source, Style.EMPTY, true);
         return content != null ? content : findWynncraftPixelStyle(source, Style.EMPTY, false);
     }
 
-    private static Style findWynncraftPixelStyle(Text node, Style parentStyle, boolean lettersOnly) {
-        Style merged = node.getStyle().withParent(parentStyle);
+    private static Style findWynncraftPixelStyle(Component node, Style parentStyle, boolean lettersOnly) {
+        Style merged = node.getStyle().applyTo(parentStyle);
         if (isWynncraftPixelFont(merged)) {
-            Style content = node.getContent().visit(text ->
+            Style content = node.getContents().visitUnbounded(text ->
                     java.util.Optional.ofNullable(firstLetterStyle(text, merged))).orElse(null);
             if (content != null) return content;
             if (!lettersOnly) return merged;
         }
 
-        for (Text child : node.getSiblings()) {
+        for (Component child : node.getSiblings()) {
             Style found = findWynncraftPixelStyle(child, merged, lettersOnly);
             if (found != null)
                 return found;
@@ -91,15 +91,15 @@ public class TextEmojiUtils {
                         i += 6;
                     } catch (NumberFormatException ignored) {}
                 } else {
-                    Formatting format = Formatting.byCode(code);
-                    if (format == Formatting.RESET) current = base;
-                    else if (format != null && format.getColorValue() != null)
-                        current = current.withColor(format.getColorValue());
-                    else if (format == Formatting.BOLD) current = current.withBold(true);
-                    else if (format == Formatting.ITALIC) current = current.withItalic(true);
-                    else if (format == Formatting.UNDERLINE) current = current.withUnderline(true);
-                    else if (format == Formatting.STRIKETHROUGH) current = current.withStrikethrough(true);
-                    else if (format == Formatting.OBFUSCATED) current = current.withObfuscated(true);
+                    ChatFormatting format = ChatFormatting.getByCode(code);
+                    if (format == ChatFormatting.RESET) current = base;
+                    else if (format != null && TextColor.fromLegacyFormat(format) != null)
+                        current = current.withColor(TextColor.fromLegacyFormat(format));
+                    else if (format == ChatFormatting.BOLD) current = current.withBold(true);
+                    else if (format == ChatFormatting.ITALIC) current = current.withItalic(true);
+                    else if (format == ChatFormatting.UNDERLINE) current = current.withUnderlined(true);
+                    else if (format == ChatFormatting.STRIKETHROUGH) current = current.withStrikethrough(true);
+                    else if (format == ChatFormatting.OBFUSCATED) current = current.withObfuscated(true);
                 }
             } else if (Character.isLetter(value.codePointAt(i))) {
                 return current;
@@ -108,8 +108,36 @@ public class TextEmojiUtils {
         return null;
     }
 
+    public static Component[] splitTrailingBanner(Component line) {
+        List<String> parts = new ArrayList<>();
+        List<Style> styles = new ArrayList<>();
+        line.visitUnbounded((style, value) -> {
+            if (!value.isEmpty()) {
+                parts.add(value);
+                styles.add(style);
+            }
+            return java.util.Optional.empty();
+        }, Style.EMPTY);
+        int cut = parts.size();
+        boolean banner = false;
+        while (cut > 0) {
+            Style style = styles.get(cut - 1);
+            boolean isBanner = style.getFont() instanceof FontDescription.Resource font && font.id().getPath().startsWith("banner/");
+            if (!isBanner && !parts.get(cut - 1).isBlank()) break;
+            banner |= isBanner;
+            cut--;
+        }
+        if (!banner || cut == 0) return null;
+        MutableComponent core = Component.empty();
+        MutableComponent badge = Component.empty();
+        for (int i = 0; i < parts.size(); i++) {
+            (i < cut ? core : badge).append(Component.literal(parts.get(i)).setStyle(styles.get(i)));
+        }
+        return new Component[] {core, badge};
+    }
+
     public static boolean isIconFont(Style style) {
-        StyleSpriteSource font = style.getFont();
+        FontDescription font = style.getFont();
         String fontStr = font == null ? "" : font.toString();
         return fontStr.contains("hud/dialogue/text/common/")
                 || fontStr.contains("minecraft:common")
@@ -119,20 +147,20 @@ public class TextEmojiUtils {
                 || fontStr.contains("minecraft:space");
     }
 
-    private static void walk(Text node, Style parentStyle, StringBuilder out,
-                              List<Text> icons, Style[] firstContentStyle, List<Style> styles) {
-        Style merged = node.getStyle().withParent(parentStyle);
-        StyleSpriteSource font = merged.getFont();
+    private static void walk(Component node, Style parentStyle, StringBuilder out,
+                              List<Component> icons, Style[] firstContentStyle, List<Style> styles) {
+        Style merged = node.getStyle().applyTo(parentStyle);
+        FontDescription font = merged.getFont();
         String fontStr = font == null ? "" : font.toString();
 
         if (isIconFont(merged)) {
             out.append("<em>");
-            MutableText iconCopy = node.copyContentOnly();
+            MutableComponent iconCopy = node.plainCopy();
             iconCopy.setStyle(merged);
             icons.add(iconCopy);
         } else {
         final Style finalMerged = merged;
-        node.getContent().visit(s -> {
+        node.getContents().visitUnbounded(s -> {
             StringBuilder currentText = new StringBuilder();
             for (int i = 0; i < s.length(); i++) {
                 char c = s.charAt(i);
@@ -159,7 +187,7 @@ public class TextEmojiUtils {
                     } else {
                         iconStr = String.valueOf(c);
                     }
-                    icons.add(Text.literal(iconStr).setStyle(finalMerged));
+                    icons.add(Component.literal(iconStr).setStyle(finalMerged));
                 } else {
                     currentText.append(c);
                 }
@@ -187,13 +215,13 @@ public class TextEmojiUtils {
 
         while (styles.size() < out.length()) styles.add(merged);
 
-        for (Text child : node.getSiblings()) {
+        for (Component child : node.getSiblings()) {
             walk(child, merged, out, icons, firstContentStyle, styles);
         }
     }
 
     private static boolean isWynncraftPixelFont(Style style) {
-        StyleSpriteSource font = style.getFont();
+        FontDescription font = style.getFont();
         String fontStr = font == null ? "" : font.toString();
         return fontStr.contains("minecraft:language/wynncraft")
                 || fontStr.contains("minecraft:offset/wynncraft")
@@ -215,24 +243,24 @@ public class TextEmojiUtils {
         return at < text.length() && text.codePointAt(at) > 0xD0000;
     }
 
-    public static Text rebuild(String translated, List<Text> icons, Style rootStyle) {
+    public static Component rebuild(String translated, List<Component> icons, Style rootStyle) {
         return rebuild(translated, icons, rootStyle, false, null);
     }
 
-    public static Text rebuild(String translated, List<Text> icons, Style rootStyle,
+    public static Component rebuild(String translated, List<Component> icons, Style rootStyle,
                                String original) {
         return rebuild(translated, icons, rootStyle, false, original);
     }
 
-    public static Text rebuildDialogue(String translated, List<Text> icons, Style rootStyle) {
+    public static Component rebuildDialogue(String translated, List<Component> icons, Style rootStyle) {
         return rebuild(translated, icons, rootStyle, true, null);
     }
 
-    public static Text replaceFirstPixelLabel(Text source, String original, String translated) {
+    public static Component replaceFirstPixelLabel(Component source, String original, String translated) {
         return replaceFirstPixelLabel(source, original, translated, false);
     }
 
-    public static Text replaceFirstPixelLabel(Text source, String original, String translated,
+    public static Component replaceFirstPixelLabel(Component source, String original, String translated,
                                               boolean keepRightEdge) {
         String plain = source.getString();
         int start = plain.indexOf(original);
@@ -246,24 +274,24 @@ public class TextEmojiUtils {
 
         int[] offset = {0};
         boolean[] inserted = {false};
-        MutableText copy = copyReplacingLabel(
+        MutableComponent copy = copyReplacingLabel(
                 source, Style.EMPTY, start, start + original.length(),
                 original, translated, keepRightEdge, aligned, offset, inserted);
         return inserted[0] ? copy : source;
     }
 
-    private static MutableText copyReplacingLabel(Text node, Style parent,
+    private static MutableComponent copyReplacingLabel(Component node, Style parent,
                                                   int start, int end,
                                                   String original, String translated,
                                                   boolean keepRightEdge, boolean aligned,
                                                   int[] offset, boolean[] inserted) {
-        Style effectiveStyle = node.getStyle().withParent(parent);
-        String value = node.getContent() instanceof PlainTextContent plain
-                ? plain.string() : null;
-        MutableText result;
+        Style effectiveStyle = node.getStyle().applyTo(parent);
+        String value = node.getContents() instanceof PlainTextContents plain
+                ? plain.text() : null;
+        MutableComponent result;
 
         if (value == null) {
-            result = node.copyContentOnly().setStyle(node.getStyle());
+            result = node.plainCopy().setStyle(node.getStyle());
         } else {
             int nodeStart = offset[0];
             int nodeEnd = nodeStart + value.length();
@@ -271,27 +299,27 @@ public class TextEmojiUtils {
             int overlapEnd = Math.min(end, nodeEnd);
 
             if (overlapStart >= overlapEnd) {
-                result = Text.literal(value).setStyle(node.getStyle());
+                result = Component.literal(value).setStyle(node.getStyle());
             } else {
                 int localStart = overlapStart - nodeStart;
                 int localEnd = overlapEnd - nodeStart;
                 String before = value.substring(0, localStart);
                 Matcher number = keepRightEdge && !inserted[0] ? TRAILING_NUMBER.matcher(before) : null;
                 int split = number != null && number.find() ? number.start() : before.length();
-                result = Text.literal(before.substring(0, split)).setStyle(node.getStyle());
+                result = Component.literal(before.substring(0, split)).setStyle(node.getStyle());
                 String legacy = activeLegacyCodes(before);
 
                 if (!inserted[0]) {
-                    int widthOrig = width.applyAsInt(Text.literal(original).setStyle(effectiveStyle));
-                    MutableText translatedText = Text.literal("");
+                    int widthOrig = width.applyAsInt(Component.literal(original).setStyle(effectiveStyle));
+                    MutableComponent translatedText = Component.literal("");
                     appendStyled(translatedText, legacy + translated, effectiveStyle);
                     int widthDelta = widthOrig - width.applyAsInt(translatedText);
-                    Text spacer = widthDelta == 0 || !aligned ? Text.empty()
-                            : Text.literal(new String(Character.toChars(0xD0000 + widthDelta)))
+                    Component spacer = widthDelta == 0 || !aligned ? Component.empty()
+                            : Component.literal(new String(Character.toChars(0xD0000 + widthDelta)))
                                     .setStyle(Style.EMPTY.withFont(SPACE_FONT));
                     if (keepRightEdge) result.append(spacer);
                     if (split < before.length()) {
-                        result.append(Text.literal(activeLegacyCodes(before.substring(0, split)) + before.substring(split))
+                        result.append(Component.literal(activeLegacyCodes(before.substring(0, split)) + before.substring(split))
                                 .setStyle(node.getStyle()));
                     }
                     result.append(translatedText);
@@ -300,13 +328,13 @@ public class TextEmojiUtils {
                 }
 
                 if (localEnd < value.length()) {
-                    result.append(Text.literal(legacy + value.substring(localEnd)).setStyle(node.getStyle()));
+                    result.append(Component.literal(legacy + value.substring(localEnd)).setStyle(node.getStyle()));
                 }
             }
             offset[0] = nodeEnd;
         }
 
-        for (Text sibling : node.getSiblings()) {
+        for (Component sibling : node.getSiblings()) {
             result.append(copyReplacingLabel(
                     sibling, effectiveStyle, start, end,
                     original, translated, keepRightEdge, aligned, offset, inserted));
@@ -314,9 +342,9 @@ public class TextEmojiUtils {
         return result;
     }
 
-    static String accentCode(Text original) {
+    static String accentCode(Component original) {
         List<TextColor> colors = new ArrayList<>();
-        original.visit((style, value) -> {
+        original.visitUnbounded((style, value) -> {
             if (!isIconFont(style) && style.getColor() != null && value.codePoints().anyMatch(Character::isLetter)) {
                 colors.add(style.getColor());
             }
@@ -330,7 +358,7 @@ public class TextEmojiUtils {
                 break;
             }
         }
-        return String.format("§#%06X", accent.getRgb() & 0xFFFFFF);
+        return String.format("§#%06X", accent.getValue() & 0xFFFFFF);
     }
 
     static String activeLegacyCodes(String text) {
@@ -346,24 +374,24 @@ public class TextEmojiUtils {
         return active;
     }
 
-    private static Text rebuild(String translated, List<Text> icons, Style rootStyle,
+    private static Component rebuild(String translated, List<Component> icons, Style rootStyle,
                                 boolean dialogue, String original) {
         return rebuild(translated, icons, rootStyle, dialogue, original, true);
     }
 
-    static Text rebuildChat(String translated, List<Text> icons, Style rootStyle, String original) {
+    static Component rebuildChat(String translated, List<Component> icons, Style rootStyle, String original) {
         return rebuild(translated, icons, rootStyle, false, original, false);
     }
 
-    private static Text rebuild(String translated, List<Text> icons, Style rootStyle,
+    private static Component rebuild(String translated, List<Component> icons, Style rootStyle,
                                 boolean dialogue, String original, boolean align) {
-        MutableText result = Text.literal("");
+        MutableComponent result = Component.literal("");
 
         Style baseStyle = rootStyle != null ? rootStyle : Style.EMPTY;
         boolean keepBold = dialogue && baseStyle.isBold();
-        Style resetStyle = baseStyle.withBold(keepBold).withUnderline(false).withStrikethrough(false);
+        Style resetStyle = baseStyle.withBold(keepBold).withUnderlined(false).withStrikethrough(false);
         if (resetStyle.getColor() == null) {
-            resetStyle = resetStyle.withColor(Formatting.WHITE);
+            resetStyle = resetStyle.withColor(ChatFormatting.WHITE);
         }
         if (!baseStyle.isItalic()) {
             resetStyle = resetStyle.withItalic(false);
@@ -375,7 +403,7 @@ public class TextEmojiUtils {
         boolean[] usedIcons = dialogue ? new boolean[icons.size()] : null;
 
         String[] originalRuns = align ? alignmentRuns(translated, original, icons) : null;
-        MutableText run = Text.literal("");
+        MutableComponent run = Component.literal("");
         int runIdx = 0;
 
         for (int i = 0; i < translated.length(); i++) {
@@ -386,11 +414,11 @@ public class TextEmojiUtils {
                     buf.setLength(0);
                 }
                 flushRun(result, run, originalRuns, runIdx++, baseStyle);
-                run = Text.literal("");
+                run = Component.literal("");
                 int selected = dialogue ? selectIcon(icons, usedIcons, current.getColor()) : iconIdx++;
                 if (selected >= 0 && selected < icons.size()) {
-                    Text icon = icons.get(selected);
-                    MutableText fixedIcon = icon.copy();
+                    Component icon = icons.get(selected);
+                    MutableComponent fixedIcon = icon.copy();
                     fixedIcon.setStyle(icon.getStyle());
                     result.append(fixedIcon);
                 }
@@ -408,7 +436,7 @@ public class TextEmojiUtils {
                         buf.setLength(0);
                     }
                     appendStyled(run, translated.substring(i, end + 1),
-                            baseStyle.withColor(Formatting.LIGHT_PURPLE));
+                            baseStyle.withColor(ChatFormatting.LIGHT_PURPLE));
                     i = end;
                     continue;
                 }
@@ -430,17 +458,17 @@ public class TextEmojiUtils {
                         continue;
                     } catch (NumberFormatException ignored) {}
                 }
-                net.minecraft.util.Formatting fmt = net.minecraft.util.Formatting.byCode(code);
+                ChatFormatting fmt = ChatFormatting.getByCode(code);
 
                 if (fmt != null) {
-                    if (fmt == net.minecraft.util.Formatting.RESET) {
+                    if (fmt == ChatFormatting.RESET) {
                         current = resetStyle;
                         ownColor = false;
-                    } else if (fmt.isColor()) {
+                    } else if (TextColor.fromLegacyFormat(fmt) != null) {
                         current = resetStyle.withColor(fmt);
                         ownColor = true;
                     } else {
-                        current = current.withFormatting(fmt);
+                        current = current.applyFormat(fmt);
                     }
                     i++;
                 } else {
@@ -458,12 +486,12 @@ public class TextEmojiUtils {
         return result;
     }
 
-    private static String[] alignmentRuns(String translated, String original, List<Text> icons) {
-        MinecraftClient client = MinecraftClient.getInstance();
-        if (original == null || client != null && client.textRenderer == null) return null;
+    private static String[] alignmentRuns(String translated, String original, List<Component> icons) {
+        Minecraft client = Minecraft.getInstance();
+        if (original == null || client != null && client.font == null) return null;
         int spacers = 0;
-        for (Text icon : icons) {
-            StyleSpriteSource font = icon.getStyle().getFont();
+        for (Component icon : icons) {
+            FontDescription font = icon.getStyle().getFont();
             if (font != null && font.toString().contains("minecraft:space")) spacers++;
         }
         if (spacers < 2) return null;
@@ -478,13 +506,13 @@ public class TextEmojiUtils {
         return runs;
     }
 
-    private static void flushRun(MutableText result, MutableText run, String[] originalRuns,
+    private static void flushRun(MutableComponent result, MutableComponent run, String[] originalRuns,
                                  int index, Style baseStyle) {
         if (originalRuns == null || index >= originalRuns.length) {
             result.append(run);
             return;
         }
-        int delta = width.applyAsInt(Text.literal(originalRuns[index]).setStyle(baseStyle))
+        int delta = width.applyAsInt(Component.literal(originalRuns[index]).setStyle(baseStyle))
                 - width.applyAsInt(run);
         if (delta <= 0) {
             result.append(run);
@@ -496,19 +524,19 @@ public class TextEmojiUtils {
         appendSpacer(result, delta - before);
     }
 
-    private static void appendSpacer(MutableText result, int pixels) {
+    private static void appendSpacer(MutableComponent result, int pixels) {
         if (pixels <= 0) return;
-        result.append(Text.literal(new String(Character.toChars(0xD0000 + pixels)))
+        result.append(Component.literal(new String(Character.toChars(0xD0000 + pixels)))
                 .setStyle(Style.EMPTY.withFont(SPACE_FONT)));
     }
 
-    public static List<MutableText> wrap(Text text, int width) {
-        List<MutableText> result = new ArrayList<>();
-        for (StringVisitable line : MinecraftClient.getInstance().textRenderer
-                .wrapLinesWithoutLanguage(text, width)) {
-            MutableText copy = Text.literal("");
-            line.visit((style, value) -> {
-                copy.append(Text.literal(value).setStyle(style));
+    public static List<MutableComponent> wrap(Component text, int width) {
+        List<MutableComponent> result = new ArrayList<>();
+        for (FormattedText line : Minecraft.getInstance().font
+                .splitIgnoringLanguage(text, width)) {
+            MutableComponent copy = Component.literal("");
+            line.visitUnbounded((style, value) -> {
+                copy.append(Component.literal(value).setStyle(style));
                 return java.util.Optional.empty();
             }, Style.EMPTY);
             result.add(copy);
@@ -516,14 +544,14 @@ public class TextEmojiUtils {
         return result;
     }
 
-    private static int selectIcon(List<Text> icons, boolean[] used, TextColor color) {
+    private static int selectIcon(List<Component> icons, boolean[] used, TextColor color) {
         if (icons.isEmpty()) return -1;
         if (color != null) {
-            int rgb = color.getRgb() & 0xFFFFFF;
+            int rgb = color.getValue() & 0xFFFFFF;
             for (int i = 0; i < icons.size(); i++) {
                 TextColor iconColor = icons.get(i).getStyle().getColor();
                 if (!used[i] && iconColor != null
-                        && (iconColor.getRgb() & 0xFFFFFF) == rgb) {
+                        && (iconColor.getValue() & 0xFFFFFF) == rgb) {
                     used[i] = true;
                     return i;
                 }
@@ -538,10 +566,10 @@ public class TextEmojiUtils {
         return -1;
     }
 
-    private static void appendStyled(MutableText result, String value, Style style) {
+    private static void appendStyled(MutableComponent result, String value, Style style) {
         if (value == null || value.isEmpty()) return;
 
-        StyleSpriteSource font = style.getFont();
+        FontDescription font = style.getFont();
         String fontName = font == null ? "" : font.toString();
         boolean isDialogue = fontName.contains("hud/dialogue/text/");
         boolean canUseCyrillicPixel = !isDialogue
@@ -583,13 +611,13 @@ public class TextEmojiUtils {
         }
     }
 
-    private static void flushStyledRun(MutableText result, String text, Style style, int runType) {
+    private static void flushStyledRun(MutableComponent result, String text, Style style, int runType) {
         if (runType == 1) {
-            result.append(Text.literal(text).setStyle(Style.EMPTY.withFont(SPACE_FONT)));
+            result.append(Component.literal(text).setStyle(Style.EMPTY.withFont(SPACE_FONT)));
         } else if (runType == 2) {
-            result.append(Text.literal(text).setStyle(style.withFont(WYNNCRAFT_CYRILLIC_FONT)));
+            result.append(Component.literal(text).setStyle(style.withFont(WYNNCRAFT_CYRILLIC_FONT)));
         } else {
-            result.append(Text.literal(text).setStyle(style));
+            result.append(Component.literal(text).setStyle(style));
         }
     }
 

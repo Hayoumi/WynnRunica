@@ -1,21 +1,21 @@
 package com.WynnRunica;
 
 import net.fabricmc.loader.api.FabricLoader;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.component.ComponentType;
-import net.minecraft.component.DataComponentTypes;
-import net.minecraft.component.type.LoreComponent;
-import net.minecraft.item.ItemStack;
-import net.minecraft.screen.ScreenHandler;
-import net.minecraft.screen.slot.Slot;
-import net.minecraft.text.Style;
-import net.minecraft.text.StyleSpriteSource;
-import net.minecraft.text.Text;
-import net.minecraft.text.MutableText;
-import net.minecraft.text.OrderedText;
-import net.minecraft.util.Identifier;
-import net.minecraft.util.Formatting;
-import net.minecraft.registry.Registries;
+import net.minecraft.client.Minecraft;
+import net.minecraft.core.component.DataComponentType;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.item.component.ItemLore;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.Slot;
+import net.minecraft.network.chat.Style;
+import net.minecraft.network.chat.FontDescription;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.util.FormattedCharSequence;
+import net.minecraft.resources.Identifier;
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.registries.BuiltInRegistries;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -26,21 +26,27 @@ public class GuiTranslator {
     private static final java.util.regex.Pattern COLOR_CODES = java.util.regex.Pattern.compile("§(?:#[0-9a-fA-F]{6}|.)");
     private static final java.util.regex.Pattern PER_SECOND = java.util.regex.Pattern.compile("/\\d+s\\b");
     private static final int SPACE_GLYPH_BASE = 0xD0000;
-    private static final StyleSpriteSource.Font SPACE_FONT =
-            new StyleSpriteSource.Font(Identifier.of("minecraft", "space"));
+    private static final FontDescription.Resource SPACE_FONT =
+            new FontDescription.Resource(Identifier.fromNamespaceAndPath("minecraft", "space"));
 
-    public static Text translateTitle(Text text) {
+    public static Component translateTitle(Component text) {
         if (text == null || !Config.isTranslationEnabled() || !Config.isEnabled("Интерфейсы")) return text;
-        Text banner = NameplateStyler.translatePills(text);
+        Component banner = NameplateStyler.translatePills(text);
         if (banner != text) return banner;
         var ex = TextEmojiUtils.extractTooltip(text);
         if (ex.key.isBlank()) return text;
         String translated = TranslationManager.getGuiTranslation(ex.key);
-        String name = MinecraftClient.getInstance().getSession().getUsername();
+        String name = Minecraft.getInstance().getUser().getName();
         if (translated.equals(ex.key) && ex.key.contains(name)) {
             String masked = ex.key.replace(name, "<playername>");
             String found = TranslationManager.getGuiTranslation(masked);
             if (!found.equals(masked)) translated = found.replace("<playername>", name);
+        }
+        if (translated.equals(ex.key)) {
+            String questTitle = QuestNameTranslator.translate(ex.key);
+            if (!questTitle.equals(ex.key)) translated = questTitle;
+        } else {
+            translated = QuestNameTranslator.translateBannerValue(ex.key, translated);
         }
         if (translated.equals(ex.key)) {
             TelemetrySender.recordTitle(ex.key, text);
@@ -51,20 +57,20 @@ public class GuiTranslator {
     }
 
     public static void translateStack(ItemStack stack) {
-        LoreComponent lore = stack.get(DataComponentTypes.LORE);
+        ItemLore lore = stack.get(DataComponents.LORE);
         List<String> loreKeys = new ArrayList<>();
         if (lore != null) {
-            for (Text line : lore.lines()) {
+            for (Component line : lore.lines()) {
                 loreKeys.add(TextEmojiUtils.extract(line).key);
             }
         }
 
-        Text name = stack.get(DataComponentTypes.CUSTOM_NAME);
+        Component name = stack.get(DataComponents.CUSTOM_NAME);
         boolean isCustom = name != null;
         if (name == null)
-            name = stack.get(DataComponentTypes.ITEM_NAME);
+            name = stack.get(DataComponents.ITEM_NAME);
 
-        Text finalName = null;
+        Component finalName = null;
         boolean nameChanged = false;
         boolean nameCentered = false;
         GuiScope guiScope = null;
@@ -74,7 +80,7 @@ public class GuiTranslator {
             if (TextEmojiUtils.findWynncraftPixelStyle(name) == null
                     && !keepEnglishForWynntils(ex.key)) {
                 guiScope = TranslationManager.findScopeByTitle(ex.key, loreKeys, currentScreenKey(),
-                        Registries.ITEM.getId(stack.getItem()).toString());
+                        BuiltInRegistries.ITEM.getKey(stack.getItem()).toString());
                 GuiScope titleScope = guiScope;
                 boolean unlockAbility = TranslationManager.isUnlockAbilityTitle(ex.key) && titleScope != null
                         && titleScope.nameRu != null && !titleScope.nameRu.isBlank();
@@ -100,11 +106,17 @@ public class GuiTranslator {
                     finalName = TooltipNumberColors.preserve(name,
                             TextEmojiUtils.rebuild(translated, ex.icons, style, ex.key));
                     nameChanged = true;
+                } else {
+                    Component header = ContentBookTranslator.translateHeaderLine(name);
+                    if (header != null && header != name) {
+                        finalName = header;
+                        nameChanged = true;
+                    }
                 }
             }
         }
 
-        List<Text> newLines = null;
+        List<Component> newLines = null;
         List<Integer> centeredLines = new ArrayList<>();
         boolean loreChanged = false;
         boolean characterProfile = isCharacterProfile(lore);
@@ -116,7 +128,7 @@ public class GuiTranslator {
         if (lore != null) {
             newLines = new ArrayList<>();
 
-            for (Text line : lore.lines()) {
+            for (Component line : lore.lines()) {
                 var ex = TextEmojiUtils.extractTooltip(line);
                 boolean profilePage = characterProfile && isProfilePageLine(ex.key);
                 boolean profilePager = characterProfile && isProfilePagerLine(ex.key);
@@ -127,9 +139,15 @@ public class GuiTranslator {
                     }
                     continue;
                 }
-                String translated = TranslationManager.getGuiTranslation(ex.key, guiScope);
+                String translated = ex.key.contains("Quest Req:")
+                        ? QuestNameTranslator.translateRequirementLine(ex.key)
+                        : ex.key;
+                if (translated.equals(ex.key)) {
+                    translated = TranslationManager.getGuiTranslation(ex.key, guiScope);
+                }
                 if (!translated.equals(ex.key)) {
-                    boolean centered = translated.startsWith(CENTER_MARKER) || profilePage || profilePager;
+                    boolean centered = translated.startsWith(CENTER_MARKER) || profilePage || profilePager
+                            || isServerCenteredLine(line);
                     if (centered) {
                         if (translated.startsWith(CENTER_MARKER)) {
                             translated = translated.substring(CENTER_MARKER.length());
@@ -154,100 +172,144 @@ public class GuiTranslator {
                     }
                 }
             }
+            if (name != null && Config.isEnabled("Задачи квестов")) {
+                String activityName = ContentBookTranslator.extractActivityName(name);
+                if (activityName != null) {
+                    List<Component> withObjectives = ContentBookTranslator.translateObjectiveParagraphs(newLines, 0, activityName);
+                    if (withObjectives != newLines) {
+                        newLines = withObjectives;
+                        loreChanged = true;
+                    }
+                }
+            }
         }
 
         if (nameChanged) {
             if (isCustom)
-                stack.set(DataComponentTypes.CUSTOM_NAME, finalName);
+                stack.set(DataComponents.CUSTOM_NAME, finalName);
             else
-                stack.set(DataComponentTypes.ITEM_NAME, finalName);
+                stack.set(DataComponents.ITEM_NAME, finalName);
         }
 
         if (loreChanged) {
-            stack.set(DataComponentTypes.LORE, new LoreComponent(newLines));
+            stack.set(DataComponents.LORE, new ItemLore(newLines));
         }
 
         if (nameCentered || !centeredLines.isEmpty()) {
             boolean centerName = nameCentered;
-            Text nameForCentering = finalName != null ? finalName : name;
-            List<Text> linesForCentering = newLines;
-            MinecraftClient.getInstance().execute(() -> {
-                var textRenderer = MinecraftClient.getInstance().textRenderer;
+            Component nameForCentering = finalName != null ? finalName : name;
+            List<Component> linesForCentering = newLines;
+            Minecraft.getInstance().execute(() -> {
+                var font = Minecraft.getInstance().font;
                 int tooltipWidth = 0;
                 if (nameForCentering != null) {
-                    Text measuredName = centerName
+                    Component measuredName = centerName
                             ? removeLeadingSpaceGlyph(nameForCentering, characterProfile)
                             : nameForCentering;
-                    tooltipWidth = Math.max(tooltipWidth, visibleTextWidth(measuredName, textRenderer));
+                    tooltipWidth = Math.max(tooltipWidth, visibleTextWidth(measuredName, font));
                 }
                 if (linesForCentering != null) {
                     for (int i = 0; i < linesForCentering.size(); i++) {
-                        Text line = linesForCentering.get(i);
-                        Text measuredLine = centeredLines.contains(i) ? removeLeadingSpaceGlyph(line) : line;
-                        tooltipWidth = Math.max(tooltipWidth, visibleTextWidth(measuredLine, textRenderer));
+                        Component line = linesForCentering.get(i);
+                        Component measuredLine = centeredLines.contains(i) ? removeLeadingSpaceGlyph(line) : line;
+                        tooltipWidth = Math.max(tooltipWidth, visibleTextWidth(measuredLine, font));
                     }
                 }
 
                 if (centerName) {
-                    Text centered = centerLine(nameForCentering, tooltipWidth, textRenderer, characterProfile);
+                    Component centered = centerLine(nameForCentering, tooltipWidth, font, characterProfile);
                     if (isCustom)
-                        stack.set(DataComponentTypes.CUSTOM_NAME, centered);
+                        stack.set(DataComponents.CUSTOM_NAME, centered);
                     else
-                        stack.set(DataComponentTypes.ITEM_NAME, centered);
+                        stack.set(DataComponents.ITEM_NAME, centered);
                 }
                 if (linesForCentering != null && !centeredLines.isEmpty()) {
-                    List<Text> centeredList = new ArrayList<>(linesForCentering);
+                    List<Component> centeredList = new ArrayList<>(linesForCentering);
                     for (int idx : centeredLines) {
-                        centeredList.set(idx, centerLine(centeredList.get(idx), tooltipWidth, textRenderer, false));
+                        centeredList.set(idx, centerLine(centeredList.get(idx), tooltipWidth, font, false));
                     }
-                    stack.set(DataComponentTypes.LORE, new LoreComponent(centeredList));
+                    stack.set(DataComponents.LORE, new ItemLore(centeredList));
                 }
             });
         }
     }
 
-    private static Text centerLine(Text line, int tooltipWidth, net.minecraft.client.font.TextRenderer textRenderer,
+    private static Component centerLine(Component line, int tooltipWidth, net.minecraft.client.gui.Font font,
                                    boolean stripPlainHeaderSpace) {
-        Text content = removeLeadingSpaceGlyph(line, stripPlainHeaderSpace);
-        int pad = Math.max(0, (tooltipWidth - visibleTextWidth(content, textRenderer)) / 2);
+        Component content = removeLeadingSpaceGlyph(line, stripPlainHeaderSpace);
+        int pad = Math.max(0, (tooltipWidth - visibleTextWidth(content, font)) / 2);
         if (pad == 0)
             return content;
 
         String spacer = new String(Character.toChars(SPACE_GLYPH_BASE + pad));
-        return Text.empty()
-                .append(Text.literal(spacer).setStyle(Style.EMPTY.withFont(SPACE_FONT)))
+        return Component.empty()
+                .append(Component.literal(spacer).setStyle(Style.EMPTY.withFont(SPACE_FONT)))
                 .append(content);
     }
 
-    private static int visibleTextWidth(Text line, net.minecraft.client.font.TextRenderer textRenderer) {
-        return textRenderer.getWidth(withoutMinecraftSpaceGlyphs(line));
+    static boolean isServerCenteredLine(Component line) {
+        if (line == null) return false;
+        int[] leadShift = {0};
+        boolean[] sawContent = {false};
+        boolean[] hasInnerSpace = {false};
+        line.visitUnbounded((style, value) -> {
+            if (value.isEmpty()) return java.util.Optional.empty();
+            boolean spaceFont = isMinecraftSpaceStyle(style);
+            for (int i = 0; i < value.length(); ) {
+                int cp = value.codePointAt(i);
+                i += Character.charCount(cp);
+                if (spaceFont && cp >= 0xC0000 && cp <= 0xDFFFF) {
+                    if (!sawContent[0]) {
+                        leadShift[0] += cp - 0xD0000;
+                    } else {
+                        hasInnerSpace[0] = true;
+                    }
+                } else if (!Character.isWhitespace(cp)) {
+                    sawContent[0] = true;
+                }
+            }
+            return java.util.Optional.empty();
+        }, Style.EMPTY);
+        return sawContent[0] && !hasInnerSpace[0] && leadShift[0] >= 8;
     }
 
-    private static Text withoutMinecraftSpaceGlyphs(Text line) {
-        MutableText copy = Text.literal("");
+    static Component recenterTooltipLine(Component line, int tooltipWidth, net.minecraft.client.gui.Font font) {
+        return centerLine(line, tooltipWidth, font, false);
+    }
+
+    static int measureVisibleTooltipWidth(Component line, net.minecraft.client.gui.Font font) {
+        return visibleTextWidth(line, font);
+    }
+
+    private static int visibleTextWidth(Component line, net.minecraft.client.gui.Font font) {
+        return font.width(withoutMinecraftSpaceGlyphs(line));
+    }
+
+    private static Component withoutMinecraftSpaceGlyphs(Component line) {
+        MutableComponent copy = Component.literal("");
         copyWithoutMinecraftSpaceGlyphs(line, Style.EMPTY, copy);
         return copy;
     }
 
-    private static void copyWithoutMinecraftSpaceGlyphs(Text node, Style parentStyle, MutableText result) {
-        Style style = node.getStyle().withParent(parentStyle);
+    private static void copyWithoutMinecraftSpaceGlyphs(Component node, Style parentStyle, MutableComponent result) {
+        Style style = node.getStyle().applyTo(parentStyle);
         if (!isMinecraftSpaceStyle(style)) {
-            node.getContent().visit(text -> {
-                result.append(Text.literal(text).setStyle(style));
+            node.getContents().visitUnbounded(text -> {
+                result.append(Component.literal(text).setStyle(style));
                 return java.util.Optional.empty();
             });
         }
-        for (Text sibling : node.getSiblings()) {
+        for (Component sibling : node.getSiblings()) {
             copyWithoutMinecraftSpaceGlyphs(sibling, style, result);
         }
     }
 
-    private static boolean isCharacterProfile(LoreComponent lore) {
+    private static boolean isCharacterProfile(ItemLore lore) {
         if (lore == null)
             return false;
 
         int markers = 0;
-        for (Text line : lore.lines()) {
+        for (Component line : lore.lines()) {
             String key = TextEmojiUtils.extract(line).key.replace("<em>", "");
             if (key.contains("Total Lv:") || key.contains("Combat Lv:") || key.contains("Identifications:")
                     || key.contains("Общий ур.") || key.contains("Боевой ур.") || key.contains("Характеристики:")) {
@@ -290,11 +352,11 @@ public class GuiTranslator {
         return left && right && square;
     }
 
-    private static Text removeLeadingSpaceGlyph(Text line) {
+    private static Component removeLeadingSpaceGlyph(Component line) {
         return removeLeadingSpaceGlyph(line, false);
     }
 
-    private static Text removeLeadingSpaceGlyph(Text line, boolean stripPlainHeaderSpace) {
+    private static Component removeLeadingSpaceGlyph(Component line, boolean stripPlainHeaderSpace) {
         var extracted = TextEmojiUtils.extract(line);
         if (!extracted.key.startsWith("<em>") || extracted.icons.isEmpty()
                 || !isMinecraftSpaceGlyph(extracted.icons.getFirst())) {
@@ -303,26 +365,26 @@ public class GuiTranslator {
 
         boolean stripLeadingPlainSpace = stripPlainHeaderSpace && extracted.key.startsWith("<em> ")
                 && !extracted.key.startsWith("<em><em>");
-        MutableText copy = Text.literal("");
+        MutableComponent copy = Component.literal("");
         copyWithoutLeadingSpaceGlyph(line, Style.EMPTY, copy,
                 new LeadingSpaceGlyphState(stripLeadingPlainSpace));
         return copy;
     }
 
-    private static void copyWithoutLeadingSpaceGlyph(Text node, Style parentStyle,
-                                                      MutableText result,
+    private static void copyWithoutLeadingSpaceGlyph(Component node, Style parentStyle,
+                                                      MutableComponent result,
                                                       LeadingSpaceGlyphState state) {
-        Style style = node.getStyle().withParent(parentStyle);
-        node.getContent().visit(text -> {
+        Style style = node.getStyle().applyTo(parentStyle);
+        node.getContents().visitUnbounded(text -> {
             appendPreservedRun(result, text, style, state);
             return java.util.Optional.empty();
         });
-        for (Text sibling : node.getSiblings()) {
+        for (Component sibling : node.getSiblings()) {
             copyWithoutLeadingSpaceGlyph(sibling, style, result, state);
         }
     }
 
-    private static void appendPreservedRun(MutableText result, String text, Style style,
+    private static void appendPreservedRun(MutableComponent result, String text, Style style,
                                            LeadingSpaceGlyphState state) {
         int offset = 0;
         if (!state.alignmentRemoved && isMinecraftSpaceStyle(style) && !text.isEmpty()) {
@@ -340,7 +402,7 @@ public class GuiTranslator {
         }
 
         if (offset < text.length()) {
-            result.append(Text.literal(text.substring(offset)).setStyle(style));
+            result.append(Component.literal(text.substring(offset)).setStyle(style));
         }
     }
 
@@ -353,20 +415,20 @@ public class GuiTranslator {
         }
     }
 
-    private static boolean isMinecraftSpaceGlyph(Text text) {
+    private static boolean isMinecraftSpaceGlyph(Component text) {
         return isMinecraftSpaceStyle(text.getStyle());
     }
 
     private static boolean usesFont(List<Glyph> glyphs, String font) {
         for (Glyph glyph : glyphs) {
-            StyleSpriteSource source = glyph.style().getFont();
+            FontDescription source = glyph.style().getFont();
             if (source != null && source.toString().contains(font)) return true;
         }
         return false;
     }
 
     private static boolean isMinecraftSpaceStyle(Style style) {
-        StyleSpriteSource font = style.getFont();
+        FontDescription font = style.getFont();
         return font != null && font.toString().contains("minecraft:space");
     }
 
@@ -404,39 +466,148 @@ public class GuiTranslator {
                 && WYNNTILS_CONTAINER_BUTTONS.matcher(key).matches();
     }
 
-    public static List<Text> translatePixelTooltip(List<Text> tooltip) {
+    private static final int ORDERED_CACHE_LIMIT = 64;
+    private static final java.util.LinkedHashMap<String, List<FormattedCharSequence>> ORDERED_CACHE =
+            new java.util.LinkedHashMap<>(ORDERED_CACHE_LIMIT + 1, 0.75f, true) {
+                @Override
+                protected boolean removeEldestEntry(java.util.Map.Entry<String, List<FormattedCharSequence>> eldest) {
+                    return size() > ORDERED_CACHE_LIMIT;
+                }
+            };
+    private static FormattedCharSequence[] lastOrderedRefs;
+    private static List<FormattedCharSequence> lastOrderedResult;
+    private static Component[] lastPixelRefs;
+    private static List<Component> lastPixelResult;
+
+    public static void clearCaches() {
+        widenedKey = null;
+        widenedValue = null;
+        lastOrderedRefs = null;
+        lastOrderedResult = null;
+        lastPixelRefs = null;
+        lastPixelResult = null;
+        ORDERED_CACHE.clear();
+    }
+
+    public static List<Component> translatePixelTooltip(List<Component> tooltip) {
         if (!Config.isTranslationEnabled() || !Config.isEnabled("Предметы") || tooltip == null || tooltip.isEmpty())
             return tooltip;
 
-        List<Text> result = FabricLoader.getInstance().isModLoaded("wynntils")
-                ? translateWynntilsPixelTooltip(tooltip) : translateVanillaPixelTooltip(tooltip);
+        Component[] prev = lastPixelRefs;
+        if (prev != null && prev.length == tooltip.size()) {
+            boolean same = true;
+            for (int i = 0; i < prev.length; i++) {
+                if (tooltip.get(i) != prev[i]) {
+                    same = false;
+                    break;
+                }
+            }
+            if (same) return lastPixelResult;
+        }
+
+        List<Component> source = tooltip;
+        Component[] badges = null;
+        for (int i = 0; i < tooltip.size(); i++) {
+            Component[] split = TextEmojiUtils.splitTrailingBanner(tooltip.get(i));
+            if (split == null) continue;
+            if (badges == null) {
+                badges = new Component[tooltip.size()];
+                source = new ArrayList<>(tooltip);
+            }
+            source.set(i, split[0]);
+            badges[i] = split[1];
+        }
+        List<Component> result = FabricLoader.getInstance().isModLoaded("wynntils")
+                ? translateWynntilsPixelTooltip(source) : translateVanillaPixelTooltip(source);
+        if (badges != null) {
+            List<Component> merged = new ArrayList<>(tooltip);
+            boolean changed = false;
+            for (int i = 0; i < tooltip.size() && i < result.size(); i++) {
+                if (result.get(i) == source.get(i)) continue;
+                merged.set(i, badges[i] == null ? result.get(i) : result.get(i).copy().append(badges[i]));
+                changed = true;
+            }
+            result = changed ? merged : tooltip;
+        }
         if (Config.DEBUG) TooltipCaptureLogger.dumpFinal(tooltip, result);
+        lastPixelRefs = tooltip.toArray(new Component[0]);
+        lastPixelResult = result;
         return result;
     }
 
-    public static <T extends OrderedText> List<T> translateOrderedTooltip(List<T> tooltip) {
-        if (!Config.isTranslationEnabled() || !Config.isEnabled("Предметы")) return tooltip;
-        return translateOrdered(tooltip, GuiTranslator::translatePixelTooltip, GuiTranslator::captureWynntilsTooltip);
+    @SuppressWarnings("unchecked")
+    public static <T extends FormattedCharSequence> List<T> translateOrderedTooltip(List<T> tooltip) {
+        if (!Config.isTranslationEnabled() || !Config.isEnabled("Предметы") || tooltip == null || tooltip.isEmpty())
+            return tooltip;
+
+        FormattedCharSequence[] prev = lastOrderedRefs;
+        if (prev != null && prev.length == tooltip.size()) {
+            boolean same = true;
+            for (int i = 0; i < prev.length; i++) {
+                if (tooltip.get(i) != prev[i]) {
+                    same = false;
+                    break;
+                }
+            }
+            if (same) return (List<T>) lastOrderedResult;
+        }
+
+        String key = orderedFingerprint(tooltip);
+        List<FormattedCharSequence> cached = ORDERED_CACHE.get(key);
+        if (cached != null) {
+            lastOrderedRefs = tooltip.toArray(new FormattedCharSequence[0]);
+            lastOrderedResult = cached;
+            return (List<T>) cached;
+        }
+
+        long started = Config.DEBUG ? System.nanoTime() : 0L;
+        List<T> result = translateOrdered(tooltip, GuiTranslator::translatePixelTooltip, GuiTranslator::captureWynntilsTooltip);
+        if (Config.DEBUG) {
+            long micros = (System.nanoTime() - started) / 1000L;
+            if (micros > 4000L) System.out.println("[WynnRunica] slow tooltip " + micros / 1000.0 + " ms, " + tooltip.size() + " lines");
+        }
+        List<FormattedCharSequence> stored = result == tooltip ? List.copyOf(tooltip) : (List<FormattedCharSequence>) result;
+        ORDERED_CACHE.put(key, stored);
+        lastOrderedRefs = tooltip.toArray(new FormattedCharSequence[0]);
+        lastOrderedResult = stored;
+        return result;
     }
 
-    private static void captureWynntilsTooltip(List<Text> lines) {
-        var screen = MinecraftClient.getInstance().currentScreen;
+    private static String orderedFingerprint(List<? extends FormattedCharSequence> tooltip) {
+        StringBuilder sb = new StringBuilder(tooltip.size() * 48);
+        for (FormattedCharSequence line : tooltip) {
+            Style[] last = {null};
+            line.accept((index, style, codePoint) -> {
+                if (style != last[0]) {
+                    sb.append('\u0001').append(style.hashCode()).append('\u0002');
+                    last[0] = style;
+                }
+                sb.appendCodePoint(codePoint);
+                return true;
+            });
+            sb.append('\n');
+        }
+        return sb.toString();
+    }
+
+    private static void captureWynntilsTooltip(List<Component> lines) {
+        var screen = Minecraft.getInstance().gui.screen();
         if (screen == null || !screen.getClass().getName().startsWith("com.wynntils")) return;
         TooltipCaptureLogger.captureScreenTooltip("wynntils:screen_tooltip", lines, screen.getTitle());
     }
 
-    static <T extends OrderedText> List<T> translateOrdered(List<T> tooltip, java.util.function.UnaryOperator<List<Text>> translator,
-                                                           java.util.function.Consumer<List<Text>> capture) {
+    static <T extends FormattedCharSequence> List<T> translateOrdered(List<T> tooltip, java.util.function.UnaryOperator<List<Component>> translator,
+                                                           java.util.function.Consumer<List<Component>> capture) {
         if (tooltip == null || tooltip.isEmpty()) return tooltip;
-        List<Text> plain = new ArrayList<>(tooltip.size());
-        List<Text> legacy = new ArrayList<>(tooltip.size());
-        for (OrderedText ordered : tooltip) {
+        List<Component> plain = new ArrayList<>(tooltip.size());
+        List<Component> legacy = new ArrayList<>(tooltip.size());
+        for (FormattedCharSequence ordered : tooltip) {
             plain.add(toText(ordered, false));
             legacy.add(toText(ordered, true));
         }
-        List<Text> first = translator.apply(plain);
-        List<Text> second = translator.apply(legacy);
-        List<Text> source = new ArrayList<>(tooltip.size());
+        List<Component> first = translator.apply(plain);
+        List<Component> second = translator.apply(legacy);
+        List<Component> source = new ArrayList<>(tooltip.size());
         for (int i = 0; i < tooltip.size(); i++) {
             source.add(gainedCyrillic(legacy.get(i), second.get(i)) ? legacy.get(i) : plain.get(i));
         }
@@ -445,31 +616,31 @@ public class GuiTranslator {
         List<T> result = new ArrayList<>(tooltip.size());
         boolean changed = false;
         for (int i = 0; i < tooltip.size(); i++) {
-            Text chosen = null;
+            Component chosen = null;
             if (gainedCyrillic(plain.get(i), first.get(i))) chosen = first.get(i);
             else if (gainedCyrillic(legacy.get(i), second.get(i))) chosen = second.get(i);
             if (chosen == null) {
                 result.add(tooltip.get(i));
                 continue;
             }
-            @SuppressWarnings("unchecked") T ordered = (T) chosen.asOrderedText();
+            @SuppressWarnings("unchecked") T ordered = (T) chosen.getVisualOrderText();
             result.add(ordered);
             changed = true;
         }
         return changed ? result : tooltip;
     }
 
-    private static boolean gainedCyrillic(Text before, Text after) {
+    private static boolean gainedCyrillic(Component before, Component after) {
         return !TranslationLoader.hasCyrillic(before.getString()) && TranslationLoader.hasCyrillic(after.getString());
     }
 
-    private static Text toText(OrderedText ordered, boolean legacyColors) {
-        MutableText out = Text.empty();
+    private static Component toText(FormattedCharSequence ordered, boolean legacyColors) {
+        MutableComponent out = Component.empty();
         StringBuilder run = new StringBuilder();
         Style[] current = {null};
         ordered.accept((index, style, codePoint) -> {
             if (current[0] != null && !style.equals(current[0])) {
-                out.append(legacyColors ? legacyRun(run.toString(), current[0]) : Text.literal(run.toString()).setStyle(current[0]));
+                out.append(legacyColors ? legacyRun(run.toString(), current[0]) : Component.literal(run.toString()).setStyle(current[0]));
                 run.setLength(0);
             }
             current[0] = style;
@@ -477,29 +648,30 @@ public class GuiTranslator {
             return true;
         });
         if (current[0] != null) {
-            out.append(legacyColors ? legacyRun(run.toString(), current[0]) : Text.literal(run.toString()).setStyle(current[0]));
+            out.append(legacyColors ? legacyRun(run.toString(), current[0]) : Component.literal(run.toString()).setStyle(current[0]));
         }
         return out;
     }
 
-    private static Text legacyRun(String text, Style style) {
-        if (style.getColor() == null || isMinecraftSpaceStyle(style) || text.isBlank()) return Text.literal(text).setStyle(style);
-        int rgb = style.getColor().getRgb();
-        for (Formatting format : Formatting.values()) {
-            if (format.isColor() && format.getColorValue() != null && format.getColorValue() == rgb) {
-                StringBuilder codes = new StringBuilder("§").append(format.getCode());
+    private static Component legacyRun(String text, Style style) {
+        if (style.getColor() == null || isMinecraftSpaceStyle(style) || text.isBlank()) return Component.literal(text).setStyle(style);
+        int rgb = style.getColor().getValue();
+        for (ChatFormatting format : ChatFormatting.values()) {
+            net.minecraft.network.chat.TextColor legacyColor = net.minecraft.network.chat.TextColor.fromLegacyFormat(format);
+            if (legacyColor != null && legacyColor.getValue() == rgb) {
+                StringBuilder codes = new StringBuilder(format.toString());
                 if (style.isObfuscated()) codes.append("§k");
                 if (style.isBold()) codes.append("§l");
                 if (style.isStrikethrough()) codes.append("§m");
                 if (style.isUnderlined()) codes.append("§n");
                 if (style.isItalic()) codes.append("§o");
-                return Text.literal(codes + text).setStyle(style.withColor((net.minecraft.text.TextColor) null));
+                return Component.literal(codes + text).setStyle(style.withColor((net.minecraft.network.chat.TextColor) null));
             }
         }
-        return Text.literal(text).setStyle(style);
+        return Component.literal(text).setStyle(style);
     }
 
-    private static List<Text> translateWynntilsPixelTooltip(List<Text> tooltip) {
+    private static List<Component> translateWynntilsPixelTooltip(List<Component> tooltip) {
         return widenColumns(tooltip, translatePixelTooltip(tooltip, true));
     }
 
@@ -510,16 +682,16 @@ public class GuiTranslator {
     private enum Align { NONE, COLUMN, CENTER, PARAGRAPH, RIGHT, CELLS, GRID }
 
     private static String widenedKey;
-    private static List<Text> widenedValue;
+    private static List<Component> widenedValue;
 
     private static final int MIN_ALIGN_INDENT = 8;
 
-    public static List<Text> widenColumns(List<Text> input, List<Text> output) {
+    public static List<Component> widenColumns(List<Component> input, List<Component> output) {
         if (input == output) return output;
         StringBuilder key = new StringBuilder();
-        for (List<Text> lines : List.of(input, output)) {
-            for (Text line : lines) {
-                line.visit((style, text) -> {
+        for (List<Component> lines : List.of(input, output)) {
+            for (Component line : lines) {
+                line.visitUnbounded((style, text) -> {
                     key.append(text).append('\u0000').append(style.hashCode()).append('\u0000');
                     return java.util.Optional.empty();
                 }, Style.EMPTY);
@@ -531,7 +703,7 @@ public class GuiTranslator {
         int count = Math.min(input.size(), output.size());
         List<List<Glyph>> before = new ArrayList<>();
         int width = 0;
-        for (Text line : input) {
+        for (Component line : input) {
             List<Glyph> glyphs = glyphs(line);
             before.add(glyphs);
             width = Math.max(width, advance(glyphs, 0, glyphs.size()));
@@ -723,7 +895,7 @@ public class GuiTranslator {
             newWidth = Math.max(newWidth, newColumns);
         }
 
-        List<Text> result = new ArrayList<>(output);
+        List<Component> result = new ArrayList<>(output);
         boolean changed = false;
         for (int i = 0; i < count; i++) {
             if (newWidth == width && newColumns == columnsRight && before.get(i).equals(glyphs(output.get(i)))) continue;
@@ -807,7 +979,7 @@ public class GuiTranslator {
         return units;
     }
 
-    private static java.util.Map<Integer, List<Glyph>> gridLines(List<List<Glyph>> before, List<Text> output, int first, int last) {
+    private static java.util.Map<Integer, List<Glyph>> gridLines(List<List<Glyph>> before, List<Component> output, int first, int last) {
         java.util.Map<Integer, List<int[]>> was = new java.util.TreeMap<>();
         java.util.Map<Integer, List<int[]>> now = new java.util.HashMap<>();
         java.util.Map<Integer, List<Glyph>> translated = new java.util.HashMap<>();
@@ -886,7 +1058,7 @@ public class GuiTranslator {
         return lines;
     }
 
-    private static int[] columnAxes(List<List<Glyph>> before, List<Text> output, int first, int last, int width) {
+    private static int[] columnAxes(List<List<Glyph>> before, List<Component> output, int first, int last, int width) {
         List<Integer> left = new ArrayList<>();
         List<Integer> right = new ArrayList<>();
         java.util.HashSet<Integer> edges = new java.util.HashSet<>();
@@ -1077,9 +1249,9 @@ public class GuiTranslator {
         return clusters;
     }
 
-    private static List<Glyph> glyphs(Text line) {
+    private static List<Glyph> glyphs(Component line) {
         List<Glyph> glyphs = new ArrayList<>();
-        line.visit((style, value) -> {
+        line.visitUnbounded((style, value) -> {
             boolean code = false;
             for (int codePoint : value.codePoints().toArray()) {
                 if (code || codePoint == '§') {
@@ -1088,26 +1260,26 @@ public class GuiTranslator {
                     continue;
                 }
                 glyphs.add(new Glyph(codePoint, style,
-                        TextEmojiUtils.width.applyAsInt(Text.literal(new String(Character.toChars(codePoint))).setStyle(style))));
+                        TextEmojiUtils.width.applyAsInt(Component.literal(new String(Character.toChars(codePoint))).setStyle(style))));
             }
             return java.util.Optional.empty();
         }, Style.EMPTY);
         return glyphs;
     }
 
-    private static Text toText(List<Glyph> glyphs) {
-        MutableText line = Text.empty();
+    private static Component toText(List<Glyph> glyphs) {
+        MutableComponent line = Component.empty();
         StringBuilder run = new StringBuilder();
         Style style = null;
         for (Glyph glyph : glyphs) {
             if (style != null && !glyph.style().equals(style)) {
-                line.append(Text.literal(run.toString()).setStyle(style));
+                line.append(Component.literal(run.toString()).setStyle(style));
                 run.setLength(0);
             }
             style = glyph.style();
             run.appendCodePoint(glyph.codePoint());
         }
-        if (style != null) line.append(Text.literal(run.toString()).setStyle(style));
+        if (style != null) line.append(Component.literal(run.toString()).setStyle(style));
         return line;
     }
 
@@ -1124,23 +1296,23 @@ public class GuiTranslator {
     }
 
     private static boolean isWynncraftLanguage(Style style) {
-        StyleSpriteSource font = style.getFont();
+        FontDescription font = style.getFont();
         return font != null && font.toString().contains("language/wynncraft");
     }
 
-    private static List<Text> translateVanillaPixelTooltip(List<Text> tooltip) {
+    private static List<Component> translateVanillaPixelTooltip(List<Component> tooltip) {
         return widenColumns(tooltip, translatePixelTooltip(tooltip, false));
     }
 
-    static List<Text> translatePixelTooltip(List<Text> tooltip,
+    static List<Component> translatePixelTooltip(List<Component> tooltip,
                                             boolean preserveStatDecorations) {
         List<String> keys = new ArrayList<>();
-        for (Text line : tooltip) keys.add(TextEmojiUtils.extract(line).key);
+        for (Component line : tooltip) keys.add(TextEmojiUtils.extract(line).key);
         GuiScope scope = keys.isEmpty() ? null
                 : TranslationManager.findScopeByTitle(keys.getFirst(), keys.subList(1, keys.size()), currentScreenKey(), "");
-        List<Text> translatedLines = null;
+        List<Component> translatedLines = null;
         for (int i = 0; i < tooltip.size(); i++) {
-            Text line = tooltip.get(i);
+            Component line = tooltip.get(i);
             var extracted = TextEmojiUtils.extractTooltip(line);
             Style pixelStyle = TextEmojiUtils.findWynncraftPixelStyle(line);
             Style style = pixelStyle;
@@ -1159,7 +1331,7 @@ public class GuiTranslator {
                     && (label.unitSource() == null || hasUniformLabelStyle(line, label.unitSource()))) {
                 if (translatedLines == null)
                     translatedLines = new ArrayList<>(tooltip);
-                Text labelled = TextEmojiUtils.replaceFirstPixelLabel(line, label.source(), label.translation());
+                Component labelled = TextEmojiUtils.replaceFirstPixelLabel(line, label.source(), label.translation());
                 if (label.unitSource() != null)
                     labelled = TextEmojiUtils.replaceFirstPixelLabel(labelled, label.unitSource(), label.unitTranslation(),
                             label.unitSource().equals("to") || endsAtAlignment(labelled.getString(), label.unitSource()));
@@ -1170,7 +1342,7 @@ public class GuiTranslator {
                     labelled = TextEmojiUtils.replaceFirstPixelLabel(labelled, unit, unit.replace('s', 'с'), true);
                 if ("to".equals(label.unitSource())) {
                     while (labelled.getString().contains("tier")) {
-                        Text next = TextEmojiUtils.replaceFirstPixelLabel(labelled, "tier", "ур.", false);
+                        Component next = TextEmojiUtils.replaceFirstPixelLabel(labelled, "tier", "ур.", false);
                         if (next == labelled) break;
                         labelled = next;
                     }
@@ -1180,7 +1352,7 @@ public class GuiTranslator {
             }
 
             if (translated == null || translated.equals(extracted.key)) {
-                Text columns = translateAlignedColumns(line, extracted.key);
+                Component columns = translateAlignedColumns(line, extracted.key);
                 if (columns != null) {
                     if (translatedLines == null)
                         translatedLines = new ArrayList<>(tooltip);
@@ -1209,12 +1381,12 @@ public class GuiTranslator {
         return translatedLines == null ? tooltip : translatedLines;
     }
 
-    static boolean hasUniformLabelStyle(Text line, String label) {
+    static boolean hasUniformLabelStyle(Component line, String label) {
         StringBuilder visible = new StringBuilder();
         List<Style> styles = new ArrayList<>();
-        line.visit((style, value) -> {
+        line.visitUnbounded((style, value) -> {
             Style active = style;
-            Style reset = style.withBold(false).withItalic(false).withUnderline(false)
+            Style reset = style.withBold(false).withItalic(false).withUnderlined(false)
                     .withStrikethrough(false).withObfuscated(false);
             for (int i = 0; i < value.length(); i++) {
                 if (value.charAt(i) == '§' && i + 1 < value.length()) {
@@ -1226,10 +1398,10 @@ public class GuiTranslator {
                             continue;
                         } catch (NumberFormatException ignored) {}
                     }
-                    Formatting format = Formatting.byCode(code);
+                    ChatFormatting format = ChatFormatting.getByCode(code);
                     if (format != null) {
-                        active = format == Formatting.RESET ? reset
-                                : format.isColor() ? reset.withColor(format) : active.withFormatting(format);
+                        active = format == ChatFormatting.RESET ? reset
+                                : net.minecraft.network.chat.TextColor.fromLegacyFormat(format) != null ? reset.withColor(format) : active.applyFormat(format);
                         i++;
                         continue;
                     }
@@ -1242,10 +1414,10 @@ public class GuiTranslator {
         int start = visible.indexOf(label);
         if (start < 0 || label.isEmpty()) return false;
         Style first = styles.get(start);
-        int color = first.getColor() == null ? 0xFFFFFF : first.getColor().getRgb();
+        int color = first.getColor() == null ? 0xFFFFFF : first.getColor().getValue();
         for (int i = start + 1; i < start + label.length(); i++) {
             Style style = styles.get(i);
-            int rgb = style.getColor() == null ? 0xFFFFFF : style.getColor().getRgb();
+            int rgb = style.getColor() == null ? 0xFFFFFF : style.getColor().getValue();
             if (color != rgb || first.isBold() != style.isBold() || first.isItalic() != style.isItalic()
                     || first.isUnderlined() != style.isUnderlined()
                     || first.isStrikethrough() != style.isStrikethrough()
@@ -1254,7 +1426,7 @@ public class GuiTranslator {
         return true;
     }
 
-    private static Text translateAlignedColumns(Text line, String key) {
+    private static Component translateAlignedColumns(Component line, String key) {
         if (key == null) return null;
         List<String> pieces = new ArrayList<>();
         StringBuilder piece = new StringBuilder();
@@ -1273,7 +1445,7 @@ public class GuiTranslator {
 
         pieces.removeIf(text -> !text.codePoints().anyMatch(Character::isLetter));
         if (pieces.isEmpty()) return null;
-        Text result = line;
+        Component result = line;
         for (int i = 0; i < pieces.size(); i++) {
             String ru = TranslationManager.guiTranslations.get(pieces.get(i));
             if (ru == null) continue;
@@ -1329,9 +1501,9 @@ public class GuiTranslator {
     }
 
     private static String currentScreenKey() {
-        MinecraftClient client = MinecraftClient.getInstance();
-        if (client == null || client.currentScreen == null || client.currentScreen.getTitle() == null) return "";
-        return TextEmojiUtils.extract(client.currentScreen.getTitle()).key;
+        Minecraft client = Minecraft.getInstance();
+        if (client == null || client.gui.screen() == null || client.gui.screen().getTitle() == null) return "";
+        return TextEmojiUtils.extract(client.gui.screen().getTitle()).key;
     }
 
     public static void refreshOpenScreen() {

@@ -1,17 +1,18 @@
 package com.WynnRunica.mixin;
 
 import com.WynnRunica.*;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.gui.hud.InGameHud;
-import net.minecraft.text.MutableText;
-import net.minecraft.text.Style;
-import net.minecraft.text.StyleSpriteSource;
-import net.minecraft.text.Text;
-import net.minecraft.text.TextColor;
-import net.minecraft.util.Identifier;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Hud;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.FontDescription;
+import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.network.chat.Style;
+import net.minecraft.network.chat.TextColor;
+import net.minecraft.resources.Identifier;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.ArrayList;
@@ -21,20 +22,20 @@ import java.util.Map;
 
 import static com.WynnRunica.TextUtils.extractCleanText;
 
-@Mixin(InGameHud.class)
+@Mixin(Hud.class)
 public class TitleTrackerMixin {
 
-    @org.spongepowered.asm.mixin.injection.ModifyVariable(method = "setTitle", at = @At("HEAD"), argsOnly = true)
-    private Text wr$title(Text title) {
+    @ModifyVariable(method = "setTitle", at = @At("HEAD"), argsOnly = true)
+    private Component wr$title(Component title) {
         return com.WynnRunica.GuiTranslator.translateTitle(title);
     }
 
-    @org.spongepowered.asm.mixin.injection.ModifyVariable(method = "setSubtitle", at = @At("HEAD"), argsOnly = true)
-    private Text wr$subtitle(Text subtitle) {
+    @ModifyVariable(method = "setSubtitle", at = @At("HEAD"), argsOnly = true)
+    private Component wr$subtitle(Component subtitle) {
         return com.WynnRunica.GuiTranslator.translateTitle(subtitle);
     }
 
-    @Inject(method = "renderOverlayMessage", at = @At("HEAD"))
+    @Inject(method = "extractOverlayMessage", at = @At("HEAD"))
     private void animateChoices(CallbackInfo ci) {
         ChoiceTicker.renderFrame();
     }
@@ -50,17 +51,17 @@ public class TitleTrackerMixin {
 
     static {
         for (int i = 0; i < BODY_STYLES.length; i++) {
-            BODY_STYLES[i] = Style.EMPTY.withFont(new StyleSpriteSource.Font(
-                    Identifier.of("minecraft", "hud/dialogue/text/wynncraft/body_" + i)));
+            BODY_STYLES[i] = Style.EMPTY.withFont(new FontDescription.Resource(
+                    Identifier.fromNamespaceAndPath("minecraft", "hud/dialogue/text/wynncraft/body_" + i)));
         }
     }
 
     @Inject(method = "setOverlayMessage", at = @At("HEAD"), cancellable = true)
-    private void onSetOverlay(Text message, boolean tinted, CallbackInfo ci) {
+    private void onSetOverlay(Component message, boolean tinted, CallbackInfo ci) {
         if (!Config.isTranslationEnabled() || isModifying || message == null) return;
 
         try {
-            MutableText copy = message.copy();
+            MutableComponent copy = message.copy();
             DialogueParts parts = DialogueParts.read(copy);
             boolean dialogueOverlay = parts.speakerIndex() != -1
                     || parts.hasPortrait()
@@ -82,7 +83,7 @@ public class TitleTrackerMixin {
             }
 
             boolean stabilized = stabilize(key);
-            String playerName = MinecraftClient.getInstance().getSession().getUsername();
+            String playerName = Minecraft.getInstance().getUser().getName();
             String lookupKey = key.replace(playerName, "<playername>");
             QuestTracker.QuestInfo trackedQuest = QuestTracker.detect();
             String questContext = !trackedQuest.name().isEmpty()
@@ -140,7 +141,7 @@ public class TitleTrackerMixin {
             isModifying = true;
             try {
                 ChoiceTicker.setActiveOverlay(copy);
-                ((InGameHud) (Object) this).setOverlayMessage(copy, tinted);
+                ((Hud) (Object) this).setOverlayMessage(copy, tinted);
             } finally {
                 isModifying = false;
             }
@@ -151,27 +152,27 @@ public class TitleTrackerMixin {
         }
     }
 
-    private static boolean replaceControls(MutableText message) {
+    private static boolean replaceControls(MutableComponent message) {
         boolean changed = false;
         for (int i = 0; i < message.getSiblings().size(); i++) {
-            Text source = message.getSiblings().get(i);
+            Component source = message.getSiblings().get(i);
             if (!fontId(source).equals("minecraft:hud/dialogue/text/control")) continue;
-            MutableText replacement = Text.empty();
+            MutableComponent replacement = Component.empty();
             boolean[] translated = {false};
-            source.visit((style, value) -> {
+            source.visitUnbounded((style, value) -> {
                 String result = value.replace("to continue", "продолжить")
                         .replace("to choose option", "выбрать ответ")
                         .replace("to confirm", "подтвердить");
                 translated[0] |= !result.equals(value);
-                replacement.append(Text.literal(result).setStyle(style));
+                replacement.append(Component.literal(result).setStyle(style));
                 return java.util.Optional.empty();
             }, Style.EMPTY);
             if (!translated[0]) continue;
             int difference = width(source) - width(replacement);
             if (difference != 0) {
-                replacement.append(Text.literal(new String(Character.toChars(0xD0000 + difference)))
-                        .setStyle(Style.EMPTY.withFont(new StyleSpriteSource.Font(
-                                Identifier.of("minecraft", "space")))));
+                replacement.append(Component.literal(new String(Character.toChars(0xD0000 + difference)))
+                        .setStyle(Style.EMPTY.withFont(new FontDescription.Resource(
+                                Identifier.fromNamespaceAndPath("minecraft", "space")))));
             }
             message.getSiblings().set(i, replacement);
             changed = true;
@@ -179,7 +180,7 @@ public class TitleTrackerMixin {
         return changed;
     }
 
-    private static boolean replaceBody(Text original, MutableText copy, DialogueParts parts,
+    private static boolean replaceBody(Component original, MutableComponent copy, DialogueParts parts,
                                        String translation, String layoutTranslation) {
         if (parts.textIndices().isEmpty()) return false;
 
@@ -191,22 +192,22 @@ public class TitleTrackerMixin {
                 .allMatch(text -> color.equals(text.getStyle().getColor()))) {
             baseStyle = baseStyle.withColor(color);
         }
-        Text rebuilt = TextEmojiUtils.rebuildDialogue(
+        Component rebuilt = TextEmojiUtils.rebuildDialogue(
                 translation, parts.icons(), baseStyle);
         int wrapWidth = parts.hasPortrait() ? MAX_WIDTH - PORTRAIT_OFFSET : MAX_WIDTH;
-        Text layout = translation.equals(layoutTranslation) ? rebuilt
+        Component layout = translation.equals(layoutTranslation) ? rebuilt
                 : TextEmojiUtils.rebuildDialogue(layoutTranslation, parts.icons(), baseStyle);
-        List<MutableText> lines = wrapWithStableLayout(rebuilt, layout, wrapWidth);
+        List<MutableComponent> lines = wrapWithStableLayout(rebuilt, layout, wrapWidth);
         if (lines.isEmpty()) return false;
         lines = mergeOverflow(lines);
 
         boolean singleSibling = parts.text().size() == 1;
-        MutableText replacement = Text.literal("");
+        MutableComponent replacement = Component.literal("");
         int firstText = parts.textIndices().getFirst();
         int indent = 0;
         for (int index : parts.bodyIndices()) {
             if (index >= firstText) break;
-            Text component = parts.siblings().get(index);
+            Component component = parts.siblings().get(index);
             String raw = component.getString();
             if (isBodyTextFont(fontId(component))
                     && extractCleanText(raw).trim().isEmpty()) {
@@ -219,16 +220,16 @@ public class TitleTrackerMixin {
 
         String firstRaw = parts.text().getFirst().getString();
         int lead = TextEmojiUtils.dialogueLeadEnd(firstRaw);
-        if (lead > 0) replacement.append(Text.literal(firstRaw.substring(0, lead)).setStyle(BODY_STYLES[0]));
+        if (lead > 0) replacement.append(Component.literal(firstRaw.substring(0, lead)).setStyle(BODY_STYLES[0]));
 
         if (isCenteredHint(parts)) {
-            List<MutableText> fullLines = new ArrayList<>();
-            for (MutableText line : TextEmojiUtils.wrap(layout, wrapWidth)) {
+            List<MutableComponent> fullLines = new ArrayList<>();
+            for (MutableComponent line : TextEmojiUtils.wrap(layout, wrapWidth)) {
                 if (!line.getString().isEmpty()) fullLines.add(line);
             }
             fullLines = mergeOverflow(fullLines);
             for (int i = 0; i < lines.size(); i++) {
-                MutableText line = moveToLine(lines.get(i), i);
+                MutableComponent line = moveToLine(lines.get(i), i);
                 int fullWidth = width(line);
                 if (i < fullLines.size()) fullWidth = width(moveToLine(fullLines.get(i), i));
                 int shift = (MAX_WIDTH - 1 - fullWidth) / 2;
@@ -238,7 +239,7 @@ public class TitleTrackerMixin {
             }
         } else if (singleSibling) {
             for (int i = 0; i < lines.size(); i++) {
-                MutableText line = moveToLine(lines.get(i), i);
+                MutableComponent line = moveToLine(lines.get(i), i);
                 resetWidth(line, i == 0 ? indent : 0);
                 replacement.append(line);
             }
@@ -247,7 +248,7 @@ public class TitleTrackerMixin {
 
         } else {
             for (int i = 0; i < lines.size(); i++) {
-                MutableText line = moveToLine(lines.get(i), i);
+                MutableComponent line = moveToLine(lines.get(i), i);
                 if (i + 1 < lines.size()) resetWidth(line, i == 0 ? indent : 0);
                 replacement.append(line);
             }
@@ -257,7 +258,7 @@ public class TitleTrackerMixin {
         int originalWidth = width(original);
         copy.getSiblings().set(first, replacement);
         for (int index : parts.bodyIndices()) {
-            if (index != first) copy.getSiblings().set(index, Text.literal(""));
+            if (index != first) copy.getSiblings().set(index, Component.literal(""));
         }
         compensate(replacement, originalWidth - width(copy), BODY_STYLES[0]);
         copy.getSiblings().set(first, replacement);
@@ -269,19 +270,19 @@ public class TitleTrackerMixin {
         return TextEmojiUtils.dialogueCentered(parts.text().getFirst().getString());
     }
 
-    private static List<MutableText> wrapWithStableLayout(Text visible, Text layout, int width) {
+    private static List<MutableComponent> wrapWithStableLayout(Component visible, Component layout, int width) {
         String visibleString = visible.getString();
         String layoutString = layout.getString();
         if (!layoutString.startsWith(visibleString)) {
             return TextEmojiUtils.wrap(visible, width);
         }
 
-        List<MutableText> layoutLines = TextEmojiUtils.wrap(layout, width);
-        List<MutableText> result = new ArrayList<>();
+        List<MutableComponent> layoutLines = TextEmojiUtils.wrap(layout, width);
+        List<MutableComponent> result = new ArrayList<>();
         int visibleEnd = visibleString.length();
         int searchFrom = 0;
 
-        for (MutableText line : layoutLines) {
+        for (MutableComponent line : layoutLines) {
             String lineString = line.getString();
             if (lineString.isEmpty()) continue;
             int start = layoutString.indexOf(lineString, searchFrom);
@@ -296,10 +297,10 @@ public class TitleTrackerMixin {
         return result.isEmpty() ? TextEmojiUtils.wrap(visible, width) : result;
     }
 
-    private static MutableText takePrefix(Text source, int length) {
-        MutableText result = Text.literal("");
+    private static MutableComponent takePrefix(Component source, int length) {
+        MutableComponent result = Component.literal("");
         int[] remaining = {length};
-        source.visit((style, value) -> {
+        source.visitUnbounded((style, value) -> {
             if (remaining[0] <= 0) return java.util.Optional.of(true);
             int end = Math.min(value.length(), remaining[0]);
             if (end > 0 && end < value.length()
@@ -307,7 +308,7 @@ public class TitleTrackerMixin {
                 end--;
             }
             if (end > 0) {
-                result.append(Text.literal(value.substring(0, end)).setStyle(style));
+                result.append(Component.literal(value.substring(0, end)).setStyle(style));
                 remaining[0] -= end;
             }
             return remaining[0] <= 0
@@ -316,10 +317,10 @@ public class TitleTrackerMixin {
         return result;
     }
 
-    private static boolean replaceChoices(Text originalMessage, DialogueParts parts,
+    private static boolean replaceChoices(Component originalMessage, DialogueParts parts,
                                           String playerName, boolean stabilized) {
         boolean modified = false;
-        List<Text> siblings = parts.siblings();
+        List<Component> siblings = parts.siblings();
         int choiceIndex = 0;
         String choiceSetKey = parts.key();
         ChoiceTicker.beginChoices(choiceSetKey);
@@ -347,13 +348,13 @@ public class TitleTrackerMixin {
 
             int first = group.getFirst();
             Style style = siblings.get(first).getStyle();
-            List<Text> icons = new ArrayList<>();
+            List<Component> icons = new ArrayList<>();
             for (int index : group) icons.addAll(TextEmojiUtils.extract(siblings.get(index)).icons);
-            MutableText replacement = ChoiceTicker.getOrUpdateSlot(
+            MutableComponent replacement = ChoiceTicker.getOrUpdateSlot(
                     choiceIndex, fullRu, sourceWidth, first, style, playerName, icons);
             siblings.set(first, replacement);
             for (int i = 1; i < group.size(); i++) {
-                siblings.set(group.get(i), Text.literal(""));
+                siblings.set(group.get(i), Component.literal(""));
             }
             modified = true;
         }
@@ -361,30 +362,30 @@ public class TitleTrackerMixin {
         return modified;
     }
 
-    private static boolean replaceSpeaker(MutableText copy, DialogueParts parts) {
+    private static boolean replaceSpeaker(MutableComponent copy, DialogueParts parts) {
         if (parts.speakerIndex() == -1 || parts.speaker().isEmpty()) return false;
         String translation = TranslationManager.npcTranslations.get(parts.speaker());
         if (translation == null) return false;
 
-        Text originalSibling = copy.getSiblings().get(parts.speakerIndex());
+        Component originalSibling = copy.getSiblings().get(parts.speakerIndex());
         String speaker = parts.speaker();
-        MutableText replacement = Text.literal("");
+        MutableComponent replacement = Component.literal("");
         Style spacerStyle = BODY_STYLES[0].withBold(false);
         boolean[] replaced = {false};
-        originalSibling.visit((style, value) -> {
+        originalSibling.visitUnbounded((style, value) -> {
             int at = replaced[0] ? -1 : value.indexOf(speaker);
             if (at < 0) {
-                replacement.append(Text.literal(value).setStyle(style));
+                replacement.append(Component.literal(value).setStyle(style));
                 return java.util.Optional.empty();
             }
             replaced[0] = true;
-            Text name = Text.literal(translation).setStyle(style);
-            int diff = width(Text.literal(speaker).setStyle(style)) - width(name);
-            replacement.append(Text.literal(value.substring(0, at)).setStyle(style));
+            Component name = Component.literal(translation).setStyle(style);
+            int diff = width(Component.literal(speaker).setStyle(style)) - width(name);
+            replacement.append(Component.literal(value.substring(0, at)).setStyle(style));
             compensate(replacement, diff / 2, spacerStyle);
             replacement.append(name);
             compensate(replacement, diff - diff / 2, spacerStyle);
-            replacement.append(Text.literal(value.substring(at + speaker.length())).setStyle(style));
+            replacement.append(Component.literal(value.substring(at + speaker.length())).setStyle(style));
             return java.util.Optional.empty();
         }, Style.EMPTY);
         if (!replaced[0]) return false;
@@ -393,43 +394,43 @@ public class TitleTrackerMixin {
         return true;
     }
 
-    private static List<MutableText> mergeOverflow(List<MutableText> source) {
+    private static List<MutableComponent> mergeOverflow(List<MutableComponent> source) {
         if (source.size() <= BODY_STYLES.length) return source;
-        ArrayList<MutableText> result = new ArrayList<>(source.subList(0, BODY_STYLES.length));
-        MutableText tail = result.getLast();
+        ArrayList<MutableComponent> result = new ArrayList<>(source.subList(0, BODY_STYLES.length));
+        MutableComponent tail = result.getLast();
         for (int i = BODY_STYLES.length; i < source.size(); i++) {
-            tail.append(Text.literal(" ").setStyle(BODY_STYLES[0])).append(source.get(i));
+            tail.append(Component.literal(" ").setStyle(BODY_STYLES[0])).append(source.get(i));
         }
         return result;
     }
 
-    private static MutableText moveToLine(Text source, int line) {
-        MutableText result = Text.literal("").setStyle(BODY_STYLES[line]);
-        source.visit((style, value) -> {
-            result.append(Text.literal(value).setStyle(moveBodyFont(style, line)));
+    private static MutableComponent moveToLine(Component source, int line) {
+        MutableComponent result = Component.literal("").setStyle(BODY_STYLES[line]);
+        source.visitUnbounded((style, value) -> {
+            result.append(Component.literal(value).setStyle(moveBodyFont(style, line)));
             return java.util.Optional.empty();
         }, Style.EMPTY);
         return result;
     }
 
     private static Style moveBodyFont(Style style, int line) {
-        StyleSpriteSource source = style.getFont();
-        if (!(source instanceof StyleSpriteSource.Font font)) return style;
+        FontDescription source = style.getFont();
+        if (!(source instanceof FontDescription.Resource font)) return style;
         String id = font.id().toString();
         if (!isBodyTextFont(id) && !isBodyIconFont(id)) return style;
         String path = font.id().getPath();
-        return style.withFont(new StyleSpriteSource.Font(Identifier.of(
+        return style.withFont(new FontDescription.Resource(Identifier.fromNamespaceAndPath(
                 font.id().getNamespace(), path.substring(0, path.length() - 1) + line)));
     }
 
-    private static void resetWidth(MutableText text, int extra) {
+    private static void resetWidth(MutableComponent text, int extra) {
         compensate(text, -width(text) - extra, text.getStyle().withBold(false));
     }
 
-    private static void compensate(MutableText text, int pixels, Style style) {
+    private static void compensate(MutableComponent text, int pixels, Style style) {
         if (pixels == 0) return;
         if (pixels < 0) {
-            text.append(Text.literal("" + SPECIAL_CHAR
+            text.append(Component.literal("" + SPECIAL_CHAR
                     + (char) (ZERO_WIDTH_CHAR + pixels)).setStyle(style));
             return;
         }
@@ -439,11 +440,11 @@ public class TitleTrackerMixin {
         if (modulo != 0) {
             value.append(SPECIAL_CHAR).append((char) (ZERO_WIDTH_CHAR - (4 - modulo)));
         }
-        text.append(Text.literal(value.toString()).setStyle(style));
+        text.append(Component.literal(value.toString()).setStyle(style));
     }
 
-    private static int width(Text text) {
-        return MinecraftClient.getInstance().textRenderer.getWidth(text);
+    private static int width(Component text) {
+        return Minecraft.getInstance().font.width(text);
     }
 
     private static boolean stabilize(String key) {
@@ -457,13 +458,13 @@ public class TitleTrackerMixin {
         return consecutiveCount >= 5;
     }
 
-    private static String fontId(Text text) {
+    private static String fontId(Component text) {
         return fontId(text.getStyle());
     }
 
     private static String fontId(Style style) {
-        StyleSpriteSource source = style.getFont();
-        return source instanceof StyleSpriteSource.Font font ? font.id().toString() : "";
+        FontDescription source = style.getFont();
+        return source instanceof FontDescription.Resource font ? font.id().toString() : "";
     }
 
     private static boolean isBodyTextFont(String font) {
@@ -484,9 +485,9 @@ public class TitleTrackerMixin {
                 && hasLineSuffix(font, 4);
     }
 
-    private static String fallbackDialogueKey(Text message) {
+    private static String fallbackDialogueKey(Component message) {
         StringBuilder result = new StringBuilder();
-        message.visit((style, value) -> {
+        message.visitUnbounded((style, value) -> {
             String font = fontId(style);
             boolean dialogueBody = font.startsWith("minecraft:hud/dialogue/text/")
                     && !font.contains("nameplate")
@@ -507,24 +508,24 @@ public class TitleTrackerMixin {
         return line >= '0' && line < '0' + count;
     }
 
-    private record DialogueParts(List<Text> siblings, List<Integer> bodyIndices,
-                                 List<Integer> textIndices, List<Text> text,
-                                 List<Text> icons, Map<String, List<Integer>> choices,
+    private record DialogueParts(List<Component> siblings, List<Integer> bodyIndices,
+                                 List<Integer> textIndices, List<Component> text,
+                                 List<Component> icons, Map<String, List<Integer>> choices,
                                  boolean hasPortrait, String speaker, int speakerIndex) {
 
-        private static DialogueParts read(MutableText message) {
-            List<Text> siblings = message.getSiblings();
+        private static DialogueParts read(MutableComponent message) {
+            List<Component> siblings = message.getSiblings();
             List<Integer> body = new ArrayList<>();
             List<Integer> textIndices = new ArrayList<>();
-            List<Text> text = new ArrayList<>();
-            List<Text> icons = new ArrayList<>();
+            List<Component> text = new ArrayList<>();
+            List<Component> icons = new ArrayList<>();
             Map<String, List<Integer>> choices = new LinkedHashMap<>();
             boolean portrait = false;
             String speaker = "";
             int speakerIndex = -1;
 
             for (int i = 0; i < siblings.size(); i++) {
-                Text sibling = siblings.get(i);
+                Component sibling = siblings.get(i);
                 String font = fontId(sibling);
                 portrait |= font.contains("dialogue/portrait");
                 if (font.contains("dialogue/text/nameplate")) {
@@ -556,7 +557,7 @@ public class TitleTrackerMixin {
 
         private String key() {
             StringBuilder key = new StringBuilder();
-            for (Text component : text) {
+            for (Component component : text) {
                 if (!key.isEmpty()) key.append(' ');
                 key.append(extractCleanText(component.getString()));
             }

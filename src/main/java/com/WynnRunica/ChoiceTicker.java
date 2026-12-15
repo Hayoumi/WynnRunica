@@ -1,12 +1,12 @@
 package com.WynnRunica;
 
 import com.WynnRunica.mixin.InGameHudAccessor;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.text.MutableText;
-import net.minecraft.text.Style;
-import net.minecraft.text.StyleSpriteSource;
-import net.minecraft.text.Text;
-import net.minecraft.util.Identifier;
+import net.minecraft.client.Minecraft;
+import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.network.chat.Style;
+import net.minecraft.network.chat.FontDescription;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -18,17 +18,17 @@ import java.util.Set;
 public final class ChoiceTicker {
     private static final int CHOICE_TEXT_WIDTH = 134;
     private static final Style SPACE_STYLE = Style.EMPTY.withFont(
-            new StyleSpriteSource.Font(Identifier.of("minecraft", "space")));
+            new FontDescription.Resource(Identifier.fromNamespaceAndPath("minecraft", "space")));
     private static final Map<Integer, SlotState> activeSlots = new HashMap<>();
     private static final Set<Integer> frameSlots = new HashSet<>();
     private static String choiceSet = "";
-    private static MutableText activeOverlay;
+    private static MutableComponent activeOverlay;
 
     private static final class SlotState {
         final String fullRu;
         final String playerName;
         final Style style;
-        final List<Text> glyphs = new ArrayList<>();
+        final List<Component> glyphs = new ArrayList<>();
         final int[] widths;
         final Marquee animation = new Marquee(System.nanoTime());
         final int viewportWidth;
@@ -37,17 +37,17 @@ public final class ChoiceTicker {
         int lastStart = -1;
 
         SlotState(String fullRu, int sourceWidth, int siblingIndex, Style style,
-                  String playerName, List<Text> icons) {
+                  String playerName, List<Component> icons) {
             this.fullRu = fullRu;
             this.playerName = playerName;
             this.style = style;
             this.sourceWidth = sourceWidth;
             this.siblingIndex = siblingIndex;
-            Text text = TextEmojiUtils.rebuildDialogue(
+            Component text = TextEmojiUtils.rebuildDialogue(
                     fullRu.replace("<playername>", playerName), icons, style);
-            text.visit((glyphStyle, value) -> {
+            text.visitUnbounded((glyphStyle, value) -> {
                 value.codePoints().forEach(codePoint -> glyphs.add(
-                        Text.literal(new String(Character.toChars(codePoint))).setStyle(glyphStyle)));
+                        Component.literal(new String(Character.toChars(codePoint))).setStyle(glyphStyle)));
                 return java.util.Optional.empty();
             }, Style.EMPTY);
             widths = glyphs.stream().mapToInt(ChoiceTicker::width).toArray();
@@ -58,8 +58,8 @@ public final class ChoiceTicker {
             return animation.startAt(now, Marquee.maxStart(widths, viewportWidth));
         }
 
-        MutableText window(int start) {
-            MutableText result = Text.empty();
+        MutableComponent window(int start) {
+            MutableComponent result = Component.empty();
             int end = Marquee.endAt(widths, start, viewportWidth);
             for (int i = start; i < end; i++) result.append(glyphs.get(i));
             compensate(result, sourceWidth - width(result));
@@ -81,13 +81,13 @@ public final class ChoiceTicker {
         activeSlots.keySet().retainAll(frameSlots);
     }
 
-    public static void setActiveOverlay(MutableText overlay) {
+    public static void setActiveOverlay(MutableComponent overlay) {
         activeOverlay = overlay;
     }
 
-    public static MutableText getOrUpdateSlot(int slotIndex, String fullRu, int sourceWidth,
+    public static MutableComponent getOrUpdateSlot(int slotIndex, String fullRu, int sourceWidth,
                                              int siblingIndex, Style style, String playerName,
-                                             List<Text> icons) {
+                                             List<Component> icons) {
         frameSlots.add(slotIndex);
         SlotState slot = activeSlots.get(slotIndex);
         if (slot == null || !slot.fullRu.equals(fullRu) || !slot.style.equals(style)
@@ -102,22 +102,22 @@ public final class ChoiceTicker {
         return slot.window(slot.lastStart);
     }
 
-    private static boolean isOverlayActive(MinecraftClient client) {
-        return activeOverlay != null && client != null && client.inGameHud != null
-                && ((InGameHudAccessor) client.inGameHud).getOverlayRemaining() > 0
-                && ((InGameHudAccessor) client.inGameHud).getOverlayMessage() == activeOverlay;
+    private static boolean isOverlayActive(Minecraft client) {
+        return activeOverlay != null && client != null && client.gui.hud != null
+                && ((InGameHudAccessor) client.gui.hud).getOverlayRemaining() > 0
+                && ((InGameHudAccessor) client.gui.hud).getOverlayMessage() == activeOverlay;
     }
 
-    public static void clientTick(MinecraftClient client) {
+    public static void clientTick(Minecraft client) {
         if (!isOverlayActive(client) || !Config.isTranslationEnabled()
                 || !Config.isEnabled("Диалоги")) reset();
     }
 
     public static void renderFrame() {
-        MinecraftClient client = MinecraftClient.getInstance();
+        Minecraft client = Minecraft.getInstance();
         if (activeSlots.isEmpty() || !isOverlayActive(client)) return;
         long now = System.nanoTime();
-        MutableText next = null;
+        MutableComponent next = null;
         for (SlotState slot : activeSlots.values()) {
             int start = slot.start(now);
             if (start == slot.lastStart) continue;
@@ -129,7 +129,7 @@ public final class ChoiceTicker {
         }
         if (next != null) {
             activeOverlay = next;
-            ((InGameHudAccessor) client.inGameHud).setOverlayMessage(next);
+            ((InGameHudAccessor) client.gui.hud).setOverlayMessage(next);
         }
     }
 
@@ -140,15 +140,15 @@ public final class ChoiceTicker {
         activeOverlay = null;
     }
 
-    private static void compensate(MutableText text, int pixels) {
+    private static void compensate(MutableComponent text, int pixels) {
         if (pixels != 0) {
-            text.append(Text.literal(new String(Character.toChars(0xD0000 + pixels)))
+            text.append(Component.literal(new String(Character.toChars(0xD0000 + pixels)))
                     .setStyle(SPACE_STYLE));
         }
     }
 
-    private static int width(Text text) {
-        return MinecraftClient.getInstance().textRenderer.getWidth(text);
+    private static int width(Component text) {
+        return Minecraft.getInstance().font.width(text);
     }
 
     static final class Marquee {

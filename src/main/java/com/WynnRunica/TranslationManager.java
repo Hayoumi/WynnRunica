@@ -1,8 +1,8 @@
 package com.WynnRunica;
 
 import net.fabricmc.loader.api.FabricLoader;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.entity.Entity;
+import net.minecraft.client.Minecraft;
+import net.minecraft.world.entity.Entity;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -75,7 +75,6 @@ public class TranslationManager {
 
     private static final Pattern REQUIRED_ABILITY = Pattern.compile(
             "^(.*Required Ability:\\s*" + COLOR_CODE + "?)\\s*(.+)$");
-    private static final Pattern QUEST_REQUIREMENT = Pattern.compile("^(.*[✔✖].*?)Quest:(.+)$");
     private static final String IN_PROGRESS = " - Currently in progress";
     private static final Pattern REQUIRED_BULLET = Pattern.compile(
             "^((?:§r)?§c-\\s*" + COLOR_CODE + "?)\\s*(.+)$");
@@ -90,10 +89,28 @@ public class TranslationManager {
     private static final Pattern TRAILING_COLORS =Pattern.compile("§(?:#[0-9a-fA-F]{6}|[0-9a-fA-FklmnorKLMNOR])+");
     private static final Pattern UNIT_WORDS = Pattern.compile("(?iU)(?<!\\p{L})(?:to|s|tier|hits/s|hits|уд\\.?/с|уд|ур|с)(?!\\p{L})");
 
+    public static int questCount() {
+        return questIds.size();
+    }
+
+    public static int dialogueCount() {
+        return translations.size();
+    }
+
+    public static int guiCount() {
+        return guiTranslations.size();
+    }
+
     public static int reload() {
         NpcNameResolver.clearCache();
         ChoiceTranslator.clearCache();
         ChoiceFrameStitcher.clear();
+        GuiTranslationCache.clear();
+        GuiTranslator.clearCaches();
+        BossBarTranslator.clear();
+        ContentBookTranslator.clear();
+        QuestNameTranslator.clear();
+        MapTranslator.clear();
         dialogueTypingMatcher.reset();
         fuzzyText = null;
         fuzzyQuest = null;
@@ -102,6 +119,7 @@ public class TranslationManager {
         translations.clear();
         guiTranslations.clear();
         npcTranslations.clear();
+        statNames.clear();
         keyToQuest.clear();
         ambiguousKeys.clear();
         questIds.clear();
@@ -143,9 +161,9 @@ public class TranslationManager {
     }
 
     public static void refreshNpcs() {
-        MinecraftClient client = MinecraftClient.getInstance();
-        if (client.world == null) return;
-        for (Entity entity : client.world.getEntities()) {
+        Minecraft client = Minecraft.getInstance();
+        if (client.level == null) return;
+        for (Entity entity : client.level.entitiesForRendering()) {
             if (entity instanceof NpcRefreshable refreshable) refreshable.wr$refresh();
         }
     }
@@ -257,6 +275,14 @@ public class TranslationManager {
         if (quest == null || speaker == null || speaker.isBlank()) return false;
         HashSet<String> speakers = questSpeakers.get(quest.trim());
         return speakers != null && speakers.contains(speaker.trim());
+    }
+
+    public static boolean isKnownQuest(String quest) {
+        if (quest == null || quest.isBlank()) return false;
+        String trimmed = quest.trim();
+        return questIds.containsKey(trimmed)
+                || questTranslationsByKind.containsKey(trimmed)
+                || QuestNameTranslator.isKnown(trimmed);
     }
 
     public static Map<String, String> getChoiceTranslations(String quest) {
@@ -420,6 +446,8 @@ public class TranslationManager {
         if (text == null || text.isEmpty()) return null;
         String archetypeLabel = translateArchetypeLabel(text);
         if (archetypeLabel != null) return archetypeLabel;
+        String questRequirement = QuestNameTranslator.translateContentRequirement(text);
+        if (questRequirement != null) return questRequirement;
 
         List<String> variants = new ArrayList<>();
         variants.add(text);
@@ -441,8 +469,6 @@ public class TranslationManager {
                 if (match.matches()) return fillTemplate(guiPattern.translationTemplate(), match);
             }
         }
-        Matcher quest = QUEST_REQUIREMENT.matcher(text);
-        if (quest.matches() && quest.group(2).trim().startsWith("§")) return quest.group(1) + "Квест:" + quest.group(2);
         if (text.endsWith(IN_PROGRESS)) return text.substring(0, text.length() - IN_PROGRESS.length()) + " - В процессе";
         return null;
     }

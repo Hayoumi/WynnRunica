@@ -4,11 +4,11 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
-import net.minecraft.text.MutableText;
-import net.minecraft.text.Style;
-import net.minecraft.text.StyleSpriteSource;
-import net.minecraft.text.Text;
-import net.minecraft.util.Identifier;
+import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.network.chat.Style;
+import net.minecraft.network.chat.FontDescription;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -54,21 +54,21 @@ public final class TooltipLayoutCheck {
         for (String row : Files.readAllLines(captures, StandardCharsets.UTF_8)) {
             if (row.isBlank() || !row.contains(only)) continue;
             JsonObject capture = JsonParser.parseString(row).getAsJsonObject();
-            List<Text> tooltip = new ArrayList<>();
+            List<Component> tooltip = new ArrayList<>();
             StringBuilder shape = new StringBuilder();
             for (JsonElement element : capture.getAsJsonArray("lines")) {
-                Text line = line(element.getAsJsonObject().getAsJsonArray("segments"));
+                Component line = line(element.getAsJsonObject().getAsJsonArray("segments"));
                 tooltip.add(line);
                 shape.append(line.getString().replaceAll("\\d+", "0")).append('\n');
             }
             if (tooltip.isEmpty() || !seen.add(shape.toString())) continue;
             total++;
 
-            List<Text> result = GuiTranslator.widenColumns(tooltip, GuiTranslator.translatePixelTooltip(tooltip, true));
+            List<Component> result = GuiTranslator.widenColumns(tooltip, GuiTranslator.translatePixelTooltip(tooltip, true));
             String shownTitle = capture.has("itemName") ? capture.get("itemName").getAsString() : "?";
-            List<Text> shownLines = result.size() == tooltip.size() ? result : tooltip;
+            List<Component> shownLines = result.size() == tooltip.size() ? result : tooltip;
             int widestBefore = 0;
-            for (Text line : tooltip) widestBefore = Math.max(widestBefore, measure(line));
+            for (Component line : tooltip) widestBefore = Math.max(widestBefore, measure(line));
             for (int i = 0; i < tooltip.size() && result.size() == tooltip.size(); i++) {
                 int now = measure(result.get(i));
                 if (now > widestBefore && now > measure(tooltip.get(i))) WIDER.add(shownTitle + "	" + (now - widestBefore) + "	" + tooltip.get(i).getString() + "	" + result.get(i).getString());
@@ -134,12 +134,12 @@ public final class TooltipLayoutCheck {
         }
     }
 
-    private static void symbolCheck(String title, String itemId, List<Text> tooltip, List<Text> later, Map<String, List<String>> problems) {
+    private static void symbolCheck(String title, String itemId, List<Component> tooltip, List<Component> later, Map<String, List<String>> problems) {
         List<String> keys = new ArrayList<>();
         for (int i = 1; i < tooltip.size(); i++) keys.add(TextEmojiUtils.extract(tooltip.get(i)).key);
         GuiScope scope = TranslationManager.findScopeByTitle(TextEmojiUtils.extractTooltip(tooltip.get(0)).key, keys, "", itemId);
         for (int index = 0; index < tooltip.size(); index++) {
-            Text line = tooltip.get(index);
+            Component line = tooltip.get(index);
             if (TextEmojiUtils.findWynncraftPixelStyle(line) != null) continue;
             var ex = TextEmojiUtils.extractTooltip(line);
             String first = TranslationManager.getGuiTranslation(ex.key, scope);
@@ -150,8 +150,8 @@ public final class TooltipLayoutCheck {
                 if (!changed) MISSING.add(title + "	" + ex.key);
             }
             if (first.equals(ex.key) || first.startsWith("<center>")) continue;
-            Text shown = TooltipNumberColors.preserve(line, TextEmojiUtils.rebuild(first.replace("§*", TextEmojiUtils.accentCode(line)), ex.icons,
-                    ex.contentStyle == null ? net.minecraft.text.Style.EMPTY : ex.contentStyle, ex.key), false);
+            Component shown = TooltipNumberColors.preserve(line, TextEmojiUtils.rebuild(first.replace("§*", TextEmojiUtils.accentCode(line)), ex.icons,
+                    ex.contentStyle == null ? net.minecraft.network.chat.Style.EMPTY : ex.contentStyle, ex.key), false);
             COLORS.add(title + "	1	" + colors(line) + "	" + colors(TooltipNumberColors.preserve(line, shown, true)));
             if (TooltipNumberColors.preserve(line, shown, true) != shown) {
                 SYMBOLS.add(ex.key + "	" + first + "	" + colors(line) + "	" + colors(shown));
@@ -159,7 +159,7 @@ public final class TooltipLayoutCheck {
         }
     }
 
-    private static String colors(Text text) {
+    private static String colors(Component text) {
         StringBuilder out = new StringBuilder();
         for (TelemetrySender.Segment segment : TelemetrySender.serialize(text)) {
             out.append('<').append(segment.color()).append('>').append(segment.text());
@@ -167,7 +167,7 @@ public final class TooltipLayoutCheck {
         return out.toString();
     }
 
-    private static void dump(String title, List<Text> before, List<Text> after) {
+    private static void dump(String title, List<Component> before, List<Component> after) {
         System.out.println("---- " + title);
         for (int i = 0; i < before.size(); i++) {
             Line o = layout(before.get(i));
@@ -187,30 +187,30 @@ public final class TooltipLayoutCheck {
             var ex = TextEmojiUtils.extractTooltip(before.get(i));
             String first = TranslationManager.getGuiTranslation(ex.key, null);
             if (!first.equals(ex.key)) System.out.println("      шаг 1:       " + colors(TooltipNumberColors.preserve(before.get(i),
-                    TextEmojiUtils.rebuild(first, ex.icons, ex.contentStyle == null ? net.minecraft.text.Style.EMPTY : ex.contentStyle, ex.key)))
+                    TextEmojiUtils.rebuild(first, ex.icons, ex.contentStyle == null ? net.minecraft.network.chat.Style.EMPTY : ex.contentStyle, ex.key)))
                     + "   ключ: " + ex.key + "   шаблон: " + first);
         }
     }
 
-    private static void check(String title, List<Text> before, List<Text> after, Map<String, List<String>> problems) {
+    private static void check(String title, List<Component> before, List<Component> after, Map<String, List<String>> problems) {
         List<Line> was = new ArrayList<>();
         List<Line> now = new ArrayList<>();
         int oldWidth = 0;
         int newWidth = 0;
-        for (Text text : before) {
+        for (Component text : before) {
             was.add(layout(text));
             oldWidth = Math.max(oldWidth, was.getLast().width());
         }
-        for (Text text : after) {
+        for (Component text : after) {
             now.add(layout(text));
             newWidth = Math.max(newWidth, now.getLast().width());
         }
-        for (Text text : after) {
+        for (Component text : after) {
             if (text.getString().matches(".*(?<![0-9A-Za-z#])[0-9A-Fa-f]{6}[А-Яа-яЁё].*")) {
                 add(problems, "код цвета показан текстом", title + " | «" + text.getString() + "»");
             }
         }
-        for (Text text : after) {
+        for (Component text : after) {
             if (text.getString().contains("<center>") || text.getString().contains("<em>")) {
                 add(problems, "в переводе осталась служебная метка", title + " | «" + text.getString() + "»");
             }
@@ -530,13 +530,13 @@ public final class TooltipLayoutCheck {
         return positions;
     }
 
-    private static List<String> bars(Text text) {
+    private static List<String> bars(Component text) {
         StringBuilder chars = new StringBuilder();
         List<Integer> colors = new ArrayList<>();
-        text.visit((style, part) -> {
+        text.visitUnbounded((style, part) -> {
             for (int i = 0; i < part.length(); i++) {
                 chars.append(part.charAt(i));
-                colors.add(style.getColor() == null ? -1 : style.getColor().getRgb());
+                colors.add(style.getColor() == null ? -1 : style.getColor().getValue());
             }
             return java.util.Optional.empty();
         }, Style.EMPTY);
@@ -558,11 +558,11 @@ public final class TooltipLayoutCheck {
         problems.computeIfAbsent(kind, key -> new ArrayList<>()).add(detail);
     }
 
-    private static Line layout(Text text) {
+    private static Line layout(Component text) {
         List<Glyph> glyphs = new ArrayList<>();
         int[] x = {0};
         StringBuilder plain = new StringBuilder();
-        text.visit((style, value) -> {
+        text.visitUnbounded((style, value) -> {
             String font = fontOf(style);
             for (int i = 0; i < value.length(); ) {
                 int codePoint = value.codePointAt(i);
@@ -599,16 +599,16 @@ public final class TooltipLayoutCheck {
         return new Line(glyphs, x[0], indent, firstVisible, lastVisibleEnd, plain.toString().strip());
     }
 
-    private static int measure(Text text) {
+    private static int measure(Component text) {
         return layout(text).width();
     }
 
-    private static boolean usesFont(Text text, String font) {
+    private static boolean usesFont(Component text, String font) {
         boolean[] found = {false};
-        text.visit((style, part) -> {
+        text.visitUnbounded((style, part) -> {
             if (!part.isEmpty() && style.getFont() != null && style.getFont().toString().contains(font)) found[0] = true;
             return java.util.Optional.empty();
-        }, net.minecraft.text.Style.EMPTY);
+        }, net.minecraft.network.chat.Style.EMPTY);
         return found[0];
     }
 
@@ -625,12 +625,12 @@ public final class TooltipLayoutCheck {
     }
 
     private static String fontOf(Style style) {
-        if (style.getFont() instanceof StyleSpriteSource.Font font) return font.id().toString();
+        if (style.getFont() instanceof FontDescription.Resource font) return font.id().toString();
         return "minecraft:default";
     }
 
-    private static Text line(JsonArray segments) {
-        MutableText line = Text.empty();
+    private static Component line(JsonArray segments) {
+        MutableComponent line = Component.empty();
         for (JsonElement element : segments) {
             JsonObject segment = element.getAsJsonObject();
             Style style = Style.EMPTY;
@@ -639,11 +639,11 @@ public final class TooltipLayoutCheck {
             }
             String font = segment.has("font") ? segment.get("font").getAsString() : "minecraft:default";
             if (!font.equals("minecraft:default") && !font.startsWith("sprite:")) {
-                style = style.withFont(new StyleSpriteSource.Font(Identifier.of(font)));
+                style = style.withFont(new FontDescription.Resource(Identifier.parse(font)));
             }
             if (segment.get("bold").getAsBoolean()) style = style.withBold(true);
             if (segment.get("italic").getAsBoolean()) style = style.withItalic(true);
-            line.append(Text.literal(segment.get("text").getAsString()).setStyle(style));
+            line.append(Component.literal(segment.get("text").getAsString()).setStyle(style));
         }
         return line;
     }

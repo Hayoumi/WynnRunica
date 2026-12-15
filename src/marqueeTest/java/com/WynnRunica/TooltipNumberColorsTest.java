@@ -1,9 +1,9 @@
 package com.WynnRunica;
 
-import net.minecraft.text.Style;
-import net.minecraft.text.StyleSpriteSource;
-import net.minecraft.text.Text;
-import net.minecraft.util.Identifier;
+import net.minecraft.network.chat.Style;
+import net.minecraft.network.chat.FontDescription;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -11,10 +11,10 @@ import java.util.Optional;
 
 public final class TooltipNumberColorsTest {
     public static void main(String[] args) {
-        Text source = part("Total Damage: ", 0xAAAAAA).append(part("-30%", 0xFF5555))
+        Component source = part("Total Damage: ", 0xAAAAAA).append(part("-30%", 0xFF5555))
                 .append(part(" (of your DPS, per bash)", 0x555555));
-        Text translated = TextEmojiUtils.rebuild("§7Общий урон: §f-30% §8(от вашего DPS, за баш)", List.of(), Style.EMPTY);
-        Text fixed = TooltipNumberColors.preserve(source, translated);
+        Component translated = TextEmojiUtils.rebuild("§7Общий урон: §f-30% §8(от вашего DPS, за баш)", List.of(), Style.EMPTY);
+        Component fixed = TooltipNumberColors.preserve(source, translated);
         expectColor(fixed, "-30%", 0xFF5555);
         expectColor(fixed, "Общий урон", 0xAAAAAA);
         expectColor(fixed, "от вашего DPS", 0x555555);
@@ -40,13 +40,13 @@ public final class TooltipNumberColorsTest {
         int last = fixed.getString().lastIndexOf('7');
         expect(colors(fixed).get(first) == 0xFF5555 && colors(fixed).get(last) == 0x55FF55,
                 "Repeated equal values keep their individual positions");
-        var font = new StyleSpriteSource.Font(Identifier.of("minecraft", "language/wynncraft"));
+        var font = new FontDescription.Resource(Identifier.fromNamespaceAndPath("minecraft", "language/wynncraft"));
         source = part("Time: §#82EFF42.5s", 0xAAAAAA);
-        translated = Text.literal("Время: 2.5 с").setStyle(Style.EMPTY.withColor(0xFFFFFF).withBold(true).withFont(font));
+        translated = Component.literal("Время: 2.5 с").setStyle(Style.EMPTY.withColor(0xFFFFFF).withBold(true).withFont(font));
         fixed = TooltipNumberColors.preserve(source, translated);
         expectColor(fixed, "2.5", 0x82EFF4);
         expectColor(fixed, "с", 0x82EFF4);
-        fixed.visit((style, value) -> {
+        fixed.visitUnbounded((style, value) -> {
             expect(style.isBold() && font.equals(style.getFont()), "Numeric font and bold are retained");
             return Optional.empty();
         }, Style.EMPTY);
@@ -80,7 +80,7 @@ public final class TooltipNumberColorsTest {
         translated = part("Длительность: 3 ур.", 0xAAAAAA);
         fixed = TooltipNumberColors.preserve(source, translated);
         expectColor(fixed, "ур.", 0xAAAAAA);
-        Text mismatched = part("Цена: 8", 0xFFFFFF);
+        Component mismatched = part("Цена: 8", 0xFFFFFF);
         expect(TooltipNumberColors.preserve(part("Cost: 7", 0xFF5555), mismatched) == mismatched,
                 "Different values cannot inherit unrelated colors");
         mismatched = part("Цена: 7 и 8", 0xFFFFFF);
@@ -89,25 +89,25 @@ public final class TooltipNumberColorsTest {
         mismatched = part("Цена: 7", 0xFFFFFF);
         expect(TooltipNumberColors.preserve(part("Cost: 7 and 8", 0xFF5555), mismatched) == mismatched,
                 "Missing translated values cannot shift colors");
-        Text textOnly = part("Без чисел", 0xFFFFFF);
+        Component textOnly = part("Без чисел", 0xFFFFFF);
         expect(TooltipNumberColors.preserve(source, textOnly) == textOnly, "Non-numeric lines stay untouched");
         System.out.println("Tooltip source numeric colors passed");
     }
 
-    private static net.minecraft.text.MutableText part(String value, int color) {
-        return Text.literal(value).setStyle(Style.EMPTY.withColor(color));
+    private static net.minecraft.network.chat.MutableComponent part(String value, int color) {
+        return Component.literal(value).setStyle(Style.EMPTY.withColor(color));
     }
 
-    private static List<Integer> colors(Text text) {
+    private static List<Integer> colors(Component text) {
         List<Integer> result = new ArrayList<>();
-        text.visit((style, value) -> {
-            for (int i = 0; i < value.length(); i++) result.add(style.getColor().getRgb());
+        text.visitUnbounded((style, value) -> {
+            for (int i = 0; i < value.length(); i++) result.add(style.getColor().getValue());
             return Optional.empty();
         }, Style.EMPTY);
         return result;
     }
 
-    private static void expectColor(Text text, String value, int color) {
+    private static void expectColor(Component text, String value, int color) {
         int start = text.getString().indexOf(value);
         expect(start >= 0, "Expected text: " + value);
         List<Integer> colors = colors(text);

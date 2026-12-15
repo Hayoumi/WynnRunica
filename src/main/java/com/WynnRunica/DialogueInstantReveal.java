@@ -1,12 +1,12 @@
 package com.WynnRunica;
 
 import net.fabricmc.loader.api.FabricLoader;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.network.packet.c2s.play.PlayerInputC2SPacket;
-import net.minecraft.text.Style;
-import net.minecraft.text.StyleSpriteSource;
-import net.minecraft.text.Text;
-import net.minecraft.util.PlayerInput;
+import net.minecraft.client.Minecraft;
+import net.minecraft.network.protocol.game.ServerboundPlayerInputPacket;
+import net.minecraft.network.chat.Style;
+import net.minecraft.network.chat.FontDescription;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.player.Input;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -29,15 +29,15 @@ public final class DialogueInstantReveal {
 
     private DialogueInstantReveal() {}
 
-    public static void observe(Text message) {
+    public static void observe(Component message) {
         observe(message, false, true);
     }
 
-    public static void observe(Text message, boolean choicesPresent) {
+    public static void observe(Component message, boolean choicesPresent) {
         observe(message, choicesPresent, true);
     }
 
-    public static boolean isComplete(Text message, boolean choicesPresent) {
+    public static boolean isComplete(Component message, boolean choicesPresent) {
         if (message == null) return false;
         Snapshot snapshot = new Snapshot();
         collect(message, Style.EMPTY, snapshot);
@@ -45,8 +45,8 @@ public final class DialogueInstantReveal {
                 && (snapshot.ready || !snapshot.typing && (choicesPresent || snapshot.choices));
     }
 
-    public static void observe(Text message, boolean choicesPresent, boolean dialoguePresent) {
-        MinecraftClient client = MinecraftClient.getInstance();
+    public static void observe(Component message, boolean choicesPresent, boolean dialoguePresent) {
+        Minecraft client = Minecraft.getInstance();
         if (!enabled()) {
             apply(client, controller.reset("DISABLED"));
             return;
@@ -71,42 +71,42 @@ public final class DialogueInstantReveal {
         controller.expect(DialogueRevealController.lineLength(typed));
     }
 
-    public static void tick(MinecraftClient client) {
+    public static void tick(Minecraft client) {
         clientTick++;
-        if (client != null && client.player != null && client.getNetworkHandler() != null) {
-            var entry = client.getNetworkHandler().getPlayerListEntry(client.player.getUuid());
+        if (client != null && client.player != null && client.getConnection() != null) {
+            var entry = client.getConnection().getPlayerInfo(client.player.getUUID());
             if (entry != null) controller.latency((entry.getLatency() + 49) / 50);
         }
-        boolean connected = client != null && client.player != null && client.getNetworkHandler() != null;
+        boolean connected = client != null && client.player != null && client.getConnection() != null;
         apply(client, controller.tick(clientTick, System.nanoTime(), connected && enabled(),
-                connected && client.player.input.playerInput.sneak(),
-                client != null && client.currentScreen != null));
+                connected && client.player.input.keyPresses.shift(),
+                client != null && client.gui.screen() != null));
     }
 
     public static void reset() {
-        apply(MinecraftClient.getInstance(), controller.reset("RESET"));
+        apply(Minecraft.getInstance(), controller.reset("RESET"));
     }
 
     private static boolean enabled() {
         return Config.isTranslationEnabled() && Config.isEnabled("Быстрый диалог");
     }
 
-    private static void apply(MinecraftClient client, DialogueRevealController.Action action) {
+    private static void apply(Minecraft client, DialogueRevealController.Action action) {
         if (action == DialogueRevealController.Action.NONE || client == null || client.player == null
-                || client.getNetworkHandler() == null) return;
-        PlayerInput input = client.player.input.playerInput;
-        boolean sneak = action == DialogueRevealController.Action.PRESS || input.sneak();
-        client.getNetworkHandler().sendPacket(new PlayerInputC2SPacket(new PlayerInput(
+                || client.getConnection() == null) return;
+        Input input = client.player.input.keyPresses;
+        boolean sneak = action == DialogueRevealController.Action.PRESS || input.shift();
+        client.getConnection().send(new ServerboundPlayerInputPacket(new Input(
                 input.forward(), input.backward(), input.left(), input.right(),
                 input.jump(), sneak, input.sprint())));
     }
 
-    private static void collect(Text node, Style parent, Snapshot snapshot) {
-        Style style = node.getStyle().withParent(parent);
-        StyleSpriteSource fontSource = style.getFont();
-        String font = fontSource instanceof StyleSpriteSource.Font source
+    private static void collect(Component node, Style parent, Snapshot snapshot) {
+        Style style = node.getStyle().applyTo(parent);
+        FontDescription fontSource = style.getFont();
+        String font = fontSource instanceof FontDescription.Resource source
                 ? source.id().toString() : "";
-        node.getContent().visit(value -> {
+        node.getContents().visitUnbounded(value -> {
             if (font.contains("dialogue/text/wynncraft/body_")) {
                 snapshot.body.append(extractCleanText(value));
             } else if (font.contains("dialogue/text/nameplate")) {
@@ -119,7 +119,7 @@ public final class DialogueInstantReveal {
             }
             return java.util.Optional.empty();
         });
-        for (Text sibling : node.getSiblings()) collect(sibling, style, snapshot);
+        for (Component sibling : node.getSiblings()) collect(sibling, style, snapshot);
     }
 
     private static void log(String message) {

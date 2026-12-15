@@ -7632,6 +7632,111 @@
       "speaker": "",
       "stage": "",
       "kind": "dialogue"
+    },
+    {
+      "id": "dialogue-u2611-148",
+      "en": "...A General's train pass??? But... But you're not-",
+      "ru": "...Генеральский проездной??? Но... Но ты же не-",
+      "speaker": "Train Operator",
+      "stage": "Stage 8"
+    },
+    {
+      "id": "dialogue-u2611-218",
+      "en": "Say, buddy, could you do your new friend a favor? I've got a meeting in Auburn soon, I need to get on this train.",
+      "ru": "Слушай, приятель, не окажешь ли новому другу услугу? У меня скоро встреча в Аубёрне, мне надо попасть на этот поезд.",
+      "speaker": "Businessman",
+      "stage": "Stage 3"
+    },
+    {
+      "id": "dialogue-u2611-219",
+      "en": "Ugh. Well, see, I'm from Auburn Forest. I... don't like it there. So I wanted to see what the Industrial Distict was like.",
+      "ru": "Ух. Ну, смотри, я из Аубёрнского леса. Мне... там не нравится. Вот я и хотел посмотреть, каков Промышленный округ.",
+      "speaker": "Flinn",
+      "stage": "Stage 3"
+    },
+    {
+      "id": "dialogue-u2611-220",
+      "en": "My job? I work at a tool factory up in the north, we make stuff like nice cutlery for export to the other regions.",
+      "ru": "Где я работаю? На севере, на фабрике инструментов. Делаем, например, хорошие столовые приборы, их отправляют в другие округа.",
+      "speaker": "Malic",
+      "stage": "Stage 8"
+    },
+    {
+      "id": "dialogue-u2611-221",
+      "en": "...Anyway. My factory's let us all take a week off. Usually we only get a day off at this time of year, since the Festival's in town, but...",
+      "ru": "...В общем, нам на фабрике дали целую неделю отдыха. В это время года обычно дают лишь один выходной, на Фестиваль, но...",
+      "speaker": "Malic",
+      "stage": "Stage 8"
+    },
+    {
+      "id": "dialogue-u2611-222",
+      "en": "I'm travelling to Auburn for my study project... I can't wait!",
+      "ru": "Еду в Аубёрн для учебного исследования... Не терпится!",
+      "speaker": "Demma",
+      "stage": "Stage 4"
+    },
+    {
+      "id": "dialogue-u2611-223",
+      "en": "...People survived by clinging onto the Gigastropods, because despite their hardy shells, they're also bouyant!",
+      "ru": "...Люди спасались, цепляясь за гигантских брюхоногов. Несмотря на крепкие панцири, те умеют держаться на воде!",
+      "speaker": "Demma",
+      "stage": "Stage 4"
+    },
+    {
+      "id": "dialogue-u2611-224",
+      "en": "Well, I thought you knew.",
+      "ru": "Ну, я думал, ты знаешь.",
+      "speaker": "Harvin",
+      "stage": "Stage 4"
+    },
+    {
+      "id": "dialogue-u2611-225",
+      "en": "The train's like a second home to me. Maybe more of a home to me than my real home...",
+      "ru": "Поезд мне как второй дом. Может, даже больше дом, чем настоящий...",
+      "speaker": "Telati",
+      "stage": "Stage 4"
+    },
+    {
+      "id": "dialogue-u2611-226",
+      "en": "Evidence? Heh. They'll believe it - ye're suspicious-lookin', and have some odd tools on yer person. Don't think we haven't seen 'em.",
+      "ru": "Доказательства? Хех, нам поверят. Ты подозрительно выглядишь, и при тебе какие-то странные инструменты. Не думай, что мы их не заметили.",
+      "speaker": "Maury",
+      "stage": "Stage 5"
+    },
+    {
+      "id": "dialogue-u2611-227",
+      "en": "...I SWEAR I did not put that there... Please, you've gotta believe me...",
+      "ru": "...КЛЯНУСЬ, я его туда не клал... Пожалуйста, поверь мне...",
+      "speaker": "Flinn",
+      "stage": "Stage 7"
+    },
+    {
+      "id": "dialogue-u2611-228",
+      "en": "My absent colleague, Zathie, left a recipe book that you can use . I'm sure you can follow it better than I ever could.",
+      "ru": "Моя напарница Зати, которой сегодня нет, оставила книгу рецептов. Уверен, у вас получится лучше, чем у меня.",
+      "speaker": "Telati",
+      "stage": "Stage 7"
+    },
+    {
+      "id": "dialogue-u2611-229",
+      "en": "You..? You made it? He really had you do it for him???",
+      "ru": "Ты?.. Это ты приготовил? Он и правда заставил тебя сделать это за него???",
+      "speaker": "Cemor",
+      "stage": "Stage 7"
+    },
+    {
+      "id": "dialogue-u2611-230",
+      "en": "...Speaking of gossip, I just thought of something I heard recently that might be useful to you...",
+      "ru": "...Кстати о слухах. Вспомнил кое-что, что недавно слышал. Может тебе пригодиться...",
+      "speaker": "Cemor",
+      "stage": "Stage 7"
+    },
+    {
+      "id": "dialogue-u2611-231",
+      "en": "...It wasn't you, was it..? No... No, a guility person wouldn't react the way you did. I trust you.",
+      "ru": "...Это ведь не ты?.. Нет... Нет, виновный не отреагировал бы так, как ты. Я тебе верю.",
+      "speaker": "Demma",
+      "stage": "Stage 7"
     }
   ],
   "objectives": [
@@ -7718,6 +7823,12 @@
       "en": "Make an accusation at [<num>, <num>, <num>], or seek more evidence.",
       "ru": "Назвать виновного в [-19846, 10, 24275] или продолжить сбор улик.",
       "stage": "Stage 8"
+    },
+    {
+      "id": "objective-u2611-047",
+      "en": "Look around and interrogate passengers to find at least <num> pieces of strong evidence [<num>/<num>].",
+      "ru": "Осмотреться и допросить пассажиров, чтобы найти хотя бы <num> веских улик [<num>/<num>].",
+      "stage": "Stage 7"
     }
   ],
   "choices": [

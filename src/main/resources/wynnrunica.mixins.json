@@ -1,18 +1,26 @@
 {
   "required": true,
   "package": "com.WynnRunica.mixin",
-  "compatibilityLevel": "JAVA_21",
+  "compatibilityLevel": "JAVA_25",
   "mixins": [
   ],
   "client": [
+    "GuiGraphicsExtractorMixin",
     "TitleTrackerMixin",
     "InGameHudAccessor",
     "GuiTranslationMixin",
     "TooltipCaptureMixin",
     "TooltipRenderMixin",
+    "BossBarHudMixin",
     "WynntilsHadesRelayMixin",
+    "WynntilsContentBookMixin",
+    "WynntilsLabelPoiMixin",
+    "WynntilsIconPoiMixin",
+    "WynntilsTerritoryPoiMixin",
+    "WynntilsMapFeatureMixin",
     "NpcNameRendererMixin",
     "ScoreboardEntryMixin",
+    "WynntilsActivityNameFunctionMixin",
     "WynntilsActivityTaskFunctionMixin",
     "WynntilsActivityTypeFunctionMixin",
     "WynntilsObjectiveMixin"

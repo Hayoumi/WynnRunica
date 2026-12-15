@@ -4890,6 +4890,11 @@
           "en": "§7Required Ability: §fMarked",
           "ru": "§7Требуется Способность: §fМетка",
           "id": "descriptio-008"
+        },
+        {
+          "en": "§7For every §f<num> §bMark §c<em> §7consumed,",
+          "ru": "§7За каждые §f<num> §7потраченн<pl:ую|ые|ых> §bМет<pl:ку|ки|ок> §c<em>§7",
+          "id": "update-2611-3"
         }
       ],
       "properties": [
@@ -5914,6 +5919,11 @@
           "en": "§7Required Ability: §fMarked",
           "ru": "§7Требуется Способность: §fМетка",
           "id": "descriptio-005"
+        },
+        {
+          "en": "§8(Max <num> Mana per second)",
+          "ru": "§8(Макс. <num> Маны в секунду)",
+          "id": "update-2611-3"
         }
       ],
       "properties": [
@@ -6942,6 +6952,16 @@
           "en": "§7Required Ability: §fHarvester",
           "ru": "§7Требуется Способность: §fЖнец",
           "id": "descriptio-002"
+        },
+        {
+          "en": "§7§nHarvester§7 will give §f<num> §7Mana and increase",
+          "ru": "§7§nЖнец§7 даёт §f<num> §7Маны и увеличивает",
+          "id": "update-2611-0"
+        },
+        {
+          "en": "§7Mana gain maximum per second by §f<num>§7.",
+          "ru": "§7предел получения Маны в секунду на §f<num>§7.",
+          "id": "update-2611-1"
         }
       ],
       "properties": [
@@ -7067,6 +7087,16 @@
           "en": "§7Required Ability: §fBackstab",
           "ru": "§7Требуется Способность: §fУдар в Спину",
           "id": "descriptio-003"
+        },
+        {
+          "en": "§7Gain §f<num>% §7Walk Speed after",
+          "ru": "§7Вы получаете §f<num>% §7к Скорости Ходьбы",
+          "id": "update-2611-0"
+        },
+        {
+          "en": "§7hitting a successful §7§nBackstab§7.",
+          "ru": "§7после успешного §nУдара в Спину§7.",
+          "id": "update-2611-1"
         }
       ],
       "properties": [
@@ -7378,6 +7408,21 @@
           "en": "§7Required Ability: §fMirror Image",
           "ru": "§7Требуется Способность: §fЗеркальный Образ",
           "id": "descriptio-003"
+        },
+        {
+          "en": "§7Gain a speed boost after",
+          "ru": "§7Вы получаете ускорение",
+          "id": "update-2611-0"
+        },
+        {
+          "en": "§7losing a §bMirror Clone §#C267F7<em>§7.",
+          "ru": "§7после потери §bЗеркального Клона §#C267F7<em>§7.",
+          "id": "update-2611-1"
+        },
+        {
+          "en": "§e<em> §7Effect: §f<num>% §7Walk Speed to Self",
+          "ru": "§e<em> §7Эффект: §f<num>% §7Скорости Ходьбы на себя",
+          "id": "update-2611-2"
         }
       ],
       "properties": [

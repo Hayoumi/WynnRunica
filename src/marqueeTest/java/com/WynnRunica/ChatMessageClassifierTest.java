@@ -1,10 +1,10 @@
 package com.WynnRunica;
 
-import net.minecraft.text.ClickEvent;
-import net.minecraft.text.Style;
-import net.minecraft.text.StyleSpriteSource;
-import net.minecraft.util.Identifier;
-import net.minecraft.text.Text;
+import net.minecraft.network.chat.ClickEvent;
+import net.minecraft.network.chat.Style;
+import net.minecraft.network.chat.FontDescription;
+import net.minecraft.resources.Identifier;
+import net.minecraft.network.chat.Component;
 
 import java.net.URI;
 
@@ -54,40 +54,40 @@ public final class ChatMessageClassifierTest {
                 "08.10: a nickname in a screen title is hidden, a word that only starts with it is not");
         check(ServerNotificationTranslator.normalizeNumbers("You gained 300 points.")
                 .equals(ServerNotificationTranslator.normalizeNumbers("You gained 500 points.")), "one numeric family");
-        Text linked = Text.literal("Read ").append(Text.literal("wynncraft.com")
+        Component linked = Component.literal("Read ").append(Component.literal("wynncraft.com")
                 .setStyle(Style.EMPTY.withClickEvent(new ClickEvent.OpenUrl(URI.create("https://wynncraft.com")))));
-        Text preserved = ServerNotificationTranslator.restoreLinks(Text.literal("Подробнее: wynncraft.com"), linked);
+        Component preserved = ServerNotificationTranslator.restoreLinks(Component.literal("Подробнее: wynncraft.com"), linked);
         check(preserved != null && preserved.getString().equals("Подробнее: wynncraft.com"), "link text survives");
         boolean[] clickable = {false};
-        preserved.visit((style, value) -> {
+        preserved.visitUnbounded((style, value) -> {
             if (value.equals("wynncraft.com") && style.getClickEvent() instanceof ClickEvent.OpenUrl)
                 clickable[0] = true;
             return java.util.Optional.empty();
         }, Style.EMPTY);
         check(clickable[0], "translated URL keeps its click action");
         Style site = Style.EMPTY.withClickEvent(new ClickEvent.OpenUrl(URI.create("https://wynncraft.com")));
-        Text twoLinks = Text.literal("").append(Text.literal("play.wynncraft.com").setStyle(site))
-                .append(Text.literal(" -/- ")).append(Text.literal("wynncraft.com").setStyle(site));
-        check(ServerNotificationTranslator.restoreLinks(Text.literal("play.wynncraft.com -/- wynncraft.com"), twoLinks) != null,
+        Component twoLinks = Component.literal("").append(Component.literal("play.wynncraft.com").setStyle(site))
+                .append(Component.literal(" -/- ")).append(Component.literal("wynncraft.com").setStyle(site));
+        check(ServerNotificationTranslator.restoreLinks(Component.literal("play.wynncraft.com -/- wynncraft.com"), twoLinks) != null,
                 "02.10: one link inside the text of another does not cancel the translation");
-        Text command = Text.literal("Event starts soon! ").append(Text.literal("Click to track")
+        Component command = Component.literal("Event starts soon! ").append(Component.literal("Click to track")
                 .setStyle(Style.EMPTY.withClickEvent(new ClickEvent.RunCommand("/track"))));
-        Text tracked = ServerNotificationTranslator.restoreLinks(Text.literal("Событие скоро начнётся! Нажми, чтобы отследить"), command);
+        Component tracked = ServerNotificationTranslator.restoreLinks(Component.literal("Событие скоро начнётся! Нажми, чтобы отследить"), command);
         boolean[] everywhere = {tracked != null};
-        if (tracked != null) tracked.visit((style, value) -> {
+        if (tracked != null) tracked.visitUnbounded((style, value) -> {
             if (!(style.getClickEvent() instanceof ClickEvent.RunCommand)) everywhere[0] = false;
             return java.util.Optional.empty();
         }, Style.EMPTY);
         check(everywhere[0], "a command click whose words were translated covers the whole message");
-        check(ServerNotificationTranslator.restoreLinks(Text.literal("Подробнее"), linked) == null,
+        check(ServerNotificationTranslator.restoreLinks(Component.literal("Подробнее"), linked) == null,
                 "missing URL must not lose its click action");
-        Style aspect = Style.EMPTY.withHoverEvent(new net.minecraft.text.HoverEvent.ShowText(Text.literal("Aspect tooltip")));
-        Text claimed = Text.literal("You have claimed ").append(Text.literal("Aspect of Earthshaking").setStyle(aspect))
-                .append(Text.literal(" and ")).append(Text.literal("Aspect of the Unyielding").setStyle(aspect));
-        Text shown = ServerNotificationTranslator.restoreLinks(
-                Text.literal("Вы получили Aspect of Earthshaking и Aspect of the Unyielding"), claimed);
+        Style aspect = Style.EMPTY.withHoverEvent(new net.minecraft.network.chat.HoverEvent.ShowText(Component.literal("Aspect tooltip")));
+        Component claimed = Component.literal("You have claimed ").append(Component.literal("Aspect of Earthshaking").setStyle(aspect))
+                .append(Component.literal(" and ")).append(Component.literal("Aspect of the Unyielding").setStyle(aspect));
+        Component shown = ServerNotificationTranslator.restoreLinks(
+                Component.literal("Вы получили Aspect of Earthshaking и Aspect of the Unyielding"), claimed);
         int[] hovered = {0};
-        if (shown != null) shown.visit((style, value) -> {
+        if (shown != null) shown.visitUnbounded((style, value) -> {
             if (value.startsWith("Aspect") && style.getHoverEvent() != null) hovered[0]++;
             return java.util.Optional.empty();
         }, Style.EMPTY);
@@ -95,19 +95,19 @@ public final class ChatMessageClassifierTest {
         System.out.println("Chat classification and capture normalization passed");
     }
     private static void mods() {
-        Style pill = Style.EMPTY.withFont(new StyleSpriteSource.Font(Identifier.of("minecraft", "banner/pill")));
-        Text wynntilsTip = Text.literal("").setStyle(pill)
-                .append(Text.literal(" Press Middle Button on a player to perform quick actions."));
+        Style pill = Style.EMPTY.withFont(new FontDescription.Resource(Identifier.fromNamespaceAndPath("minecraft", "banner/pill")));
+        Component wynntilsTip = Component.literal("").setStyle(pill)
+                .append(Component.literal(" Press Middle Button on a player to perform quick actions."));
         check(ServerNotificationTranslator.fromOtherMod(wynntilsTip), "Wynntils badge marks a mod message");
-        Text wynntilsPrefix = Text.literal(" ").setStyle(Style.EMPTY.withFont(
-                new StyleSpriteSource.Font(Identifier.of("wynntils", "prefix")))).append(Text.literal("Trying to connect to Hades failed."));
+        Component wynntilsPrefix = Component.literal(" ").setStyle(Style.EMPTY.withFont(
+                new FontDescription.Resource(Identifier.fromNamespaceAndPath("wynntils", "prefix")))).append(Component.literal("Trying to connect to Hades failed."));
         check(ServerNotificationTranslator.fromOtherMod(wynntilsPrefix), "Non-minecraft font marks a mod message");
-        check(ServerNotificationTranslator.fromOtherMod(Text.literal("⁤ ›› Successfully connected to WynnAspects!")),
+        check(ServerNotificationTranslator.fromOtherMod(Component.literal("⁤ ›› Successfully connected to WynnAspects!")),
                 "WynnAspects arrow prefix");
-        check(ServerNotificationTranslator.fromOtherMod(Text.literal("wmd >> Reconnected to Wynnmod Server")), "Wynnmod prefix");
-        Text rank = Text.literal("").setStyle(pill).append(Text.literal(" You gained 300 experience points."));
+        check(ServerNotificationTranslator.fromOtherMod(Component.literal("wmd >> Reconnected to Wynnmod Server")), "Wynnmod prefix");
+        Component rank = Component.literal("").setStyle(pill).append(Component.literal(" You gained 300 experience points."));
         check(!ServerNotificationTranslator.fromOtherMod(rank), "Wynncraft's own badges stay");
-        check(!ServerNotificationTranslator.fromOtherMod(Text.literal("The war for Detlas will start in 2 minutes.")),
+        check(!ServerNotificationTranslator.fromOtherMod(Component.literal("The war for Detlas will start in 2 minutes.")),
                 "Plain server message stays");
     }
 

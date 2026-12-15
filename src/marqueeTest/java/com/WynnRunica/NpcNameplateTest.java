@@ -1,14 +1,14 @@
 package com.WynnRunica;
 
-import net.minecraft.text.Text;
-import net.minecraft.text.Style;
-import net.minecraft.text.StyleSpriteSource;
-import net.minecraft.util.Identifier;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.Style;
+import net.minecraft.network.chat.FontDescription;
+import net.minecraft.resources.Identifier;
 
 public final class NpcNameplateTest {
     public static void main(String[] args) {
-        var source = Text.literal("Party Finder\n").styled(s -> s.withColor(0xFF55FF))
-                .append(Text.literal("Find a party or queue for a raid").styled(s -> s.withColor(0xAAAAAA)));
+        var source = Component.literal("Party Finder\n").withStyle(s -> s.withColor(0xFF55FF))
+                .append(Component.literal("Find a party or queue for a raid").withStyle(s -> s.withColor(0xAAAAAA)));
         var segments = TelemetrySender.serialize(source);
         expect(segments.size() == 2, "Whole capture retains ordered segments");
         expect(segments.get(0).color().equals("#FF55FF"), "Source color survives capture");
@@ -25,26 +25,26 @@ public final class NpcNameplateTest {
                 new TelemetrySender.Segment("\n\u00a75\u2620 \u00a77662 \u2739 12s", null, "minecraft:default", false, false, false, false, false, false));
         expect("Aqua Surveyor".equals(NpcNameplateCapture.captureKey(mob)),
                 "08.10: a mob is captured by its name, without the effect line: " + NpcNameplateCapture.captureKey(mob));
-        var bar = Style.EMPTY.withFont(new StyleSpriteSource.Font(Identifier.of("minecraft", "nameplate/default")));
-        var poisoned = Text.empty().append(Text.literal("Combat Dummy").styled(s -> s.withColor(0x55FF55)))
-                .append(Text.literal("\n")).append(Text.literal("\uE015\uE016").setStyle(bar))
-                .append(Text.literal("\n\u00a75\u2620 \u00a7710"));
+        var bar = Style.EMPTY.withFont(new FontDescription.Resource(Identifier.fromNamespaceAndPath("minecraft", "nameplate/default")));
+        var poisoned = Component.empty().append(Component.literal("Combat Dummy").withStyle(s -> s.withColor(0x55FF55)))
+                .append(Component.literal("\n")).append(Component.literal("\uE015\uE016").setStyle(bar))
+                .append(Component.literal("\n\u00a75\u2620 \u00a7710"));
         var parts = NameplateStyler.splitTail(poisoned);
         expect(parts != null && parts[0].getString().equals("Combat Dummy")
                         && parts[1].getString().equals("\n\uE015\uE016\n\u00a75\u2620 \u00a7710")
                         && TelemetrySender.serialize(parts[0]).getFirst().color().equals("#55FF55")
                         && TelemetrySender.serialize(parts[1]).get(1).font().equals("minecraft:nameplate/default"),
                 "08.10: a mob name is separated from the health bar and the effect line, styles kept");
-        var pill = Style.EMPTY.withFont(new StyleSpriteSource.Font(Identifier.of("minecraft", "banner/pill")));
-        expect(NameplateStyler.isMob(Text.empty().append(Text.literal("Sentient Forge ")).append(Text.literal("").setStyle(pill))
-                        .append(Text.literal(" ").setStyle(pill))),
+        var pill = Style.EMPTY.withFont(new FontDescription.Resource(Identifier.fromNamespaceAndPath("minecraft", "banner/pill")));
+        expect(NameplateStyler.isMob(Component.empty().append(Component.literal("Sentient Forge ")).append(Component.literal("").setStyle(pill))
+                        .append(Component.literal(" ").setStyle(pill))),
                 "10.10: a name with a level badge is a mob even when its body is a model");
-        expect(NameplateStyler.isMob(Text.empty().append(Text.literal("Barkeep ")).append(Text.literal("").setStyle(pill))),
+        expect(NameplateStyler.isMob(Component.empty().append(Component.literal("Barkeep ")).append(Component.literal("").setStyle(pill))),
                 "10.10: a name with the NPC badge is an NPC");
         expect(NameplateStyler.isMob(poisoned), "10.10: a name with a health bar is a mob");
-        expect(!NameplateStyler.isMob(Text.empty().append(Text.literal("Lovers' Cavern ")).append(Text.literal("").setStyle(pill))),
+        expect(!NameplateStyler.isMob(Component.empty().append(Component.literal("Lovers' Cavern ")).append(Component.literal("").setStyle(pill))),
                 "10.10: a cave label has a badge too, but it is not a mob");
-        expect(!NameplateStyler.isMob(Text.literal("Event Rewards")), "10.10: a label in the air is not a mob");
+        expect(!NameplateStyler.isMob(Component.literal("Event Rewards")), "10.10: a label in the air is not a mob");
         String levelOne = "" + (char) 0xE00B + (char) 0xE015 + " " + (char) 0xE021 + new String(Character.toChars(0xD0002));
         String levelLabel = NameplateStyler.pillLabel(levelOne);
         expect(levelLabel != null && levelLabel.equals("УР " + (char) 0xE021 + new String(Character.toChars(0xD0002))),
@@ -63,9 +63,9 @@ public final class NpcNameplateTest {
                 "11.10: the plate under the badge is rebuilt letter by letter and returns to its start");
         expect(NameplateStyler.splitTail(source) == null,
                 "08.10: a nameplate whose last line has words is not split");
-        var dummy = Text.empty().append(Text.literal("Combat Dummy").styled(s -> s.withColor(0xFFFF55)))
-                .append(Text.literal("\nNPC")).append(Text.literal("\nAverage DPS: 23493 / 24929"))
-                .append(Text.literal("\n§5☠ §78.4k"));
+        var dummy = Component.empty().append(Component.literal("Combat Dummy").withStyle(s -> s.withColor(0xFFFF55)))
+                .append(Component.literal("\nNPC")).append(Component.literal("\nAverage DPS: 23493 / 24929"))
+                .append(Component.literal("\n§5☠ §78.4k"));
         var dummyParts = NameplateStyler.splitTail(dummy);
         expect(dummyParts != null && dummyParts[0].getString().equals("Combat Dummy\nNPC\nAverage DPS: 23493 / 24929")
                         && dummyParts[1].getString().equals("\n§5☠ §78.4k"),
@@ -86,19 +86,19 @@ public final class NpcNameplateTest {
                 "08.10: with the poison line the whole dummy plate has no translation, this was the bug");
         expect(NpcNameplateCapture.captureKey(segments).equals("Party Finder Find a party or queue for a raid"),
                 "One nameplate produces one key including its description");
-        var icon = Text.literal("\uF001").setStyle(Style.EMPTY.withFont(
-                new StyleSpriteSource.Font(Identifier.of("minecraft", "keybind"))));
-        var withIcon = TelemetrySender.serialize(Text.empty().append(icon).append("Right-Click"));
+        var icon = Component.literal("\uF001").setStyle(Style.EMPTY.withFont(
+                new FontDescription.Resource(Identifier.fromNamespaceAndPath("minecraft", "keybind"))));
+        var withIcon = TelemetrySender.serialize(Component.empty().append(icon).append("Right-Click"));
         expect(withIcon.getFirst().icon(), "Icon is retained in source metadata");
         expect(NpcNameplateCapture.captureKey(withIcon).equals("Right-Click"), "Icon is excluded from lookup text");
-        var extractedIcon = TextEmojiUtils.extract(Text.empty().append(icon).append("Right-Click"));
+        var extractedIcon = TextEmojiUtils.extract(Component.empty().append(icon).append("Right-Click"));
         expect(TextEmojiUtils.rebuild("§7Нажми <em> ПКМ", extractedIcon.icons, Style.EMPTY)
                 .getString().contains("\uF001"), "Translated nameplate keeps original key icon");
-        var merchantIcon = Text.literal("\uE005").setStyle(Style.EMPTY.withFont(
-                new StyleSpriteSource.Font(Identifier.of("minecraft", "merchant"))));
-        var merchantSource = Text.empty().append(merchantIcon).append("\n")
-                .append(Text.literal("Party Finder\n").styled(s -> s.withColor(0xFF55FF)))
-                .append(Text.literal("Find a party or queue for a raid").styled(s -> s.withColor(0xAAAAAA)));
+        var merchantIcon = Component.literal("\uE005").setStyle(Style.EMPTY.withFont(
+                new FontDescription.Resource(Identifier.fromNamespaceAndPath("minecraft", "merchant"))));
+        var merchantSource = Component.empty().append(merchantIcon).append("\n")
+                .append(Component.literal("Party Finder\n").withStyle(s -> s.withColor(0xFF55FF)))
+                .append(Component.literal("Find a party or queue for a raid").withStyle(s -> s.withColor(0xAAAAAA)));
         var extractedMerchant = TextEmojiUtils.extract(merchantSource);
         var merchantTranslation = TextEmojiUtils.rebuild("<em>\n§dПоиск группы\n§7Группы и очередь на рейд",
                 extractedMerchant.icons, extractedMerchant.contentStyle);
@@ -107,18 +107,18 @@ public final class NpcNameplateTest {
                 "Merchant icon stays on its own line above the translated title");
         expect(translatedSegments.getFirst().color() == null,
                 "Uncolored source icon is not tinted by the translated title");
-        var badgeStyle = Style.EMPTY.withFont(new StyleSpriteSource.Font(Identifier.of("minecraft", "banner")));
+        var badgeStyle = Style.EMPTY.withFont(new FontDescription.Resource(Identifier.fromNamespaceAndPath("minecraft", "banner")));
         String badge = "DISGUISED".chars().collect(StringBuilder::new,
                 (out, letter) -> out.append((char) (0xE030 + letter - 'A')), StringBuilder::append).toString();
-        expect(NpcNameplateCapture.captureKey(TelemetrySender.serialize(Text.literal(badge).setStyle(badgeStyle)
-                .append(Text.literal("PlayerNickname").setStyle(Style.EMPTY)))) == null,
+        expect(NpcNameplateCapture.captureKey(TelemetrySender.serialize(Component.literal(badge).setStyle(badgeStyle)
+                .append(Component.literal("PlayerNickname").setStyle(Style.EMPTY)))) == null,
                 "Disguised player label is not an NPC capture");
-        expect(NpcNameplateCapture.captureKey(TelemetrySender.serialize(Text.literal("Alex's Shop Buy my wares"))) == null,
+        expect(NpcNameplateCapture.captureKey(TelemetrySender.serialize(Component.literal("Alex's Shop Buy my wares"))) == null,
                 "Player-authored shop text is not an NPC capture");
-        expect(NpcNameplateCapture.captureKey(TelemetrySender.serialize(Text.literal(
+        expect(NpcNameplateCapture.captureKey(TelemetrySender.serialize(Component.literal(
                 "Detlas Controlled by a guild [Lv. 100] Click for Options"))) == null,
                 "Guild territory label is not an NPC capture");
-        expect(NpcNameplateCapture.captureKey(TelemetrySender.serialize(Text.literal("Wooly Wybel")))
+        expect(NpcNameplateCapture.captureKey(TelemetrySender.serialize(Component.literal("Wooly Wybel")))
                 .equals("Wooly Wybel"), "Official pet variants remain eligible");
         TranslationManager.npcTranslations.clear();
         TranslationManager.npcTranslations.put("Trade Market Buy & sell items on the market",
@@ -165,9 +165,9 @@ public final class NpcNameplateTest {
                         "Открой §bсундуки§7:\nшляпы, питомцы,\nоблики оружия\nи другие украшения!")
                         .startsWith("§dОткрой§5 сундуки:§d"),
                 "Different line count spreads words over the original colours");
-        var finder = Text.empty().append(merchantIcon).append("\n")
-                .append(Text.literal("Party Finder\n").styled(s -> s.withColor(0xFF55FF)))
-                .append(Text.literal("Find a party or queue for a raid").styled(s -> s.withColor(0xAAAAAA)));
+        var finder = Component.empty().append(merchantIcon).append("\n")
+                .append(Component.literal("Party Finder\n").withStyle(s -> s.withColor(0xFF55FF)))
+                .append(Component.literal("Find a party or queue for a raid").withStyle(s -> s.withColor(0xAAAAAA)));
         var finderRu = NameplateStyler.apply(finder, "<em>\n§dПоиск группы\n§7Группы и очередь на рейд");
         var finderSegments = TelemetrySender.serialize(finderRu);
         expect(finderRu.getString().equals("\nПоиск группы\nГруппы и очередь на рейд"),
@@ -183,28 +183,28 @@ public final class NpcNameplateTest {
                 "05.10: an icon header above the text does not cancel the nameplate translation");
         expect(TextEmojiUtils.activeLegacyCodes("§7").equals("§7") && TextEmojiUtils.activeLegacyCodes("§c§lA §7").equals("§7"),
                 "05.10: a replaced tooltip label keeps the colour code that stood before it");
-        Text autoPink = TextEmojiUtils.rebuildDialogue("Нажми [ПКМ] тут", java.util.List.of(), Style.EMPTY);
-        Text ownGreen = TextEmojiUtils.rebuildDialogue("Нажми §a[ПКМ]§r тут", java.util.List.of(), Style.EMPTY);
+        Component autoPink = TextEmojiUtils.rebuildDialogue("Нажми [ПКМ] тут", java.util.List.of(), Style.EMPTY);
+        Component ownGreen = TextEmojiUtils.rebuildDialogue("Нажми §a[ПКМ]§r тут", java.util.List.of(), Style.EMPTY);
         expect(colorOf(autoPink, "[ПКМ]") == 0xFF55FF, "Brackets in a dialogue are pink by default");
         expect(colorOf(ownGreen, "[ПКМ]") == 0x55FF55, "06.10: a colour set by the translator for brackets is kept");
-        Text legacy = Text.literal("§6§lFast Travel\n§fWagon Driver\n").append(merchantIcon);
-        Text styledLegacy = NameplateStyler.apply(legacy, "§6§lБыстрое Перемещение\n§fВозница");
+        Component legacy = Component.literal("§6§lFast Travel\n§fWagon Driver\n").append(merchantIcon);
+        Component styledLegacy = NameplateStyler.apply(legacy, "§6§lБыстрое Перемещение\n§fВозница");
         expect(styledLegacy != null && styledLegacy.getString().endsWith(merchantIcon.getString()),
                 "An icon footer survives a translated multi-line nameplate");
         expect(colorOf(styledLegacy, "Быстрое Перемещение") == 0xFFAA00
                         && colorOf(styledLegacy, "Возница") == 0xFFFFFF,
                 "Embedded source codes and authored labels retain distinct colors");
-        Text gather = Text.literal("§6Oak\n§7Equipped Tool: §fAxe");
-        Text gatherRu = NameplateStyler.apply(gather, "§6Дуб\n§7Инструмент: §fТопор");
+        Component gather = Component.literal("§6Oak\n§7Equipped Tool: §fAxe");
+        Component gatherRu = NameplateStyler.apply(gather, "§6Дуб\n§7Инструмент: §fТопор");
         expect(colorOf(gatherRu, "Инструмент:") == 0xAAAAAA && colorOf(gatherRu, "Топор") == 0xFFFFFF,
                 "An explicit tool color survives a different word count");
-        Text unchangedPalette = NameplateStyler.apply(Text.literal("Inactive option").styled(s -> s.withColor(0x555555)),
+        Component unchangedPalette = NameplateStyler.apply(Component.literal("Inactive option").withStyle(s -> s.withColor(0x555555)),
                 "§bНедоступный вариант");
         expect(colorOf(unchangedPalette, "Недоступный") == 0x555555,
                 "A translation cannot introduce a color absent from the source palette");
-        Text dimmedWithIcon = Text.empty().append(Text.literal("Inactive option\n").styled(s -> s.withColor(0x555555)))
-                .append(merchantIcon.copy().styled(s -> s.withColor(0xFFFFFF)));
-        Text dimmedRu = NameplateStyler.apply(dimmedWithIcon, "§fНедоступный вариант");
+        Component dimmedWithIcon = Component.empty().append(Component.literal("Inactive option\n").withStyle(s -> s.withColor(0x555555)))
+                .append(merchantIcon.copy().withStyle(s -> s.withColor(0xFFFFFF)));
+        Component dimmedRu = NameplateStyler.apply(dimmedWithIcon, "§fНедоступный вариант");
         expect(colorOf(dimmedRu, "Недоступный") == 0x555555,
                 "A white icon cannot activate the color of an inactive caption");
         System.out.println("NPC nameplate checks passed");
@@ -215,10 +215,10 @@ public final class NpcNameplateTest {
         return result == null ? null : result.text();
     }
 
-    private static int colorOf(Text text, String part) {
+    private static int colorOf(Component text, String part) {
         int[] found = {-1};
-        text.visit((style, value) -> {
-            if (value.contains(part) && style.getColor() != null) found[0] = style.getColor().getRgb() & 0xFFFFFF;
+        text.visitUnbounded((style, value) -> {
+            if (value.contains(part) && style.getColor() != null) found[0] = style.getColor().getValue() & 0xFFFFFF;
             return java.util.Optional.empty();
         }, Style.EMPTY);
         return found[0];

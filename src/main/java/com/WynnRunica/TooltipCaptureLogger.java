@@ -2,12 +2,12 @@ package com.WynnRunica;
 
 import com.google.gson.Gson;
 import net.fabricmc.loader.api.FabricLoader;
-import net.minecraft.item.ItemStack;
-import net.minecraft.component.DataComponentTypes;
-import net.minecraft.registry.Registries;
-import net.minecraft.text.Style;
-import net.minecraft.text.StyleSpriteSource;
-import net.minecraft.text.Text;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Style;
+import net.minecraft.network.chat.FontDescription;
+import net.minecraft.network.chat.Component;
 
 import java.io.BufferedWriter;
 import java.io.IOException;
@@ -42,9 +42,9 @@ public final class TooltipCaptureLogger {
     private static volatile boolean writerStarted;
     private static volatile String lastCapturedFingerprint = "";
     private static ItemStack lastStack;
-    private static List<Text> lastTooltip;
-    private static List<Text> lastDisplayed;
-    private static Text lastScreen;
+    private static List<Component> lastTooltip;
+    private static List<Component> lastDisplayed;
+    private static Component lastScreen;
 
     static {
         if (DEBUG_CAPTURE_LOG) loadSeenFingerprints();
@@ -90,18 +90,36 @@ public final class TooltipCaptureLogger {
                                 String tooltipStyle, long capturedAt,
                                 List<TooltipLine> lines) {}
 
+    private static final java.util.concurrent.ExecutorService WORKER = java.util.concurrent.Executors.newSingleThreadExecutor(task -> {
+        Thread thread = new Thread(task, "WynnRunica tooltip capture");
+        thread.setDaemon(true);
+        return thread;
+    });
+
     private TooltipCaptureLogger() {}
 
-    public static void capture(ItemStack stack, List<Text> tooltip, Text screenTitle) {
+    private static void saveLater(String itemId, String tooltipStyleId, List<Component> tooltip, List<Component> displayed, Component screenTitle) {
+        List<String> names = ServerNotificationTranslator.knownNames();
+        List<Component> tooltipCopy = List.copyOf(tooltip);
+        List<Component> displayedCopy = displayed == null ? null : List.copyOf(displayed);
+        WORKER.execute(() -> {
+            try {
+                save(itemId, tooltipStyleId, tooltipCopy, displayedCopy, screenTitle, names);
+            } catch (RuntimeException ignored) {
+            }
+        });
+    }
+
+    public static void capture(ItemStack stack, List<Component> tooltip, Component screenTitle) {
         capture(stack, tooltip, tooltip, screenTitle);
     }
 
-    public static void capture(ItemStack stack, List<Text> tooltip, List<Text> displayed,
-                               Text screenTitle) {
+    public static void capture(ItemStack stack, List<Component> tooltip, List<Component> displayed,
+                               Component screenTitle) {
         if (!TelemetrySender.allowed() || stack == null || stack.isEmpty()
                 || tooltip == null || tooltip.isEmpty()) return;
 
-        if (lastStack != null && ItemStack.areItemsAndComponentsEqual(stack, lastStack)
+        if (lastStack != null && ItemStack.isSameItemSameComponents(stack, lastStack)
                 && java.util.Objects.equals(screenTitle, lastScreen)
                 && tooltip.equals(lastTooltip) && java.util.Objects.equals(displayed, lastDisplayed)) return;
         lastStack = stack.copy();
@@ -109,23 +127,23 @@ public final class TooltipCaptureLogger {
         lastDisplayed = displayed == null ? null : List.copyOf(displayed);
         lastScreen = screenTitle;
 
-        var tooltipStyle = stack.get(DataComponentTypes.TOOLTIP_STYLE);
-        save(Registries.ITEM.getId(stack.getItem()).toString(),
+        var tooltipStyle = stack.get(DataComponents.TOOLTIP_STYLE);
+        saveLater(BuiltInRegistries.ITEM.getKey(stack.getItem()).toString(),
                 tooltipStyle == null ? "minecraft:default" : tooltipStyle.toString(), tooltip, displayed, screenTitle);
     }
 
-    public static void captureScreenTooltip(String itemId, List<Text> tooltip, Text screenTitle) {
+    public static void captureScreenTooltip(String itemId, List<Component> tooltip, Component screenTitle) {
         if (!TelemetrySender.allowed() || tooltip == null || tooltip.isEmpty()) return;
         if (tooltip.equals(lastTooltip) && java.util.Objects.equals(screenTitle, lastScreen)) return;
         lastStack = null;
         lastTooltip = List.copyOf(tooltip);
         lastDisplayed = null;
         lastScreen = screenTitle;
-        save(itemId, "minecraft:default", tooltip, tooltip, screenTitle);
+        saveLater(itemId, "minecraft:default", tooltip, tooltip, screenTitle);
     }
 
-    private static void save(String itemId, String tooltipStyleId, List<Text> tooltip, List<Text> displayed,
-                               Text screenTitle) {
+    private static void save(String itemId, String tooltipStyleId, List<Component> tooltip, List<Component> displayed,
+                               Component screenTitle, List<String> names) {
         List<TooltipLine> lines = new ArrayList<>(tooltip.size());
         java.util.TreeSet<String> missingKeys = new java.util.TreeSet<>();
         boolean anyMissing = false;
@@ -134,7 +152,7 @@ public final class TooltipCaptureLogger {
         String scopeTitle = normalizeNumbers(rawTitle);
         List<String> anchors = new ArrayList<>();
         List<String> loreKeys = new ArrayList<>();
-        for (Text line : tooltip) loreKeys.add(TextEmojiUtils.extract(line).key);
+        for (Component line : tooltip) loreKeys.add(TextEmojiUtils.extract(line).key);
         GuiScope scope = TranslationManager.findScopeByTitle(rawTitle, loreKeys, screen, itemId);
         for (int index = 1; index < tooltip.size() && anchors.size() < 2; index++) {
             String anchor = normalizeNumbers(TextEmojiUtils.extract(tooltip.get(index)).key);
@@ -142,7 +160,7 @@ public final class TooltipCaptureLogger {
         }
 
         for (int index = 0; index < tooltip.size(); index++) {
-            Text line = tooltip.get(index);
+            Component line = tooltip.get(index);
             TextEmojiUtils.Extracted extracted = TextEmojiUtils.extract(line);
             String text = line.getString();
             String key = extracted.key;
@@ -162,7 +180,6 @@ public final class TooltipCaptureLogger {
         }
 
         boolean abilityTree = isAbilityTree(screen, lines);
-        List<String> names = ServerNotificationTranslator.knownNames();
         screen = ServerNotificationTranslator.hideNames(screen, names);
         scopeTitle = ServerNotificationTranslator.hideNames(scopeTitle, names);
         anchors.replaceAll(anchor -> ServerNotificationTranslator.hideNames(anchor, names));
@@ -220,34 +237,36 @@ public final class TooltipCaptureLogger {
 
     private static final java.util.Set<String> dumpedFinal = new java.util.HashSet<>();
 
-    static void dumpFinal(List<Text> tooltip, List<Text> result) {
+    static void dumpFinal(List<Component> tooltip, List<Component> result) {
         StringBuilder id = new StringBuilder();
-        for (Text line : tooltip) id.append(line.getString().replaceAll("\\d+", "0")).append('\n');
+        for (Component line : tooltip) id.append(line.getString().replaceAll("\\d+", "0")).append('\n');
         if (!dumpedFinal.add(id.toString())) return;
         com.google.gson.JsonObject entry = new com.google.gson.JsonObject();
         entry.addProperty("itemName", tooltip.getFirst().getString());
         entry.addProperty("source", "final");
         entry.add("lines", dumpLines(tooltip));
         entry.add("result", dumpLines(result));
-        try {
-            Path file = FabricLoader.getInstance().getConfigDir().resolve("WynnRunica/tooltip-final-debug.jsonl");
-            Files.writeString(file, GSON.toJson(entry) + "\n", StandardCharsets.UTF_8,
-                    java.nio.file.StandardOpenOption.CREATE, java.nio.file.StandardOpenOption.APPEND);
-        } catch (IOException error) {
-            System.out.println("[WynnRunica] отладочная запись подсказки не удалась: " + error.getMessage());
-        }
+        Path file = FabricLoader.getInstance().getConfigDir().resolve("WynnRunica/tooltip-final-debug.jsonl");
+        WORKER.execute(() -> {
+            try {
+                Files.writeString(file, GSON.toJson(entry) + "\n", StandardCharsets.UTF_8,
+                        java.nio.file.StandardOpenOption.CREATE, java.nio.file.StandardOpenOption.APPEND);
+            } catch (IOException error) {
+                System.out.println("[WynnRunica] отладочная запись подсказки не удалась: " + error.getMessage());
+            }
+        });
     }
 
-    private static com.google.gson.JsonArray dumpLines(List<Text> lines) {
+    private static com.google.gson.JsonArray dumpLines(List<Component> lines) {
         com.google.gson.JsonArray array = new com.google.gson.JsonArray();
-        for (Text line : lines) {
+        for (Component line : lines) {
             com.google.gson.JsonObject row = new com.google.gson.JsonObject();
             row.addProperty("text", line.getString());
             row.addProperty("width", TextEmojiUtils.width.applyAsInt(line));
             com.google.gson.JsonArray segments = new com.google.gson.JsonArray();
             for (Segment segment : serialize(line)) {
                 com.google.gson.JsonObject part = GSON.toJsonTree(segment).getAsJsonObject();
-                part.addProperty("width", TextEmojiUtils.width.applyAsInt(Text.literal(segment.text())
+                part.addProperty("width", TextEmojiUtils.width.applyAsInt(Component.literal(segment.text())
                         .setStyle(styleOf(line, segment))));
                 segments.add(part);
             }
@@ -257,37 +276,37 @@ public final class TooltipCaptureLogger {
         return array;
     }
 
-    private static net.minecraft.text.Style styleOf(Text line, Segment segment) {
-        return line.visit((style, text) -> text.equals(segment.text())
-                ? java.util.Optional.of(style) : java.util.Optional.<net.minecraft.text.Style>empty(),
-                net.minecraft.text.Style.EMPTY).orElse(net.minecraft.text.Style.EMPTY);
+    private static net.minecraft.network.chat.Style styleOf(Component line, Segment segment) {
+        return line.visitUnbounded((style, text) -> text.equals(segment.text())
+                ? java.util.Optional.of(style) : java.util.Optional.<net.minecraft.network.chat.Style>empty(),
+                net.minecraft.network.chat.Style.EMPTY).orElse(net.minecraft.network.chat.Style.EMPTY);
     }
 
-    private static List<Segment> serialize(Text source) {
+    private static List<Segment> serialize(Component source) {
         List<Segment> result = new ArrayList<>();
         walk(source, Style.EMPTY, result);
         return result;
     }
 
-    private static void walk(Text node, Style parent, List<Segment> out) {
-        Style style = node.getStyle().withParent(parent);
-        node.getContent().visit(value -> {
+    private static void walk(Component node, Style parent, List<Segment> out) {
+        Style style = node.getStyle().applyTo(parent);
+        node.getContents().visitUnbounded(value -> {
             if (!value.isEmpty()) out.add(segment(value, style));
             return java.util.Optional.empty();
         });
-        for (Text sibling : node.getSiblings()) walk(sibling, style, out);
+        for (Component sibling : node.getSiblings()) walk(sibling, style, out);
     }
 
     private static Segment segment(String value, Style style) {
         String color = style.getColor() == null
-                ? null : String.format("#%06X", style.getColor().getRgb() & 0xFFFFFF);
+                ? null : String.format("#%06X", style.getColor().getValue() & 0xFFFFFF);
         String font = "minecraft:default";
         boolean icon = false;
-        StyleSpriteSource source = style.getFont();
-        if (source instanceof StyleSpriteSource.Font fontSource) {
+        FontDescription source = style.getFont();
+        if (source instanceof FontDescription.Resource fontSource) {
             font = fontSource.id().toString();
             icon = !font.equals("minecraft:default") && !font.equals("minecraft:uniform");
-        } else if (source instanceof StyleSpriteSource.Sprite spriteSource) {
+        } else if (source instanceof FontDescription.AtlasSprite spriteSource) {
             font = "sprite:" + spriteSource.atlasId() + "/" + spriteSource.spriteId();
             icon = true;
         }

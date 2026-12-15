@@ -2,9 +2,9 @@ package com.WynnRunica;
 
 import com.google.gson.Gson;
 import net.fabricmc.loader.api.FabricLoader;
-import net.minecraft.text.Style;
-import net.minecraft.text.StyleSpriteSource;
-import net.minecraft.text.Text;
+import net.minecraft.network.chat.Style;
+import net.minecraft.network.chat.FontDescription;
+import net.minecraft.network.chat.Component;
 
 import java.io.BufferedWriter;
 import java.io.IOException;
@@ -91,7 +91,7 @@ public final class UntranslatedLogger {
     }
 
     public static void logDialogue(String text, String speaker, boolean choice, String quest,
-                                   Text visual) {
+                                   Component visual) {
         if (!DEBUG_CAPTURE_LOG || dialogueLogFile == null || text == null) return;
 
         String clean = singleLine(text);
@@ -202,31 +202,31 @@ public final class UntranslatedLogger {
         return text.replace(" ", "").toLowerCase(Locale.ROOT);
     }
 
-    private static List<Segment> serialize(Text source) {
+    private static List<Segment> serialize(Component source) {
         List<Segment> result = new ArrayList<>();
         walk(source, Style.EMPTY, result);
         return result;
     }
 
-    private static void walk(Text node, Style parent, List<Segment> out) {
-        Style style = node.getStyle().withParent(parent);
-        node.getContent().visit(value -> {
+    private static void walk(Component node, Style parent, List<Segment> out) {
+        Style style = node.getStyle().applyTo(parent);
+        node.getContents().visitUnbounded(value -> {
             if (!value.isEmpty()) out.add(segment(value, style));
             return java.util.Optional.empty();
         });
-        for (Text sibling : node.getSiblings()) walk(sibling, style, out);
+        for (Component sibling : node.getSiblings()) walk(sibling, style, out);
     }
 
     private static Segment segment(String value, Style style) {
         String color = style.getColor() == null
-                ? null : String.format("#%06X", style.getColor().getRgb() & 0xFFFFFF);
+                ? null : String.format("#%06X", style.getColor().getValue() & 0xFFFFFF);
         String font = "minecraft:default";
         boolean icon = false;
-        StyleSpriteSource source = style.getFont();
-        if (source instanceof StyleSpriteSource.Font fontSource) {
+        FontDescription source = style.getFont();
+        if (source instanceof FontDescription.Resource fontSource) {
             font = fontSource.id().toString();
             icon = !font.equals("minecraft:default") && !font.equals("minecraft:uniform");
-        } else if (source instanceof StyleSpriteSource.Sprite spriteSource) {
+        } else if (source instanceof FontDescription.AtlasSprite spriteSource) {
             font = "sprite:" + spriteSource.atlasId() + "/" + spriteSource.spriteId();
             icon = true;
         }

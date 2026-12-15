@@ -1,10 +1,10 @@
 package com.WynnRunica;
 
-import net.minecraft.text.MutableText;
-import net.minecraft.text.Style;
-import net.minecraft.text.StyleSpriteSource;
-import net.minecraft.text.Text;
-import net.minecraft.util.Formatting;
+import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.network.chat.Style;
+import net.minecraft.network.chat.FontDescription;
+import net.minecraft.network.chat.Component;
+import net.minecraft.ChatFormatting;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -26,14 +26,14 @@ public final class NameplateStyler {
 
     public record Result(String text, int[] styles) {}
 
-    public static Text apply(Text original, String translation) {
+    public static Component apply(Component original, String translation) {
         if (original == null || translation == null) return null;
         List<Style> palette = new ArrayList<>();
         List<Integer> charStyles = new ArrayList<>();
         StringBuilder raw = new StringBuilder();
-        original.visit((style, part) -> {
+        original.visitUnbounded((style, part) -> {
             Style active = style;
-            Style reset = style.withBold(false).withItalic(false).withUnderline(false)
+            Style reset = style.withBold(false).withItalic(false).withUnderlined(false)
                     .withStrikethrough(false).withObfuscated(false);
             for (int i = 0; i < part.length(); i++) {
                 if (part.charAt(i) == '§' && i + 1 < part.length()) {
@@ -45,10 +45,10 @@ public final class NameplateStyler {
                             continue;
                         } catch (NumberFormatException ignored) {}
                     }
-                    Formatting format = Formatting.byCode(code);
+                    ChatFormatting format = ChatFormatting.getByCode(code);
                     if (format != null) {
-                        active = format == Formatting.RESET ? reset
-                                : format.isColor() ? reset.withColor(format) : active.withFormatting(format);
+                        active = format == ChatFormatting.RESET ? reset
+                                : net.minecraft.network.chat.TextColor.fromLegacyFormat(format) != null ? reset.withColor(format) : active.applyFormat(format);
                         i++;
                         continue;
                     }
@@ -66,17 +66,17 @@ public final class NameplateStyler {
         for (int i = 0; i < raw.length(); i++) {
             if (!Character.isLetter(raw.charAt(i))) continue;
             Style style = palette.get(charStyles.get(i));
-            textColors.add(style.getColor() == null ? 0xFFFFFF : style.getColor().getRgb());
+            textColors.add(style.getColor() == null ? 0xFFFFFF : style.getColor().getValue());
         }
         applyExplicitStyles(result, translation, palette, textColors);
 
-        MutableText out = Text.empty();
+        MutableComponent out = Component.empty();
         String text = result.text();
         int[] styles = result.styles();
         int start = 0;
         for (int i = 1; i <= text.length(); i++) {
             if (i < text.length() && styles[i] == styles[start]) continue;
-            out.append(Text.literal(text.substring(start, i)).setStyle(palette.get(styles[start])));
+            out.append(Component.literal(text.substring(start, i)).setStyle(palette.get(styles[start])));
             start = i;
         }
         return TooltipNumberColors.preserve(original, out);
@@ -110,10 +110,10 @@ public final class NameplateStyler {
             java.util.Map.entry("DOCK", "ПРИЧАЛ"),
             java.util.Map.entry("YOU ARE AFK", "ВЫ АФК"));
 
-    public static Text translatePills(Text text) {
+    public static Component translatePills(Component text) {
         List<Style> styles = new ArrayList<>();
         List<String> parts = new ArrayList<>();
-        text.visit((style, value) -> {
+        text.visitUnbounded((style, value) -> {
             styles.add(style);
             parts.add(value);
             return Optional.empty();
@@ -131,13 +131,13 @@ public final class NameplateStyler {
             changed = true;
         }
         if (!changed) return text;
-        MutableText result = Text.empty();
-        for (int i = 0; i < parts.size(); i++) result.append(Text.literal(parts.get(i)).setStyle(styles.get(i)));
+        MutableComponent result = Component.empty();
+        for (int i = 0; i < parts.size(); i++) result.append(Component.literal(parts.get(i)).setStyle(styles.get(i)));
         return result;
     }
 
     private static boolean isPill(Style style) {
-        return style.getFont() instanceof StyleSpriteSource.Font font && BANNER_FONTS.contains(font.id().toString());
+        return style.getFont() instanceof FontDescription.Resource font && BANNER_FONTS.contains(font.id().toString());
     }
 
     static String pillLabel(String source) {
@@ -169,13 +169,13 @@ public final class NameplateStyler {
             plate.append(PILL_BACK);
         }
         plate.append(PILL_RIGHT);
-        int width = TextEmojiUtils.width.applyAsInt(Text.literal(plate.toString()).setStyle(style));
+        int width = TextEmojiUtils.width.applyAsInt(Component.literal(plate.toString()).setStyle(style));
         return plate.append(Character.toChars(0xD0000 - (width - 2))).toString();
     }
 
-    public static boolean isMob(Text text) {
-        return text.visit((style, value) -> {
-            if (style.getFont() instanceof StyleSpriteSource.Font font) {
+    public static boolean isMob(Component text) {
+        return text.visitUnbounded((style, value) -> {
+            if (style.getFont() instanceof FontDescription.Resource font) {
                 String id = font.id().toString();
                 if (id.startsWith("minecraft:nameplate/")) return Optional.of(true);
                 if (id.equals(PILL_FONT) && (value.startsWith(LEVEL_BADGE) || value.startsWith(NPC_BADGE)))
@@ -185,7 +185,7 @@ public final class NameplateStyler {
         }, Style.EMPTY).isPresent();
     }
 
-    public static Text[] splitTail(Text text) {
+    public static Component[] splitTail(Component text) {
         String whole = text.getString();
         int cut = whole.length();
         while (cut > 0) {
@@ -196,20 +196,22 @@ public final class NameplateStyler {
             cut = lineStart;
         }
         if (cut == 0 || cut == whole.length()) return null;
+        return splitAt(text, cut);
+    }
 
-        int end = cut;
-        MutableText name = Text.empty();
-        MutableText below = Text.empty();
+    public static Component[] splitAt(Component text, int end) {
+        MutableComponent name = Component.empty();
+        MutableComponent below = Component.empty();
         int[] at = {0};
-        text.visit((style, value) -> {
+        text.visitUnbounded((style, value) -> {
             int from = at[0];
             at[0] += value.length();
             int split = Math.max(0, Math.min(value.length(), end - from));
-            if (split > 0) name.append(Text.literal(value.substring(0, split)).setStyle(style));
-            if (split < value.length()) below.append(Text.literal(value.substring(split)).setStyle(style));
+            if (split > 0) name.append(Component.literal(value.substring(0, split)).setStyle(style));
+            if (split < value.length()) below.append(Component.literal(value.substring(split)).setStyle(style));
             return Optional.empty();
         }, Style.EMPTY);
-        return new Text[] {name, below};
+        return new Component[] {name, below};
     }
 
     private static void applyExplicitStyles(Result result, String translation, List<Style> palette,
@@ -228,10 +230,10 @@ public final class NameplateStyler {
                         continue;
                     } catch (NumberFormatException ignored) {}
                 }
-                Formatting format = Formatting.byCode(code);
+                ChatFormatting format = ChatFormatting.getByCode(code);
                 if (format != null) {
-                    active = format == Formatting.RESET ? Style.EMPTY
-                            : format.isColor() ? Style.EMPTY.withColor(format) : active.withFormatting(format);
+                    active = format == ChatFormatting.RESET ? Style.EMPTY
+                            : net.minecraft.network.chat.TextColor.fromLegacyFormat(format) != null ? Style.EMPTY.withColor(format) : active.applyFormat(format);
                     i++;
                     continue;
                 }
@@ -253,12 +255,12 @@ public final class NameplateStyler {
                 Style override = explicit.get(match[0] + i);
                 int position = match[1] + i;
                 Style current = palette.get(result.styles()[position]);
-                if (override.getColor() != null && textColors.contains(override.getColor().getRgb())) {
+                if (override.getColor() != null && textColors.contains(override.getColor().getValue())) {
                     current = current.withColor(override.getColor());
                 }
                 if (override.isBold()) current = current.withBold(true);
                 if (override.isItalic()) current = current.withItalic(true);
-                if (override.isUnderlined()) current = current.withUnderline(true);
+                if (override.isUnderlined()) current = current.withUnderlined(true);
                 if (override.isStrikethrough()) current = current.withStrikethrough(true);
                 if (override.isObfuscated()) current = current.withObfuscated(true);
                 if (!palette.contains(current)) palette.add(current);

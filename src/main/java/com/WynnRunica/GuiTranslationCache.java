@@ -1,16 +1,16 @@
 package com.WynnRunica;
 
-import net.minecraft.component.DataComponentTypes;
-import net.minecraft.component.type.LoreComponent;
-import net.minecraft.item.ItemStack;
-import net.minecraft.text.Text;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.item.component.ItemLore;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.network.chat.Component;
 
 import java.util.Map;
 import java.util.WeakHashMap;
 
 public class GuiTranslationCache {
 
-    private record Shown(ItemStack copy, Text name, LoreComponent lore) {}
+    private record Shown(ItemStack copy, Component name, ItemLore lore) {}
 
     private static final Map<ItemStack, Shown> shown = new WeakHashMap<>();
     private static final Map<ItemStack, ItemStack> originals = new WeakHashMap<>();
@@ -24,8 +24,8 @@ public class GuiTranslationCache {
         if (stack == null || stack.isEmpty()) return stack;
         if (!Config.isTranslationEnabled() || !Config.isEnabled("Интерфейсы")) return stack;
 
-        Text name = stack.get(DataComponentTypes.CUSTOM_NAME);
-        LoreComponent lore = stack.get(DataComponentTypes.LORE);
+        Component name = stack.get(DataComponents.CUSTOM_NAME);
+        ItemLore lore = stack.get(DataComponents.LORE);
         Shown known = shown.get(stack);
         if (known != null && known.name() == name && known.lore() == lore) return known.copy();
 
