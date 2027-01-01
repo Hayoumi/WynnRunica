@@ -49,6 +49,10 @@ public class GuiTranslator {
             translated = QuestNameTranslator.translateBannerValue(ex.key, translated);
         }
         if (translated.equals(ex.key)) {
+            String death = DeathMessageTranslator.translate(ex.key);
+            if (death != null) translated = death;
+        }
+        if (translated.equals(ex.key)) {
             TelemetrySender.recordTitle(ex.key, text);
             return text;
         }
@@ -76,11 +80,11 @@ public class GuiTranslator {
         GuiScope guiScope = null;
 
         if (name != null) {
+            String itemId = Registries.ITEM.getId(stack.getItem()).toString();
             var ex = TextEmojiUtils.extractTooltip(name);
             if (TextEmojiUtils.findWynncraftPixelStyle(name) == null
                     && !keepEnglishForWynntils(ex.key)) {
-                guiScope = TranslationManager.findScopeByTitle(ex.key, loreKeys, currentScreenKey(),
-                        Registries.ITEM.getId(stack.getItem()).toString());
+                guiScope = TranslationManager.findScopeByTitle(ex.key, loreKeys, currentScreenKey(), itemId);
                 GuiScope titleScope = guiScope;
                 boolean unlockAbility = TranslationManager.isUnlockAbilityTitle(ex.key) && titleScope != null
                         && titleScope.nameRu != null && !titleScope.nameRu.isBlank();
@@ -92,19 +96,43 @@ public class GuiTranslator {
                 } else {
                     translated = TranslationManager.getGuiTranslation(ex.key);
                 }
-                if (!translated.equals(ex.key)) {
+                Text targetName = name;
+                TextEmojiUtils.Extracted targetEx = ex;
+                Text trailingBadge = null;
+                if (translated.equals(ex.key)) {
+                    Text[] split = TextEmojiUtils.splitTrailingBanner(name);
+                    if (split != null) {
+                        var coreEx = TextEmojiUtils.extractTooltip(split[0]);
+                        GuiScope coreScope = TranslationManager.findScopeByTitle(coreEx.key, loreKeys, currentScreenKey(), itemId);
+                        if (guiScope == null) guiScope = coreScope;
+                        String coreTranslated;
+                        if (coreScope != null && coreScope.nameRu != null && !coreScope.nameRu.isBlank()) {
+                            coreTranslated = coreScope.nameRu;
+                        } else {
+                            coreTranslated = TranslationManager.getGuiTranslation(coreEx.key);
+                        }
+                        if (!coreTranslated.equals(coreEx.key)) {
+                            translated = coreTranslated;
+                            targetName = split[0];
+                            targetEx = coreEx;
+                            trailingBadge = split[1];
+                        }
+                    }
+                }
+                if (!translated.equals(targetEx.key)) {
                     nameCentered = translated.startsWith(CENTER_MARKER);
                     if (nameCentered) {
                         translated = translated.substring(CENTER_MARKER.length());
                         translated = stripLeadingAlignment(translated);
                     }
 
-                    Style style = ex.contentStyle != null && ex.contentStyle != Style.EMPTY
-                            ? ex.contentStyle
+                    Style style = targetEx.contentStyle != null && targetEx.contentStyle != Style.EMPTY
+                            ? targetEx.contentStyle
                             : Style.EMPTY;
-                    translated = translated.replace("§*", TextEmojiUtils.accentCode(name));
-                    finalName = TooltipNumberColors.preserve(name,
-                            TextEmojiUtils.rebuild(translated, ex.icons, style, ex.key));
+                    translated = translated.replace("§*", TextEmojiUtils.accentCode(targetName));
+                    finalName = TooltipNumberColors.preserve(targetName,
+                            TextEmojiUtils.rebuild(translated, targetEx.icons, style, targetEx.key));
+                    if (trailingBadge != null) finalName = finalName.copy().append(trailingBadge);
                     nameChanged = true;
                 } else {
                     Text header = ContentBookTranslator.translateHeaderLine(name);
@@ -117,7 +145,11 @@ public class GuiTranslator {
         }
 
         List<Text> newLines = null;
-        List<Integer> centeredLines = new ArrayList<>();
+        List<Text> originalTooltipLines = new ArrayList<>();
+        if (name != null) originalTooltipLines.add(name);
+        if (lore != null) originalTooltipLines.addAll(lore.lines());
+        java.util.IdentityHashMap<Text, Boolean> forcedCenterLines = new java.util.IdentityHashMap<>();
+        java.util.IdentityHashMap<Text, Text> autoCenterOriginals = new java.util.IdentityHashMap<>();
         boolean loreChanged = false;
         boolean characterProfile = isCharacterProfile(lore);
 
@@ -135,7 +167,7 @@ public class GuiTranslator {
                 if (TextEmojiUtils.findWynncraftPixelStyle(line) != null && !profilePage) {
                     newLines.add(line);
                     if (profilePager) {
-                        centeredLines.add(newLines.size() - 1);
+                        forcedCenterLines.put(line, Boolean.TRUE);
                     }
                     continue;
                 }
@@ -146,29 +178,30 @@ public class GuiTranslator {
                     translated = TranslationManager.getGuiTranslation(ex.key, guiScope);
                 }
                 if (!translated.equals(ex.key)) {
-                    boolean centered = translated.startsWith(CENTER_MARKER) || profilePage || profilePager
-                            || isServerCenteredLine(line);
-                    if (centered) {
-                        if (translated.startsWith(CENTER_MARKER)) {
-                            translated = translated.substring(CENTER_MARKER.length());
-                            translated = stripLeadingAlignment(translated);
-                        }
+                    boolean forced = translated.startsWith(CENTER_MARKER) || profilePage || profilePager;
+                    if (forced && translated.startsWith(CENTER_MARKER)) {
+                        translated = translated.substring(CENTER_MARKER.length());
+                        translated = stripLeadingAlignment(translated);
                     }
 
                     Style style = ex.contentStyle != null && ex.contentStyle != Style.EMPTY
                             ? ex.contentStyle
                             : Style.EMPTY;
                     translated = translated.replace("§*", TextEmojiUtils.accentCode(line));
-                    if (centered)
-                        centeredLines.add(newLines.size());
-                    newLines.add(TooltipNumberColors.preserve(line,
-                            TextEmojiUtils.rebuild(translated, ex.icons, style, ex.key)));
+                    Text rebuilt = TooltipNumberColors.preserve(line,
+                            TextEmojiUtils.rebuild(translated, ex.icons, style, ex.key));
+                    if (forced) {
+                        forcedCenterLines.put(rebuilt, Boolean.TRUE);
+                    } else if (hasPotentialCenterLead(line)) {
+                        autoCenterOriginals.put(rebuilt, line);
+                    }
+                    newLines.add(rebuilt);
                     loreChanged = true;
 
                 } else {
                     newLines.add(line);
                     if (profilePage || profilePager) {
-                        centeredLines.add(newLines.size() - 1);
+                        forcedCenterLines.put(line, Boolean.TRUE);
                     }
                 }
             }
@@ -195,24 +228,41 @@ public class GuiTranslator {
             stack.set(DataComponentTypes.LORE, new LoreComponent(newLines));
         }
 
-        if (nameCentered || !centeredLines.isEmpty()) {
+        if (nameCentered || !forcedCenterLines.isEmpty() || !autoCenterOriginals.isEmpty()) {
             boolean centerName = nameCentered;
             Text nameForCentering = finalName != null ? finalName : name;
             List<Text> linesForCentering = newLines;
             MinecraftClient.getInstance().execute(() -> {
                 var textRenderer = MinecraftClient.getInstance().textRenderer;
+                java.util.function.ToIntFunction<Text> measurer = textRenderer::getWidth;
+                List<Integer> resolvedCentered = new ArrayList<>();
+                if (linesForCentering != null) {
+                    for (int i = 0; i < linesForCentering.size(); i++) {
+                        Text line = linesForCentering.get(i);
+                        if (forcedCenterLines.containsKey(line)) {
+                            resolvedCentered.add(i);
+                        } else {
+                            Text orig = autoCenterOriginals.get(line);
+                            if (orig != null && isGeometricallyCentered(orig, originalTooltipLines, measurer)) {
+                                resolvedCentered.add(i);
+                            }
+                        }
+                    }
+                }
+                if (!centerName && resolvedCentered.isEmpty()) return;
+
                 int tooltipWidth = 0;
                 if (nameForCentering != null) {
-                    Text measuredName = centerName
-                            ? removeLeadingSpaceGlyph(nameForCentering, characterProfile)
-                            : nameForCentering;
-                    tooltipWidth = Math.max(tooltipWidth, visibleTextWidth(measuredName, textRenderer));
+                    tooltipWidth = Math.max(tooltipWidth, centerName
+                            ? measureContentWidth(nameForCentering, measurer)
+                            : measureFullLineWidth(nameForCentering, measurer));
                 }
                 if (linesForCentering != null) {
                     for (int i = 0; i < linesForCentering.size(); i++) {
                         Text line = linesForCentering.get(i);
-                        Text measuredLine = centeredLines.contains(i) ? removeLeadingSpaceGlyph(line) : line;
-                        tooltipWidth = Math.max(tooltipWidth, visibleTextWidth(measuredLine, textRenderer));
+                        tooltipWidth = Math.max(tooltipWidth, resolvedCentered.contains(i)
+                                ? measureContentWidth(line, measurer)
+                                : measureFullLineWidth(line, measurer));
                     }
                 }
 
@@ -223,10 +273,10 @@ public class GuiTranslator {
                     else
                         stack.set(DataComponentTypes.ITEM_NAME, centered);
                 }
-                if (linesForCentering != null && !centeredLines.isEmpty()) {
+                if (linesForCentering != null && !resolvedCentered.isEmpty()) {
                     List<Text> centeredList = new ArrayList<>(linesForCentering);
-                    for (int idx : centeredLines) {
-                        centeredList.set(idx, centerLine(centeredList.get(idx), tooltipWidth, textRenderer, false));
+                    for (int idx : resolvedCentered) {
+                        centeredList.set(idx, recenterTooltipLine(centeredList.get(idx), tooltipWidth, textRenderer));
                     }
                     stack.set(DataComponentTypes.LORE, new LoreComponent(centeredList));
                 }
@@ -247,9 +297,10 @@ public class GuiTranslator {
                 .append(content);
     }
 
-    static boolean isServerCenteredLine(Text line) {
+    static boolean hasPotentialCenterLead(Text line) {
         if (line == null) return false;
         int[] leadShift = {0};
+        int[] leadSpaces = {0};
         boolean[] sawContent = {false};
         boolean[] hasInnerSpace = {false};
         line.visit((style, value) -> {
@@ -258,23 +309,161 @@ public class GuiTranslator {
             for (int i = 0; i < value.length(); ) {
                 int cp = value.codePointAt(i);
                 i += Character.charCount(cp);
-                if (spaceFont && cp >= 0xC0000 && cp <= 0xDFFFF) {
+                if (cp >= 0xC0000 && cp <= 0xDFFFF) {
                     if (!sawContent[0]) {
-                        leadShift[0] += cp - 0xD0000;
+                        if (spaceFont) leadShift[0] += cp - 0xD0000;
                     } else {
                         hasInnerSpace[0] = true;
                     }
+                } else if (!sawContent[0] && Character.isWhitespace(cp)) {
+                    leadSpaces[0]++;
                 } else if (!Character.isWhitespace(cp)) {
                     sawContent[0] = true;
                 }
             }
             return java.util.Optional.empty();
         }, Style.EMPTY);
-        return sawContent[0] && !hasInnerSpace[0] && leadShift[0] >= 8;
+        return sawContent[0] && !hasInnerSpace[0] && (leadShift[0] + leadSpaces[0] * 4) >= 16;
+    }
+
+    static boolean isGeometricallyCentered(Text origLine, List<Text> origTooltip,
+                                           java.util.function.ToIntFunction<Text> measurer) {
+        if (origLine == null || origTooltip == null || origTooltip.isEmpty()) return false;
+        LineMetrics target = measureLineMetrics(origLine, measurer);
+        if (!target.sawContent || target.hasInnerSpace || target.lead < 16 || target.contentWidth <= 0) {
+            return false;
+        }
+        int tooltipWidth = 0;
+        int leftMargin = Integer.MAX_VALUE;
+        List<LineMetrics> all = new ArrayList<>(origTooltip.size());
+        for (Text l : origTooltip) {
+            LineMetrics m = measureLineMetrics(l, measurer);
+            all.add(m);
+            tooltipWidth = Math.max(tooltipWidth, m.totalWidth());
+            if (m.sawContent && m.contentWidth > 0) {
+                leftMargin = Math.min(leftMargin, m.lead);
+            }
+        }
+        if (leftMargin == Integer.MAX_VALUE) leftMargin = 0;
+        if (target.lead - leftMargin < 12) return false;
+        int rightPad = tooltipWidth - target.totalWidth();
+        if (rightPad < 4) return false;
+
+        for (int i = 0; i < origTooltip.size(); i++) {
+            if (origTooltip.get(i) == origLine) continue;
+            LineMetrics other = all.get(i);
+            if (!other.sawContent || other.contentWidth <= 0) continue;
+            if (Math.abs(other.lead - target.lead) <= 2
+                    && Math.abs(other.contentWidth - target.contentWidth) >= 12) {
+                return false;
+            }
+        }
+
+        int diff = Math.abs(target.lead - rightPad);
+        int maxPad = Math.max(target.lead, rightPad);
+        int minPad = Math.min(target.lead, rightPad);
+        return diff <= 20 || minPad * 100 >= maxPad * 55;
+    }
+
+    static int measureFullLineWidth(Text line, java.util.function.ToIntFunction<Text> measurer) {
+        return measureLineMetrics(line, measurer).totalWidth();
+    }
+
+    static int measureContentWidth(Text line, java.util.function.ToIntFunction<Text> measurer) {
+        return measureLineMetrics(line, measurer).contentWidth;
+    }
+
+    private static LineMetrics measureLineMetrics(Text line, java.util.function.ToIntFunction<Text> measurer) {
+        if (line == null) return new LineMetrics(0, 0, false, false);
+        int[] leadShift = {0};
+        boolean[] sawContent = {false};
+        boolean[] hasInnerSpace = {false};
+        MutableText leadPlain = Text.empty();
+        MutableText content = Text.empty();
+        line.visit((style, value) -> {
+            if (value.isEmpty()) return java.util.Optional.empty();
+            boolean spaceFont = isMinecraftSpaceStyle(style);
+            StringBuilder plainLeadBuf = null;
+            StringBuilder contentBuf = null;
+            for (int i = 0; i < value.length(); ) {
+                int cp = value.codePointAt(i);
+                int len = Character.charCount(cp);
+                if (cp >= 0xC0000 && cp <= 0xDFFFF) {
+                    if (!sawContent[0]) {
+                        if (spaceFont) leadShift[0] += cp - 0xD0000;
+                    } else {
+                        hasInnerSpace[0] = true;
+                    }
+                } else if (!sawContent[0] && Character.isWhitespace(cp)) {
+                    if (plainLeadBuf == null) plainLeadBuf = new StringBuilder();
+                    plainLeadBuf.appendCodePoint(cp);
+                } else {
+                    sawContent[0] = true;
+                    if (contentBuf == null) contentBuf = new StringBuilder();
+                    contentBuf.appendCodePoint(cp);
+                }
+                i += len;
+            }
+            if (plainLeadBuf != null && plainLeadBuf.length() > 0) {
+                leadPlain.append(Text.literal(plainLeadBuf.toString()).setStyle(style));
+            }
+            if (contentBuf != null && contentBuf.length() > 0) {
+                content.append(Text.literal(contentBuf.toString()).setStyle(style));
+            }
+            return java.util.Optional.empty();
+        }, Style.EMPTY);
+        int plainW = leadPlain.getString().isEmpty() ? 0 : measurer.applyAsInt(leadPlain);
+        int contentW = content.getString().isEmpty() ? 0 : measurer.applyAsInt(content);
+        return new LineMetrics(Math.max(0, leadShift[0] + plainW), contentW, sawContent[0], hasInnerSpace[0]);
+    }
+
+    private record LineMetrics(int lead, int contentWidth, boolean sawContent, boolean hasInnerSpace) {
+        int totalWidth() {
+            return lead + contentWidth;
+        }
+    }
+
+    static Text stripLeadingAlignmentComponents(Text line) {
+        if (line == null) return Text.empty();
+        boolean[] sawContent = {false};
+        MutableText out = Text.empty();
+        line.visit((style, value) -> {
+            if (value.isEmpty()) return java.util.Optional.empty();
+            boolean spaceFont = isMinecraftSpaceStyle(style);
+            if (sawContent[0]) {
+                out.append(Text.literal(value).setStyle(style));
+                return java.util.Optional.empty();
+            }
+            int i = 0;
+            while (i < value.length()) {
+                int cp = value.codePointAt(i);
+                int len = Character.charCount(cp);
+                if (spaceFont && cp >= 0xC0000 && cp <= 0xDFFFF) {
+                    i += len;
+                } else if (Character.isWhitespace(cp)) {
+                    i += len;
+                } else {
+                    sawContent[0] = true;
+                    break;
+                }
+            }
+            if (i < value.length()) {
+                out.append(Text.literal(value.substring(i)).setStyle(style));
+            }
+            return java.util.Optional.empty();
+        }, Style.EMPTY);
+        return out;
     }
 
     static Text recenterTooltipLine(Text line, int tooltipWidth, net.minecraft.client.font.TextRenderer textRenderer) {
-        return centerLine(line, tooltipWidth, textRenderer, false);
+        Text content = stripLeadingAlignmentComponents(line);
+        int contentWidth = visibleTextWidth(content, textRenderer);
+        int pad = Math.max(0, (tooltipWidth - contentWidth) / 2);
+        if (pad == 0) return content;
+        String spacer = new String(Character.toChars(SPACE_GLYPH_BASE + pad));
+        return Text.empty()
+                .append(Text.literal(spacer).setStyle(Style.EMPTY.withFont(SPACE_FONT)))
+                .append(content);
     }
 
     static int measureVisibleTooltipWidth(Text line, net.minecraft.client.font.TextRenderer textRenderer) {
@@ -839,7 +1028,12 @@ public class GuiTranslator {
         }
 
         for (int k = bodyStart; k < count; k++) {
-            if (!hasLead(before.get(k)) || !usesFont(before.get(k), "tooltip/requirement/frame")) continue;
+            if (!hasLead(before.get(k))) continue;
+            if (usesFont(before.get(k), "tooltip/divider")) {
+                align[k] = Align.CENTER;
+                continue;
+            }
+            if (!usesFont(before.get(k), "tooltip/requirement/frame")) continue;
             align[k] = Align.CENTER;
             int below = k + 1;
             while (below < count && before.get(below).isEmpty()) below++;
@@ -1134,12 +1328,18 @@ public class GuiTranslator {
                 && Math.abs(visibleEnd(neighbour) - visibleEnd(line)) > 4;
     }
 
+    private static boolean isProfessionStyle(Style style) {
+        StyleSpriteSource font = style.getFont();
+        return font != null && font.toString().contains("profession");
+    }
+
     private static int leadEnd(List<Glyph> glyphs) {
         int end = 0;
         int spaces = 0;
         while (end < glyphs.size()) {
             Glyph glyph = glyphs.get(end);
-            boolean space = isMinecraftSpaceStyle(glyph.style()) || isAlignmentCodePoint(glyph.codePoint());
+            boolean space = isMinecraftSpaceStyle(glyph.style())
+                    || (isAlignmentCodePoint(glyph.codePoint()) && !isProfessionStyle(glyph.style()));
             if (!space && glyph.advance() != 0) break;
             if (space) spaces++;
             end++;

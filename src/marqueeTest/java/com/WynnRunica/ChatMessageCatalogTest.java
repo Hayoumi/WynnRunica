@@ -145,10 +145,104 @@ public final class ChatMessageCatalogTest {
                     "02.10: a centred line keeps its middle when the translation is longer");
             check(centered[1].equals(" ".repeat(12) + "- Награда"), "an indented list line is not moved");
             ChatCardLayoutTest.run();
+            checkPlaytestChatCatalog();
             System.out.println("Independent chat catalog checks passed");
         } finally {
             Files.deleteIfExists(file);
         }
+    }
+
+    private static void checkPlaytestChatCatalog() {
+        TranslationLoader.loadAll(java.nio.file.Path.of("src/main/resources"));
+        ChatMessageCatalog.loadFrom(java.nio.file.Path.of("src/main/resources/chat/messages.json"));
+
+        Text malticCoast = Text.literal("           §7Area Discovered: §fMaltic Coast§d (+50 XP)");
+        var mcEx = TextEmojiUtils.extract(malticCoast);
+        String mcRu = ChatMessageCatalog.translate(mcEx.key, ServerNotificationTranslator.colorCodes(mcEx.styles));
+        check(mcRu != null && mcRu.contains("Область открыта:") && mcRu.contains("Побережье Малтика") && mcRu.contains("+50 опыта"),
+                "30.12: Area Discovered Maltic Coast -> " + mcRu);
+
+        Text maltic = Text.literal("              §6Area Discovered: §eMaltic§d (+80 XP)");
+        var mEx = TextEmojiUtils.extract(maltic);
+        String mRu = ChatMessageCatalog.translate(mEx.key, ServerNotificationTranslator.colorCodes(mEx.styles));
+        check(mRu != null && mRu.contains("Область открыта:") && mRu.contains("Малтик") && mRu.contains("+80 опыта"),
+                "30.12: Area Discovered Maltic -> " + mRu);
+
+        var spriteFont = new net.minecraft.text.StyleSpriteSource.Font(
+                net.minecraft.util.Identifier.of("minecraft", "tooltip/attribute/sprite"));
+        var spaceFont = new net.minecraft.text.StyleSpriteSource.Font(
+                net.minecraft.util.Identifier.of("minecraft", "space"));
+        Text cave = Text.empty()
+                .append(Text.literal(" \n§2                       [Cave Completed]\n§e                     §lTidepool Terrace\n \n§d           - Rewards:\n§d           - §7+13 Experience Points\n§d           - §7+1 "))
+                .append(Text.literal("\uE008").setStyle(Style.EMPTY.withFont(spriteFont).withColor(0xFFFFFF)))
+                .append(Text.literal(new String(Character.toChars(0xD0002))).setStyle(Style.EMPTY.withFont(spaceFont).withColor(0xFFFFFF)))
+                .append(Text.literal("Shark Tooth").setStyle(Style.EMPTY.withColor(0xFFFF55)))
+                .append(Text.literal("\n"));
+        var caveEx = TextEmojiUtils.extract(cave);
+        String caveRu = ChatMessageCatalog.translate(caveEx.key, ServerNotificationTranslator.colorCodes(caveEx.styles));
+        check(caveRu != null && caveRu.contains("[Пещера Пройдена]")
+                        && caveRu.contains("Терраса Приливных Заводей")
+                        && caveRu.contains("- Награды:")
+                        && caveRu.contains("+13 Очков Опыта")
+                        && caveRu.contains("Shark Tooth"),
+                "30.12: 8-line Cave Completed translates banner/cave/rewards and keeps item name -> " + caveRu);
+        Text caveRebuilt = TextEmojiUtils.rebuildChat(caveRu, caveEx.icons, Style.EMPTY, caveEx.key);
+        check(caveRebuilt.getString().contains("\uE008") && caveRebuilt.getString().contains("Shark Tooth"),
+                "30.12: Cave Completed preserves reward icon and item name: " + caveRebuilt.getString());
+        boolean[] sharkYellow = {false};
+        caveRebuilt.visit((st, val) -> {
+            if (val.contains("Shark Tooth") && st.getColor() != null && (st.getColor().getRgb() & 0xFFFFFF) == 0xFFFF55) {
+                sharkYellow[0] = true;
+            }
+            return java.util.Optional.empty();
+        }, Style.EMPTY);
+        check(sharkYellow[0], "30.12: Untouched reward item keeps its original yellow color");
+
+        Style linkStyle = Style.EMPTY.withColor(0x5198FC).withUnderline(true)
+                .withClickEvent(new net.minecraft.text.ClickEvent.OpenUrl(java.net.URI.create("https://wynncraft.com/store")));
+        Text festival = Text.empty()
+                .append(Text.literal(" ").setStyle(Style.EMPTY.withColor(0xA0AEC0)))
+                .append(Text.literal("Festival of the Blizzard:").setStyle(Style.EMPTY.withColor(0x43CCE8).withBold(true)))
+                .append(Text.literal(" Purchase Blizzard Crates on\n").setStyle(Style.EMPTY.withColor(0xABE0EB)))
+                .append(Text.literal(" ").setStyle(Style.EMPTY.withColor(0xA0AEC0)))
+                .append(Text.literal("our store at ").setStyle(Style.EMPTY.withColor(0xABE0EB)))
+                .append(Text.literal("wynncraft.com/store!").setStyle(linkStyle))
+                .append(Text.literal(" The festival closes its\n").setStyle(Style.EMPTY.withColor(0xABE0EB)))
+                .append(Text.literal(" ").setStyle(Style.EMPTY.withColor(0xA0AEC0)))
+                .append(Text.literal("doors in 5 days.").setStyle(Style.EMPTY.withColor(0x43CCE8)));
+        ChatReflow.Parts fParts = ChatReflow.split(festival);
+        check(fParts != null, "30.12: Festival announcement splits cleanly");
+        var fEx = TextEmojiUtils.extract(fParts.body());
+        String fRu = ChatMessageCatalog.translate(fEx.key, ServerNotificationTranslator.colorCodes(fEx.styles));
+        check(fRu != null && fRu.contains("Фестиваль Метели:") && fRu.contains("Ящики Метели") && fRu.contains("5 дней"),
+                "30.12: Festival crates announcement translates -> " + fRu);
+        Text fRebuilt = TextEmojiUtils.rebuildChat(fRu, fEx.icons, Style.EMPTY, fEx.key);
+        Text fLinked = ServerNotificationTranslator.restoreLinks(fRebuilt, fParts.body());
+        check(fLinked != null, "30.12: Festival announcement preserves store URL click event");
+
+        String fDaily = translate("Festival of the Blizzard: Complete daily and weekly objectives to gain Blizzard Crates for free! The festival closes its doors in 5 days.");
+        check(fDaily != null && fDaily.contains("ежедневные и еженедельные задания") && fDaily.contains("5 дней"),
+                "30.12: Festival daily objectives announcement translates -> " + fDaily);
+
+        String scribing = translate("§4[!] Congratulations to YoundOldMan for reaching level 100 in Ⓔ Scribing!");
+        check(scribing != null && scribing.contains("Поздравляем") && scribing.contains("YoundOldMan") && scribing.contains("Ⓔ Писарство"),
+                "30.12: Profession level congratulations translates -> " + scribing);
+        String combat = translate("§4[!] Congratulations to Oberlon for reaching combat level 120!");
+        check(combat != null && combat.contains("Поздравляем") && combat.contains("Oberlon") && combat.contains("120-го боевого уровня"),
+                "30.12: Combat level congratulations translates -> " + combat);
+
+        String storeThank = translate("§7<em>Thank you for your purchase!");
+        check(storeThank != null && storeThank.contains("Спасибо за покупку!") && !storeThank.contains("Поблагодарить"),
+                "31.12: Store purchase thank you must not match bomb Thank <actor> -> " + storeThank);
+        String bombThank = translate("§7<em>Thank Shiiu");
+        check(bombThank != null && bombThank.contains("Поблагодарить Shiiu"),
+                "31.12: Bomb Thank <actor> still matches real player name -> " + bombThank);
+        String unknownThank = translate("§7<em>Thank you for something completely new!");
+        check(unknownThank == null,
+                "31.12: Thank <actor> must not swallow arbitrary English phrases -> " + unknownThank);
+        String supportLine = translate("§7<em>Your continuous support is what keeps Wynncraft alive");
+        check(supportLine != null && supportLine.contains("помогает Wynncraft жить") && !supportLine.contains("поддержка поддерживает"),
+                "31.12: Store support line has no tautology -> " + supportLine);
     }
 
     private static String translate(String message) {

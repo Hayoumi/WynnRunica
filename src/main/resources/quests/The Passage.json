@@ -21,7 +21,7 @@
     {
       "id": "dialogue-0003",
       "en": "If you want access, talk to him, he's the recruiter of the town! His name is Ildan. He's just southwest of here.",
-      "ru": "Если хочешь пройти, поговори с ним. Он набирает людей в наш город! Зовут его Илдан, найдёшь его чуть юго-западнее отсюда.",
+      "ru": "§r§fЕсли хочешь пройти, поговори с ним. Он набирает людей в наш город! Зовут его Илдан, §r§bнайдёшь его чуть юго-западнее отсюда.§r§f",
       "speaker": "Wirt",
       "stage": "Stage 1"
     },
@@ -91,7 +91,7 @@
     {
       "id": "dialogue-0012",
       "en": "Bring me back [1 Antic Bead] as a proof of its death, and I will let you become a citizen.",
-      "ru": "Принеси мне [1 Antic Bead] как доказательство его смерти, и я сделаю тебя гражданином.",
+      "ru": "§r§fПринеси мне §r§3[1 Antic Bead]§r§f как доказательство его смерти, и я сделаю тебя гражданином.",
       "speaker": "Ildan",
       "stage": "Stage 1"
     },
@@ -186,7 +186,23 @@
       "stage": "Stage 1"
     }
   ],
-  "choices": [],
+  "choices": [
+    {
+      "id": "p5-ch-3e7b0ae65ada",
+      "en": "Do you know anything further a",
+      "ru": "Знаешь ещё что-нибудь про эту жару?"
+    },
+    {
+      "id": "p5-ch-ab4b13f177ca",
+      "en": "Is this seriously the only way",
+      "ru": "Это серьёзно единственный путь в Джунгли?"
+    },
+    {
+      "id": "p5-ch-e9d84106cc21",
+      "en": "Just checking in on the situat",
+      "ru": "Просто проверяю, как обстановка!"
+    }
+  ],
   "objectives": [
     {
       "id": "hub-objective-644220a136fa",

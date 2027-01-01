@@ -787,7 +787,7 @@
     {
       "id": "dialogue-0112",
       "en": "I'll join you outside. Once I'm sure this works, I'll be able to... Show it to them.",
-      "ru": "Я выйду к тебе наружу. Когда я точно пойму, что оно работает, смогу... показать это им.",
+      "ru": "§r§fЯ §r§bвыйду к тебе наружу§r§f. Когда я точно пойму, что оно работает, смогу... показать это им.",
       "speaker": "Ava",
       "stage": "Stage 8"
     },
@@ -836,7 +836,7 @@
     {
       "id": "dialogue-0119",
       "en": "I'll give you a remote. You'll simply have to click in the right orders. You'll see!",
-      "ru": "Я дам тебе пульт. Нужно будет просто нажимать в правильном порядке. Сам увидишь!",
+      "ru": "§r§fЯ дам тебе пульт. Нужно будет просто §r§bнажимать в правильном порядке§r§f. Сам увидишь!",
       "speaker": "Ava",
       "stage": "Stage 9"
     },
@@ -864,7 +864,7 @@
     {
       "id": "dialogue-0123",
       "en": "Tell me when you're ready, I'll give you the remote then start the machine!",
-      "ru": "Скажи, когда будешь готов, я дам пульт и запущу машину!",
+      "ru": "§r§bСкажи, когда будешь готов, я дам пульт и запущу машину!§r§f",
       "speaker": "Ava",
       "stage": "Stage 9"
     },
@@ -1270,7 +1270,7 @@
     {
       "id": "dialogue-0181",
       "en": "No, don't kill her. I want her and the soldier in my hut, now.",
-      "ru": "Нет, не убивайте её. Пусть она и солдат немедленно придут ко мне в хижину.",
+      "ru": "§r§fНет, не убивайте её. Пусть она и солдат немедленно придут ко мне §r§bв хижину§r§f.",
       "speaker": "Avos Chieftain",
       "stage": "Stage 11"
     },
@@ -1354,7 +1354,7 @@
     {
       "id": "dialogue-0193",
       "en": "[!] Safety teleportation sequence activated!",
-      "ru": "[!] Запущена аварийная телепортация!",
+      "ru": "§r§4[§r§c!§r§4]§r§6 Аварийная §r§6§lтелепортация запущена!§r§f",
       "speaker": "",
       "stage": "Stage 7"
     },
@@ -1368,7 +1368,7 @@
     {
       "id": "dialogue-0195",
       "en": "[!] ERROR: Defense protocols shutdown!",
-      "ru": "[!] ОШИБКА: протоколы защиты отключены!",
+      "ru": "§4[§c!§4] §cОШИБКА: протоколы защиты отключены!",
       "speaker": "",
       "stage": "Stage 7"
     },
@@ -1427,6 +1427,41 @@
       "ru": "§r§fНадеюсь, с тем человеком всё нормально... Я ведь в итоге сразу нашла микрочип.",
       "speaker": "Ava",
       "stage": ""
+    },
+    {
+      "id": "b7-d-0001",
+      "en": "C-Chief, we... we got this, don't worry!",
+      "ru": "Ш-шеф, мы... мы справимся, не переживайте!",
+      "stage": "",
+      "speaker": "Ava"
+    },
+    {
+      "id": "b7-d-0002",
+      "en": "'t would've been too good to be true, right?",
+      "ru": "Было бы слишком хорошо, чтобы оказаться правдой, да?",
+      "stage": "",
+      "speaker": "Ava"
+    },
+    {
+      "id": "p5-dlg-1318b38c65dd",
+      "en": "[<num> Hydrofluoric Acid]",
+      "ru": "[<num> Hydrofluoric Acid]",
+      "speaker": "Ava",
+      "stage": ""
+    },
+    {
+      "id": "p5-dlg-5a342eb0c9c4",
+      "en": "Left it is then. Let's hope we get it right this time.",
+      "ru": "Тогда левую. Будем надеяться, в этот раз угадаем.",
+      "speaker": "Ava",
+      "stage": ""
+    },
+    {
+      "id": "p5-dlg-3ae55c55a780",
+      "en": "Second time's the charm.",
+      "ru": "Со второго раза повезло.",
+      "speaker": "Ava",
+      "stage": ""
     }
   ],
   "objectives": [
@@ -1474,8 +1509,8 @@
     },
     {
       "id": "objective-0008",
-      "en": "Fight your way out of the shop at [-1436, 134, -3109]",
-      "ru": "Пробиться наружу из лавки [-1436, 134, -3109].",
+      "en": "Fight your way out from the shop at [<num>, <num>, <num>]",
+      "ru": "Пробиться наружу из лавки [<num>, <num>, <num>].",
       "stage": "Stage 7.5"
     },
     {

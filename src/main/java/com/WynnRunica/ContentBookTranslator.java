@@ -31,6 +31,7 @@ public final class ContentBookTranslator {
     private static final Pattern COLOR_CODES = Pattern.compile("§(?:#[0-9a-fA-F]{6}|.)");
     private static final Pattern STAGE_PREFIX = Pattern.compile("^(?i)Stage\\s+(\\d+)\\s*[:\\-]\\s*(.+)$");
     private static final Pattern TO_START_PREFIX = Pattern.compile("^(?i)To\\s+Start:\\s*(.+)$");
+    private static final Pattern COORD_LINE = Pattern.compile("^\\[?\\s*-?\\d+\\s*,\\s*-?\\d+(?:\\s*,\\s*-?\\d+)?\\s*\\]?\\.?$");
     private static final Map<String, String> ACTIVITY_TAGS = buildTags();
 
     private static volatile Set<String> questNamesLower;
@@ -138,7 +139,9 @@ public final class ContentBookTranslator {
         GuiScope scope = TranslationManager.findScopeByTitle(rawTitleKey, loreKeys, "", "");
 
         List<Text> lines = new ArrayList<>(tooltip);
-        List<Integer> centeredIndices = new ArrayList<>();
+        List<Text> origTooltip = new ArrayList<>(tooltip);
+        origTooltip.set(0, rawHeader);
+        java.util.IdentityHashMap<Text, Text> autoCenterOriginals = new java.util.IdentityHashMap<>();
         boolean changed = false;
 
         for (int i = 1; i < lines.size(); i++) {
@@ -158,36 +161,40 @@ public final class ContentBookTranslator {
                         ? ex.contentStyle
                         : Style.EMPTY;
                 translated = translated.replace("§*", TextEmojiUtils.accentCode(line));
-                if (GuiTranslator.isServerCenteredLine(line)) {
-                    centeredIndices.add(i);
+                Text rebuilt = TooltipNumberColors.preserve(line,
+                        TextEmojiUtils.rebuild(translated, ex.icons, style));
+                if (GuiTranslator.hasPotentialCenterLead(line)) {
+                    autoCenterOriginals.put(rebuilt, line);
                 }
-                lines.set(i, TooltipNumberColors.preserve(line,
-                        TextEmojiUtils.rebuild(translated, ex.icons, style)));
+                lines.set(i, rebuilt);
                 changed = true;
             }
         }
 
         List<Text> withObjectives = translateObjectiveParagraphs(lines, 1, englishActivityName);
         if (withObjectives != lines) {
-            int delta = withObjectives.size() - lines.size();
             lines = withObjectives;
-            if (delta != 0 && !centeredIndices.isEmpty()) {
-                centeredIndices.clear();
-                for (int i = 1; i < lines.size(); i++) {
-                    if (GuiTranslator.isServerCenteredLine(lines.get(i))) centeredIndices.add(i);
-                }
-            }
             changed = true;
         }
-        if (!centeredIndices.isEmpty()) {
+        if (!autoCenterOriginals.isEmpty()) {
             net.minecraft.client.MinecraftClient mc = net.minecraft.client.MinecraftClient.getInstance();
             if (mc != null && mc.textRenderer != null) {
-                int tooltipWidth = 0;
-                for (Text l : lines) {
-                    tooltipWidth = Math.max(tooltipWidth, GuiTranslator.measureVisibleTooltipWidth(l, mc.textRenderer));
+                java.util.function.ToIntFunction<Text> measurer = mc.textRenderer::getWidth;
+                List<Integer> resolvedCentered = new ArrayList<>();
+                for (int i = 1; i < lines.size(); i++) {
+                    Text orig = autoCenterOriginals.get(lines.get(i));
+                    if (orig != null && GuiTranslator.isGeometricallyCentered(orig, origTooltip, measurer)) {
+                        resolvedCentered.add(i);
+                    }
                 }
-                for (int idx : centeredIndices) {
-                    if (idx >= 0 && idx < lines.size()) {
+                if (!resolvedCentered.isEmpty()) {
+                    int tooltipWidth = 0;
+                    for (int i = 0; i < lines.size(); i++) {
+                        tooltipWidth = Math.max(tooltipWidth, resolvedCentered.contains(i)
+                                ? GuiTranslator.measureContentWidth(lines.get(i), measurer)
+                                : GuiTranslator.measureFullLineWidth(lines.get(i), measurer));
+                    }
+                    for (int idx : resolvedCentered) {
                         lines.set(idx, GuiTranslator.recenterTooltipLine(lines.get(idx), tooltipWidth, mc.textRenderer));
                     }
                 }
@@ -332,7 +339,8 @@ public final class ContentBookTranslator {
         if (!ex.icons.isEmpty()) return false;
         String clean = stripCodes(line.getString()).trim();
         if (clean.isEmpty() || TranslationLoader.hasCyrillic(clean)) return false;
-        if (!clean.codePoints().anyMatch(Character::isLetter)) return false;
+        boolean hasLetter = clean.codePoints().anyMatch(Character::isLetter);
+        if (!hasLetter && !COORD_LINE.matcher(clean).matches()) return false;
 
         char first = clean.charAt(0);
         if (first == '-' || first == '✔' || first == '✖' || first == '•' || first == '★' || first == '⭑') {

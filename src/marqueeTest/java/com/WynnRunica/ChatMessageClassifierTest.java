@@ -37,6 +37,10 @@ public final class ChatMessageClassifierTest {
         accepted("Someone has logged into server AS12 as a Knight");
         accepted("The Necromantic Site World Event starts in 2m 59s! (399 blocks away) Click to track");
         accepted("\uDB00\uDC06 The Necromantic Site World Event starts in 2m 59s! (399 blocks away) Click to track");
+        accepted("           §7Area Discovered: §fMaltic Coast§d (+50 XP)");
+        accepted("              §6Area Discovered: §eMaltic§d (+80 XP)");
+        accepted("Festival of the Blizzard: Purchase Blizzard Crates on our store at wynncraft.com/store! The festival closes its doors in 5 days.");
+        accepted(" \n§2                       [Cave Completed]\n§e                     §lTidepool Terrace\n \n§d           - Rewards:\n§d           - §7+13 Experience Points\n");
         accepted("\uE060\uE046\uE048\uE043\uE042\uE062\uE016 Having issues with your content tracker not updating? Enable autotracking.");
         rejected("\uE040\uE041\uE060 Corvala: is there anyone who'd be willing to give me ability shards?");
         rejected(" ");

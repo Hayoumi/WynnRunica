@@ -157,7 +157,7 @@
     {
       "id": "dialogue-0022",
       "en": "Oh wow, thanks for the help! You should head up to the resting room and take a nap before we arrive at the first island.",
-      "ru": "Ого, спасибо за помощь! Теперь поднимайся в комнату отдыха и немного поспи, пока мы не доберёмся до первого острова.",
+      "ru": "§r§fОго, спасибо за помощь! Теперь §r§bподнимайся в комнату отдыха§r§f и немного поспи, пока мы не доберёмся до первого острова.",
       "speaker": "Kantor",
       "stage": "Stage 6"
     },
@@ -184,8 +184,8 @@
     },
     {
       "id": "dialogue-0026",
-      "en": "Anyway, let's explore the island, look for the void crystal, and return to Ahmsord!",
-      "ru": "Ладно, неважно. Исследуем остров, ищем кристалл Бездны и возвращаемся в Амсорд!",
+      "en": "Anyway, let's explore the island, look for the crystal, and return to Ahmsord!",
+      "ru": "В общем, давайте обследуем остров, найдём кристалл и вернёмся в Амсорд!",
       "speaker": "Captain Olof",
       "stage": "Stage 7"
     },
@@ -269,7 +269,7 @@
     {
       "id": "dialogue-0038",
       "en": "Bring me [5 Sand Substitutes] and [10 Glue Substitutes], that should be enough.",
-      "ru": "Принеси мне [5 Sand Substitutes] и [10 Glue Substitutes], этого должно хватить.",
+      "ru": "§r§fПринеси мне §r§3[5 Sand Substitutes]§r§f и §r§3[10 Glue Substitutes]§r§f, этого должно хватить.",
       "speaker": "Captain Olof",
       "stage": "Stage 12"
     },
@@ -325,7 +325,7 @@
     {
       "id": "dialogue-0046",
       "en": "Disembark and start the search for the crystal.",
-      "ru": "Высаживайтесь и начинайте поиски кристалла.",
+      "ru": "§r§bВысаживайтесь и начинайте поиски кристалла.§r§f",
       "speaker": "Captain Olof",
       "stage": "Stage 14"
     },
@@ -814,7 +814,7 @@
     {
       "id": "fresh-source-ff3db401e729f632",
       "en": "The mechanic and I will start repairing. It'll take a while, so enter the submarine and rest up.",
-      "ru": "Мы с механиком начнём ремонт. Это займёт время, так что залезай обратно в субмарину и отдохни.",
+      "ru": "§r§fМы с механиком начнём ремонт. Это займёт время, так что §r§bзалезай обратно в субмарину и отдохни§r§f.",
       "speaker": "Captain Olof",
       "stage": ""
     },
@@ -944,6 +944,90 @@
       "speaker": "",
       "stage": "",
       "kind": "dialogue"
+    },
+    {
+      "id": "b5-dlg-c7661aa36e66",
+      "en": "Do the people of Ahmsord just throw their garbage out the window or what?",
+      "ru": "Жители Амсорда что, просто выкидывают мусор в окна?",
+      "speaker": "Jesp",
+      "stage": ""
+    },
+    {
+      "id": "b5-dlg-941fec7eaccf",
+      "en": "This is just trash!",
+      "ru": "Да это просто хлам!",
+      "speaker": "Jesp",
+      "stage": ""
+    },
+    {
+      "id": "b5-dlg-5e9a40304555",
+      "en": "Pfft. I would've done a better job saving the windshield.",
+      "ru": "Пфф. Я бы куда лучше защитил ветровое стекло.",
+      "speaker": "Jesp",
+      "stage": ""
+    },
+    {
+      "id": "b5-dlg-b9f9183a1ada",
+      "en": "I'm bored, I want to go back home.",
+      "ru": "Мне скучно, хочу домой.",
+      "speaker": "Burne",
+      "stage": ""
+    },
+    {
+      "id": "b5-dlg-f8bb246d6737",
+      "en": "Oh no, this isn't good. The windshield is destroyed...",
+      "ru": "О нет, дело плохо. Ветровое стекло разбито...",
+      "speaker": "Kantor",
+      "stage": ""
+    },
+    {
+      "id": "b5-dlg-4cfdce1533d0",
+      "en": "This sand must've fallen from the sky islands, but why is it red?",
+      "ru": "Этот песок, должно быть, осыпался с Небесных островов, но почему он красный?",
+      "speaker": "Manny",
+      "stage": ""
+    },
+    {
+      "id": "b5-dlg-4fee99920d3e",
+      "en": "I hope you make use of our science.",
+      "ru": "Надеюсь, наша наука пойдёт вам на пользу.",
+      "speaker": "Rontaid",
+      "stage": ""
+    },
+    {
+      "id": "b5-dlg-0284c4644276",
+      "en": "We don't want another village to fall down here... I'm not sure we could provide for even more people.",
+      "ru": "Не хотелось бы, чтобы сюда рухнула ещё одна деревня... Не уверен, что мы сумеем прокормить ещё больше народу.",
+      "speaker": "Rontaid",
+      "stage": ""
+    },
+    {
+      "id": "b5-dlg-6aafa041413e",
+      "en": "We need this crystal. Go see Rontaid on the eastern part of the island, he can figure something out.",
+      "ru": "Нам нужен этот кристалл. Сходи к Ронтейду в восточной части острова, он что-нибудь придумает.",
+      "speaker": "Celuuse",
+      "stage": ""
+    },
+    {
+      "id": "b5-dlg-c5502dd6d9e6",
+      "en": "How's the mission going?",
+      "ru": "Как продвигается задание?",
+      "speaker": "The Secretary",
+      "stage": ""
+    },
+    {
+      "id": "b5-dlg-814c2938822b",
+      "en": "Hmm. Strange, I didn't think plants could grow down here.",
+      "ru": "Хм. Странно, я и не думал, что здесь внизу могут расти растения.",
+      "speaker": "Rex",
+      "stage": ""
+    },
+    {
+      "id": "b5-dlg-a17fceefe908",
+      "en": "I've been hearing a lot of strange sounds...",
+      "ru": "Я слышу какие-то странные звуки...",
+      "speaker": "Arlene",
+      "stage": ""
     }
   ],
   "objectives": [

@@ -65,8 +65,8 @@
     },
     {
       "id": "dialogue-0009",
-      "en": "Fortunately there is something that can help us in a village north-west of here. Let's meet there.",
-      "ru": "К счастью, в деревне к северо-западу отсюда есть штука, которая может нам помочь. Встретимся там.",
+      "en": "Fortunately, there's a catapult that can help us in a village north-west of here. Let's meet there!",
+      "ru": "К счастью, в деревне к северо-западу отсюда есть катапульта, которая нам поможет. Встретимся там!",
       "speaker": "Maxie",
       "stage": "Stage 2"
     },
@@ -458,7 +458,7 @@
     {
       "id": "dialogue-0065",
       "en": "Follow the northwestern road and enter the factory from the west side. I will meet you there.",
-      "ru": "Иди по северо-западной дороге и заходи на фабрику с западной стороны. Я встречу тебя там.",
+      "ru": "§r§bИди по северо-западной дороге и заходи на фабрику с западной стороны. Я встречу тебя там.§r§f",
       "speaker": "Maxie",
       "stage": "Stage 12"
     },
@@ -609,9 +609,30 @@
     {
       "id": "dialogue-u2611-142",
       "en": "The mechs were covered in farm produce for some reason and left a convenient trail. If you are serious about fighting the factory, follow the trail.",
-      "ru": "Мехи почему-то были перепачканы урожаем и оставили за собой заметный след. Если ты всерьёз намерен сражаться с фабрикой, иди по нему.",
+      "ru": "Мехи почему-то были перепачканы урожаем и оставили за собой заметный след. Если ты всерьёз намерен сражаться с фабрикой, §bиди по нему.§r",
       "speaker": "Corkus Delegate",
       "stage": "Stage 9"
+    },
+    {
+      "id": "b5-dlg-0335cad89bd8",
+      "en": "Mo'in. How was Corkus?",
+      "ru": "Моин. Как тебе Коркус?",
+      "speaker": "Corkus Delegate",
+      "stage": ""
+    },
+    {
+      "id": "b5-dlg-f0e0c825a02f",
+      "en": "Try following the trail outside the castle, it might lead you to the key.",
+      "ru": "Попробуй пройти по тропе за пределами замка - возможно, она выведет к ключу.",
+      "speaker": "Corkus Delegate",
+      "stage": ""
+    },
+    {
+      "id": "b5-dlg-fa868a1050eb",
+      "en": "Welcome inside...",
+      "ru": "Добро пожаловать внутрь...",
+      "speaker": "Security Bot N4T17",
+      "stage": ""
     }
   ],
   "objectives": [
@@ -716,6 +737,48 @@
       "speaker": "",
       "stage": "",
       "kind": "objective"
+    },
+    {
+      "id": "b5-obj-bf468e6a5a4d",
+      "en": "Enter Maxie's house at [<num>, <num>, <num>].",
+      "ru": "Войдите в дом Макси [<num>, <num>, <num>].",
+      "speaker": "",
+      "stage": ""
+    },
+    {
+      "id": "b5-obj-1f2c5a8bd25c",
+      "en": "Talk to Maxie in house at [<num>, <num>, <num>].",
+      "ru": "Поговорите с Макси в доме [<num>, <num>, <num>].",
+      "speaker": "",
+      "stage": ""
+    },
+    {
+      "id": "b5-obj-f72589e9a772",
+      "en": "Find the catapult at [<num>, <num>, <num>].",
+      "ru": "Найдите катапульту [<num>, <num>, <num>].",
+      "speaker": "",
+      "stage": ""
+    },
+    {
+      "id": "b5-obj-84be8298509a",
+      "en": "Locate the Avos Chief by asking the Avos citizens.",
+      "ru": "Отыщите вождя авосов, расспросив местных жителей.",
+      "speaker": "",
+      "stage": ""
+    },
+    {
+      "id": "b5-obj-4a4f49350ed6",
+      "en": "Return to Maxie in his house with the first key at [<num>, <num>, <num>].",
+      "ru": "Вернитесь к Макси в его дом с первым ключом [<num>, <num>, <num>].",
+      "speaker": "",
+      "stage": ""
+    },
+    {
+      "id": "b5-obj-7c28fc7a7ad9",
+      "en": "Find Maxie at [<num>, <num>, <num>] and give him the key.",
+      "ru": "Найдите Макси [<num>, <num>, <num>] и отдайте ему ключ.",
+      "speaker": "",
+      "stage": ""
     }
   ],
   "choices": []

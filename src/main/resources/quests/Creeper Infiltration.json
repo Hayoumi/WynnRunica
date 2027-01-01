@@ -52,7 +52,7 @@
     {
       "id": "dialogue-0007",
       "en": "You would? You're a life saver. I'll meet you at the village, just follow the path out of town and take the northern-most entrance to the ravines.",
-      "ru": "Правда? Да ты нас просто спас. Я буду ждать тебя в деревне, просто иди по дороге из города и сворачивай к самому северному входу в ущелья.",
+      "ru": "§r§fПравда? Да ты нас просто спас. Я буду ждать тебя в деревне, просто §r§bиди по дороге из города§r§f и сворачивай к самому северному входу в ущелья.",
       "speaker": "Thomas",
       "stage": "Stage 1"
     },
@@ -286,6 +286,13 @@
       "ru": "Обычно мы добываем его сами, но недавно разъярённая шайка свинолюдов захватила тоннель, ведущий на вершину ущелья, где растёт это зерно.",
       "speaker": "Thomas",
       "stage": ""
+    },
+    {
+      "id": "b7-d-0001",
+      "en": "Do you need a reminder about the location of the Pigman Overlord? Just continue on the western path past the tunnel entrance, and you should find a camp where the Overlord is located.",
+      "ru": "Напомнить, где искать Владыку свинолюдов? Иди дальше по западной тропе мимо входа в тоннель - там найдёшь лагерь, где он сидит.",
+      "stage": "",
+      "speaker": "Thomas"
     }
   ],
   "objectives": [
@@ -339,5 +346,12 @@
       "kind": "objective"
     }
   ],
-  "choices": []
+  "choices": [
+    {
+      "id": "b7-c-0001",
+      "en": "Where did you get your sweater?",
+      "ru": "Откуда у тебя этот свитер?",
+      "stage": ""
+    }
+  ]
 }

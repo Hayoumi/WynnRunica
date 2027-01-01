@@ -1,0 +1,1423 @@
+{
+  "quest": "Festival of the Blizzard",
+  "schemaVersion": 2,
+  "domain": "quest",
+  "id": "festival-of-the-blizzard",
+  "dialogues": [
+    {
+      "id": "dialogue-0001",
+      "en": "...Oh, hello! That was... quite a storm passing through here earlier, huh?",
+      "ru": "...О, привет! Ну и... буря тут недавно пронеслась, правда?",
+      "speaker": "The Traveler",
+      "stage": "Festival of the Blizzard"
+    },
+    {
+      "id": "dialogue-0002",
+      "en": "Oh! Right. My note! Did you read my note? I pinned it to the... the Invitations board.",
+      "ru": "О! Точно. Моя записка! Ты читал мою записку? Я приколол её к... к доске Приглашений.",
+      "speaker": "The Traveler",
+      "stage": "Festival of the Blizzard"
+    },
+    {
+      "id": "dialogue-0003",
+      "en": "...You didn't? Well... that's alright. I think it was just a reminder to speak to me.",
+      "ru": "...Не читал? Ну... ничего страшного. Кажется, там просто было напоминание поговорить со мной.",
+      "speaker": "The Traveler",
+      "stage": "Festival of the Blizzard"
+    },
+    {
+      "id": "dialogue-0004",
+      "en": "I have this crate of letters! And... I, ah, don't know where I... got it from. I've been trying to sort through them, but... I haven't been making much progress.",
+      "ru": "У меня тут целый ящик писем! И... я, э-э, понятия не имею, откуда он... у меня взялся. Пытаюсь их разобрать, но... дела идут не особо.",
+      "speaker": "The Traveler",
+      "stage": "Festival of the Blizzard"
+    },
+    {
+      "id": "dialogue-0005",
+      "en": "I don't know why I have them, but I... I know they're important. I know it, deep down. So... could you take a look, see if... you can make anything out of it?",
+      "ru": "Не знаю, зачем они мне, но я... знаю, что они важны. Чувствую это, где-то в глубине души. Так что... может, взглянешь? Вдруг... ты сумеешь в них разобраться?",
+      "speaker": "The Traveler",
+      "stage": "Festival of the Blizzard"
+    },
+    {
+      "id": "dialogue-0006",
+      "en": "O-oh... that's alright! If you, ah, change your mind... I'll be here all festival.",
+      "ru": "§r§#A1D3E3О-ох... ничего страшного! Если, эм, передумаешь... я буду здесь весь фестиваль.§r§f",
+      "speaker": "The Traveler",
+      "stage": "Festival of the Blizzard"
+    },
+    {
+      "id": "dialogue-0007",
+      "en": "... There was something... I needed to remember. What was it, what was it... one second, let me try and...",
+      "ru": "...Что-то... мне нужно было вспомнить. Что же, что же... секунду, дай-ка попробую...",
+      "speaker": "The Traveler",
+      "stage": "Festival of the Blizzard"
+    },
+    {
+      "id": "dialogue-0008",
+      "en": "...Oh, hello! That was... quite a storm passing thr... mm. No, that... that isn't right.",
+      "ru": "§r§#A1D3E3...О, привет! Ну и... буря тут недавно пронесл... мм. Нет, это... это не то.§r§f",
+      "speaker": "The Traveler",
+      "stage": "Festival of the Blizzard"
+    },
+    {
+      "id": "dialogue-0009",
+      "en": "Right... the letters, you were... going to help me with the letters.",
+      "ru": "§r§#A1D3E3Точно... письма, ты же... собирался помочь мне с письмами.§r§f",
+      "speaker": "The Traveler",
+      "stage": "Festival of the Blizzard"
+    },
+    {
+      "id": "dialogue-0010",
+      "en": "Oh- good! So... can you take a look, see if... you can make anything out of these letters?",
+      "ru": "§r§#A1D3E3О, отлично! Ну... взглянешь? Вдруг... ты сумеешь хоть что-то понять из этих писем?§r§f",
+      "speaker": "The Traveler",
+      "stage": "Festival of the Blizzard"
+    },
+    {
+      "id": "dialogue-0011",
+      "en": "There was something else. It was... Invitations! That's why I... with the board. The city - it's all decorated, but it still feels... empty. Like something's missing.",
+      "ru": "Было кое-что ещё. Это... Приглашения! Вот зачем я... возился с доской. Город - он весь украшен, но всё равно кажется... пустым. Будто чего-то не хватает.",
+      "speaker": "The Traveler",
+      "stage": "Festival of the Blizzard"
+    },
+    {
+      "id": "dialogue-0012",
+      "en": "I set up that board by the tree, so that... so that you could invite people you've met on your travels. You've met people on your travels... right?",
+      "ru": "Я поставил ту доску у ёлки, чтобы... чтобы ты мог пригласить тех, кого повстречал в своих странствиях. Ты же встречал людей в странствиях... правда?",
+      "speaker": "The Traveler",
+      "stage": "Festival of the Blizzard"
+    },
+    {
+      "id": "dialogue-0013",
+      "en": "Again, I don't know why, but... it's important. I can feel that, even if I don't remember. We need to- to liven up the festivities.",
+      "ru": "Опять же, не знаю почему, но... это важно. Я чувствую это, хоть и не помню. Нам нужно... нужно оживить праздник.",
+      "speaker": "The Traveler",
+      "stage": "Festival of the Blizzard"
+    },
+    {
+      "id": "dialogue-0014",
+      "en": "Here, take the letter- I... don't need it anymore, and you can... ah, you can invite someone with it! One letter, one invitation!",
+      "ru": "Вот, возьми письмо - мне оно... больше не нужно, а ты сможешь... э-э, пригласить кого-нибудь! Одно письмо - одно приглашение!",
+      "speaker": "The Traveler",
+      "stage": "Festival of the Blizzard"
+    },
+    {
+      "id": "dialogue-0015",
+      "en": "Have a- have a happy Blizzard!",
+      "ru": "Счастливой... счастливой Метели!",
+      "speaker": "The Traveler",
+      "stage": "Festival of the Blizzard"
+    },
+    {
+      "id": "dialogue-0016",
+      "en": "Hm... oh- hello again! Is there... anything I can help you with?",
+      "ru": "Хм... о, снова привет! Я... могу чем-нибудь помочь?",
+      "speaker": "The Traveler",
+      "stage": "Festival of the Blizzard"
+    },
+    {
+      "id": "dialogue-0017",
+      "en": "Right... of course! They're just... over here.",
+      "ru": "Точно... конечно! Они прямо... вон там.",
+      "speaker": "The Traveler",
+      "stage": "Festival of the Blizzard"
+    },
+    {
+      "id": "dialogue-0018",
+      "en": "It's a strange request, I know! I'd... love to give more of an explanation, I would, but I... can't. Not yet, at least...",
+      "ru": "Странная просьба, знаю! Я бы... правда рад был объяснить подробнее, но... не могу. По крайней мере, пока...",
+      "speaker": "The Traveler",
+      "stage": "Festival of the Blizzard"
+    },
+    {
+      "id": "dialogue-0019",
+      "en": "For now... take this. I don't know why I have it... or what it means... but I know it's important. And I... I'll feel better knowing it's in good hands.",
+      "ru": "А пока... возьми это. Не знаю, откуда оно у меня... и что оно значит... но знаю, что это важно. И мне... мне будет спокойнее, если оно окажется в надёжных руках.",
+      "speaker": "The Traveler",
+      "stage": "Festival of the Blizzard"
+    },
+    {
+      "id": "dialogue-0020",
+      "en": "I was supposed to... right. I need your help. I have... hold on, let me quickly...",
+      "ru": "Я должен был... точно. Мне нужна твоя помощь. У меня... погоди, дай-ка я быстро...",
+      "speaker": "The Traveler",
+      "stage": "Festival of the Blizzard"
+    },
+    {
+      "id": "dialogue-0021",
+      "en": "... Ragni... I see, I see, I- I think, at least. Thank you for your help, I... have more letters, still, but...",
+      "ru": "...Рагни... понятно, понятно... вроде бы. Спасибо за помощь, у меня... есть ещё письма, но...",
+      "speaker": "The Traveler",
+      "stage": "Festival of the Blizzard"
+    },
+    {
+      "id": "dialogue-0022",
+      "en": "... I think... that's all. You can check the board by the tree for the invitations, and... speak to me to sort through the letters.",
+      "ru": "...Кажется... это всё. Можешь заглянуть на доску у ёлки за приглашениями, а... со мной поговори, когда захочешь разобрать письма.",
+      "speaker": "The Traveler",
+      "stage": "Festival of the Blizzard"
+    },
+    {
+      "id": "dialogue-0023",
+      "en": "... I should thank you. For... helping me with this.",
+      "ru": "...Мне стоит поблагодарить тебя. За то, что... помогаешь мне со всем этим.",
+      "speaker": "The Traveler",
+      "stage": "Festival of the Blizzard"
+    },
+    {
+      "id": "dialogue-0024",
+      "en": "Hm? Why... wouldn't I... oh, the, ah, forgetting. I... I am alright, I think. It's just something I... have to live with!",
+      "ru": "Хм? Почему... нет-то... а, ты про, эм, провалы в памяти. Я... со мной всё в порядке, наверное. Просто с этим мне... приходится жить!",
+      "speaker": "The Traveler",
+      "stage": "Festival of the Blizzard"
+    },
+    {
+      "id": "dialogue-0025",
+      "en": "It's not too bad. I have a system, now. It helps me... helps me stay present. Besides, I... have something I want to remember, now.",
+      "ru": "Всё не так уж плохо. У меня теперь есть своя система. Она помогает... помогает оставаться в реальности. К тому же, теперь есть кое-что, что я... очень хочу вспомнить.",
+      "speaker": "The Traveler",
+      "stage": "Festival of the Blizzard"
+    },
+    {
+      "id": "dialogue-0026",
+      "en": "Or... I think so, at least. I just... ha, have to remember what it is! It's alright, it'll... come to me eventually. It always does.",
+      "ru": "Ну... по крайней мере, мне так кажется. Осталось только... ха, вспомнить, что именно! Ничего, рано или поздно... само всплывёт. Так всегда бывает.",
+      "speaker": "The Traveler",
+      "stage": "Festival of the Blizzard"
+    },
+    {
+      "id": "dialogue-0027",
+      "en": "I have something I should... tell you. I've been... seeing visions of a strange place, flashing through my mind. I don't know if it's a memory... or if it's something else.",
+      "ru": "Я должен кое-что... рассказать тебе. У меня в голове... мелькают видения какого-то странного места. Не знаю, воспоминание это... или что-то другое.",
+      "speaker": "The Traveler",
+      "stage": "Festival of the Blizzard"
+    },
+    {
+      "id": "dialogue-0028",
+      "en": "A great mountain peak... reaching up past even the clouds. Built into and around it... I see dozens, hundreds, of workshops and factories... working tirelessly.",
+      "ru": "Огромная горная вершина... уходящая выше самих облаков. Врезанные прямо в неё и вокруг неё... я вижу десятки, сотни мастерских и фабрик... работающих без устали.",
+      "speaker": "The Traveler",
+      "stage": "Festival of the Blizzard"
+    },
+    {
+      "id": "dialogue-0029",
+      "en": "And above it all... a raging, swirling storm. Boundless destructive energy... lashing out at the world around it. And still... the workshops never rest.",
+      "ru": "А над всем этим... бушующая, закручивающаяся буря. Безграничная разрушительная сила... бьющая по всему миру вокруг. И всё же... мастерские не замолкают ни на миг.",
+      "speaker": "The Traveler",
+      "stage": "Festival of the Blizzard"
+    },
+    {
+      "id": "dialogue-0030",
+      "en": "... It calls to me. I don't know if it's real... or, well, it was , once, but now... it isn't. But it is. Does that make sense?",
+      "ru": "...Оно зовёт меня. Не знаю, существует ли оно на самом деле... ну, когда-то оно было, но теперь... его нет. И всё же оно есть. Понимаешь, о чём я?",
+      "speaker": "The Traveler",
+      "stage": "Festival of the Blizzard"
+    },
+    {
+      "id": "dialogue-0031",
+      "en": "... It calls to me. I don't know if it's real... or, well, it was, once, but now... it isn't. But it is. Does that make sense?",
+      "ru": "...Оно зовёт меня. Не знаю, существует ли оно на самом деле... ну, когда-то оно было, но теперь... его нет. И всё же оно есть. Понимаешь, о чём я?",
+      "speaker": "The Traveler",
+      "stage": "Festival of the Blizzard"
+    },
+    {
+      "id": "dialogue-0032",
+      "en": "It's not the time to go there, though... not yet, at least. I'm still waiting for... something. Someone. Will you wait with me?",
+      "ru": "Но идти туда ещё рано... по крайней мере, пока. Я всё ещё жду... чего-то. Кого-то. Подождёшь со мной?",
+      "speaker": "The Traveler",
+      "stage": "Festival of the Blizzard"
+    },
+    {
+      "id": "dialogue-0033",
+      "en": "I... I see. That's alright...! If you, ah, change your mind... I'll be here all festival.",
+      "ru": "Я... я понимаю. Ничего страшного...! Если, эм, передумаешь... я буду здесь весь фестиваль.",
+      "speaker": "The Traveler",
+      "stage": "Festival of the Blizzard"
+    },
+    {
+      "id": "dialogue-0034",
+      "en": "It's... a person, I think. I'm waiting for someone to get here. Or... were they waiting for me...?",
+      "ru": "Это... человек, кажется. Я жду, когда кое-кто придёт сюда. Или... это они ждали меня...?",
+      "speaker": "The Traveler",
+      "stage": "Festival of the Blizzard"
+    },
+    {
+      "id": "dialogue-0035",
+      "en": "I'm not... all that sure about who it is. What they're like... how I know them... but, it'll all come back to me, eventually!",
+      "ru": "Я не... не совсем уверен, кто это. Какие они... откуда я их знаю... но однажды всё обязательно вернётся ко мне!",
+      "speaker": "The Traveler",
+      "stage": "Festival of the Blizzard"
+    },
+    {
+      "id": "dialogue-0036",
+      "en": "It doesn't matter. Or, it does, but... I won't fix it by worrying! I just... need to keep sorting through the letters, I think. The answers are somewhere in there...",
+      "ru": "Неважно. То есть важно, но... одними переживаниями делу не поможешь! Надо просто... продолжать разбирать письма, вот и всё. Ответы где-то среди них...",
+      "speaker": "The Traveler",
+      "stage": "Festival of the Blizzard"
+    },
+    {
+      "id": "dialogue-0037",
+      "en": "Hohoho. Merry Craftmas!",
+      "ru": "Хо-хо-хо! Весёлого Крафтмаса!",
+      "speaker": "Santa",
+      "stage": "Festival of the Blizzard"
+    },
+    {
+      "id": "dialogue-0038",
+      "en": "Now, here's the most important part - your objectives , so pay attention!",
+      "ru": "А теперь самое главное - ваши цели, так что слушай внимательно!",
+      "speaker": "Santa",
+      "stage": "Festival of the Blizzard"
+    },
+    {
+      "id": "dialogue-0039",
+      "en": "Now, here's the most important part - your objectives, so pay attention!",
+      "ru": "А теперь самое главное - ваши цели, так что слушай внимательно!",
+      "speaker": "Santa",
+      "stage": "Festival of the Blizzard"
+    },
+    {
+      "id": "dialogue-0040",
+      "en": "There are two types of Objective, but only one will be active per game . In some places, you will see a cart filled with TNT. This is the Payload .",
+      "ru": "Есть два типа целей, но в каждом матче активна только одна. На некоторых картах ты увидишь вагонетку с динамитом. Это Груз.",
+      "speaker": "Santa",
+      "stage": "Festival of the Blizzard"
+    },
+    {
+      "id": "dialogue-0041",
+      "en": "There are two types of Objective, but only one will be active per game. In some places, you will see a cart filled with TNT. This is the Payload.",
+      "ru": "Есть два типа целей, но в каждом матче активна только одна. На некоторых картах ты увидишь вагонетку с динамитом. Это Груз.",
+      "speaker": "Santa",
+      "stage": "Festival of the Blizzard"
+    },
+    {
+      "id": "dialogue-0042",
+      "en": "The blue team must push the Payload through the map by standing near it, and the red team must stop it - also by standing near it.",
+      "ru": "Синяя команда должна толкать Груз по карте, стоя рядом с ним, а красная - останавливать его, тоже находясь рядом.",
+      "speaker": "Santa",
+      "stage": "Festival of the Blizzard"
+    },
+    {
+      "id": "dialogue-0043",
+      "en": "Give it a try!",
+      "ru": "Попробуй!",
+      "speaker": "Santa",
+      "stage": "Festival of the Blizzard"
+    },
+    {
+      "id": "dialogue-0044",
+      "en": "Nice job! Remember that if you were on the red team, you'd have to stop the payload reaching the end of the track before the timer at the top of your screen runs out.",
+      "ru": "Отлично сработано! Помни: будь ты в красной команде, тебе бы пришлось не дать Грузу доехать до конца пути, пока не выйдет таймер вверху экрана.",
+      "speaker": "Santa",
+      "stage": "Festival of the Blizzard"
+    },
+    {
+      "id": "dialogue-0045",
+      "en": "Now let's talk about Capture Point , the other type of Objective!",
+      "ru": "А теперь поговорим о Точке Захвата - втором типе целей!",
+      "speaker": "Santa",
+      "stage": "Festival of the Blizzard"
+    },
+    {
+      "id": "dialogue-0046",
+      "en": "Now let's talk about Capture Point, the other type of Objective!",
+      "ru": "А теперь поговорим о Точке Захвата - втором типе целей!",
+      "speaker": "Santa",
+      "stage": "Festival of the Blizzard"
+    },
+    {
+      "id": "dialogue-0047",
+      "en": "Remember that each game will only have one of these two Objectives!",
+      "ru": "Запомни: в каждом матче бывает только одна из этих двух целей!",
+      "speaker": "Santa",
+      "stage": "Festival of the Blizzard"
+    },
+    {
+      "id": "dialogue-0048",
+      "en": "In these games, you'll see a square illuminated. This is the point .",
+      "ru": "В таких матчах на земле подсвечен квадрат. Это и есть точка.",
+      "speaker": "Santa",
+      "stage": "Festival of the Blizzard"
+    },
+    {
+      "id": "dialogue-0049",
+      "en": "In these games, you'll see a square illuminated. This is the point.",
+      "ru": "В таких матчах на земле подсвечен квадрат. Это и есть точка.",
+      "speaker": "Santa",
+      "stage": "Festival of the Blizzard"
+    },
+    {
+      "id": "dialogue-0050",
+      "en": "The more people are on the point from your team, the faster it captures. But be careful - enemies on the point will stop you capturing, too! Oh, here comes one now!",
+      "ru": "Чем больше игроков твоей команды стоит на точке, тем быстрее идёт захват. Но осторожнее - враги на точке тоже могут его остановить! О, а вот и один из них!",
+      "speaker": "Santa",
+      "stage": "Festival of the Blizzard"
+    },
+    {
+      "id": "dialogue-0051",
+      "en": "Got a whole bucketload 'a tacky holiday sweaters for sale here. Say, you look like ya got deep pockets...",
+      "ru": "Полно тут у меня дурацких праздничных свитеров на продажу. Гляжу, карманы-то у тебя не пустые...",
+      "speaker": "Sweater Merchant",
+      "stage": "Festival of the Blizzard"
+    },
+    {
+      "id": "dialogue-0052",
+      "en": "But since it's Craftmas and all...I got 'em on a <num>% discount. Only [<num> Emerald Blocks] ! Whatta steal, right?",
+      "ru": "Но раз уж Крафтмас на дворе... отдаю со скидкой <num>%. Всего §3[<num> изумрудных блоков]§r! Считай, даром, а?",
+      "speaker": "Sweater Merchant",
+      "stage": "Festival of the Blizzard"
+    },
+    {
+      "id": "dialogue-0053",
+      "en": "Look. Pal. I get it. Craftmas and all. But I ain't a charity case, dis ain't a cheapo sweater like ya grandma makes! <num> Emerald Blocks or no deal.",
+      "ru": "Слушай, дружище. Я всё понимаю. Крафтмас и всё такое. Но я тут не благотворительностью занимаюсь, это тебе не дешёвка, какую бабуля вяжет! <num> изумрудных блоков, или по рукам не ударим.",
+      "speaker": "Sweater Merchant",
+      "stage": "Festival of the Blizzard"
+    },
+    {
+      "id": "dialogue-0054",
+      "en": "I've spent some time at the Wynnter Fair, and I figured I'd get you something while I was there! Except, I couldn't decide what to get, so-",
+      "ru": "Я тут заглянул на Зимнюю ярмарку и решил прихватить тебе подарок! Правда, так и не смог выбрать, что взять, поэтому-",
+      "speaker": "Enzan",
+      "stage": "Festival of the Blizzard"
+    },
+    {
+      "id": "dialogue-0055",
+      "en": "Oh, this thing? I bought it from the guy on the south road out of town! It was quite cheap compared to other options.",
+      "ru": "А, эта штука? Купил у парня на южной дороге за городом! Вышло куда дешевле, чем у остальных.",
+      "speaker": "Enzan",
+      "stage": "Festival of the Blizzard"
+    },
+    {
+      "id": "dialogue-0056",
+      "en": "Ah, it's good to see you again, pal! I apologize for not inviting you to the celebrations, but you seemed rather busy!",
+      "ru": "А, рад снова тебя видеть, дружище! Извини, что не позвал на празднование, но ты выглядел таким занятым!",
+      "speaker": "Sayleros",
+      "stage": "Festival of the Blizzard"
+    },
+    {
+      "id": "dialogue-0057",
+      "en": "Guess that's that, then! Have a good festival. You know where to find me if you'd like to chat.",
+      "ru": "Ну, на этом всё! Хорошего тебе фестиваля. Знаешь, где меня найти, если захочешь поболтать.",
+      "speaker": "Enkser",
+      "stage": "Festival of the Blizzard"
+    },
+    {
+      "id": "dialogue-0058",
+      "en": "Suppose a festival's as good a time as any to make some sales! Been a while since I've gone out west anyhow...",
+      "ru": "Думаю, фестиваль - отличное время, чтобы подзаработать! Да и на западе я давно не бывал...",
+      "speaker": "Enkser",
+      "stage": "Festival of the Blizzard"
+    },
+    {
+      "id": "dialogue-0059",
+      "en": "It's Craftmas soon, isn't it? Ah, I have just th' gift to give you...",
+      "ru": "Скоро Крафтмас, верно? А у меня как раз припасён для тебя подарочек...",
+      "speaker": "Seaskipper Captain",
+      "stage": "Festival of the Blizzard"
+    },
+    {
+      "id": "dialogue-0060",
+      "en": "'specially since they keep on advertisin' their fancy \"Wavebreaker\"! Pah. It's got nothin' on the good ol' seaskipper.",
+      "ru": "Особенно раз уж они всё рекламируют свой расфуфыренный \"Wavebreaker\"! Тьфу. Куда ему до старого доброго Seaskipper.",
+      "speaker": "Seaskipper Captain",
+      "stage": "Festival of the Blizzard"
+    },
+    {
+      "id": "dialogue-0061",
+      "en": "Ah, you know I'd love to come. But alas, my stocks o' [Nemract Whiskey] are all gone...",
+      "ru": "Эх, я бы с радостью пришёл. Да только запасы §3[немрактского виски]§r у меня вышли...",
+      "speaker": "Seaskipper Captain",
+      "stage": "Festival of the Blizzard"
+    },
+    {
+      "id": "dialogue-0062",
+      "en": "Matter 'a fact, I do! Cost a bomb, but I got oodles of these Craftmas Crackers.",
+      "ru": "Да ещё как! Влетели в копеечку, но я набрал целую кучу этих крафтмасских хлопушек.",
+      "speaker": "General Graken",
+      "stage": "Festival of the Blizzard"
+    },
+    {
+      "id": "dialogue-0063",
+      "en": "They've got jokes on the wrappers, and they're absolutely mint! I've got to shake the hand of whoever wrote 'em up!",
+      "ru": "На обёртках там шутки, и они просто улётные! Руку бы пожал тому, кто их придумал!",
+      "speaker": "General Graken",
+      "stage": "Festival of the Blizzard"
+    },
+    {
+      "id": "dialogue-0064",
+      "en": "Crossing the finish line will reward you with Craftmas Gifts , which can be spent at the fair",
+      "ru": "Пересечение финишной черты принесёт тебе Подарки на Крафтмас, которые можно потратить на ярмарке",
+      "speaker": "Minigame Expert",
+      "stage": "Festival of the Blizzard"
+    },
+    {
+      "id": "dialogue-0065",
+      "en": "Dodge 'Em is a multiplayer game, involving <num> to <num> players, in which a hunter attempts to knock the other players off the platform!",
+      "ru": "\"Увернись\" - это многопользовательская игра для <num>-<num> игроков, в которой охотник пытается сбросить остальных с платформы!",
+      "speaker": "Minigame Expert",
+      "stage": "Festival of the Blizzard"
+    },
+    {
+      "id": "dialogue-0066",
+      "en": "There's an inscription on the machine. 'Craftmas Crackers! Great jokes! Fabulous gifts! Only <num> Emerald Blocks!'",
+      "ru": "На автомате виднеется надпись: \"Крафтмасские хлопушки! Отличные шутки! Потрясающие подарки! Всего <num> изумрудных блоков!\"",
+      "speaker": "",
+      "stage": "Festival of the Blizzard"
+    },
+    {
+      "id": "dialogue-0067",
+      "en": "It seems a display has appeared on the machine. 'Craftmas Crackers! Great jokes! Fabulous gifts! Only <num> Emerald Blocks!'",
+      "ru": "Похоже, на автомате загорелся экран: \"Крафтмасские хлопушки! Отличные шутки! Потрясающие подарки! Всего <num> изумрудных блоков!\"",
+      "speaker": "",
+      "stage": "Festival of the Blizzard"
+    },
+    {
+      "id": "dialogue-0068",
+      "en": "Oh, that's right! Merry Craftmas!",
+      "ru": "Ой, точно! Весёлого Крафтмаса!",
+      "speaker": "Honip",
+      "stage": "Festival of the Blizzard"
+    },
+    {
+      "id": "mega-dlg-183f40929e3b",
+      "en": "I've spent... a long time walking through the snow. No matter how far I walk... the storm never seems to end. Isn't that strange?",
+      "ru": "§r§#A1D3E3Я... долго шёл сквозь снег. Как далеко бы я ни заходил... буря, кажется, никогда не кончается. Разве это не странно?§r§f",
+      "speaker": "The Traveler",
+      "stage": ""
+    },
+    {
+      "id": "mega-dlg-5ad7d297864a",
+      "en": "... It won't be much longer now. He'll be here soon. Just... a few more letters.",
+      "ru": "§r§#A1D3E3...Осталось уже совсем недолго. Он скоро будет здесь. Ещё... всего несколько писем.§r§f",
+      "speaker": "The Traveler",
+      "stage": ""
+    },
+    {
+      "id": "mega-dlg-23e9d9cd702b",
+      "en": "A little something for your horses to snack on! It's good stuff, they love it- don't spoil them too much, though. A balanced diet is still important!",
+      "ru": "Небольшое угощение для твоих лошадей! Штука отменная, они её обожают - только не балуй их слишком, сбалансированный рацион всё-таки важен!",
+      "speaker": "Enkser",
+      "stage": ""
+    },
+    {
+      "id": "mega-dlg-2f135ff48e18",
+      "en": "I don't... mind it, though. It's comforting, in a way. Even if I lose everything else... I know the storm will be there.",
+      "ru": "§r§#A1D3E3Но мне... это не мешает. В каком-то смысле это даже утешает. Даже если я потеряю всё остальное... я знаю, что буря никуда не денется.§r§f",
+      "speaker": "The Traveler",
+      "stage": ""
+    },
+    {
+      "id": "mega-dlg-ea611b427b19",
+      "en": "Hm... no, there's too much to... well, maybe. It wouldn't be right to leave the work unfinished... but I've been staring at these reports for hours now...",
+      "ru": "Хм... нет, дел слишком много... ну, хотя, может быть. Неправильно бросать работу незаконченной... но я уже который час смотрю в эти отчёты...",
+      "speaker": "Admiral Aegis",
+      "stage": ""
+    },
+    {
+      "id": "mega-dlg-0e9906c30ceb",
+      "en": "Mm... I suppose it couldn't hurt to step outside for a just a moment. To get myself some fresh air, and take my mind off the work for a while.",
+      "ru": "Мм... полагаю, не повредит выйти на улицу хоть ненадолго. Подышать свежим воздухом и немного отвлечься от работы.",
+      "speaker": "Admiral Aegis",
+      "stage": ""
+    },
+    {
+      "id": "mega-dlg-fbbcfaf9575e",
+      "en": "If you'll believe it, we aren't quite built for the lowered temperatures. The cold's thrown a wrench into our daily workings...",
+      "ru": "§r§fПоверишь ли, мы не §r§#00EB34совсем§r§f приспособлены к таким холодам. Мороз здорово спутал нам повседневную работу...",
+      "speaker": "Admiral Aegis",
+      "stage": ""
+    },
+    {
+      "id": "mega-dlg-cbadb2441127",
+      "en": "That there is! The city always holds its own celebration this time of year- though the snowfall is a novelty, admittedly.",
+      "ru": "И то верно! Город всегда устраивает свой праздник в это время года - хотя снегопад, признаться, в диковинку.",
+      "speaker": "Admiral Aegis",
+      "stage": ""
+    },
+    {
+      "id": "mega-dlg-0f1f8ff5e1e1",
+      "en": "I've been cooped up dealing with the logistics. It's a seemingly bottomless list of tasks to assign, but I'll reach the end eventually, I'm sure!",
+      "ru": "Я засел здесь разбираться со снабжением. Список поручений кажется бездонным, но когда-нибудь я доберусь до конца, уверен!",
+      "speaker": "Admiral Aegis",
+      "stage": ""
+    },
+    {
+      "id": "mega-dlg-ab1da546ff71",
+      "en": "I can't be too upset about it, though. The snow has the town's spirits high, so I'd say it's a worthwhile headache.",
+      "ru": "Впрочем, слишком злиться на это я не могу. Снег поднял горожанам настроение, так что, пожалуй, хлопоты того стоят.",
+      "speaker": "Admiral Aegis",
+      "stage": ""
+    },
+    {
+      "id": "mega-dlg-7bba737df40e",
+      "en": "... Thank you for the reminder. I might not have remembered to take some time, otherwise.",
+      "ru": "...Спасибо, что напомнил. Иначе я бы, пожалуй, так и не вспомнил перевести дух.",
+      "speaker": "Admiral Aegis",
+      "stage": ""
+    },
+    {
+      "id": "mega-dlg-fea97b4e5291",
+      "en": "I'll meet you outside for the festival, <playername>.",
+      "ru": "Встретимся снаружи на фестивале, <playername>.",
+      "speaker": "Admiral Aegis",
+      "stage": ""
+    },
+    {
+      "id": "mega-dlg-a75460be810d",
+      "en": "It really is a strange sight, isn't it? Detlas covered in snow... it doesn't ever happen.",
+      "ru": "И правда непривычное зрелище, верно? Детлас под снегом... такого ведь никогда не бывает.",
+      "speaker": "Admiral Aegis",
+      "stage": ""
+    },
+    {
+      "id": "mega-dlg-a077e81242db",
+      "en": "Well, did you want to speak about something?",
+      "ru": "Ну, ты хотел о чём-то поговорить?",
+      "speaker": "Admiral Aegis",
+      "stage": ""
+    },
+    {
+      "id": "mega-dlg-f3ce5a35a61a",
+      "en": "Yes, well, I wouldn't want to go too far away. I never know when I'll be needed!",
+      "ru": "Да, ну, не хотелось бы отходить слишком далеко. Никогда не знаешь, когда я понадоблюсь!",
+      "speaker": "Admiral Aegis",
+      "stage": ""
+    },
+    {
+      "id": "mega-dlg-747df35f2643",
+      "en": "I can enjoy the festival well enough from out here. No need to move further from my station.",
+      "ru": "Мне и отсюда вполне хватает праздника. Нет нужды уходить дальше от своего поста.",
+      "speaker": "Admiral Aegis",
+      "stage": ""
+    },
+    {
+      "id": "mega-dlg-240720db6440",
+      "en": "Did you want to speak about something?",
+      "ru": "Ты хотел о чём-то поговорить?",
+      "speaker": "Admiral Aegis",
+      "stage": ""
+    },
+    {
+      "id": "mega-dlg-2c678af1d32f",
+      "en": "Ha... I've lost count of how many times I've been asked that question.",
+      "ru": "Ха... Я уже сбился со счёту, сколько раз мне задавали этот вопрос.",
+      "speaker": "Admiral Aegis",
+      "stage": ""
+    },
+    {
+      "id": "mega-dlg-b428eda032c4",
+      "en": "If I can be blunt... it's difficult, and oftentimes thankless work. Which is fine, certainly- I don't expect to receive the hero worship a figure like Bob once did, nor do I want to...",
+      "ru": "§r§fЕсли говорить начистоту... это тяжёлая и зачастую §r§#00EB34неблагодарная§r§f работа. И это нормально, конечно - я не жду такого поклонения, как когда-то досталось Бобу, да и не §r§#00EB34хочу§r§f его...",
+      "speaker": "Admiral Aegis",
+      "stage": ""
+    },
+    {
+      "id": "mega-dlg-3c01d41dca68",
+      "en": "But people often forget how much we are doing. The Corruption has quieted down this last century, comparatively speaking, but it isn't gone. We are still fighting a war with an enemy we cannot possibly defeat.",
+      "ru": "§r§fНо люди часто забывают, сколько всего мы делаем. В последнее столетие Порча, сравнительно говоря, притихла, но она никуда не §r§#00EB34исчезла.§r§f Мы всё ещё ведём войну с врагом, которого невозможно победить.",
+      "speaker": "Admiral Aegis",
+      "stage": ""
+    },
+    {
+      "id": "mega-dlg-53dd9993fe16",
+      "en": "We organize patrols to deal with gathering hordes, to keep the roads clear. We send out demolitionists to clear newly sprouting corrupted spikes, before they can fully take root.",
+      "ru": "Мы организуем патрули против собирающихся орд, чтобы дороги оставались чистыми. Посылаем подрывников уничтожать новые шипы Порчи, пока они не успели глубоко пустить корни.",
+      "speaker": "Admiral Aegis",
+      "stage": ""
+    },
+    {
+      "id": "mega-dlg-d45d4864bb70",
+      "en": "And behind all of that, I am the one who has to approve of decisions, to select soldiers to promote to leadership positions, to organize those leaders properly...",
+      "ru": "А за всем этим стою я - тот, кто должен утверждать решения, отбирать солдат на командирские должности и слаженно выстраивать их работу...",
+      "speaker": "Admiral Aegis",
+      "stage": ""
+    },
+    {
+      "id": "mega-dlg-6fc3edab16ef",
+      "en": "Sometimes, I have to make hard calls. A growing threat nearby that necessitates reinforcements from other parts of Wynn, leaving them less defended temporarily.",
+      "ru": "§r§fПорой мне приходится принимать тяжёлые решения. Растущая угроза поблизости требует перебросить подкрепления из других частей Винна, временно оставляя §r§#00EB34их§r§f менее защищёнными.",
+      "speaker": "Admiral Aegis",
+      "stage": ""
+    },
+    {
+      "id": "mega-dlg-421ee645c98c",
+      "en": "And somehow, the hardest part isn't the corruption, nor is it the organization or logistics... No, the hardest part is the politics of it all.",
+      "ru": "§r§fИ как-то так выходит, что самое трудное - это не Порча, не организация и не снабжение... Нет, самое трудное во всём этом - §r§#00EB34политика§r§f.",
+      "speaker": "Admiral Aegis",
+      "stage": ""
+    },
+    {
+      "id": "mega-dlg-53a1383130c9",
+      "en": "The other generals and admirals always have their own agendas and criticisms to make, wasting my time for negligible outcomes, when there is always more important work to be done!",
+      "ru": "§r§fУ других генералов и адмиралов вечно свои интересы и придирки - они тратят §r§#00EB34моё§r§f время ради ничтожного толку, когда §r§#00EB34всегда§r§f есть дела поважнее!",
+      "speaker": "Admiral Aegis",
+      "stage": ""
+    },
+    {
+      "id": "mega-dlg-276723c968e4",
+      "en": "... I can understand why Bob was never interested in this kind of position. His hero status allowed him a freedom that I will never have.",
+      "ru": "...Я понимаю, почему Боба никогда не интересовала такая должность. Статус героя давал ему свободу, которой у меня никогда не будет.",
+      "speaker": "Admiral Aegis",
+      "stage": ""
+    },
+    {
+      "id": "mega-dlg-dd0e9b7ceafc",
+      "en": "But it is a position that still must be filled, and if not by me, then someone else will have to bear that burden. And it is a burden I will gladly bear so that another will not have to.",
+      "ru": "Но это место всё равно должен кто-то занимать - если не я, то бремя ляжет на чужие плечи. А я с готовностью несу его сам, чтобы не пришлось кому-то другому.",
+      "speaker": "Admiral Aegis",
+      "stage": ""
+    },
+    {
+      "id": "mega-dlg-648588e1ba0d",
+      "en": "...yes, I had heard about that.",
+      "ru": "...Да, я об этом слышал.",
+      "speaker": "Admiral Aegis",
+      "stage": ""
+    },
+    {
+      "id": "mega-dlg-b0c710908e0c",
+      "en": "I had some words with Amerigo after that stunt he pulled. Trying to keep it quiet... what was he thinking?! As if it wouldn't all come out afterwards, anyway!",
+      "ru": "§r§fУ меня был серьёзный §r§#00EB34разговор§r§f с Америго после той выходки, что он устроил. Попытаться замять это... о чём он вообще §r§#00EB34думал?!§r§f Как будто потом всё равно не всплыло бы!",
+      "speaker": "Admiral Aegis",
+      "stage": ""
+    },
+    {
+      "id": "mega-dlg-90bd9b10c9d2",
+      "en": "Sigh... he's irresponsible. One of the newer members of leadership, taking the position in the last decade. Cares more about himself and his reputation than the alliance's stability...",
+      "ru": "§r§fЭх... он безответственный. Один из самых новых в командовании, занял пост в последнее десятилетие. Заботится о §r§#00EB34себе§r§f и своей репутации куда больше, чем о прочности союза...",
+      "speaker": "Admiral Aegis",
+      "stage": ""
+    },
+    {
+      "id": "mega-dlg-014f793b0d7e",
+      "en": "But he's backed by Troms, so there's very little I can do about him. He has influence and a foothold. The best I can do is work around his antics.",
+      "ru": "§r§fНо за ним стоит Тромс, так что я мало что могу с ним §r§#00EB34поделать§r§f. У него есть влияние и опора. Всё, что мне остаётся - обходить его выходки стороной.",
+      "speaker": "Admiral Aegis",
+      "stage": ""
+    },
+    {
+      "id": "mega-dlg-e7b2d0fcec93",
+      "en": "I'm still struggling to believe Takan would have done what he did. Or... no, I can believe it. The war took its toll on him, as it did on many others.",
+      "ru": "§r§fМне до сих пор тяжело поверить, что Такан решился на такое. Или... нет, я §r§#00EB34могу§r§f в это поверить. Война сломала его, как и многих других.",
+      "speaker": "Admiral Aegis",
+      "stage": ""
+    },
+    {
+      "id": "mega-dlg-566ed0e6f067",
+      "en": "He never was the same after the battle against Annihilation. None of us were, really, but some of us found ways to deal with it better than others.",
+      "ru": "После битвы против Аннигиляции он уже не стал прежним. Никто из нас не стал, по правде говоря, но кто-то нашёл способ справиться с этим лучше других.",
+      "speaker": "Admiral Aegis",
+      "stage": ""
+    },
+    {
+      "id": "mega-dlg-dcb19d150b4f",
+      "en": "He never stopped fighting. Even as others retired, he kept putting himself out there on the battlefield, even though he didn't want to. I think he saw it as his responsibility.",
+      "ru": "Он так и не перестал сражаться. Даже когда остальные уходили в отставку, он продолжал выходить на поле боя, хоть и не хотел этого. Думаю, он считал это своим долгом.",
+      "speaker": "Admiral Aegis",
+      "stage": ""
+    },
+    {
+      "id": "mega-dlg-a39ae43fcb01",
+      "en": "Of course, it was our actions that set him off, in the end. I don't know if he was colluding with his brother or not, but it doesn't exactly matter anymore. What's done is done.",
+      "ru": "Конечно, в конце концов его подтолкнули именно наши действия. Не знаю, был ли он в сговоре со своим братом, но теперь это уже не имеет значения. Что сделано, то сделано.",
+      "speaker": "Admiral Aegis",
+      "stage": ""
+    },
+    {
+      "id": "mega-dlg-544eb4ec315d",
+      "en": "I... regret that it ended how it did. I should have seen the signs sooner. I should have...",
+      "ru": "Я... жалею, что всё закончилось именно так. Я должен был заметить признаки раньше. Я должен был...",
+      "speaker": "Admiral Aegis",
+      "stage": ""
+    },
+    {
+      "id": "mega-dlg-b9ba2f0ebdc0",
+      "en": "...but I'll tie myself into knots thinking about what I should have done, and lose sight of what I can do now, what I must do now.",
+      "ru": "§r§f...но я лишь изведу себя мыслями о том, что §r§#00EB34следовало§r§f сделать, и упущу из виду то, что §r§#00EB34могу§r§f сделать сейчас - и что §r§#00EB34обязан§r§f сделать сейчас.",
+      "speaker": "Admiral Aegis",
+      "stage": ""
+    },
+    {
+      "id": "mega-dlg-1611aa139126",
+      "en": "The province's safety continues to rest on my shoulders, and that will always take priority. Above all else.",
+      "ru": "§r§fБезопасность провинции по-прежнему лежит на моих плечах, и она §r§#00EB34всегда§r§f будет на первом месте. Превыше всего остального.",
+      "speaker": "Admiral Aegis",
+      "stage": ""
+    },
+    {
+      "id": "mega-dlg-3c4304ad37ab",
+      "en": "That is the tradition, isn't it? Though, I'm afraid I don't have anything prepared.",
+      "ru": "Такова традиция, верно? Правда, боюсь, я ничего не подготовил.",
+      "speaker": "Admiral Aegis",
+      "stage": ""
+    },
+    {
+      "id": "mega-dlg-b9ece22b6b71",
+      "en": "... Well, what is it you'd like as a gift?",
+      "ru": "...Ну, а что бы ты хотел получить в подарок?",
+      "speaker": "Admiral Aegis",
+      "stage": ""
+    },
+    {
+      "id": "mega-dlg-493805f2d4b5",
+      "en": "Ha! That's a good one! Well, perhaps if you prove yourself enough, you might see that promotion eventually.",
+      "ru": "Ха! Неплохая шутка! Что ж, если проявишь себя достаточно хорошо, со временем, глядишь, и дослужишься до повышения.",
+      "speaker": "Admiral Aegis",
+      "stage": ""
+    },
+    {
+      "id": "mega-dlg-22a8ec77ac37",
+      "en": "For now though, I hope some emeralds will do. See it as a bonus for your good work as of late.",
+      "ru": "А пока, надеюсь, сгодится немного изумрудов. Считай это премией за твою отличную работу в последнее время.",
+      "speaker": "Admiral Aegis",
+      "stage": ""
+    },
+    {
+      "id": "mega-dlg-bd0cbbdf4970",
+      "en": "... You haven't heard that story yet? I know Ragon often likes to tell it to new recruits.",
+      "ru": "...Ты ещё не слышал эту историю? Я знаю, Рагон часто любит рассказывать её новобранцам.",
+      "speaker": "Admiral Aegis",
+      "stage": ""
+    },
+    {
+      "id": "mega-dlg-79feac0ba864",
+      "en": "Of course. Have a good rest of your festival, then.",
+      "ru": "Конечно. Ну, хорошо тебе догулять фестиваль.",
+      "speaker": "Admiral Aegis",
+      "stage": ""
+    },
+    {
+      "id": "mega-dlg-5dcd76050342",
+      "en": "We'll be prepared when it does. We have stockpiles of magical weaponry, ammunition, and armor. We've seen it fight before, we know its tactics.",
+      "ru": "Когда это случится, мы будем готовы. У нас запасы магического оружия, боеприпасов и брони. Мы видели, как она сражается, и знаем её тактику.",
+      "speaker": "Admiral Aegis",
+      "stage": ""
+    },
+    {
+      "id": "mega-dlg-cfd07d4b21c6",
+      "en": "So many lives... burned to ash. It's a miracle I was able to drag Takan behind cover with me. If I hadn't...",
+      "ru": "Столько жизней... сгорело дотла. Чудо, что я сумел утащить Такана за укрытие вместе с собой. Если бы не успел...",
+      "speaker": "Admiral Aegis",
+      "stage": ""
+    },
+    {
+      "id": "mega-dlg-c7ac1d6db8bc",
+      "en": "The battlefield was chaos. Soldiers clashed with the lesser devils on the ground, as artillery fired on the beast. Archers fired bolts carved from unstable quartz, exploding into bursts of magic on impact.",
+      "ru": "На поле боя царил хаос. Солдаты рубились с мелкими бесами внизу, пока артиллерия била по твари. Лучники пускали болты из нестабильного кварца, взрывавшиеся всплесками магии при попадании.",
+      "speaker": "Admiral Aegis",
+      "stage": ""
+    },
+    {
+      "id": "mega-dlg-8d4e5de86de1",
+      "en": "We'd seen something like this before. Nearly a century prior, one of those... beasts attempted to pass through the portal. The province had never seen anything like it.",
+      "ru": "§r§fПодобное мы уже видели. Почти веком раньше одна из этих... §r§#00EB34тварей§r§f попыталась пройти через портал. Ничего похожего провинция прежде не знала.",
+      "speaker": "Admiral Aegis",
+      "stage": ""
+    },
+    {
+      "id": "mega-dlg-3990e2139ea1",
+      "en": "Well, I suppose I could tell it myself, if you'd like.",
+      "ru": "Что ж, пожалуй, я могу рассказать её сам, если хочешь.",
+      "speaker": "Admiral Aegis",
+      "stage": ""
+    },
+    {
+      "id": "mega-dlg-ec04743cc4cd",
+      "en": "I'll never forget the sight... A screaming inferno, growing in size and intensity, its blinding visage shining brighter than the sun... A palpable, scorching hatred, focused directly on all of us...",
+      "ru": "Мне никогда не забыть этого зрелища... Вопящее пекло, растущее вширь и ввысь, его слепящий лик сиял ярче солнца... Осязаемая, обжигающая ненависть, направленная прямо на всех нас...",
+      "speaker": "Admiral Aegis",
+      "stage": ""
+    },
+    {
+      "id": "mega-dlg-21b28a8b5f4b",
+      "en": "But that's no way to be thinking at a time like this, in the middle of a festival. It won't help to dwell on it.",
+      "ru": "Но не о таком стоит думать в такой день, посреди фестиваля. Толку зацикливаться на прошлом никакого.",
+      "speaker": "Admiral Aegis",
+      "stage": ""
+    },
+    {
+      "id": "mega-dlg-e3e5ac72eef3",
+      "en": "Anyway, if you want to chat, know that I'll be happy to do so!",
+      "ru": "В общем, захочешь поболтать - знай, я всегда рад!",
+      "speaker": "Maxie",
+      "stage": ""
+    },
+    {
+      "id": "mega-dlg-6450c8986299",
+      "en": "Merry Craftmas!!",
+      "ru": "Весёлого Крафтмаса!!",
+      "speaker": "Maxie",
+      "stage": ""
+    },
+    {
+      "id": "mega-dlg-0511beef4661",
+      "en": "Overall, I think things are alright. My partner's been away for a while, all the way to Kandon-Beda so it's a little lonely, but it's fine. Thanks for checking up on me though!",
+      "ru": "В целом, думаю, всё нормально. Мой любимый давно в отъезде, аж в Кандон-Беде, так что немного одиноко, но ничего. Спасибо, что проведал меня!",
+      "speaker": "Maxie",
+      "stage": ""
+    },
+    {
+      "id": "mega-dlg-b8a6e09eddf5",
+      "en": "Your corruption seems terrifying. There are ruins everywhere, it's quite the sight to behold! At least you guys have a lot of history.",
+      "ru": "Ваша Порча кажется жуткой. Руины повсюду - зрелище то ещё! Зато у вас богатая история.",
+      "speaker": "Maxie",
+      "stage": ""
+    },
+    {
+      "id": "mega-dlg-3257a3977de2",
+      "en": "But since it's Craftmas and all...I got 'em on a <num>% discount. Only [<num> Emerald Blocks]! Whatta steal, right?",
+      "ru": "§r§fНо раз уж Крафтмас на дворе... отдаю их со скидкой <num>%. Всего §r§3[<num> изумрудных блоков]§r§f! Считай, даром, а?",
+      "speaker": "Sweater Merchant",
+      "stage": ""
+    }
+  ],
+  "choices": [
+    {
+      "id": "choice-0001",
+      "en": "Here to help with the letters.",
+      "ru": "Я пришёл помочь с письмами.",
+      "speaker": "Choice",
+      "stage": "Festival of the Blizzard"
+    },
+    {
+      "id": "choice-0002",
+      "en": "Here to help with the letter",
+      "ru": "Я пришёл помочь с письмами.",
+      "speaker": "Choice",
+      "stage": "Festival of the Blizzard"
+    },
+    {
+      "id": "choice-0003",
+      "en": "Yes, I'll help.",
+      "ru": "Да, я помогу.",
+      "speaker": "Choice",
+      "stage": "Festival of the Blizzard"
+    },
+    {
+      "id": "choice-0004",
+      "en": "Are you doing alright?",
+      "ru": "С тобой всё в порядке?",
+      "speaker": "Choice",
+      "stage": "Festival of the Blizzard"
+    },
+    {
+      "id": "choice-0005",
+      "en": "I'm busy.",
+      "ru": "Я занят.",
+      "speaker": "Choice",
+      "stage": "Festival of the Blizzard"
+    },
+    {
+      "id": "choice-0006",
+      "en": "Just saying hello.",
+      "ru": "Просто зашёл поздороваться.",
+      "speaker": "Choice",
+      "stage": "Festival of the Blizzard"
+    },
+    {
+      "id": "choice-0007",
+      "en": "You said you had something to tell me?",
+      "ru": "Ты говорил, что хочешь мне кое-что рассказать?",
+      "speaker": "Choice",
+      "stage": "Festival of the Blizzard"
+    },
+    {
+      "id": "choice-0008",
+      "en": "You said you had something to",
+      "ru": "Ты говорил, что хочешь мне кое-что рассказать?",
+      "speaker": "Choice",
+      "stage": "Festival of the Blizzard"
+    },
+    {
+      "id": "b3-ch-12f767f72001",
+      "en": "There are festivities in Detlas.",
+      "ru": "В Детласе проходит праздник.",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b3-ch-f919dee457c4",
+      "en": "There's a festival in Detlas.",
+      "ru": "В Детласе сейчас фестиваль.",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b3-ch-3e32151cb43a",
+      "en": "Just passing through the area.",
+      "ru": "Просто прохожу мимо.",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b3-ch-7b22052c03c3",
+      "en": "This is your home?",
+      "ru": "Это твой дом?",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b3-ch-b28b10417be4",
+      "en": "Are you enjoying the festivities?",
+      "ru": "Тебе нравится праздник?",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b3-ch-ec63f27755dc",
+      "en": "Are you enjoying the festivit",
+      "ru": "Тебе нравится праздник?",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b3-ch-94cfa85ab32b",
+      "en": "I reached the top of your stairs.",
+      "ru": "Я добрался до верха твоей лестницы.",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b3-ch-f56b2bb7cf50",
+      "en": "I don't need anything.",
+      "ru": "Мне ничего не нужно.",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b3-ch-f69de43fc1c1",
+      "en": "Any Craftmas gifts to pass along?",
+      "ru": "Есть какие-нибудь подарки на Крафтмас?",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b3-ch-da25a2b64416",
+      "en": "I have no idea what a chinwag is.",
+      "ru": "Понятия не имею, что за трепотня.",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b3-ch-7377b84074d8",
+      "en": "How much is it for a sweater?",
+      "ru": "Сколько стоит свитер?",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b3-ch-f73250f4986e",
+      "en": "You said you make T-shirts too?",
+      "ru": "Ты говорил, что и футболки делаешь?",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b3-ch-5f9808e55851",
+      "en": "So you work in an airbase, you said?",
+      "ru": "Так ты работаешь на авиабазе?",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b3-ch-4e100f9d3f7f",
+      "en": "So you work in an airbase, yo",
+      "ru": "Так ты работаешь на авиабазе?",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b3-ch-23a7140ea37b",
+      "en": "Almost everyone looks like they're in a sweater.",
+      "ru": "Почти все вокруг ходят в свитерах.",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b3-ch-ef871c7d54da",
+      "en": "Almost everyone looks like they're in a sweat",
+      "ru": "Почти все вокруг ходят в свитерах.",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b3-ch-9862c8354956",
+      "en": "Almost everyone looks like th",
+      "ru": "Почти все вокруг ходят в свитерах.",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b3-ch-648d6d70946e",
+      "en": "What's the history between you and Candyman?",
+      "ru": "Что у вас за тёрки с Кондитером?",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b3-ch-7a5cda6e34b4",
+      "en": "What's the history between yo",
+      "ru": "Что у вас за тёрки с Кондитером?",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b3-ch-125a3bea6edc",
+      "en": "[Purple]",
+      "ru": "[Фиолетовый]",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b3-ch-9d5d2ef9a228",
+      "en": "[Yellow]",
+      "ru": "[Жёлтый]",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b3-ch-eca13bc84fbb",
+      "en": "[Pine]",
+      "ru": "[Хвойный]",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b3-ch-652ae557f8be",
+      "en": "[Indigo]",
+      "ru": "[Индиго]",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b3-ch-0dce557a96fd",
+      "en": "So what have you got for sale?",
+      "ru": "Ну и что у тебя на продажу?",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b3-ch-9e1137782cc0",
+      "en": "I'll have a pack of Peppermint",
+      "ru": "Мне пачку мятных леденцов.",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b3-ch-0160c4f8ead2",
+      "en": "I'll have a case of Chocolate",
+      "ru": "Мне коробку шоколада.",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b3-ch-6c19ad78e381",
+      "en": "I'll have a bag of Jumpin' Jel",
+      "ru": "Мне пакетик прыгучего мармелада.",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b3-ch-0a1a6cbdcbb5",
+      "en": "Tell me about different liquor types.",
+      "ru": "Расскажи о разных видах выпивки.",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b3-ch-2acdf7ea9504",
+      "en": "Tell me about different liquo",
+      "ru": "Расскажи о разных видах выпивки.",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b3-ch-bf357ec1d568",
+      "en": "Can you tell me about your Nesaak port?",
+      "ru": "Расскажешь про свой порт в Несааке?",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b3-ch-d542a4cc3802",
+      "en": "Can you tell me about your Ne",
+      "ru": "Расскажешь про свой порт в Несааке?",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b3-ch-22866e6daba3",
+      "en": "How did you and your wife meet?",
+      "ru": "Как вы с женой познакомились?",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b3-ch-88c311e7ada1",
+      "en": "How did you and your wife mee",
+      "ru": "Как вы с женой познакомились?",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b3-ch-5b5b5d58f818",
+      "en": "Do you know Yahya?",
+      "ru": "Ты знаешь Яхью?",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b3-ch-a0fb5b37e190",
+      "en": "Can I get another chicken?",
+      "ru": "Можно мне ещё одну курицу?",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b3-ch-088889ee1a26",
+      "en": "I'm not here to kill your wife.",
+      "ru": "Я пришёл не убивать твою жену.",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b3-ch-6d205b7389ab",
+      "en": "How's the horse business?",
+      "ru": "Как дела с конным делом?",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b3-ch-e4cd8cff1545",
+      "en": "Have you ever horse raced?",
+      "ru": "Ты когда-нибудь участвовал в скачках?",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b3-ch-5c8b0acb708f",
+      "en": "Not right now.",
+      "ru": "Не сейчас.",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b3-ch-2c8f02824a92",
+      "en": "I'm not sure what I'll do next.",
+      "ru": "Пока не знаю, чем займусь дальше.",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b3-ch-7e52aa922473",
+      "en": "I'll stick around here a little longer.",
+      "ru": "Задержусь тут ещё ненадолго.",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b3-ch-697635252a08",
+      "en": "I'll keep adventuring, and see who I can help.",
+      "ru": "Пойду дальше странствовать и помогать людям.",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b3-ch-aec513731b59",
+      "en": "I might explore a little, see what else there is out there.",
+      "ru": "Может, прогуляюсь и посмотрю, что ещё есть в округе.",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b3-ch-71b90594b1c4",
+      "en": "What's with the big structure n",
+      "ru": "Что это за громадина неподалёку?",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b3-ch-ff7b0c9f6102",
+      "en": "What's the deal with the cabin",
+      "ru": "Что за история с этой хижиной?",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b3-ch-6f08fa28ad2a",
+      "en": "What's the deal with the cabi",
+      "ru": "Что за история с этой хижиной?",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b3-ch-8f189e413c0e",
+      "en": "Do you know any of the people",
+      "ru": "Ты знаком с кем-нибудь из этих людей?",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b3-ch-8ff1ec0a4ea9",
+      "en": "Are you participating in the",
+      "ru": "Ты участвуешь в празднике?",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b3-ch-14b3862e008d",
+      "en": "We're looking for some hip new fash",
+      "ru": "Мы ищем какую-нибудь модную обновку.",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b3-ch-4b89b84b7c00",
+      "en": "We're looking for some hip new fa",
+      "ru": "Мы ищем какую-нибудь модную обновку.",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b3-ch-83013a5a1acb",
+      "en": "It's my first time here, any tips",
+      "ru": "Я здесь впервые, есть советы?",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b3-ch-5254e23650b8",
+      "en": "Let me find them...",
+      "ru": "Дай-ка я их найду...",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b3-ch-093f8440be4b",
+      "en": "What have you been up to recently",
+      "ru": "Чем ты занимался в последнее время?",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b3-ch-cc37fe5e2674",
+      "en": "What have you been up to recent",
+      "ru": "Чем ты занимался в последнее время?",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b3-ch-22f330b77f0c",
+      "en": "Can you repeat what you said earl",
+      "ru": "Можешь повторить, что говорил раньше?",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b3-ch-470e2f341d53",
+      "en": "I distracted the Banker. What n",
+      "ru": "Я отвлёк банкира. Что дальше?",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "mega-ch-02b80b36786c",
+      "en": "How have sales been since you got here?",
+      "ru": "Как идут продажи с тех пор, как ты здесь?",
+      "stage": ""
+    },
+    {
+      "id": "mega-ch-8f6537f53185",
+      "en": "You've got some competition down the road.",
+      "ru": "Вниз по дороге у тебя появились конкуренты.",
+      "stage": ""
+    },
+    {
+      "id": "mega-ch-73d97a03bf2b",
+      "en": "There's a festival going on outside.",
+      "ru": "Снаружи проходит фестиваль.",
+      "stage": ""
+    },
+    {
+      "id": "mega-ch-b51ebe7a559d",
+      "en": "What are you reading?",
+      "ru": "Что ты читаешь?",
+      "stage": ""
+    },
+    {
+      "id": "mega-ch-306f2e176d83",
+      "en": "You should take a break.",
+      "ru": "Тебе стоит сделать перерыв.",
+      "stage": ""
+    },
+    {
+      "id": "mega-ch-317acdadb45f",
+      "en": "Staying close to the barracks?",
+      "ru": "Держишься поближе к казармам?",
+      "stage": ""
+    },
+    {
+      "id": "mega-ch-dff45857bfa4",
+      "en": "What's it like, being Admiral?",
+      "ru": "Каково это - быть адмиралом?",
+      "stage": ""
+    },
+    {
+      "id": "mega-ch-a7075a7183f9",
+      "en": "About Commander Takan...",
+      "ru": "Насчёт командира Такана...",
+      "stage": ""
+    },
+    {
+      "id": "mega-ch-6a17b25302c6",
+      "en": "Something well-thought out...",
+      "ru": "Что-нибудь продуманное...",
+      "stage": ""
+    },
+    {
+      "id": "mega-ch-5e3869979e0f",
+      "en": "A promotion!",
+      "ru": "Повышение!",
+      "stage": ""
+    },
+    {
+      "id": "mega-ch-693fb7ae99fa",
+      "en": "Some money would be good.",
+      "ru": "Не помешало бы немного денег.",
+      "stage": ""
+    },
+    {
+      "id": "mega-ch-de96d744dcd5",
+      "en": "Take me to Thin Ice.",
+      "ru": "Отправь меня на \"Тонкий лёд\".",
+      "stage": ""
+    },
+    {
+      "id": "mega-ch-2ab3cfa455b5",
+      "en": "What are the rotating games?",
+      "ru": "Что такое сменные игры?",
+      "stage": ""
+    },
+    {
+      "id": "mega-ch-0224673f5252",
+      "en": "What are your thoughts on Wynn?",
+      "ru": "Что ты думаешь о Винне?",
+      "stage": ""
+    },
+    {
+      "id": "mega-ch-dbf1610e2b33",
+      "en": "Not right now, sorry.",
+      "ru": "Не сейчас, прости.",
+      "stage": ""
+    },
+    {
+      "id": "mega-ch-51591ac85951",
+      "en": "We have a deal.",
+      "ru": "По рукам.",
+      "stage": ""
+    }
+  ],
+  "objectives": []
+}

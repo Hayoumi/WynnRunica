@@ -108,7 +108,7 @@
     {
       "id": "dialogue-0014",
       "en": "Just step into the portal.",
-      "ru": "Просто зайди в портал.",
+      "ru": "§r§bПросто зайди в портал.§r§f",
       "speaker": "Telvu",
       "stage": "Stage 2"
     },
@@ -199,7 +199,7 @@
     {
       "id": "dialogue-0027",
       "en": "He went west. There was some kind of emergency.",
-      "ru": "Он ушёл на запад. Там что-то срочное случилось.",
+      "ru": "§r§bОн ушёл на запад. Там что-то срочное случилось.§r§f",
       "speaker": "Psern",
       "stage": "Stage 5"
     },
@@ -227,7 +227,7 @@
     {
       "id": "dialogue-0031",
       "en": "You should stick around to find out how to reverse the spell.",
-      "ru": "Вам стоит остаться и узнать, как снять это заклятие.",
+      "ru": "§r§7Вам стоит остаться и узнать, как снять это заклятие.§r§f",
       "speaker": "",
       "stage": "Stage 6"
     },
@@ -423,7 +423,7 @@
     {
       "id": "dialogue-0059",
       "en": "All worthless... Urgh, no...they yet deserve life...and this spell...it will surely claim some. Please, let them know why...",
-      "ru": "Все ничтожества... Нет, чёрт... они всё ещё заслуживают жить... и это заклятие... оно точно кого-то заберёт. Прошу, объясни им почему...",
+      "ru": "§r§4Все ничтожества... Нет, чёрт... они всё ещё заслуживают жить... и это заклятие... оно точно кого-то заберёт. Прошу, объясни им почему...§r§f",
       "speaker": "Theorick",
       "stage": "Stage 8"
     },
@@ -492,8 +492,8 @@
     },
     {
       "id": "dialogue-0067",
-      "en": "Dear gods... We've had it all wrong this whole time... This was to protect everyone...but surely he would have told someone his intentions if he was of that sound a mind!",
-      "ru": "Боги милостивые... всё это время мы всё понимали неправильно... Он делал это, чтобы защитить всех... но если бы он был в здравом уме, он бы кому-нибудь рассказал о своём плане!",
+      "en": "Dear gods... We've had it all wrong this whole time... It was to protect everyone... but surely he would have told someone his intentions if he was of that sound a mind!",
+      "ru": "Боги милостивые... Мы всё это время ошибались... Он делал это, чтобы защитить всех... но будь он в здравом уме, неужели не рассказал бы хоть кому-то о своих намерениях?!",
       "speaker": "Telvu",
       "stage": "Stage 9"
     },
@@ -557,6 +557,13 @@
       "id": "hub-20261019-dialogue-9d136b2f24ae",
       "en": "If you need to speak to Theorick, he's on a mission in the western part of the forest.",
       "ru": "§r§fЕсли тебе нужно поговорить с Теориком, он на задании в западной части леса.",
+      "speaker": "Psern",
+      "stage": ""
+    },
+    {
+      "id": "b4-dlg-e9a14d613595",
+      "en": "Twain.",
+      "ru": "Твен.",
       "speaker": "Psern",
       "stage": ""
     }
@@ -625,6 +632,16 @@
       "id": "hub-objective-47a33d33eac9",
       "en": "Head to the base of the operation south of Past Nesaak [<num>, <num>, <num>].",
       "ru": "Отправиться к месту сбора к югу от Несаака в прошлом [<num>, <num>, <num>]."
+    },
+    {
+      "id": "mega-obj-38302aa98567",
+      "en": "Talk to Telvu the mage at [<num>, <num>, <num>].",
+      "ru": "Поговорить с магом Телву [<num>, <num>, <num>]."
+    },
+    {
+      "id": "mega-obj-76bcdb07bee9",
+      "en": "Enter the Gate of Time at [<num>, <num>, <num>] and travel back in time.",
+      "ru": "Войти во Врата времени [<num>, <num>, <num>] и отправиться в прошлое."
     }
   ],
   "choices": []

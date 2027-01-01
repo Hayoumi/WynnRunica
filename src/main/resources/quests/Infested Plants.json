@@ -461,13 +461,48 @@
       "ru": "§r§f<playername>, постой! Давай сначала выслушаем Опе, а потом уже полезем в ту пещеру.",
       "speaker": "Tasim",
       "stage": ""
+    },
+    {
+      "id": "b3-dlg-2f5d44f318d0",
+      "en": "...mm, cutting it a little close, but... oh! You're, uh, still here...! Right. Right- you have to go into that cave , remember?",
+      "ru": "...мм, времени в обрез, но... о! Вы, э-э, всё ещё здесь...! Точно. Точно - тебе надо спуститься в ту пещеру, помнишь?",
+      "speaker": "Ope",
+      "stage": ""
+    },
+    {
+      "id": "b3-dlg-1f345d6e094a",
+      "en": "...mm, cutting it a little close, but... oh! You're, uh, still here...! Right. Right- you have to go into that cave, remember?",
+      "ru": "...мм, времени в обрез, но... о! Вы, э-э, всё ещё здесь...! Точно. Точно - тебе надо спуститься в ту пещеру, помнишь?",
+      "speaker": "Ope",
+      "stage": ""
+    },
+    {
+      "id": "b3-dlg-43275878b08a",
+      "en": "In the meantime, I've been thinking about what we could do to help this place... But I haven't gotten anything yet. Let me know when you reach level <num> , alright?",
+      "ru": "А пока я тут думал, чем бы мы могли помочь этой деревне... Но пока ничего не придумал. Дай знать, когда достигнешь <num> уровня, ладно?",
+      "speaker": "Tasim",
+      "stage": ""
+    },
+    {
+      "id": "b3-dlg-60a889507533",
+      "en": "In the meantime, I've been thinking about what we could do to help this place... But I haven't gotten anything yet. Let me know when you reach level <num>, alright?",
+      "ru": "А пока я тут думал, чем бы мы могли помочь этой деревне... Но пока ничего не придумал. Дай знать, когда достигнешь <num> уровня, ладно?",
+      "speaker": "Tasim",
+      "stage": ""
+    },
+    {
+      "id": "b3-dlg-935a5b578e28",
+      "en": "I can handle things up here, <playername>. You just need to go into that cave and find that herb!",
+      "ru": "Я справлюсь тут наверху, <playername>. Просто спустись в пещеру и найди ту траву!",
+      "speaker": "Tasim",
+      "stage": ""
     }
   ],
   "objectives": [
     {
       "id": "objective-0001",
-      "en": "Meet up with Tasim at the entrance to Nivla Woods at [-424, 71, -1595].",
-      "ru": "Встретиться с Тасимом у входа в лес Нивла [-424, 71, -1595].",
+      "en": "Meet up with Tasim at the entrance to Nivla Woods at [<num>, <num>, <num>]",
+      "ru": "Встретьтесь с Тасимом у входа в лес Нивла [<num>, <num>, <num>]",
       "stage": "Stage 1"
     },
     {
@@ -495,5 +530,62 @@
       "stage": "Stage 5"
     }
   ],
-  "choices": []
+  "choices": [
+    {
+      "id": "b3-ch-0b419366993c",
+      "en": "Just passing through.",
+      "ru": "Просто прохожу мимо.",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b3-ch-65780a93a37f",
+      "en": "How long have you been mayor?",
+      "ru": "Давно вы на посту мэра?",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b3-ch-c13ce3d5b69d",
+      "en": "What's the deal with Ope?",
+      "ru": "Что вообще не так с Оупом?",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b3-ch-765febfa24d5",
+      "en": "Hello?",
+      "ru": "Эй, есть кто?",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b3-ch-658cec08de66",
+      "en": "What is this structure?",
+      "ru": "Что это за сооружение?",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b3-ch-a5f2584d4bce",
+      "en": "Why are you so optimistic about",
+      "ru": "Откуда у тебя столько оптимизма?",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b3-ch-652a02865762",
+      "en": "Do you remember anything from b",
+      "ru": "Ты помнишь хоть что-то из прошлого?",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b3-ch-5ff22fa8630e",
+      "en": "Aren't you scared of what's out",
+      "ru": "Тебе не страшно, что там снаружи?",
+      "speaker": "Choice",
+      "stage": ""
+    }
+  ]
 }

@@ -118,17 +118,17 @@ public final class TranslationLoader {
                 speakers.add(speaker);
             }
             if (choice) {
-                addEntry(quest, dialogue, "choice");
+                addEntry(quest, dialogue, "choice", speaker);
             } else {
-                addEntry(quest, dialogue, "dialogue");
+                addEntry(quest, dialogue, "dialogue", speaker);
             }
-            for (JsonObject answer : objects(dialogue, "choices")) addEntry(quest, answer, "choice");
+            for (JsonObject answer : objects(dialogue, "choices")) addEntry(quest, answer, "choice", "");
         }
-        for (JsonObject answer : objects(root, "choices")) addEntry(quest, answer, "choice");
-        for (JsonObject objective : objects(root, "objectives")) addEntry(quest, objective, "objective");
+        for (JsonObject answer : objects(root, "choices")) addEntry(quest, answer, "choice", "");
+        for (JsonObject objective : objects(root, "objectives")) addEntry(quest, objective, "objective", "");
     }
 
-    private static void addEntry(String quest, JsonObject entry, String kind) {
+    private static void addEntry(String quest, JsonObject entry, String kind, String speaker) {
         String en = sanitizeWiki(string(entry, "en", "").trim());
         String ru = sanitizeWiki(string(entry, "ru", "").trim());
         if (en.isEmpty()) return;
@@ -152,8 +152,19 @@ public final class TranslationLoader {
         if (template) sameKind.putIfAbsent(withNumbers, ru);
 
         if (kind.equals("dialogue")) {
-            mapFor(TranslationManager.questTranslations, quest).put(key, ru);
-            listFor(TranslationManager.questToKeys, quest).add(key);
+            boolean freshInQuest = mapFor(TranslationManager.questTranslations, quest).put(key, ru) == null;
+            if (freshInQuest) {
+                listFor(TranslationManager.questToKeys, quest).add(key);
+            }
+            String speakerKey = speaker == null ? "" : speaker.trim().toLowerCase(Locale.ROOT);
+            if (!speakerKey.isEmpty() && !isChoiceSpeaker(speakerKey)) {
+                if (freshInQuest) {
+                    listFor(TranslationManager.questSpeakerToKeys, quest + "\u001e" + speakerKey).add(key);
+                }
+                if (mapFor(TranslationManager.speakerTranslations, speakerKey).put(key, ru) == null) {
+                    listFor(TranslationManager.speakerToKeys, speakerKey).add(key);
+                }
+            }
         }
         if (kind.equals("choice")) {
             mapFor(TranslationManager.questChoiceTranslations, quest).put(en, ru);

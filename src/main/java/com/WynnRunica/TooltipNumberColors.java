@@ -31,6 +31,7 @@ public final class TooltipNumberColors {
             return applyReplacements(translated, replacements);
         }
         leadColor(source, target, replacements);
+        markRunColor(source, target, replacements);
         if (hasNumber(target.text)) numberColors(source, target, replacements);
         barColors(source, target, replacements);
         if (symbols) symbolColors(source, target, replacements);
@@ -49,6 +50,10 @@ public final class TooltipNumberColors {
                     && replacements.get(cursor[0]).position < offset[0] + text.length()) {
                 Replacement change = replacements.get(cursor[0]);
                 int local = change.position - offset[0];
+                if (local < start) {
+                    cursor[0]++;
+                    continue;
+                }
                 if (local > start) result.append(Text.literal(text.substring(start, local)).setStyle(style));
                 int end = local + 1;
                 cursor[0]++;
@@ -101,25 +106,75 @@ public final class TooltipNumberColors {
     private static Text sameMark(Text original, Text translated) {
         String before = original.getString();
         String after = translated.getString();
-        int from = markAt(before);
-        int to = markAt(after);
-        if (from < 0 || to < 0 || before.charAt(from) == after.charAt(to)) return translated;
-        char mark = before.charAt(from);
+        List<Integer> from = markPositions(before);
+        List<Integer> to = markPositions(after);
+        if (from.isEmpty() || from.size() != to.size()) return translated;
+        boolean diff = false;
+        for (int i = 0; i < from.size(); i++) {
+            if (before.charAt(from.get(i)) != after.charAt(to.get(i))) {
+                diff = true;
+                break;
+            }
+        }
+        if (!diff) return translated;
+        int[] index = {0};
         MutableText result = Text.empty();
         translated.visit((style, text) -> {
-            result.append(Text.literal(text.replace('✔', mark).replace('✖', mark)).setStyle(style));
+            StringBuilder sb = null;
+            for (int i = 0; i < text.length(); i++) {
+                char c = text.charAt(i);
+                if (c == '✔' || c == '✖') {
+                    char expected = before.charAt(from.get(index[0]++));
+                    if (expected != c) {
+                        if (sb == null) sb = new StringBuilder(text);
+                        sb.setCharAt(i, expected);
+                    }
+                }
+            }
+            result.append(Text.literal(sb != null ? sb.toString() : text).setStyle(style));
             return Optional.empty();
         }, Style.EMPTY);
         return result;
     }
 
-    private static int markAt(String text) {
-        int found = -1;
+    private static void markRunColor(StyledString source, StyledString target, List<Replacement> out) {
+        List<Integer> fromList = markPositions(source.text);
+        List<Integer> toList = markPositions(target.text);
+        if (fromList.isEmpty() || fromList.size() != toList.size()) return;
+        for (int m = 0; m < fromList.size(); m++) {
+            int from = fromList.get(m);
+            int to = toList.get(m);
+            int expected = source.colors[from];
+            int actual = target.colors[to];
+            if (expected == actual) continue;
+            if (sourceMarkColorsNextWord(source, from, expected)) {
+                for (int i = to; i < target.text.length(); i++) {
+                    char c = target.text.charAt(i);
+                    if (c == '\n' || isIconChar(c)) break;
+                    if (target.colors[i] != actual) break;
+                    out.add(new Replacement(i, expected));
+                }
+            } else {
+                out.add(new Replacement(to, expected));
+            }
+        }
+    }
+
+    private static boolean sourceMarkColorsNextWord(StyledString source, int from, int markColor) {
+        for (int i = from + 1; i < source.text.length(); i++) {
+            char c = source.text.charAt(i);
+            if (c == '\n' || isIconChar(c)) return false;
+            if (Character.isWhitespace(c)) continue;
+            return source.colors[i] == markColor;
+        }
+        return false;
+    }
+
+    private static List<Integer> markPositions(String text) {
+        List<Integer> found = new ArrayList<>();
         for (int i = 0; i < text.length(); i++) {
             char c = text.charAt(i);
-            if (c != '✔' && c != '✖') continue;
-            if (found >= 0) return -1;
-            found = i;
+            if (c == '✔' || c == '✖') found.add(i);
         }
         return found;
     }
@@ -146,10 +201,23 @@ public final class TooltipNumberColors {
         var after = NUMBER.matcher(target.text);
         List<Replacement> found = new ArrayList<>();
         while (before.find()) {
-            if (!after.find() || !before.group().equals(after.group())) return;
-            for (int i = 0; i < before.end() - before.start(); i++) {
-                int expected = source.colors[before.start() + i];
-                int position = after.start() + i;
+            if (!after.find()) return;
+            String bg = before.group();
+            String ag = after.group();
+            int bStart = before.start();
+            int aStart = after.start();
+            if (!bg.equals(ag)) {
+                String bu = stripSign(bg);
+                String au = stripSign(ag);
+                if (!bu.equals(au)) return;
+                bStart += bg.length() - bu.length();
+                aStart += ag.length() - au.length();
+                bg = bu;
+                ag = au;
+            }
+            for (int i = 0; i < ag.length(); i++) {
+                int expected = source.colors[bStart + i];
+                int position = aStart + i;
                 if (target.colors[position] != expected) {
                     found.add(new Replacement(position, expected));
                 }
@@ -158,6 +226,11 @@ public final class TooltipNumberColors {
         }
         if (after.find()) return;
         out.addAll(found);
+    }
+
+    private static String stripSign(String value) {
+        if (!value.isEmpty() && (value.charAt(0) == '+' || value.charAt(0) == '-')) return value.substring(1);
+        return value;
     }
 
     private static void barColors(StyledString source, StyledString target, List<Replacement> out) {

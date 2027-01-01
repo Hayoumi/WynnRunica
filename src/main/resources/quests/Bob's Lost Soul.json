@@ -108,7 +108,7 @@
     {
       "id": "dialogue-0015",
       "en": "He lives in Bremminglar, a small town close to Almuj. Go meet him, I'll wait for your return.",
-      "ru": "Он живёт в Бреммингларе, это маленький городок возле Алмуджа. Сходи к нему, а я пока подожду.",
+      "ru": "§r§bОн живёт в Бреммингларе, это маленький городок возле Алмуджа. Сходи к нему, а я пока подожду.§r§f",
       "speaker": "Tarod",
       "stage": "Stage 3"
     },
@@ -234,7 +234,7 @@
     {
       "id": "dialogue-0033",
       "en": "Bring me the weapons of your friend, and I'll see if I can do something with it!",
-      "ru": "Принеси оружие своего друга, и я посмотрю, что смогу сделать!",
+      "ru": "§r§bПринеси оружие своего друга, и я посмотрю, что смогу сделать!§r§f",
       "speaker": "The Blacksmith",
       "stage": "Stage 6"
     },
@@ -437,7 +437,7 @@
     {
       "id": "dialogue-0062",
       "en": "It is done. You should be able to enter the tomb now. Be careful.",
-      "ru": "Готово. Теперь ты должен суметь войти в гробницу. Будь осторожен.",
+      "ru": "§r§fГотово. §r§bТеперь ты должен суметь войти в гробницу.§r§f Будь осторожен.",
       "speaker": "Wedyf",
       "stage": "Stage 8"
     },
@@ -493,13 +493,13 @@
     {
       "id": "hub-20261019-dialogue-98ac527b984e",
       "en": "[<num> Depressing Stick], [<num> Depressing Spear], [<num> Depressing Bow] and [<num> Depressing Shears] will do the trick.",
-      "ru": "Нужны [1 Depressing Stick], [1 Depressing Spear], [1 Depressing Bow] и [1 Depressing Shears]. Этого хватит.",
+      "ru": "Нужны §3[<num> Depressing Stick]§r, §3[<num> Depressing Spear]§r, §3[<num> Depressing Bow]§r и §3[<num> Depressing Shears]§r. Этого хватит.",
       "speaker": "The Blacksmith",
       "stage": ""
     },
     {
       "id": "hub-20261019-dialogue-a764a04e4d2d",
-      "en": "Bring me [<num> Depressing Stick], [<num> Depressing Spear], [<num> Depressing Bow] and [<num> Depressing Shear] so I can extract the soul from them.",
+      "en": "Bring me [<num> Depressing Stick] , [<num> Depressing Spear] , [<num> Depressing Bow] and [<num> Depressing Shear] so I can extract the soul from them",
       "ru": "§r§fПринеси мне §r§3[<num> Depressing Stick]§r§f, §r§3[<num> Depressing Spear]§r§f, §r§3[<num> Depressing Bow]§r§f и §r§3[<num> Depressing Shear]§r§f, чтобы я мог извлечь из них душу.",
       "speaker": "The Blacksmith",
       "stage": ""
@@ -518,6 +518,34 @@
       "speaker": "",
       "stage": "",
       "kind": "dialogue"
+    },
+    {
+      "id": "b6-d-0001",
+      "en": "Think you can get those from monsters somewhere 'round Nesaak.",
+      "ru": "Думаю, раздобыть их можно с монстров где-нибудь вокруг Несаака.",
+      "stage": "",
+      "speaker": "The Blacksmith"
+    },
+    {
+      "id": "b6-d-0002",
+      "en": "How is your quest coming along? I am still waiting for the items I asked of you.",
+      "ru": "Ну как продвигаются поиски? Я всё ещё жду вещи, о которых тебя просил.",
+      "stage": "",
+      "speaker": "Wedyf"
+    },
+    {
+      "id": "b6-d-0003",
+      "en": "Bob",
+      "ru": "Боб",
+      "stage": "",
+      "speaker": "Tarod"
+    },
+    {
+      "id": "b6-d-0004",
+      "en": "Welcome back to our humble little town!",
+      "ru": "С возвращением в наш скромный городок!",
+      "stage": "",
+      "speaker": "Wedyf"
     }
   ],
   "objectives": [

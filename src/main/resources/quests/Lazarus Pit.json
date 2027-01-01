@@ -105,7 +105,7 @@
     {
       "id": "dialogue-0015",
       "en": "Some conspiracy theorists think that the Lazarus Pit is the issue. It's an urban legend, a well of water that can revive the dead.",
-      "ru": "Некоторые любители теорий заговора считают, что во всём виноват Лазарев колодец. Такая местная байка - колодец с водой, способной оживлять мёртвых.",
+      "ru": "§r§fНекоторые любители теорий заговора считают, что во всём виноват §r§eЛазарев колодец§r§f. Такая местная байка - колодец с водой, способной оживлять мёртвых.",
       "speaker": "Burtur",
       "stage": "Stage 1"
     },
@@ -119,7 +119,7 @@
     {
       "id": "dialogue-0017",
       "en": "Of course, no one knows where it is, since it's just rumors, but there's supposedly an \"Order\" of pit-keepers. Conveniently long dead, and buried in that small graveyard just north of here.",
-      "ru": "Конечно, никто не знает, где он находится, потому что всё это одни слухи. Но, говорят, существовал некий \"Орден\" хранителей колодца. Очень удобно, что они давно померли и похоронены на маленьком кладбище к северу отсюда.",
+      "ru": "§r§fКонечно, никто не знает, где он находится, потому что всё это одни слухи. Но, говорят, существовал некий \"Орден\" хранителей колодца. Очень удобно, что они давно померли и похоронены на §r§bмаленьком кладбище к северу отсюда§r§f.",
       "speaker": "Burtur",
       "stage": "Stage 1"
     },
@@ -140,7 +140,7 @@
     {
       "id": "dialogue-0020",
       "en": "Have you checked out that small graveyard north of here yet? Remember, you're looking for any clues about that Lazarus Pit \"Order.\"",
-      "ru": "Ты уже проверил то маленькое кладбище к северу отсюда? Напоминаю, ищешь любые зацепки про тот самый \"Орден\" Лазарева колодца.",
+      "ru": "Ты уже проверил то §bмаленькое кладбище к северу отсюда§r? Напоминаю, ищешь любые зацепки про тот самый \"Орден\" Лазарева колодца.",
       "speaker": "Burtur",
       "stage": "Stage 1"
     },
@@ -237,7 +237,7 @@
     },
     {
       "id": "dialogue-0034",
-      "en": "As important as I am, you must still check with the other graves, though you certainly have my blessing to enter.",
+      "en": "As important as I am, you must still check with the other graves, though you certainly have my blessing to enter",
       "ru": "Как бы я ни был важен, тебе всё равно придётся поговорить и с остальными могилами. Но моё благословение на вход у тебя есть.",
       "speaker": "Lord Plaatic the Kind",
       "stage": "Stage 1"
@@ -315,14 +315,14 @@
     {
       "id": "dialogue-0045",
       "en": "Could you feed my cat for me? I know Mrs. Fluffles must be so lonely after all these years. My old house is just south of here, over at [-1105, 42, -5381], just pop some food down for her? Thank you!",
-      "ru": "Не мог бы ты покормить мою кошку? Уверен, миссис Флаффлс так одиноко все эти годы. Мой старый дом прямо к югу отсюда, вон там [-1105, 42, -5381], просто оставь ей немного еды, ладно? Спасибо!",
+      "ru": "§r§fНе мог бы ты покормить мою кошку? Уверен, миссис Флаффлс так одиноко все эти годы. Мой старый дом прямо к югу отсюда, вон там §r§3[-1105, 42, -5381]§r§f, просто оставь ей немного еды, ладно? Спасибо!",
       "speaker": "Poclo Wabblebuff of Gelibord",
       "stage": "Stage 1"
     },
     {
       "id": "dialogue-0046",
       "en": "Please, kind adventurer! Feed Mrs. Fluffles for me. I'm sure she's just so lonely, in that big old house at [-1105, 42, -5381]",
-      "ru": "Пожалуйста, добрый искатель приключений! Покорми миссис Флаффлс за меня. Уверен, ей ужасно одиноко в том большом старом доме на [-1105, 42, -5381]",
+      "ru": "Пожалуйста, добрый искатель приключений! Покорми миссис Флаффлс за меня. Уверен, ей ужасно одиноко в том большом старом доме на §f[-1105, 42, -5381]§r",
       "speaker": "Poclo Wabblebuff of Gelibord",
       "stage": "Stage 1"
     },
@@ -378,7 +378,7 @@
     {
       "id": "dialogue-0054",
       "en": "... In times of great need, one can find... at [-957, 47, -5438].",
-      "ru": "... Во времена великой нужды можно найти... на [-957, 47, -5438].",
+      "ru": "§r§f... Во времена великой нужды можно найти... на §r§3[-957, 47, -5438]§r§f.",
       "speaker": "Old Book",
       "stage": "Stage 1"
     },
@@ -456,7 +456,7 @@
     {
       "id": "hub-alias-a12bcebf1714",
       "en": "' Chapel of an ancient order '? There's a chapel just northwest of here. I'd say investigate that! I have to stick around here in case of another attack, but...",
-      "ru": "Часовня древнего ордена? Тут к северо-западу как раз есть часовня. Думаю, стоит её проверить! Я бы и сам пошёл, но мне надо оставаться здесь на случай новой атаки...",
+      "ru": "§r§eЧасовня древнего ордена§r§f? Тут §r§bк северо-западу§r§f как раз есть часовня. Думаю, стоит её проверить! Я бы и сам пошёл, но мне надо оставаться здесь на случай новой атаки...",
       "speaker": "",
       "stage": "",
       "kind": "dialogue"
@@ -467,9 +467,36 @@
       "ru": "Но здешние мертвецы все поднимаются из реки. А она течёт прямо через город, так что... сам понимаешь, в чём беда.",
       "speaker": "Burtur",
       "stage": "Stage 1"
+    },
+    {
+      "id": "b7-d-0001",
+      "en": "Oh, thank you so much! I was so worried that after my death she wouldn't be okay... What a relief!",
+      "ru": "О, спасибо тебе огромное! Я так переживал, что после моей смерти с ней что-то случится... Какое облегчение!",
+      "stage": "",
+      "speaker": "Poclo Wabblebuff"
+    },
+    {
+      "id": "b7-d-0002",
+      "en": "You have my blessing to enter the crypt! Make sure to check with the other graves as well though.",
+      "ru": "Благословляю тебя войти в склеп! Только не забудь проверить и остальные могилы.",
+      "stage": "",
+      "speaker": "Poclo Wabblebuff"
     }
   ],
-  "choices": [],
+  "choices": [
+    {
+      "id": "b7-c-0001",
+      "en": "She's dead.",
+      "ru": "Она мертва.",
+      "stage": ""
+    },
+    {
+      "id": "b7-c-0002",
+      "en": "She's fine.",
+      "ru": "С ней всё хорошо.",
+      "stage": ""
+    }
+  ],
   "objectives": [
     {
       "id": "objective-b2f77f80fecc",
@@ -485,6 +512,78 @@
       "id": "objective-u2611-258",
       "en": "Open the crypt door at [<num>, <num>, <num>].",
       "ru": "§7Откройте дверь склепа: §f[<num>, <num>, <num>]",
+      "stage": ""
+    },
+    {
+      "id": "b7-o-0001",
+      "en": "Find the body of the Order's mage in Gelibord's graveyard at [<num>, <num>, <num>].",
+      "ru": "Найти тело мага Ордена на кладбище Гелиборда [<num>, <num>, <num>].",
+      "stage": ""
+    },
+    {
+      "id": "b7-o-0002",
+      "en": "Locate the chapel mentioned by the talisman, or return to Burtur for assistance.",
+      "ru": "Найти часовню, о которой упоминалось в талисмане, или вернуться к Буртуру за помощью.",
+      "stage": ""
+    },
+    {
+      "id": "b7-o-0003",
+      "en": "Investigate the Order's chapel northwest of Gelibord at [<num>, <num>, <num>].",
+      "ru": "Обследовать часовню Ордена к северо-западу от Гелиборда [<num>, <num>, <num>].",
+      "stage": ""
+    },
+    {
+      "id": "b7-o-0004",
+      "en": "Solve the crypt's riddle to 'bring the water of life anew' to the graves.",
+      "ru": "Разгадать загадку склепа, чтобы \"вновь даровать воду жизни\" могилам.",
+      "stage": ""
+    },
+    {
+      "id": "b7-o-0005",
+      "en": "Revive the people in the tombs with the Lazarus Water and complete their tasks.",
+      "ru": "Оживить покоящихся в гробницах водой Лазаря и выполнить их просьбы.",
+      "stage": ""
+    },
+    {
+      "id": "b7-o-0006",
+      "en": "Investigate the crypt's inner chamber at [<num>, <num>, <num>].",
+      "ru": "Обследовать внутренний зал склепа [<num>, <num>, <num>].",
+      "stage": ""
+    },
+    {
+      "id": "b7-o-0007",
+      "en": "Find the entrance to the Lazarus Pit at [<num>, <num>, <num>].",
+      "ru": "Найти вход в Лазарев колодец [<num>, <num>, <num>].",
+      "stage": ""
+    },
+    {
+      "id": "b7-o-0008",
+      "en": "Follow the path to the Lazarus pit at [<num>, <num>, <num>] and enter the Pit.",
+      "ru": "Пройти по тропе к Лазареву колодцу [<num>, <num>, <num>] и спуститься внутрь.",
+      "stage": ""
+    },
+    {
+      "id": "b7-o-0009",
+      "en": "Follow the cave to find the Lazarus Pit.",
+      "ru": "Пройти по пещере, чтобы найти Лазарев колодец.",
+      "stage": ""
+    },
+    {
+      "id": "b7-o-0010",
+      "en": "Jump down to the Lazarus Pit and investigate the water pillar at [<num>, <num>, <num>].",
+      "ru": "Спрыгнуть в Лазарев колодец и осмотреть водяной столб [<num>, <num>, <num>].",
+      "stage": ""
+    },
+    {
+      "id": "b7-o-0011",
+      "en": "Find a way to block off the water pillar in the Lazarus Pit.",
+      "ru": "Найти способ перекрыть водяной столб в Лазаревом колодце.",
+      "stage": ""
+    },
+    {
+      "id": "b7-o-0012",
+      "en": "Tell Burtur that you have blocked off the Lazarus Pit at [<num>, <num>, <num>].",
+      "ru": "Сообщить Буртуру [<num>, <num>, <num>], что Лазарев колодец перекрыт.",
       "stage": ""
     }
   ]

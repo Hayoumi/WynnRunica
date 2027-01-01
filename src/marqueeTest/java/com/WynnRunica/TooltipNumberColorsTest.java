@@ -91,6 +91,12 @@ public final class TooltipNumberColorsTest {
                 "Missing translated values cannot shift colors");
         Text textOnly = part("Без чисел", 0xFFFFFF);
         expect(TooltipNumberColors.preserve(source, textOnly) == textOnly, "Non-numeric lines stay untouched");
+
+        Text recipeSrc = part("✔ Lv. 10: ", 0x55FF55).append(part("2", 0xFFFFFF)).append(part(" Granite Gem", 0xAAAAAA));
+        Text recipeRu = TextEmojiUtils.rebuild("§c✖ Ур. 10: §7§f2 §7Granite Gem", List.of(), Style.EMPTY);
+        Text recipeFixed = TooltipNumberColors.preserve(recipeSrc, recipeRu);
+        expectColor(recipeFixed, "✔ Ур. 10:", 0x55FF55);
+        expectColor(recipeFixed, "Granite Gem", 0xAAAAAA);
         System.out.println("Tooltip source numeric colors passed");
     }
 

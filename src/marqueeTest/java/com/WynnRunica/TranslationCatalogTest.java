@@ -71,6 +71,38 @@ public final class TranslationCatalogTest {
         long millis = (System.nanoTime() - started) / 1_000_000;
         System.out.println("Typing an unknown line among " + npcLines + " Random NPC lines: " + millis + " ms");
         check(millis < 3000, "06.10: typing an untranslated line must not freeze the game, took " + millis + " ms");
+        DialogueTypingMatcher sewerMatcher = new DialogueTypingMatcher();
+        DialogueTypingMatcher.Result sewerEarly = sewerMatcher.find(
+                "ke", "The Sewers of Ragni", "Jenprest", false,
+                TranslationManager.translations, TranslationManager.questTranslations, TranslationManager.questToKeys,
+                TranslationManager.questSpeakerToKeys, TranslationManager.speakerToKeys, TranslationManager.speakerTranslations);
+        check(sewerEarly != null && sewerEarly.translation().contains("Внутри не расслабляйся"),
+                "30.12: Sewers of Ragni translates from 2 chars with speaker scoping: " + sewerEarly);
+        DialogueTypingMatcher sewerSoldier = new DialogueTypingMatcher();
+        DialogueTypingMatcher.Result soldierPreview = sewerSoldier.find(
+                "sol", "The Sewers of Ragni", "Jenprest", false,
+                TranslationManager.translations, TranslationManager.questTranslations, TranslationManager.questToKeys,
+                TranslationManager.questSpeakerToKeys, TranslationManager.speakerToKeys, TranslationManager.speakerTranslations);
+        check(soldierPreview != null && soldierPreview.visibleTranslation().startsWith("Сол"),
+                "30.12: Soldier! lines preview shared Russian prefix from char 3: " + soldierPreview);
+        DialogueTypingMatcher sewerGlobalMatcher = new DialogueTypingMatcher();
+        DialogueTypingMatcher.Result sewerGlobal = sewerGlobalMatcher.find(
+                "butthat'sjust", null, false,
+                TranslationManager.translations, TranslationManager.questTranslations, TranslationManager.questToKeys);
+        check(sewerGlobal != null && sewerGlobal.translation().contains("Но это всего лишь история!"),
+                "24.12: global typing lookup also translates equivalent variants early: " + sewerGlobal);
+        String jenprestLine = TranslationManager.getTranslationInContext(
+                "Anyway, I've found the blockage. It's right up ahead.", "The Sewers of Ragni", "dialogue");
+        check(jenprestLine != null && jenprestLine.contains("нашла"),
+                "24.12: Jenprest uses female gender in The Sewers of Ragni: " + jenprestLine);
+        check("§f- §7Ближайший Уровень".equals(TranslationManager.getGuiTranslation("§f- §7Closest Level")),
+                "30.12: selected sort option inherits translation from unselected entry");
+        check("§f- §7Наименьший Уровень".equals(TranslationManager.getGuiTranslation("§f- §7Lowest Level")),
+                "30.12: selected Lowest Level translates properly");
+        check("§f- §7Квест".equals(TranslationManager.getGuiTranslation("§f- §7Quest")),
+                "30.12: selected filter option translates properly");
+        check("§7- §8Больше Музыки для Жилья".equals(TranslationManager.getGuiTranslation("§7- §8More Housing Music")),
+                "30.12: unselected housing toggle inherits translation from selected entry");
         try (var files = java.nio.file.Files.walk(Path.of("src/main/resources/gui"))) {
             for (Path file : files.filter(path -> path.toString().endsWith(".json")).toList()) {
                 checkCombos(com.google.gson.JsonParser.parseString(java.nio.file.Files.readString(file)), file);

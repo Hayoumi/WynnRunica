@@ -45,7 +45,7 @@
     {
       "id": "dialogue-0006",
       "en": "Would you mind helping us? Talk to Hallfred about this treaty. He lives on another ice island nearby.",
-      "ru": "Не поможешь нам? Поговори с Халлфредом насчёт договора. Он живёт на другом ледяном острове неподалёку.",
+      "ru": "§r§fНе поможешь нам? Поговори с Халлфредом насчёт договора. §r§bОн живёт на другом ледяном острове неподалёку.§r§f",
       "speaker": "Adigard",
       "stage": "Stage 1"
     },
@@ -80,7 +80,7 @@
     {
       "id": "dialogue-0011",
       "en": "Pure gold, very valuable and rare! Tell him I'll be waiting for it. And none of that silly story again.",
-      "ru": "Чистое золото, очень редкое и ценное! Скажи ему, что я жду. И без этих глупых баек.",
+      "ru": "§r§fЧистое золото, очень редкое и ценное! §r§bСкажи ему, что я жду.§r§f И без этих глупых баек.",
       "speaker": "Hallfred",
       "stage": "Stage 2"
     },
@@ -129,7 +129,7 @@
     {
       "id": "dialogue-0018",
       "en": "Sail north. That is where they attacked us many years ago. It should be easy to find, I'm sure they are anchored there in glory... Thank you.",
-      "ru": "Плыви на север. Именно там они напали на нас много лет назад. Найти их должно быть несложно. Уверен, их корабль и сейчас стоит там на якоре во всей красе... Спасибо тебе.",
+      "ru": "§r§bПлыви на север. Именно там они напали на нас много лет назад. Найти их должно быть несложно. Уверен, их корабль и сейчас стоит там на якоре во всей красе... Спасибо тебе.§r§f",
       "speaker": "Adigard",
       "stage": "Stage 3"
     },
@@ -193,6 +193,34 @@
       "en": "Find the ghost ship and bring back [Ancient Treasure] to Hallfred",
       "ru": "Найти корабль-призрак и принести Халлфреду [Древнее сокровище].",
       "stage": "Stage 4"
+    },
+    {
+      "id": "b5-obj-51af90b2e8a4",
+      "en": "Talk to Hallfred about the peace treaty [<num>, <num>, <num>]",
+      "ru": "Поговорите с Халлфредом о мирном договоре [<num>, <num>, <num>]",
+      "speaker": "",
+      "stage": ""
+    },
+    {
+      "id": "b5-obj-5fb5aa0cbb7c",
+      "en": "Talk back to Adigard about Hallfred's response at [<num>, <num>, <num>]",
+      "ru": "Вернитесь к Адигарду и передайте ответ Халлфреда [<num>, <num>, <num>]",
+      "speaker": "",
+      "stage": ""
+    },
+    {
+      "id": "b5-obj-a0b3955db55a",
+      "en": "Find the ghost ship by heading north of the Ice Islands and bring back [Ancient Treasure] to Hallfred at [<num>, <num>, <num>]",
+      "ru": "Найдите корабль-призрак к северу от Ледяных островов и принесите [Древнее сокровище] Халлфреду [<num>, <num>, <num>]",
+      "speaker": "",
+      "stage": ""
+    },
+    {
+      "id": "b5-obj-3a8b96994f30",
+      "en": "Talk to Hallfred about the peace [<num>, <num>, <num>]",
+      "ru": "Поговорите с Халлфредом о мире [<num>, <num>, <num>]",
+      "speaker": "",
+      "stage": ""
     }
   ],
   "choices": []

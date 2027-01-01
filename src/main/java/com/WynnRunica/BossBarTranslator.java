@@ -22,6 +22,9 @@ import java.util.regex.Pattern;
 public final class BossBarTranslator {
     private static final Map<Text, Text> CACHE = new WeakHashMap<>();
     private static final Pattern LEVEL_BAR = Pattern.compile("^(?:§.)*Lv\\. \\d+.* - (?:§.)*[\\d.,]+% XP$");
+    private static final Pattern BOMB_BAR = Pattern.compile(
+            "(?i)^(?:§.)*(?:\\d+x\\s+)?(?:more Chest Loot|Free Dungeon Entry|Double Combat XP|Double Profession XP|Double Profession Speed|Double Loot|More Loot Quality|Disguise Bomb) from \\S+ \\[\\d+[ms]\\]$");
+    private static final Pattern BOMB_TIME = Pattern.compile("\\[(\\d+)([ms])\\]");
     private static final boolean DEBUG = Boolean.getBoolean("wynnrunica.debug");
     private static final Set<String> REMEMBERED = ConcurrentHashMap.newKeySet();
     private static volatile BooleanSupplier npcEnabled =
@@ -60,6 +63,7 @@ public final class BossBarTranslator {
 
         if (allowChat) {
             if (LEVEL_BAR.matcher(raw).matches()) return translateLevelBar(original);
+            if (BOMB_BAR.matcher(raw).matches()) return translateBombBar(original);
             Text titleTranslated = GuiTranslator.translateTitle(original);
             if (titleTranslated != null && titleTranslated != original) return titleTranslated;
         }
@@ -100,6 +104,25 @@ public final class BossBarTranslator {
         MutableText out = Text.empty();
         original.visit((style, value) -> {
             out.append(Text.literal(value.replace("Lv. ", "Ур. ").replace("% XP", "% опыта")).setStyle(style));
+            return Optional.empty();
+        }, Style.EMPTY);
+        return out;
+    }
+
+    private static Text translateBombBar(Text original) {
+        MutableText out = Text.empty();
+        original.visit((style, value) -> {
+            String replaced = value
+                    .replace("more Chest Loot from ", "больше лута из сундуков от ")
+                    .replace("Free Dungeon Entry from ", "Бесплатный вход в подземелья от ")
+                    .replace("Double Combat XP from ", "2x боевой опыт от ")
+                    .replace("Double Profession XP from ", "2x опыт профессий от ")
+                    .replace("Double Profession Speed from ", "2x скорость профессий от ")
+                    .replace("Double Loot from ", "2x лут от ")
+                    .replace("More Loot Quality from ", "Больше качества лута от ")
+                    .replace("Disguise Bomb from ", "Бомба маскировки от ");
+            replaced = BOMB_TIME.matcher(replaced).replaceAll(m -> "[" + m.group(1) + ("m".equals(m.group(2)) ? "м" : "с") + "]");
+            TextEmojiUtils.appendStyled(out, replaced, style);
             return Optional.empty();
         }, Style.EMPTY);
         return out;

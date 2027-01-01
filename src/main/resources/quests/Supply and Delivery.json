@@ -72,8 +72,8 @@
     },
     {
       "id": "dialogue-0009",
-      "en": "All you need to do is go over to the Trade Market, and buy the supply crate for me. Please?",
-      "ru": "§r§fВсё, что нужно - §r§bподойти к Торговому Рынку§r§f и §r§bкупить для меня ящик припасов§r§f. Ну пожалуйста?",
+      "en": "All you need to do is go over to the Trade Market , and buy the supply crate for me. It's not that hard!",
+      "ru": "§r§fТебе нужно всего-то §r§bсходить на Торговую площадку§r§f и §r§bкупить для меня ящик припасов§r§f. Это же проще простого!",
       "speaker": "Ope",
       "stage": "Stage 1"
     },
@@ -297,7 +297,7 @@
     {
       "id": "dialogue-0041",
       "en": "Well, you see. I really don't want to do it. And I'm not going to!",
-      "ru": "Ну, понимаешь. Мне очень не хочется этим заниматься. И я не буду!",
+      "ru": "§r§fНу, понимаешь. Мне §r§#00EB34очень§r§f не хочется этим заниматься. И я не буду!",
       "speaker": "с вики: варианты выбора и реплики, потерянные парсером",
       "stage": "Stage 3"
     },
@@ -416,7 +416,7 @@
     {
       "id": "dialogue-ffae6f7f3f25",
       "en": "So either you run the supplies to Alekin Village... or we both run away and start new lives, and we avoid the consequences of our actions!",
-      "ru": "Так что либо ты тащишь припасы в Алекин... либо мы оба сбегаем, начинаем новую жизнь и уходим от последствий!",
+      "ru": "§r§fТак что либо ты §r§bтащишь припасы в Алекин...§r§f §r§#00EB34либо§r§f мы оба сбегаем, начинаем новую жизнь и уходим от последствий!",
       "speaker": "Ope",
       "stage": "Stage 3"
     },
@@ -434,6 +434,20 @@
       "speaker": "",
       "stage": "",
       "kind": "dialogue"
+    },
+    {
+      "id": "b3-dlg-e920ed7a2210",
+      "en": "All you need to do is go over to the Trade Market, and buy the supply crate for me. It's not that hard!",
+      "ru": "Тебе нужно всего-то сходить на Торговую площадку и купить для меня ящик припасов. Это же проще простого!",
+      "speaker": "Ope",
+      "stage": ""
+    },
+    {
+      "id": "b3-dlg-cc0aa55eaf79",
+      "en": "Well? Did you buy the supply crate yet?",
+      "ru": "Ну? Ты уже купил ящик припасов?",
+      "speaker": "Ope",
+      "stage": ""
     }
   ],
   "objectives": [
@@ -482,5 +496,18 @@
       "kind": "objective"
     }
   ],
-  "choices": []
+  "choices": [
+    {
+      "id": "mega-ch-572a153d5e94",
+      "en": "Why can't you just take the supplies?",
+      "ru": "А почему ты сам не можешь отнести припасы?",
+      "stage": ""
+    },
+    {
+      "id": "mega-ch-f7a64b73e3f3",
+      "en": "Fine, I'll take the crate to the village.",
+      "ru": "Ладно, я отнесу ящик в деревню.",
+      "stage": ""
+    }
+  ]
 }

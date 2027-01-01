@@ -63,7 +63,7 @@
     {
       "id": "dialogue-0009",
       "en": "Wait a moment, <playername>. I have one more thing I would like to say before we enter.",
-      "ru": "Подожди минуту, <playername>. Я хочу сказать ещё кое-что, прежде чем мы войдём.",
+      "ru": "§r§bПодожди минуту, <playername>. Я хочу сказать ещё кое-что, прежде чем мы войдём.§r§f",
       "speaker": "Lari",
       "stage": "Stage 1"
     },
@@ -189,7 +189,7 @@
     {
       "id": "dialogue-0027",
       "en": "[Gavellian Spell]!",
-      "ru": "[Гавельское заклинание]!",
+      "ru": "§d[Гавельское заклинание]§r!",
       "speaker": "Lari",
       "stage": "Stage 1"
     },
@@ -301,7 +301,7 @@
     {
       "id": "dialogue-0043",
       "en": "[Gavellian Spell].",
-      "ru": "[Гавельское заклинание]!",
+      "ru": "§d[Гавельское заклинание]§r!",
       "speaker": "Lari",
       "stage": "Stage 1"
     },
@@ -350,7 +350,7 @@
     {
       "id": "dialogue-0050",
       "en": "Follow the path! The way there is up the big cliff where we first entered the Realm.",
-      "ru": "Иди по тропе! Путь туда ведёт наверх, на ту большую скалу, откуда мы впервые вошли в этот мир.",
+      "ru": "§r§bИди по тропе! Путь туда ведёт наверх, на ту большую скалу, откуда мы впервые вошли в этот мир.§r§f",
       "speaker": "Lari",
       "stage": "Stage 1"
     },
@@ -546,7 +546,7 @@
     {
       "id": "dialogue-0078",
       "en": "[Gavellian Spell]! [Gavellian Spell]!",
-      "ru": "[Гавельское заклинание]! [Гавельское заклинание]!",
+      "ru": "§d[Гавельское заклинание]§r! §d[Гавельское заклинание]§r!",
       "speaker": "Lari",
       "stage": "Stage 1"
     },
@@ -680,10 +680,31 @@
     {
       "id": "hub-alias-20f073da77b6",
       "en": "I have a slight idea of where I'm headed, but... If I'm able to handle him , then maybe I'm powerful enough for this.",
-      "ru": "Я примерно представляю, куда мне идти, но... Если я могу справиться с §lним, то, возможно, мне хватит сил и на это.",
+      "ru": "§r§7Я примерно представляю, куда мне идти, но... Если я могу справиться с §r§7§lним, то, возможно, мне хватит сил и на это.§r§f",
       "speaker": "",
       "stage": "",
       "kind": "dialogue"
+    },
+    {
+      "id": "b7-d-0001",
+      "en": "biodh an solas seo anois.",
+      "ru": "biodh an solas seo anois.",
+      "stage": "",
+      "speaker": "Lari"
+    },
+    {
+      "id": "b7-d-0002",
+      "en": "The buzzing stopped.",
+      "ru": "Жужжание стихло.",
+      "stage": "",
+      "speaker": "Lari"
+    },
+    {
+      "id": "b7-d-0003",
+      "en": "<playername>... I apologize for leaving you like that. I felt like this was my only chance at defeating this plague - by attacking its core.",
+      "ru": "<playername>... Прости, что вот так тебя бросила. Мне казалось, это мой единственный шанс одолеть эту чуму - ударить в самое её сердце.",
+      "stage": "",
+      "speaker": "Lari"
     }
   ],
   "choices": [],
@@ -747,6 +768,12 @@
       "id": "objective-75f2e9984d94",
       "en": "Enter the monolith.",
       "ru": "Войти в монолит."
+    },
+    {
+      "id": "b7-o-0001",
+      "en": "Meet up with Lari at [<num>, <num>, <num>].",
+      "ru": "Встретиться с Лари [<num>, <num>, <num>].",
+      "stage": ""
     }
   ]
 }

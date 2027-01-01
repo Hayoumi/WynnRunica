@@ -59,21 +59,21 @@
     {
       "id": "dialogue-0008",
       "en": "Lives a cursed sheep, with the color of lime...",
-      "ru": "Зелёный проклятый баран прячется от глаз чужих...",
+      "ru": "§r§bЗелёный проклятый баран прячется от глаз чужих...§r§f",
       "speaker": "",
       "stage": "Stage 1"
     },
     {
       "id": "dialogue-0009",
       "en": "Lead it down the trail, headed to the slime...",
-      "ru": "По тропе к слизи его веди...",
+      "ru": "§r§bПо тропе к слизи его веди...§r§f",
       "speaker": "",
       "stage": "Stage 1"
     },
     {
       "id": "dialogue-0010",
       "en": "Sacrifice its soul, in the blood and the grime.",
-      "ru": "Душу принеси в жертву, в крови и грязи.",
+      "ru": "§r§bДушу принеси в жертву, в крови и грязи.§r§f",
       "speaker": "",
       "stage": "Stage 1"
     },
@@ -699,5 +699,34 @@
       "kind": "objective"
     }
   ],
-  "choices": []
+  "choices": [
+    {
+      "id": "b3-ch-5ffb9b5e1115",
+      "en": "Just checking in on the situation!",
+      "ru": "Просто проверяю, как обстановка!",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b3-ch-9ef251ed7279",
+      "en": "Where can I buy potions?",
+      "ru": "Где тут можно купить зелья?",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b3-ch-ffd796431df0",
+      "en": "Do you know anything further about the heat?",
+      "ru": "Знаешь ещё что-нибудь про эту жару?",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b3-ch-85ae381b99de",
+      "en": "Is this seriously the only way into the Jungle?",
+      "ru": "Это серьёзно единственный путь в Джунгли?",
+      "speaker": "Choice",
+      "stage": ""
+    }
+  ]
 }

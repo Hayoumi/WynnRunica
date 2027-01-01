@@ -66,7 +66,7 @@
     {
       "id": "dialogue-0009",
       "en": "Every siphoned shipment has gone through Dado. Interrogate him! He hangs out past the big red tent, near the house with red flags.",
-      "ru": "Все пропавшие поставки проходили через Дадо. Допроси его! Обычно он тусуется за большим красным шатром, возле дома с красными флагами.",
+      "ru": "§r§fВсе пропавшие поставки проходили через Дадо. Допроси его! Обычно он тусуется за большим красным шатром, §r§bвозле дома с красными флагами.§r§f",
       "speaker": "Nasea",
       "stage": "Stage 1"
     },
@@ -206,7 +206,7 @@
     {
       "id": "dialogue-0029",
       "en": "There is a cave infested with spiders, and covered with webs in the western mountain. It is the only place it grows outside of Aldorei, unfortunately.",
-      "ru": "На западной горе есть пещера, кишащая пауками и вся затянутая паутиной. Это единственное место за пределами Альдореи, где он растёт.",
+      "ru": "§r§bНа западной горе§r§f есть пещера, кишащая пауками и вся затянутая паутиной. Это единственное место за пределами Альдорея, где он растёт.",
       "speaker": "Lari",
       "stage": "Stage 3"
     },
@@ -255,7 +255,7 @@
     {
       "id": "dialogue-0036",
       "en": "Not sure why you need to- What? Where's Popo? Uh, he said he'd meet me at the cart track overpass, near the teal flags.",
-      "ru": "Не понял, зачем тебе это- Что? Где Попо? Эм, он сказал, что встретит меня у моста над вагонеточной дорогой, возле бирюзовых флагов.",
+      "ru": "§r§fНе понял, зачем тебе это- Что? Где Попо? Эм, он сказал, что встретит меня у §r§bмоста над вагонеточной дорогой, возле бирюзовых флагов.§r§f",
       "speaker": "Dado",
       "stage": "Stage 5"
     },
@@ -303,8 +303,8 @@
     },
     {
       "id": "dialogue-0043",
-      "en": "Use the small rail here, flick the lever. It'll look like you're just...doing what humans do, instead of drawing suspicion.",
-      "ru": "Езжай по этим рельсам, дёрни рычаг. Будет выглядеть так, будто ты просто... занимаешься своими человеческими делами. Никто ничего не заподозрит.",
+      "en": "Use the small rail here, push that button on the post . It'll look like you're just...doing what humans do, instead of drawing suspicion.",
+      "ru": "Воспользуйся этой маленькой веткой, нажми кнопку на столбе. Будет выглядеть так, будто ты просто... делаешь свои человеческие дела, и не вызовешь подозрений.",
       "speaker": "Popo",
       "stage": "Stage 6"
     },
@@ -500,7 +500,7 @@
     {
       "id": "dialogue-0071",
       "en": "Take the elevator past the yellow flags and go into the private site, you have my permission. I'll meet you up there.",
-      "ru": "Езжай на подъёмнике за жёлтыми флагами и заходи в закрытую зону, я разрешаю. Встречу тебя наверху.",
+      "ru": "§r§bЕзжай на подъёмнике за жёлтыми флагами и заходи в закрытую зону, я разрешаю. Встречу тебя наверху.§r§f",
       "speaker": "Nasea",
       "stage": "Stage 9"
     },
@@ -521,7 +521,7 @@
     {
       "id": "dialogue-0074",
       "en": "So, if you can open up this area, you'll get access to the mine and whatever you find in it.",
-      "ru": "Так что если сможешь расчистить здесь проход, получишь доступ к шахте и ко всему, что в ней найдёшь.",
+      "ru": "§r§fТак что если сможешь §r§bрасчистить здесь проход§r§f, получишь доступ к шахте и ко всему, что в ней найдёшь.",
       "speaker": "Nasea",
       "stage": "Stage 10"
     },
@@ -542,7 +542,7 @@
     {
       "id": "dialogue-0077",
       "en": "Dado won't budge about the topic. Maybe Nasea has an idea to get him to confess.",
-      "ru": "Дадо ни в какую не хочет говорить на эту тему. Может, Насеа придумает, как добиться признания.",
+      "ru": "§r§7Дадо ни в какую не хочет говорить на эту тему. Может, §r§bНасеа§r§7 придумает, как добиться признания.§r§f",
       "speaker": "",
       "stage": "Stage 2"
     },
@@ -556,7 +556,7 @@
     {
       "id": "dialogue-0079",
       "en": "You press the flower up against his nose while he's laughing. Dado gets a big whiff of the petals, and immediately his expression goes slack.",
-      "ru": "Вы подносите цветок к его носу, пока он смеётся. Дадо глубоко вдыхает запах лепестков, и его лицо тут же становится безвольным.",
+      "ru": "§r§7Вы подносите цветок к его носу, пока он смеётся. Дадо глубоко вдыхает запах лепестков, и его лицо тут же становится безвольным.§r§f",
       "speaker": "",
       "stage": "Stage 5"
     },
@@ -673,6 +673,34 @@
       "ru": "Короче, давай так. За то, что ты всё это раскопал, я заплачу тебе уже сейчас, а если сделаешь для меня ещё одну мелочь, получишь сверху бонус.",
       "speaker": "Nasea",
       "stage": "Stage 9"
+    },
+    {
+      "id": "b3-dlg-1b24097531b5",
+      "en": "Come back when you have a solid lead on the missing quartz.",
+      "ru": "Возвращайся, когда найдёшь реальную зацепку насчёт пропавшего кварца.",
+      "speaker": "Nasea",
+      "stage": ""
+    },
+    {
+      "id": "b3-dlg-54d4d4ea9379",
+      "en": "Use the small rail here, push that button on the post. It'll look like you're just...doing what humans do, instead of drawing suspicion.",
+      "ru": "Воспользуйся этой маленькой веткой, нажми кнопку на столбе. Будет выглядеть так, будто ты просто... делаешь свои человеческие дела, и не вызовешь подозрений.",
+      "speaker": "Popo",
+      "stage": ""
+    },
+    {
+      "id": "b3-dlg-f3033ab59abc",
+      "en": "How did you get back into my lair?!",
+      "ru": "Как ты снова пробрался в моё логово?!",
+      "speaker": "Harnort",
+      "stage": ""
+    },
+    {
+      "id": "b3-dlg-71e02efede67",
+      "en": "Okay humie, you can buzz off and do something else now, I've got, uh...business to attend to.",
+      "ru": "Ладно, человечишка, вали отсюда по своим делам, у меня тут, эм... важные дела.",
+      "speaker": "Dado",
+      "stage": ""
     }
   ],
   "objectives": [
@@ -751,6 +779,48 @@
       "speaker": "",
       "stage": "",
       "kind": "objective"
+    },
+    {
+      "id": "b3-obj-f1ecf5f86460",
+      "en": "Talk to Dado at [<num>, <num>, <num>] and see if he is the culprit",
+      "ru": "Поговорите с Дадо [<num>, <num>, <num>] и проверьте, не он ли виновник",
+      "speaker": "",
+      "stage": ""
+    },
+    {
+      "id": "b3-obj-e894f658e638",
+      "en": "Find the Tattytale flower at [<num>, <num>, <num>]",
+      "ru": "Найдите цветок-болтун [<num>, <num>, <num>]",
+      "speaker": "",
+      "stage": ""
+    },
+    {
+      "id": "b3-obj-8de5add36219",
+      "en": "Go up the minecart hill at [<num>, <num>, <num>] and find Popo.",
+      "ru": "Поднимитесь на холм с рельсами [<num>, <num>, <num>] и найдите Попо.",
+      "speaker": "",
+      "stage": ""
+    },
+    {
+      "id": "b3-obj-d6c6ca274154",
+      "en": "Ride the minecart to the bandit mansion at [<num>, <num>, <num>]",
+      "ru": "Доедьте на вагонетке до особняка бандитов [<num>, <num>, <num>]",
+      "speaker": "",
+      "stage": ""
+    },
+    {
+      "id": "b3-obj-a49abff5deb3",
+      "en": "Join Nasea at the end of the minecart track at [<num>, <num>, <num>]",
+      "ru": "Встретьтесь с Насеа в конце пути вагонетки [<num>, <num>, <num>]",
+      "speaker": "",
+      "stage": ""
+    },
+    {
+      "id": "b3-obj-069c85dcd3b3",
+      "en": "Talk to Nasea in the Karoc Quarry at [<num>, <num>, <num>]",
+      "ru": "Поговорите с Насеа в карьере Карок [<num>, <num>, <num>]",
+      "speaker": "",
+      "stage": ""
     }
   ],
   "choices": []

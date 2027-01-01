@@ -80,7 +80,7 @@
     {
       "id": "dialogue-0011",
       "en": "The tomb lies in the North of the desert, but be very careful!",
-      "ru": "Гробница находится на севере пустыни, но будь очень осторожен!",
+      "ru": "§r§fГробница находится на §r§bсевере пустыни§r§f, но будь очень осторожен!",
       "speaker": "Achper",
       "stage": "Stage 2"
     },
@@ -129,7 +129,7 @@
     {
       "id": "dialogue-0018",
       "en": "You can take my wagon over there, but you'll have to make your own way back. Give me [1 Pink Wool] and I'll let you through.",
-      "ru": "Можешь взять вон ту мою телегу, но назад уже сам как-нибудь. Дашь мне [1 Pink Wool] - и я тебя пропущу.",
+      "ru": "Можешь взять вон ту мою телегу, но назад уже сам как-нибудь. Дашь мне §3[1 Pink Wool]§r - и я тебя пропущу.",
       "speaker": "Bandit",
       "stage": "Stage 3"
     },
@@ -259,13 +259,20 @@
       "speaker": "",
       "stage": "",
       "kind": "dialogue"
+    },
+    {
+      "id": "b3-dlg-9245385e2f6f",
+      "en": "Or better yet, if you happen to have some of that pink wool on you. If you give it to me, well... the tomb is all yours.",
+      "ru": "А ещё лучше - если у тебя вдруг завалялась розовая шерсть. Отдашь её мне, и... гробница вся твоя.",
+      "speaker": "Bandit",
+      "stage": ""
     }
   ],
   "objectives": [
     {
       "id": "objective-0001",
-      "en": "Talk to Ormrod in the desert of Almuj at [980, 72, -1818].",
-      "ru": "Поговорить с Ормродом в пустыне Алмуджа [980, 72, -1818].",
+      "en": "Talk to Ormrod in the Almuj desert at [<num>, <num>, <num>].",
+      "ru": "Поговорите с Ормродом в пустыне Алмуджа [<num>, <num>, <num>].",
       "stage": "Stage 1"
     },
     {
@@ -311,6 +318,13 @@
       "speaker": "",
       "stage": "",
       "kind": "objective"
+    },
+    {
+      "id": "b3-obj-3044d8bd57aa",
+      "en": "Use the bandit's wagon at [<num>, <num>, <num>] to get to Rymek or give [<num> Pink Wool] to the bandit.",
+      "ru": "Воспользуйтесь повозкой бандита [<num>, <num>, <num>], чтобы добраться до Римека, или отдайте бандиту [<num> Розовую шерсть].",
+      "speaker": "",
+      "stage": ""
     }
   ],
   "choices": []

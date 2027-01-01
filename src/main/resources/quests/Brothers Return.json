@@ -115,7 +115,7 @@
     {
       "id": "dialogue-0016",
       "en": "The obelisk does not react to your touch. [Req: Tunnel Trouble]",
-      "ru": "Обелиск не реагирует на ваше прикосновение. [Требуется: Tunnel Trouble]",
+      "ru": "Обелиск не реагирует на ваше прикосновение. §7[Требуется: Tunnel Trouble]§r",
       "stage": "",
       "speaker": ""
     },
@@ -171,7 +171,7 @@
     {
       "id": "dialogue-0024",
       "en": "Thanks again for doing this, pal. Just follow this road out of Detlas to get to Nemract, Drucksh's usually at the bar there.",
-      "ru": "Ещё раз спасибо, приятель. Эта дорога ведёт из Детласа в Немракт. Друкш обычно сидит там в баре.",
+      "ru": "§r§fЕщё раз спасибо, приятель. §r§bЭта дорога§r§f ведёт из Детласа в Немракт. Друкш обычно сидит там в баре.",
       "stage": "Stage 2",
       "speaker": ""
     },
@@ -779,6 +779,11 @@
       "speaker": "",
       "stage": "",
       "kind": "objective"
+    },
+    {
+      "id": "b10-objective-0001",
+      "en": "Speak to Drucksh again at [<num>, <num>, <num>]",
+      "ru": "Снова поговорить с Друкшем [<num>, <num>, <num>]."
     }
   ],
   "choices": [

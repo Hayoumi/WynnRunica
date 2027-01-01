@@ -1,0 +1,384 @@
+{
+  "quest": "Overdue Package",
+  "schemaVersion": 2,
+  "domain": "quest",
+  "id": "overdue-package",
+  "dialogues": [
+    {
+      "id": "b3-dlg-c096d0f61bff",
+      "en": "Hey you! Human in the shiny armor! You look pretty well-traveled.",
+      "ru": "Эй ты! Человек в блестящей броне! Видно, ты немало повидал.",
+      "speaker": "Volyu",
+      "stage": ""
+    },
+    {
+      "id": "b3-dlg-a6ea8377ef60",
+      "en": "No no NO! Arrggh! My boss is going to kill me!",
+      "ru": "Нет, нет, НЕТ! Ааргх! Босс меня просто прибьёт!",
+      "speaker": "Volyu",
+      "stage": ""
+    },
+    {
+      "id": "b3-dlg-646ab58045d5",
+      "en": "I'm already late! What am I going to do now!?",
+      "ru": "Я и так уже опаздываю! Что же мне теперь делать!?",
+      "speaker": "Volyu",
+      "stage": ""
+    },
+    {
+      "id": "b3-dlg-a2c2bf90aa79",
+      "en": "Listen, I just dropped a really important package down into the void.",
+      "ru": "Слушай, я только что уронил ужасно важную посылку прямо в Бездну.",
+      "speaker": "Volyu",
+      "stage": ""
+    },
+    {
+      "id": "b3-dlg-6ba9d3c75561",
+      "en": "I've heard rumors there are islands down there with all sorts of lost items.",
+      "ru": "Ходят слухи, что там внизу есть острова, куда попадают всякие потерянные вещи.",
+      "speaker": "Volyu",
+      "stage": ""
+    },
+    {
+      "id": "b3-dlg-83f5c27ba7ae",
+      "en": "I'd check myself, but I get slightly... oh, who am I kidding. I get severely motion sick going up and down.",
+      "ru": "Я бы сам проверил, да меня слегка... ой, кого я обманываю. Меня жутко укачивает от этих спусков и подъёмов.",
+      "speaker": "Volyu",
+      "stage": ""
+    },
+    {
+      "id": "b3-dlg-357564ec0303",
+      "en": "Will you please go down there and help me find this package? It's imperative that it's recipient gets it on time.",
+      "ru": "Спустишься туда и поможешь найти эту посылку, пожалуйста? Крайне важно, чтобы получатель получил её вовремя.",
+      "speaker": "Volyu",
+      "stage": ""
+    },
+    {
+      "id": "b3-dlg-96d0c3b82600",
+      "en": "Yes! Thank you so much!",
+      "ru": "Да! Спасибо тебе огромное!",
+      "speaker": "Volyu",
+      "stage": ""
+    },
+    {
+      "id": "b3-dlg-3028688e37b5",
+      "en": "See that Crane Mechanic over there?",
+      "ru": "Видишь вон того крановщика?",
+      "speaker": "Volyu",
+      "stage": ""
+    },
+    {
+      "id": "b3-dlg-3d0a19320595",
+      "en": "I've heard he's been working on those cranes for quite a while.",
+      "ru": "Слышал, он уже давно возится с этими кранами.",
+      "speaker": "Volyu",
+      "stage": ""
+    },
+    {
+      "id": "b3-dlg-5c1bbaf564b6",
+      "en": "See if he'll help you go down into the Void.",
+      "ru": "Спроси, не поможет ли он тебе спуститься в Бездну.",
+      "speaker": "Volyu",
+      "stage": ""
+    },
+    {
+      "id": "b3-dlg-cf8c5aa8ecfa",
+      "en": "What? You want me to send you back down into The Void?",
+      "ru": "Чего? Хочешь, чтобы я снова спустил тебя вниз, в Бездну?",
+      "speaker": "Crane Mechanic",
+      "stage": ""
+    },
+    {
+      "id": "b3-dlg-09a83873eef5",
+      "en": "Well I don't see why not. These cranes are much more stable than whatever Ynnos had made.",
+      "ru": "Ну, почему бы и нет. Эти краны куда надёжнее тех развалюх, что собирал Иннос.",
+      "speaker": "Crane Mechanic",
+      "stage": ""
+    },
+    {
+      "id": "b3-dlg-d8aafc19f684",
+      "en": "Just step on the crane platform beside me and I'll lower you down!",
+      "ru": "Просто вставай на платформу крана рядом со мной, и я тебя спущу!",
+      "speaker": "Crane Mechanic",
+      "stage": ""
+    },
+    {
+      "id": "b3-dlg-e0e11c326ae3",
+      "en": "Helloooo and welcome back huuuuuuman.",
+      "ru": "Привеееет и с возвращением, человеееек.",
+      "speaker": "Celuuse",
+      "stage": ""
+    },
+    {
+      "id": "b3-dlg-16421e953e17",
+      "en": "What brings yooooooooou here to our village?",
+      "ru": "Что привело тееееебя в нашу деревню?",
+      "speaker": "Celuuse",
+      "stage": ""
+    },
+    {
+      "id": "b3-dlg-544f383c78b0",
+      "en": "A package? No we haven't seen such an item.",
+      "ru": "Посылка? Нет, такой вещи мы не видали.",
+      "speaker": "Celuuse",
+      "stage": ""
+    },
+    {
+      "id": "b3-dlg-4007fbd5d4a2",
+      "en": "Youuu should try checking south at the debris field.",
+      "ru": "Тебеее стоит заглянуть на юг, на поле обломков.",
+      "speaker": "Celuuse",
+      "stage": ""
+    },
+    {
+      "id": "b3-dlg-b958df483b17",
+      "en": "A lot of lost things end up there.",
+      "ru": "Туда попадает очень много потерянных вещей.",
+      "speaker": "Celuuse",
+      "stage": ""
+    },
+    {
+      "id": "b3-dlg-c26366e62e05",
+      "en": "This looks like the package Volyu dropped. You can hear a faint chirp coming from inside... Should you open it? Or take it back to Volyu?",
+      "ru": "Похоже, это та самая посылка, которую уронил Волью. Изнутри доносится тихое чириканье... Открыть её или отнести обратно Волью?",
+      "speaker": "",
+      "stage": ""
+    },
+    {
+      "id": "b3-dlg-b79ad490fb7c",
+      "en": "This looks like the package Volyu dropped. You can hear a faint chirp coming from inside... Should you open it? Or take it back to Volyu",
+      "ru": "Похоже, это та самая посылка, которую уронил Волью. Изнутри доносится тихое чириканье... Открыть её или отнести обратно Волью?",
+      "speaker": "",
+      "stage": ""
+    },
+    {
+      "id": "b3-dlg-434ee86abc71",
+      "en": "Oh. Hello. You look a little purple-faced. I saw you at the rocks out there.",
+      "ru": "О. Привет. Что-то ты весь посинел. Я видел тебя там, у скал.",
+      "speaker": "The Scavenger",
+      "stage": ""
+    },
+    {
+      "id": "b3-dlg-0bfa4be54010",
+      "en": "Don't worry, you'll get better. The gases out there might make you a little ill at first... But you'll get used to them, I'm sure.",
+      "ru": "Не переживай, пройдёт. От тамошних газов поначалу мутит... Но ты привыкнешь, уверен.",
+      "speaker": "The Scavenger",
+      "stage": ""
+    },
+    {
+      "id": "b3-dlg-434531522897",
+      "en": "I've tried everything with them, tinkering around with whatever I already had, but they just don't do anything. What a waste...",
+      "ru": "Я уже всё с ними перепробовал, мастерил из всего, что было под рукой, а толку ноль. Вот ведь досада...",
+      "speaker": "The Scavenger",
+      "stage": ""
+    },
+    {
+      "id": "b3-dlg-f0ed047cfd72",
+      "en": "If we have a deal, feel free to come back and talk to me again. I am certainly in no condition to go anywhere now.",
+      "ru": "Если договорились, подходи и поговори со мной ещё раз. Я сейчас точно не в том состоянии, чтобы куда-то идти.",
+      "speaker": "The Scavenger",
+      "stage": ""
+    },
+    {
+      "id": "b3-dlg-72d0d2bae3d4",
+      "en": "Alright then. Let me know once you've made up your mind about my offer .",
+      "ru": "Хорошо. Дай знать, как определишься с моим предложением.",
+      "speaker": "The Scavenger",
+      "stage": ""
+    },
+    {
+      "id": "b3-dlg-c325c62aad82",
+      "en": "Alright then. Let me know once you've made up your mind about my offer.",
+      "ru": "Хорошо. Дай знать, как определишься с моим предложением.",
+      "speaker": "The Scavenger",
+      "stage": ""
+    },
+    {
+      "id": "b3-dlg-3122c3fd3072",
+      "en": "You are saving my skin, my boss would have had my head if this got lost.",
+      "ru": "Ты просто спас мою шкуру - босс бы с меня голову снял, если бы посылка пропала.",
+      "speaker": "Volyu",
+      "stage": ""
+    },
+    {
+      "id": "b3-dlg-284e77b667cd",
+      "en": "At least it's just late!",
+      "ru": "Ну, хотя бы просто опоздала!",
+      "speaker": "Volyu",
+      "stage": ""
+    },
+    {
+      "id": "b3-dlg-12fce2dadb9a",
+      "en": "Oh no, I'm late!",
+      "ru": "О нет, я опаздываю!",
+      "speaker": "Volyu",
+      "stage": ""
+    },
+    {
+      "id": "p5-dlg-1d354c3e3f36",
+      "en": "Do you want to eat the root?",
+      "ru": "Хочешь съесть этот корень?",
+      "speaker": "",
+      "stage": ""
+    }
+  ],
+  "choices": [
+    {
+      "id": "b3-ch-c8ea6f4c9a81",
+      "en": "Pick up the Crate",
+      "ru": "Забрать ящик",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b3-ch-e0726139f871",
+      "en": "Open the Crate",
+      "ru": "Открыть ящик",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b3-ch-686c6b2c27db",
+      "en": "I'll have to think about it...",
+      "ru": "Мне нужно подумать...",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b3-ch-1386ea9753af",
+      "en": "I'll have to think about it..",
+      "ru": "Мне нужно подумать...",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b3-ch-63cf79347ec1",
+      "en": "What's with that weird crystal y",
+      "ru": "Что это у тебя за странный кристалл?",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b3-ch-fff0dbdfb2b0",
+      "en": "What can I do for you?",
+      "ru": "Чем я могу помочь?",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b3-ch-5b98c7af369d",
+      "en": "Are you alright?",
+      "ru": "С тобой всё в порядке?",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b3-ch-de76e564bd64",
+      "en": "What is this village?",
+      "ru": "Что это за деревня?",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b3-ch-6012f4579652",
+      "en": "What do you even do with all",
+      "ru": "И что ты вообще делаешь со всем этим?",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b3-ch-84c34ddfb9f8",
+      "en": "Ever find anything interestin",
+      "ru": "Находилось тут что-нибудь интересное?",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b3-ch-91e26d6c10ee",
+      "en": "What's up with the broken thi",
+      "ru": "Что это за сломанные штуки?",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "mega-ch-389c196d77a1",
+      "en": "What do you even do with all this junk?",
+      "ru": "И что ты вообще делаешь со всем этим хламом?",
+      "stage": ""
+    },
+    {
+      "id": "mega-ch-49107a5db4fb",
+      "en": "What's up with the broken thing outside?",
+      "ru": "Что за сломанная штука снаружи?",
+      "stage": ""
+    },
+    {
+      "id": "mega-ch-722f130efbe0",
+      "en": "Let's trade!",
+      "ru": "Давай торговать!",
+      "stage": ""
+    },
+    {
+      "id": "mega-ch-7d9930522b80",
+      "en": "Ever find anything interesting in the Outer Void?",
+      "ru": "Находил когда-нибудь что-то интересное во Внешней Бездне?",
+      "stage": ""
+    }
+  ],
+  "objectives": [
+    {
+      "id": "b3-obj-7e92824399f7",
+      "en": "Find out why Volyu is frustrated at [<num>, <num>, <num>].",
+      "ru": "Узнайте, чем так расстроен Волью [<num>, <num>, <num>].",
+      "speaker": "",
+      "stage": ""
+    },
+    {
+      "id": "b3-obj-1acb8d3379da",
+      "en": "Talk to the Crane Mechanic about being lowered into The Void at [<num>, <num>, <num>].",
+      "ru": "Поговорите с крановщиком о спуске в Бездну [<num>, <num>, <num>].",
+      "speaker": "",
+      "stage": ""
+    },
+    {
+      "id": "b3-obj-b77daac7f889",
+      "en": "Ask about the package around the Void Village at [<num>, <num>, <num>].",
+      "ru": "Расспросите о посылке в Деревне Бездны [<num>, <num>, <num>].",
+      "speaker": "",
+      "stage": ""
+    },
+    {
+      "id": "b3-obj-72a172068b8b",
+      "en": "Find the package in the meteor field at [<num>, <num>, <num>].",
+      "ru": "Найдите посылку на метеоритном поле [<num>, <num>, <num>].",
+      "speaker": "",
+      "stage": ""
+    },
+    {
+      "id": "b3-obj-1ed5bd90c21d",
+      "en": "Leave the Outer Void at [<num>, <num>, <num>].",
+      "ru": "Покиньте Внешнюю Бездну [<num>, <num>, <num>].",
+      "speaker": "",
+      "stage": ""
+    },
+    {
+      "id": "b3-obj-020931997d75",
+      "en": "Talk to the mysterious figure in the void at [<num>, <num>, <num>].",
+      "ru": "Поговорите с загадочной фигурой в Бездне [<num>, <num>, <num>].",
+      "speaker": "",
+      "stage": ""
+    },
+    {
+      "id": "b3-obj-82039c9409c4",
+      "en": "Talk to Volyu near his airship in Ahmsord at [<num>, <num>, <num>].",
+      "ru": "Поговорите с Волью возле его дирижабля в Амсорде [<num>, <num>, <num>].",
+      "speaker": "",
+      "stage": ""
+    },
+    {
+      "id": "mega-obj-5d2b7ef80f07",
+      "en": "Find the package in the debris field at [<num>, <num>, <num>].",
+      "ru": "Найдите посылку на поле обломков [<num>, <num>, <num>]."
+    }
+  ]
+}

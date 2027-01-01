@@ -59,7 +59,7 @@
     {
       "id": "dialogue-0008",
       "en": "There's proof in my house that it wasn't me! It's the one that's decayed and barren! You'll see if you LOOK, you gorehound!!",
-      "ru": "В моём доме есть доказательства, что я ни при чём! Там всё сгнило и высохло! Сам увидишь, если ПОСМОТРИШЬ, кровожадный изверг!!",
+      "ru": "§r§fВ моём доме есть доказательства, что я ни при чём! §r§bТам всё сгнило и высохло§r§f! Сам увидишь, если ПОСМОТРИШЬ, кровожадный изверг!!",
       "speaker": "Amira",
       "stage": "Stage 1"
     },
@@ -238,6 +238,20 @@
       "ru": "В самом Лексдейле среди нас завёлся враг! Эта ведьма со своей незаконной тёмной магией угрожает всем нам!",
       "speaker": "The Mayor",
       "stage": "Stage 1"
+    },
+    {
+      "id": "b8-d-0001",
+      "en": "This can't be right, I've known Amira for years! There's no way she would have done this...",
+      "ru": "Не может быть, я знаю Амиру много лет! Она ни за что бы такого не сделала...",
+      "stage": "",
+      "speaker": "Lexdale Citizen"
+    },
+    {
+      "id": "b8-d-0002",
+      "en": "Hurry it up, just execute the lady already!! I need to get back to my shop!",
+      "ru": "Давайте быстрее, казните её уже!! Мне в лавку возвращаться надо!",
+      "stage": "",
+      "speaker": "Lexdale Citizen"
     }
   ],
   "objectives": [
@@ -296,6 +310,18 @@
       "speaker": "",
       "stage": "",
       "kind": "objective"
+    },
+    {
+      "id": "b8-o-0001",
+      "en": "Explore the basement of the decayed and barren house.",
+      "ru": "Осмотреть подвал обветшалого заброшенного дома.",
+      "stage": ""
+    },
+    {
+      "id": "b8-o-0002",
+      "en": "Capture the creature.",
+      "ru": "Поймать существо.",
+      "stage": ""
     }
   ],
   "choices": []

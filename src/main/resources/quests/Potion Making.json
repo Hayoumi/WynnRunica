@@ -38,7 +38,7 @@
     {
       "id": "dialogue-0005",
       "en": "Get me...[8 Red Mushrooms], they can be found outside the east gate behind me.",
-      "ru": "Принеси мне...[8 Red Mushrooms], они растут снаружи за восточными воротами у меня за спиной.",
+      "ru": "Принеси мне...§3[8 Red Mushrooms]§r, они растут снаружи за восточными воротами у меня за спиной.",
       "speaker": "The Assistant",
       "stage": "Stage 1"
     },
@@ -59,7 +59,7 @@
     {
       "id": "dialogue-0008",
       "en": "Did you see the orange witch hat roofed hut when you were gathering the mushrooms?",
-      "ru": "Видел хижину с оранжевой крышей в форме ведьминой шляпы, пока собирал грибы?",
+      "ru": "§r§fВидел хижину с §r§bоранжевой§r§f крышей в форме ведьминой шляпы, пока собирал грибы?",
       "speaker": "The Assistant",
       "stage": "Stage 2"
     },
@@ -255,7 +255,7 @@
     {
       "id": "hub-alias-3d162df8919f",
       "en": "You must ...ensure that it worked. You...are much stronger than I, stranger...",
-      "ru": "Надо§f... убедиться, что всё сработало. Ты... куда сильнее меня, странник...",
+      "ru": "§r§#00EB34Надо§r§f... убедиться, что всё сработало. Ты... куда сильнее меня, странник...",
       "speaker": "",
       "stage": "",
       "kind": "dialogue"
@@ -283,6 +283,13 @@
       "speaker": "",
       "stage": "",
       "kind": "dialogue"
+    },
+    {
+      "id": "p5-dlg-72aaa5302d54",
+      "en": "The weather is quite lovely...is it not? The whites match quite well...with my cloak.",
+      "ru": "Погода сегодня чудесная... не правда ли? Белый снег прекрасно сочетается... с моим плащом.",
+      "speaker": "The Assistant",
+      "stage": ""
     }
   ],
   "objectives": [
@@ -294,8 +301,8 @@
     },
     {
       "id": "objective-0002",
-      "en": "Slay Mooshrooms near [582, 64, -1557] and bring [8 Red Mushrooms] to The Assistant in Detlas",
-      "ru": "Убить грибных коров возле [582, 64, -1557] и принести помощнику в Детласе [8 Red Mushrooms].",
+      "en": "Slay Mooshrooms near [<num>, <num>, <num>] and bring [<num> Red Mushrooms] to The Assistant in Detlas",
+      "ru": "Убить грибных коров возле [<num>, <num>, <num>] и принести помощнику в Детласе [<num> Red Mushrooms].",
       "stage": "Stage 2"
     },
     {
@@ -352,6 +359,38 @@
       "speaker": "",
       "stage": "",
       "kind": "choice"
+    },
+    {
+      "id": "b6-c-0001",
+      "en": "Purchase a cracker.",
+      "ru": "Купить хлопушку.",
+      "stage": ""
+    },
+    {
+      "id": "b6-c-0002",
+      "en": "Leave it alone.",
+      "ru": "Не трогать.",
+      "stage": ""
+    },
+    {
+      "id": "p5-ch-ddc68dbc5919",
+      "en": "Can you tell me about your Nesa",
+      "ru": "Расскажешь про свой порт в Несааке?"
+    },
+    {
+      "id": "p5-ch-96b3b40ec3c6",
+      "en": "Tell me about different liquor",
+      "ru": "Расскажи о разных видах выпивки."
+    },
+    {
+      "id": "p5-ch-7f20d7222d72",
+      "en": "What's with the big structure",
+      "ru": "Что это за громадина неподалёку?"
+    },
+    {
+      "id": "p5-ch-984ce868187d",
+      "en": "I have a supply crate from Det",
+      "ru": "У меня ящик припасов из Детласа."
     }
   ]
 }

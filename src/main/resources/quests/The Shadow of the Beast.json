@@ -51,15 +51,15 @@
     },
     {
       "id": "dialogue-0007",
-      "en": "See that blood on the ground? That stuff is fresh. Follow it, see where it leads, and hunt that beast before it does something terrible!",
-      "ru": "Видишь кровь на земле? Она свежая. Иди по следу, посмотри, куда он ведёт, и прибей эту тварь, пока она не натворила бед!",
+      "en": "See the blood on the ground? That stuff is fresh. Follow it, see where it leads, and hunt that beast before it does something terrible!",
+      "ru": "Видишь §bкровь на земле?§r Она свежая. §bИди по следу,§r посмотри, куда он ведёт, и прибей эту тварь, пока она не натворила бед!",
       "speaker": "Dereg",
       "stage": "Stage 1"
     },
     {
       "id": "dialogue-0008",
-      "en": "That blood trail ought to lead you to wherever the beast went. Hunt that thing down for us all!",
-      "ru": "Этот кровавый след должен вывести тебя к тому месту, куда ушла тварь. Разберись с ней ради всех нас!",
+      "en": "The blood trail ought to lead you to wherever the beast went. Hunt that thing down for us all!",
+      "ru": "Кровавый след должен вывести тебя к тому месту, куда ушла тварь. Разберись с ней ради всех нас!",
       "speaker": "Dereg",
       "stage": "Stage 1"
     },
@@ -122,7 +122,7 @@
     {
       "id": "dialogue-0017",
       "en": "Three of my cows ran off. Look around the farm for them. They were eating, so look for fallen wheat on the ground!",
-      "ru": "Три мои коровы сбежали. Поищи их по ферме. Они жрали, так что ориентируйся по рассыпанной пшенице на земле!",
+      "ru": "Три мои коровы сбежали. Поищи их по ферме. Они жрали, так что ориентируйся по §bрассыпанной пшенице на земле!§r",
       "speaker": "Tolem",
       "stage": "Stage 2"
     },
@@ -199,7 +199,7 @@
     {
       "id": "dialogue-0028",
       "en": "Alright, two things. Your new name is Idiot, and I'm changing our deal. You owe me [10 Willow Planks].",
-      "ru": "Так, два момента. Во-первых, твоё новое имя - Идиот. Во-вторых, наш уговор меняется. Теперь ты мне должен [10 Willow Planks].",
+      "ru": "Так, два момента. Во-первых, твоё новое имя - Идиот. Во-вторых, наш уговор меняется. Теперь ты мне должен §3[10 Willow Planks]§r.",
       "speaker": "Tolem",
       "stage": "Stage 3"
     },
@@ -234,7 +234,7 @@
     {
       "id": "dialogue-0033",
       "en": "So go on, get out of here now. Make yourself useful and follow the giant footprints in the ground. Hunt something that NEEDS hunting, instead of cattle!",
-      "ru": "Всё, вали отсюда. Хоть теперь принеси пользу и иди по огромным следам в земле. Охоться на то, что НУЖНО убивать, а не на коров!",
+      "ru": "Всё, вали отсюда. Хоть теперь принеси пользу и иди по §bогромным следам в земле.§r Охоться на то, что НУЖНО убивать, а не на коров!",
       "speaker": "Tolem",
       "stage": "Stage 4"
     },
@@ -283,7 +283,7 @@
     {
       "id": "dialogue-0040",
       "en": "There's a mine just over there. Think you can get [10 Cobblestone] out of it?",
-      "ru": "Там вон рядом шахта. Сможешь добыть [10 Cobblestone]?",
+      "ru": "Там вон рядом шахта. Сможешь добыть §3[10 Cobblestone]§r?",
       "speaker": "Kroac",
       "stage": "Stage 6"
     },
@@ -422,8 +422,8 @@
     },
     {
       "id": "dialogue-0060",
-      "en": "Ugh, think Rileen! You have the herbs, what else goes into the poultices...",
-      "ru": "Уф, думай, Рилин! Травы есть, а что ещё нужно для припарок...",
+      "en": "Ugh, think Rileen! You have the herbs, what else goes into those poultices...",
+      "ru": "Уф, думай, Рилин! Травы есть, а что ещё нужно для этих припарок...",
       "speaker": "Rileen",
       "stage": "Stage 9"
     },
@@ -577,7 +577,7 @@
     {
       "id": "hub-alias-5e5971766216",
       "en": "Looks like there's tracks off to the east... big tracks. Good luck following it, stay safe!",
-      "ru": "Похоже, следы ведут на восток... и следы немаленькие. Удачи тебе, и береги себя!",
+      "ru": "Похоже, §bследы ведут на восток...§r и следы немаленькие. Удачи тебе, и береги себя!",
       "speaker": "",
       "stage": "",
       "kind": "dialogue"
@@ -605,6 +605,13 @@
       "speaker": "",
       "stage": "",
       "kind": "dialogue"
+    },
+    {
+      "id": "p5-dlg-b5358749b426",
+      "en": "She just keeps worrying over what she can do. Seems like getting the oil might help her calm down.",
+      "ru": "Она всё переживает, что ей делать. Похоже, если добыть этот жир, она немного успокоится.",
+      "speaker": "Rileen",
+      "stage": ""
     }
   ],
   "objectives": [

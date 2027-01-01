@@ -84,6 +84,47 @@ public final class NpcNameplateTest {
                 "08.10: the bonus line declines the word by its number");
         expect(NpcNameResolver.resolveNameplate(dummy.getString()) == null,
                 "08.10: with the poison line the whole dummy plate has no translation, this was the bug");
+        var keybindStyle = Style.EMPTY.withFont(new StyleSpriteSource.Font(
+                Identifier.of("minecraft", "keybind"))).withColor(0xFFFFFF);
+        Text gudgeonSrc = Text.empty()
+                .append(Text.literal("Gudgeon\n§a✔§f Ⓚ§7 Fishing Lv. Min: §f1\n\n").styled(s -> s.withColor(0x55FFFF)))
+                .append(Text.literal("\uF000").setStyle(keybindStyle))
+                .append(Text.literal(" ").styled(s -> s.withColor(0x55FFFF)))
+                .append(Text.literal("Left-Click for Oil\n").styled(s -> s.withColor(0x555555)))
+                .append(Text.literal("\uF001").setStyle(keybindStyle))
+                .append(Text.literal(" ").styled(s -> s.withColor(0x55FFFF)))
+                .append(Text.literal("Right-Click for Meat").styled(s -> s.withColor(0x555555)));
+        String gudgeonComplete = NpcNameResolver.resolveNameplate(gudgeonSrc.getString());
+        expect(gudgeonComplete != null && gudgeonComplete.contains("Пескарь") && gudgeonComplete.contains("ЛКМ - масло"),
+                "30.12: Gudgeon gathering node resolves from catalog: " + gudgeonComplete);
+        Text gudgeonRu = NameplateStyler.apply(gudgeonSrc, gudgeonComplete);
+        expect(gudgeonRu != null
+                        && gudgeonRu.getString().contains("Пескарь")
+                        && gudgeonRu.getString().contains("Рыболовство Мин. Уровень: 1")
+                        && gudgeonRu.getString().contains("\uF000 ЛКМ - масло")
+                        && gudgeonRu.getString().contains("\uF001 ПКМ - мясо"),
+                "30.12: Gudgeon gathering node keeps both LMB/RMB icons and full translation: "
+                        + (gudgeonRu == null ? "null" : gudgeonRu.getString()));
+        expect(colorOf(gudgeonRu, "Пескарь") == 0x55FFFF
+                        && colorOf(gudgeonRu, "✔") == 0x55FF55
+                        && colorOf(gudgeonRu, "1") == 0xFFFFFF
+                        && colorOf(gudgeonRu, "ЛКМ") == 0x555555
+                        && colorOf(gudgeonRu, "ПКМ") == 0x555555,
+                "30.12: Gudgeon gathering node preserves source colors");
+        expect(TelemetrySender.serialize(gudgeonRu).stream()
+                        .filter(s -> s.text().equals("\uF000") || s.text().equals("\uF001"))
+                        .allMatch(s -> "minecraft:keybind".equals(s.font()) && "#FFFFFF".equals(s.color())),
+                "30.12: Gudgeon mouse icons preserve keybind font and white color");
+        Text gudgeonGlued = Text.empty()
+                .append(Text.literal("Gudgeon\n§a✔§f Ⓚ§7 Fishing Lv. Min: §f1\n\n").styled(s -> s.withColor(0x55FFFF)))
+                .append(Text.literal("\uF000").setStyle(keybindStyle))
+                .append(Text.literal("Left-Click for Oil\n").styled(s -> s.withColor(0x555555)))
+                .append(Text.literal("\uF001").setStyle(keybindStyle))
+                .append(Text.literal("Right-Click for Meat").styled(s -> s.withColor(0x555555)));
+        Text gudgeonGluedRu = NameplateStyler.apply(gudgeonGlued, gudgeonComplete);
+        expect(gudgeonGluedRu != null && gudgeonGluedRu.getString().contains("\uF000ЛКМ - масло")
+                        && gudgeonGluedRu.getString().contains("\uF001ПКМ - мясо"),
+                "30.12: Glued leading mouse icons also survive gathering node translation");
         expect(NpcNameplateCapture.captureKey(segments).equals("Party Finder Find a party or queue for a raid"),
                 "One nameplate produces one key including its description");
         var icon = Text.literal("\uF001").setStyle(Style.EMPTY.withFont(
@@ -183,9 +224,10 @@ public final class NpcNameplateTest {
                 "05.10: an icon header above the text does not cancel the nameplate translation");
         expect(TextEmojiUtils.activeLegacyCodes("§7").equals("§7") && TextEmojiUtils.activeLegacyCodes("§c§lA §7").equals("§7"),
                 "05.10: a replaced tooltip label keeps the colour code that stood before it");
-        Text autoPink = TextEmojiUtils.rebuildDialogue("Нажми [ПКМ] тут", java.util.List.of(), Style.EMPTY);
+        Text keepBase = TextEmojiUtils.rebuildDialogue("Нажми [ПКМ] тут", java.util.List.of(),
+                Style.EMPTY.withColor(0x00AAAA));
         Text ownGreen = TextEmojiUtils.rebuildDialogue("Нажми §a[ПКМ]§r тут", java.util.List.of(), Style.EMPTY);
-        expect(colorOf(autoPink, "[ПКМ]") == 0xFF55FF, "Brackets in a dialogue are pink by default");
+        expect(colorOf(keepBase, "[ПКМ]") == 0x00AAAA, "30.12: brackets in a dialogue keep base style instead of forced pink");
         expect(colorOf(ownGreen, "[ПКМ]") == 0x55FF55, "06.10: a colour set by the translator for brackets is kept");
         Text legacy = Text.literal("§6§lFast Travel\n§fWagon Driver\n").append(merchantIcon);
         Text styledLegacy = NameplateStyler.apply(legacy, "§6§lБыстрое Перемещение\n§fВозница");

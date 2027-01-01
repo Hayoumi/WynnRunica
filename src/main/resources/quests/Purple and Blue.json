@@ -65,7 +65,7 @@
     },
     {
       "id": "dialogue-0009",
-      "en": "And while I somewhat hope he's gotten himself in trouble, he might've figured out something about the lake.",
+      "en": "And while I somewhat hope he's gotten himself in trouble, he might've figured something out about the lake.",
       "ru": "И хотя я отчасти надеюсь, что он сам влез в неприятности, он вполне мог раскопать что-то важное про озеро.",
       "speaker": "Korun",
       "stage": "Stage 1"
@@ -80,7 +80,7 @@
     {
       "id": "dialogue-0011",
       "en": "Alright, this leads underwater where the heart is. How about you try and enter?",
-      "ru": "Вот, этот проход ведёт под воду, туда, где сердце. Попробуешь войти?",
+      "ru": "§r§fВот, этот проход ведёт под воду, туда, где сердце. §r§bПопробуешь войти?§r§f",
       "speaker": "Korun",
       "stage": "Stage 1"
     },
@@ -94,7 +94,7 @@
     {
       "id": "dialogue-0013",
       "en": "Human, investigate Nikoler's house for me. It's north down the coast.",
-      "ru": "Человек, проверь для меня дом Николера. Он к северу вдоль берега.",
+      "ru": "§r§fЧеловек, §r§bпроверь§r§f для меня §r§bдом Николера§r§f. Он к северу вдоль берега.",
       "speaker": "Korun",
       "stage": "Stage 1"
     },
@@ -304,7 +304,7 @@
     {
       "id": "dialogue-0043",
       "en": "Alright then! This might be too dangerous for me, so I'm entrusting this task to you once more. Enter the tunnel in my basement, and explore as much as you can!",
-      "ru": "Тогда ладно! Для меня это уже может быть слишком опасно, так что я снова доверяю это тебе. Залезай в туннель в моём подвале и исследуй всё, что сможешь!",
+      "ru": "§r§fТогда ладно! Для меня это уже может быть слишком опасно, так что я снова доверяю это тебе. §r§bЗалезай в туннель§r§f в моём подвале и исследуй всё, что сможешь!",
       "speaker": "Korun",
       "stage": "Stage 5"
     },
@@ -345,7 +345,7 @@
     },
     {
       "id": "dialogue-0049",
-      "en": "A human!? W...What? Did you read the notes I left for Korun? I'll have you know that's theft!! I - you...!",
+      "en": "A human!? W...What? Did you read the notes I left for Korun? I'll have you know that's theft!! I - you..!",
       "ru": "Человек!? Ч-что? Ты читал записки, которые я оставил Коруну? Вообще-то это уже кража!! Я - ты...!",
       "speaker": "Nikoler",
       "stage": "Stage 7"
@@ -437,7 +437,7 @@
     {
       "id": "dialogue-0062",
       "en": "What should you do?",
-      "ru": "Что вы будете делать?",
+      "ru": "§r§7Что вы будете делать?§r§f",
       "speaker": "",
       "stage": "Stage 7"
     },
@@ -479,7 +479,7 @@
     {
       "id": "dialogue-0068",
       "en": "Rats! That dynamite went and backfired on us! Quick, try to run in to the rubble with me, we need to hurry!",
-      "ru": "Чёрт! Этот динамит всё только испортил! Быстро, беги вместе со мной к завалам! Надо спешить!",
+      "ru": "§r§fЧёрт! Этот динамит всё только испортил! Быстро, §r§bбеги вместе со мной к завалам§r§f! Надо спешить!",
       "speaker": "Nikoler",
       "stage": "Stage 7"
     },
@@ -787,7 +787,7 @@
     {
       "id": "dialogue-0112",
       "en": "I... Fine then. Let's make a run for it, human!",
-      "ru": "Я... Ладно. Тогда бежим отсюда, человек!",
+      "ru": "§r§fЯ... Ладно. Тогда §r§bбежим отсюда§r§f, человек!",
       "speaker": "с вики: варианты выбора и реплики, потерянные парсером",
       "stage": "Stage 7"
     },
@@ -1054,6 +1054,24 @@
       "stage": "Stage 8",
       "dialogueId": "dialogue-0108",
       "id": "choice-0001"
+    },
+    {
+      "id": "b6-c-0001",
+      "en": "Take Nikoler",
+      "ru": "Взять Николера",
+      "stage": ""
+    },
+    {
+      "id": "b6-c-0002",
+      "en": "Leave, you have enough information.",
+      "ru": "Уйти, информации уже достаточно.",
+      "stage": ""
+    },
+    {
+      "id": "b6-c-0003",
+      "en": "Read them.",
+      "ru": "Прочитать их.",
+      "stage": ""
     }
   ]
 }

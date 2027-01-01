@@ -1546,6 +1546,13 @@
       "speaker": "",
       "stage": "",
       "kind": "dialogue"
+    },
+    {
+      "id": "b5-dlg-235507c0008a",
+      "en": "Go look for my letter in my bedroom, pretty please.",
+      "ru": "Поищи моё письмо у меня в спальне, ну пожалуйста.",
+      "speaker": "Seasum",
+      "stage": ""
     }
   ],
   "objectives": [
@@ -1647,5 +1654,20 @@
       "ru": "Выбрать расписание и посетить занятия."
     }
   ],
-  "choices": []
+  "choices": [
+    {
+      "id": "b5-ch-6c22288612f8",
+      "en": "Don't go to the graduation yet...",
+      "ru": "Пока не идти на выпускной...",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b5-ch-b2cc86d4eff0",
+      "en": "Go to the graduation!",
+      "ru": "Отправиться на выпускной!",
+      "speaker": "Choice",
+      "stage": ""
+    }
+  ]
 }

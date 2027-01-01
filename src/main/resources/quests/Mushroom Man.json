@@ -163,8 +163,8 @@
     },
     {
       "id": "dialogue-0023",
-      "en": "...O-oh. Do I n-need to pay you... now? Heh. Is- is [2 Emeralds] fine with y-you..?",
-      "ru": "...О-ой. Мне т-теперь надо вам заплатить... да? Хех. §3§3§3§3§3[2 изумруда]§r§r§r§r§r в-вам хватит..?",
+      "en": "...O-oh. Do I n-need to pay you... now? Heh. Is- is [<num> Emeralds] fine with y-you..?",
+      "ru": "§r§f...О-ой. Мне нужно з-заплатить тебе... сейчас? Хех. §r§3[<num> изумрудов]§r§f т-тебе подойдёт..?",
       "speaker": "Yahya",
       "stage": "Stage 4"
     },
@@ -345,15 +345,15 @@
     },
     {
       "id": "dialogue-0049",
-      "en": "We, uh... brought you back here to rest up. Aledar's around here somewhere, I think.",
-      "ru": "Мы, эм... притащили тебя сюда отлежаться. Аледар вроде тоже где-то рядом.",
+      "en": "We, uh... brought you back here for you to rest up. Aledar's around here somewhere, I think.",
+      "ru": "Мы, эм... принесли тебя сюда, чтобы ты отдохнул. Аледар где-то тут неподалёку, кажется.",
       "speaker": "Tasim",
       "stage": "Stage 6"
     },
     {
       "id": "dialogue-0050",
-      "en": "Oh, I spoke to Admiral Aegis about the spider problem already. He said he wants to speak to you about it, too. He should be downstairs",
-      "ru": "А, да, я уже поговорил с адмиралом Эгисом про проблему с пауками. Он сказал, что тоже хочет обсудить это с тобой. Он должен быть внизу.",
+      "en": "Oh. I spoke to Admiral Aegis about the spider problem already. He said he wants to speak to you about it too. He should be downstairs.",
+      "ru": "О, я уже поговорил с адмиралом Эгидой о проблеме с пауками. Он сказал, что хочет обсудить это и с тобой. Он должен быть внизу.",
       "speaker": "Tasim",
       "stage": "Stage 6"
     },
@@ -450,8 +450,8 @@
     },
     {
       "id": "dialogue-0064",
-      "en": "Of course, Admiral, I'll see what I can do.",
-      "ru": "Конечно, адмирал, сделаю всё, что смогу.",
+      "en": "Of course, Admiral. I'll see what I can do.",
+      "ru": "Разумеется, адмирал. Посмотрю, что можно сделать.",
       "speaker": "Captain Ragon",
       "stage": "Stage 6"
     },
@@ -472,7 +472,7 @@
     {
       "id": "dialogue-0067",
       "en": "Now, to business. We've already begun planning for our assault on the spiders, but we'll need more well-trained soldiers. Captain Ragon here should be able to help you hone your skills.",
-      "ru": "Теперь к делу. Мы уже начали планировать атаку на пауков, но нам понадобится больше хорошо обученных солдат. Капитан Рагон поможет вам подтянуть навыки.",
+      "ru": "§r§fТеперь к делу. Мы уже начали планировать атаку на пауков, но нам понадобится больше хорошо обученных солдат. §r§bКапитан Рагон§r§f поможет вам подтянуть навыки.",
       "speaker": "Admiral Aegis",
       "stage": "Stage 6"
     },
@@ -521,7 +521,7 @@
     {
       "id": "dialogue-0074",
       "en": "I-... This is bad. This is really bad. We need to tell the Mayor, now.",
-      "ru": "Я... Это плохо. Очень плохо. Нам надо срочно рассказать мэру.",
+      "ru": "§r§fЯ... Это плохо. §r§#00EB34Очень§r§f плохо. Нам надо §r§f§lсрочно§r§f рассказать мэру.",
       "speaker": "с вики: варианты выбора и реплики, потерянные парсером",
       "stage": "Stage 4"
     },
@@ -619,10 +619,101 @@
     {
       "id": "hub-alias-8ceb689b8214",
       "en": "...Whatever. I'm alive, you're alive... that's probably good enough. Let's go find Admiral Aegis.",
-      "ru": "...Ладно, неважно. Я жив, ты жив... наверное, и этого достаточно. Пошли искать адмирала Эгиса.",
+      "ru": "§r§f...Ладно, неважно. Я жив, ты жив... наверное, и этого достаточно. Пошли искать §r§bадмирала Эгиса§r§f.",
       "speaker": "",
       "stage": "",
       "kind": "dialogue"
+    },
+    {
+      "id": "b4-dlg-9f421e87cca8",
+      "en": "Here for some training, are you? I'd suggest gaining some strength yourself, first. Come back when you're level <num> .",
+      "ru": "Пришёл на тренировку? Для начала советую немного окрепнуть самому. Возвращайся, когда достигнешь <num> уровня.",
+      "speaker": "Captain Ragon",
+      "stage": ""
+    },
+    {
+      "id": "b4-dlg-ecd1fe5b5097",
+      "en": "In addition, Lieutenant Van was highly impressed by your fight with the goliath! He told me to pass on that he'd appreciate your help in a raid he's planning on a nearby corrupted stronghold. I believe your friend",
+      "ru": "Кроме того, лейтенант Ван остался под большим впечатлением от твоего боя с голиафом! Он просил передать, что будет рад твоей помощи в рейде на ближайшую осквернённую крепость. Кажется, твой друг",
+      "speaker": "Admiral Aegis",
+      "stage": ""
+    },
+    {
+      "id": "b4-dlg-692b0e8ece85",
+      "en": "Well, the mission won't be starting for a little while. If you change your mind, let me know!",
+      "ru": "Что ж, задание начнётся не прямо сейчас. Если передумаешь - дай знать!",
+      "speaker": "Aledar",
+      "stage": ""
+    },
+    {
+      "id": "b4-dlg-05a00dcd9c66",
+      "en": "<playername>! Wait up!",
+      "ru": "<playername>! Подожди!",
+      "speaker": "Tasim",
+      "stage": ""
+    },
+    {
+      "id": "b7-d-0001",
+      "en": "C-come on! Keep up!",
+      "ru": "Д-давай! Не отставай!",
+      "stage": "",
+      "speaker": "Yahya"
+    },
+    {
+      "id": "b10-dialogue-0001",
+      "en": "It can also remove powders from your items, if you need to- don't worry, you'll get your powders back!",
+      "ru": "Ещё здесь можно снимать порошки с вещей, если понадобится - не волнуйся, порошки тебе вернут!",
+      "speaker": "Aledar",
+      "stage": ""
+    },
+    {
+      "id": "b11-dialogue-0001",
+      "en": "Do you need to prepare? We'll wait here for you until you're ready.",
+      "ru": "Нужно подготовиться? Мы подождём тебя здесь, пока не будешь готов.",
+      "speaker": "Tasim",
+      "stage": ""
+    },
+    {
+      "id": "b11-dialogue-0002",
+      "en": "We did it! We killed the spider queen! Nivla Woods is safe from that threat now!",
+      "ru": "Мы сделали это! Мы одолели королеву пауков! Теперь лесу Нивла эта угроза не страшна!",
+      "speaker": "Aledar",
+      "stage": ""
+    },
+    {
+      "id": "b11-dialogue-0003",
+      "en": "We- we did! That was... intense. But we succeeded in the end!",
+      "ru": "Д-да, мы справились! Это было... жёстко. Но в итоге мы победили!",
+      "speaker": "Tasim",
+      "stage": ""
+    },
+    {
+      "id": "b11-dialogue-0004",
+      "en": "...So, what now? We completed the mission, so we should report back to the Admiral, but... what's after that?",
+      "ru": "...Ну и что теперь? Задание выполнено, нужно доложить Адмиралу, но... что будет дальше?",
+      "speaker": "Aledar",
+      "stage": ""
+    },
+    {
+      "id": "b11-dialogue-0005",
+      "en": "...Yeah, alright. Well, hey, let's all meet back at Detlas and celebrate! We deserve it after that whole ordeal.",
+      "ru": "...Да, ладно. Слушай, давай встретимся в Детласе и отпразднуем! После такой передряги мы это заслужили.",
+      "speaker": "Aledar",
+      "stage": ""
+    },
+    {
+      "id": "b11-dialogue-0006",
+      "en": "That sounds good, yeah. <playername>, we'll rest up here a little, but we'll meet you back at the barracks soon.",
+      "ru": "Отличная идея, да. <playername>, мы тут немного переведём дух и скоро встретимся с тобой в казармах.",
+      "speaker": "Tasim",
+      "stage": ""
+    },
+    {
+      "id": "p5-dlg-7a0eccb82179",
+      "en": "I have something I wanted to get you involved in- but you'll need to do some training first. Come back when you're level <num> , alright?",
+      "ru": "Я хотел привлечь тебя к одному делу, но сперва тебе нужно немного потренироваться. Возвращайся, когда достигнешь §b<num>-го уровня§r, ладно?",
+      "speaker": "Aledar",
+      "stage": ""
     }
   ],
   "objectives": [
@@ -711,5 +802,49 @@
       "kind": "objective"
     }
   ],
-  "choices": []
+  "choices": [
+    {
+      "id": "b4-ch-8dd6198f72eb",
+      "en": "Sure, I'll come with you.",
+      "ru": "Конечно, я пойду с тобой.",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b4-ch-5ad8984591f5",
+      "en": "Take me to Parkour.",
+      "ru": "Отведи меня на паркур.",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b4-ch-d756a9eef044",
+      "en": "What is Parkour?",
+      "ru": "Что такое паркур?",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b4-ch-402df4690cf8",
+      "en": "Nothing.",
+      "ru": "Ничего.",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "p5-ch-ebc12a5e0230",
+      "en": "How was your first fight wit",
+      "ru": "Как прошёл твой первый бой с тварями Порчи?"
+    },
+    {
+      "id": "p5-ch-361aaa112152",
+      "en": "What's your next goal in Wyn",
+      "ru": "Какая у тебя следующая цель в Винне?"
+    },
+    {
+      "id": "p5-ch-73c46e06cfbd",
+      "en": "I've got something to do here fi",
+      "ru": "Сначала мне нужно кое-что закончить."
+    }
+  ]
 }

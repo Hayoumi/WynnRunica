@@ -63,11 +63,11 @@ public final class TelemetryPipelineTest {
                 .append(Text.literal(new String(Character.toChars(0xD001F))).setStyle(spaceFont))
                 .append(Text.literal("\ue000").setStyle(keybindFont))
                 .append(Text.literal(" Click To Track"));
-        check(GuiTranslator.isServerCenteredLine(trackBtn), "Click To Track leading space is detected as server-centered");
+        check(GuiTranslator.hasPotentialCenterLead(trackBtn), "Click To Track leading space is detected as potential center");
         Text smallPad = Text.empty()
                 .append(Text.literal(new String(Character.toChars(0xD0002))).setStyle(spaceFont))
                 .append(Text.literal("77 Crafting Level"));
-        check(!GuiTranslator.isServerCenteredLine(smallPad), "2px stat padding is not mistaken for centered line");
+        check(!GuiTranslator.hasPotentialCenterLead(smallPad), "2px stat padding is not mistaken for centered line");
 
         System.out.println("TelemetryPipelineTest: all checks passed");
     }

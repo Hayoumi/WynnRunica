@@ -38,7 +38,8 @@ public final class ServerNotificationTranslator {
             "/(?:msg|tell|w|r|reply|p|party|g|guild)(?:\\s.*)?", Pattern.CASE_INSENSITIVE);
     private static final Pattern ENGLISH = Pattern.compile("[A-Za-z]{2,}");
     private static final Pattern PLAYER_PREFIX = Pattern.compile("(?s)^.{1,120}?(?::|»|➜|→)\\s+.*");
-    private static final Pattern SYSTEM_PREFIX = Pattern.compile("(?i)^(?:quest (?:started|completed|updated)|new quest|objective|reward|warning|error|tip|hint|event|server|information|you (?:received|gained|found|lost)|your .{1,40})\\s*:");
+    private static final Pattern SYSTEM_PREFIX = Pattern.compile("(?i)(?:^|\\n)\\s*(?:quest (?:started|completed|updated)|new quest|objective|reward|rewards|warning|error|tip|hint|event|server|information|area discovered|territory discovered|discovery|festival of the \\w+|you (?:received|gained|found|lost)|your .{1,40})\\s*:");
+    private static final Pattern SERVER_BANNER = Pattern.compile("(?i)(?:^|\\n)\\s*\\[(?:quest|mini-quest|cave|world event|raid|dungeon) completed\\]");
     private static final Pattern PLAYER_SPEECH = Pattern.compile("(?i)^[A-Za-z0-9_ ]{3,40} (?:says|shouts|whispers)(?::|\\s).*");
     private static final Pattern CONNECTION_STATUS = Pattern.compile(
             "(?i)^(?:[›»]{1,2}\\s*)?(?:trying to connect to ping server\\.{0,3}|connected to ping server!?"
@@ -77,16 +78,21 @@ public final class ServerNotificationTranslator {
                     .withUnderline(false).withStrikethrough(false);
         }
         if (translation == null) translation = questTitle(key);
+        if (translation == null) translation = DeathMessageTranslator.translate(key);
         if (translation == null) {
             if (!eligible(message.getString(), false)) {
                 ChatCaptureContext.boundary();
             } else if (send) {
                 capture(parts, source, message, key);
             }
+            ChatReflow.observe(message);
             return message;
         }
         ChatCaptureContext.boundary();
-        if (!translate || translation.equals(key)) return message;
+        if (!translate || translation.equals(key)) {
+            ChatReflow.observe(message);
+            return message;
+        }
 
         Text rebuilt = TextEmojiUtils.rebuildChat(translation, extracted.icons, base, extracted.key);
         Text withLinks = restoreLinks(rebuilt, source);
@@ -386,6 +392,7 @@ public final class ServerNotificationTranslator {
         if (PLAYER_SPEECH.matcher(plain).matches()) return false;
         if (plain.matches("(?s)^<[^>]+>\\s+.*") || plain.startsWith("From ") || plain.startsWith("To ")) return false;
         if (plain.contains(" shouts:") || plain.contains(" whispers:") || plain.contains(" says:")) return false;
+        if (SERVER_BANNER.matcher(plain).find()) return true;
         return !PLAYER_PREFIX.matcher(plain).matches() || SYSTEM_PREFIX.matcher(plain).find();
     }
 

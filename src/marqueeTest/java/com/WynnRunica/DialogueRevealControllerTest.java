@@ -187,6 +187,85 @@ public final class DialogueRevealControllerTest {
         }
         expect(last != null && last.visibleTranslation().equals("Впереди неспокойно."),
                 "The real line is still translated while it is being typed");
+
+        String wikiVariant = "butthat'sjustastory!thanksforyourhelp,soldier,andgoodluck.";
+        String liveVariant = "butthat'sjustastory!thanksforyourhelp,soldier,an'goodluck.";
+        java.util.Map<String, String> variantMap = java.util.Map.of(
+                wikiVariant, "Но это всего лишь история! Спасибо за помощь, солдат, и удачи тебе.",
+                liveVariant, "§r§fНо это всего лишь история! Спасибо за помощь, солдат, и удачи тебе.");
+        java.util.Map<String, java.util.Map<String, String>> variantByQuest = java.util.Map.of(
+                "The Sewers of Ragni", variantMap);
+        java.util.Map<String, List<String>> variantKeys = java.util.Map.of(
+                "The Sewers of Ragni", List.of(wikiVariant, liveVariant));
+        DialogueTypingMatcher variantMatcher = new DialogueTypingMatcher();
+        DialogueTypingMatcher.Result early = variantMatcher.find(
+                liveVariant.substring(0, 5), "The Sewers of Ragni", false, variantMap, variantByQuest, variantKeys);
+        expect(early != null && early.source().equals(liveVariant),
+                "Shared prefix variants with identical plain RU translate immediately from the start");
+
+        String richWiki = "sometimes...sometimesitwasn'tenough.";
+        String plainLive = "sometimes...sometimesitwasnotenough.";
+        java.util.Map<String, String> richMap = java.util.Map.of(
+                richWiki, "§r§fИногда... бродит §r§#00EB34кое-что§r§f.",
+                plainLive, "Иногда... бродит кое-что.");
+        DialogueTypingMatcher richMatcher = new DialogueTypingMatcher();
+        DialogueTypingMatcher.Result richResult = richMatcher.find(
+                "sometimes...", "The Sewers of Ragni", false, richMap,
+                java.util.Map.of("The Sewers of Ragni", richMap),
+                java.util.Map.of("The Sewers of Ragni", List.of(richWiki, plainLive)));
+        expect(richResult != null && richResult.translation().contains("§#00EB34"),
+                "Richer formatting wins when equivalent variants share a prefix");
+
+        DialogueTypingMatcher fuzzyVariantMatcher = new DialogueTypingMatcher();
+        DialogueTypingMatcher.Result fuzzyResult = fuzzyVariantMatcher.find(
+                "butthat'sjustastory!thankyouforyourhelp", "The Sewers of Ragni", false,
+                variantMap, variantByQuest, variantKeys);
+        expect(fuzzyResult != null && fuzzyResult.translation().contains("Но это всего лишь история!"),
+                "Fuzzy prefix still matches when multiple equivalent-RU variants tie");
+
+        String lineA = "soldier!goodtiming.we'vebeenrequestinghelpforages.";
+        String lineALive = "soldier!goodtiming.we'vebeenrequestin'helpforages.";
+        String lineB = "withthecorruptedhordesterrorisingthewynnplains.";
+        String lineC = "soldier!haveyoubeenexplorin'thesewers?";
+        java.util.Map<String, String> seqMap = java.util.Map.of(
+                lineA, "Солдат! Ты как раз вовремя. Мы давно просим помощь.",
+                lineALive, "§r§fСолдат! Ты как раз вовремя. Мы давно просим помощь.",
+                lineB, "Орды Порчи терзают равнины Винна.",
+                lineC, "Солдат! Уже исследовал канализацию?");
+        java.util.Map<String, java.util.Map<String, String>> seqByQuest = java.util.Map.of("The Sewers of Ragni", seqMap);
+        java.util.Map<String, List<String>> seqKeys = java.util.Map.of(
+                "The Sewers of Ragni", List.of(lineA, lineB, lineALive, lineC));
+        java.util.Map<String, List<String>> seqQuestSpeaker = java.util.Map.of(
+                "The Sewers of Ragni\u001ejenprest", List.of(lineA, lineB, lineALive, lineC));
+        java.util.Map<String, List<String>> seqSpeakerKeys = java.util.Map.of(
+                "jenprest", List.of(lineA, lineB, lineALive, lineC));
+        java.util.Map<String, java.util.Map<String, String>> seqSpeakerTrans = java.util.Map.of("jenprest", seqMap);
+
+        DialogueTypingMatcher previewMatcher = new DialogueTypingMatcher();
+        DialogueTypingMatcher.Result preview = previewMatcher.find(
+                "sol", "The Sewers of Ragni", "Jenprest", false,
+                seqMap, seqByQuest, seqKeys, seqQuestSpeaker, seqSpeakerKeys, seqSpeakerTrans);
+        expect(preview != null && preview.visibleTranslation().startsWith("Сол"),
+                "30.12: ambiguous lines sharing Russian start preview common Russian prefix immediately: " + preview);
+        DialogueTypingMatcher.Result disambiguated = previewMatcher.find(
+                "soldier!h", "The Sewers of Ragni", "Jenprest", false,
+                seqMap, seqByQuest, seqKeys, seqQuestSpeaker, seqSpeakerKeys, seqSpeakerTrans);
+        expect(disambiguated != null && disambiguated.translation().contains("Уже исследовал"),
+                "30.12: preview stays unlocked and picks exact branch on diverging letter");
+
+        previewMatcher.observeExact(lineALive);
+        DialogueTypingMatcher.Result nextAtOne = previewMatcher.find(
+                "w", "The Sewers of Ragni", "Jenprest", false,
+                seqMap, seqByQuest, seqKeys, seqQuestSpeaker, seqSpeakerKeys, seqSpeakerTrans);
+        expect(nextAtOne != null && nextAtOne.translation().contains("Орды Порчи"),
+                "30.12: contextual next matches on the very first character even after a live alias");
+
+        DialogueTypingMatcher untrackedSpeaker = new DialogueTypingMatcher();
+        DialogueTypingMatcher.Result speakerHit = untrackedSpeaker.find(
+                "wit", null, "Jenprest", false,
+                seqMap, seqByQuest, seqKeys, seqQuestSpeaker, seqSpeakerKeys, seqSpeakerTrans);
+        expect(speakerHit != null && speakerHit.translation().contains("Орды Порчи"),
+                "30.12: untracked dialogue narrows by speaker at 3 chars instead of waiting for 9 global chars");
     }
 
     private static Fixture typing() {

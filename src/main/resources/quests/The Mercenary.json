@@ -262,7 +262,7 @@
     {
       "id": "dialogue-0037",
       "en": "Ahem. If you'll allow me-",
-      "ru": "Кхм. Если позволите-",
+      "ru": "§r§#00EB34Кхм.§r§f Если позволите-",
       "speaker": "Linton",
       "stage": "Stage 3"
     },
@@ -374,14 +374,14 @@
     {
       "id": "dialogue-0053",
       "en": "Oh, I see. I see what's going on. More of Amerigo's dogs, here to take care of his business, huh?! Get out here where I can see you.",
-      "ru": "А, ясно. Ясно, что происходит. Ещё шавки Америго пришли делать за него грязную работу, да?! А ну выйдите, чтобы я вас видел.",
+      "ru": "§r§fА, ясно. Ясно, что происходит. Ещё §r§#00EB34шавки§r§f Америго пришли делать за него грязную работу, да?! А ну выйдите, чтобы я вас видел.",
       "speaker": "Takan",
       "stage": "Stage 5"
     },
     {
       "id": "dialogue-0054",
       "en": "You look new... haven't been around long enough to really see the face of War up close and personal yet, have you?",
-      "ru": "Выглядишь зелёным... ещё не успел по-настоящему увидеть лицо войны вблизи, да?",
+      "ru": "§r§fВыглядишь зелёным... ещё не успел §r§#00EB34по-настоящему§r§f увидеть лицо войны вблизи, да?",
       "speaker": "Takan",
       "stage": "Stage 5"
     },
@@ -402,7 +402,7 @@
     {
       "id": "dialogue-0057",
       "en": "And these IDIOTS think they deserve their power? Their authority?!",
-      "ru": "И эти ИДИОТЫ думают, что заслуживают своей власти? Имеют право нами командовать?!",
+      "ru": "§r§fИ эти ИДИОТЫ думают, что §r§#00EB34они§r§f заслуживают своей власти? Имеют право нами командовать?!",
       "speaker": "Takan",
       "stage": "Stage 5"
     },
@@ -528,7 +528,7 @@
     {
       "id": "dialogue-0075",
       "en": "Keep going after Takan! I'll be fine!",
-      "ru": "Догоняй Такана! Со мной всё будет в порядке!",
+      "ru": "§r§bДогоняй Такана§r§f! Со мной всё будет в порядке!",
       "speaker": "Aledar",
       "stage": "Stage 7"
     },
@@ -970,6 +970,62 @@
       "ru": "§r§fСтой. Слышишь? Там, в соседней комнате... Я слышу голоса.",
       "speaker": "Aledar",
       "stage": ""
+    },
+    {
+      "id": "b3-dlg-fcfa19a8734a",
+      "en": "Soldier! Have you talked with Admiral Amerigo in Almuj yet? He's looking for any soldiers who can help him retake the desert barracks!",
+      "ru": "Солдат! Ты уже говорил с адмиралом Америго в Алмудже? Он ищет бойцов, готовых помочь отбить пустынные казармы!",
+      "speaker": "Military Scout",
+      "stage": ""
+    },
+    {
+      "id": "b3-dlg-65b1fc7af900",
+      "en": "You all! Shadow Spears! What are you doing still standing around! FIGHT! What am I even paying you for?!",
+      "ru": "Эй вы все! Теневые Копья! Какого чёрта вы стоите столбом?! В БОЙ! За что я вам вообще плачу?!",
+      "speaker": "Takan",
+      "stage": ""
+    },
+    {
+      "id": "b3-dlg-6eebd33f0004",
+      "en": "...There's also a note on top of the machine. 'SOLD OUT. Sorry for the inconvenience!'",
+      "ru": "...Наверху автомата приклеена записка: \"РАСПРОДАНО. Приносим извинения за неудобства!\"",
+      "speaker": "",
+      "stage": ""
+    },
+    {
+      "id": "p5-dlg-25d538caf3ec",
+      "en": "At ease, soldier. Is there anything I can do for you?",
+      "ru": "Вольно, солдат. Я могу чем-нибудь помочь?",
+      "speaker": "Amerigo",
+      "stage": ""
+    },
+    {
+      "id": "p5-dlg-a7c05e2f08b1",
+      "en": "I just happened to walk into town for other business, when I ran into the Admiral... He told me to come over here immediately, so I did.",
+      "ru": "Я вообще-то зашла в город по другим делам, и тут наткнулась на адмирала... Он велел мне немедленно идти сюда, ну я и пришла.",
+      "speaker": "Mel",
+      "stage": ""
+    },
+    {
+      "id": "p5-dlg-96ee4eea959f",
+      "en": "Bit more exciting than anything else I've done so far, though, if I'm bein' honest!",
+      "ru": "Хотя, если честно, это куда веселее всего, чем я до сих пор занималась!",
+      "speaker": "Mel",
+      "stage": ""
+    },
+    {
+      "id": "p5-dlg-771177bd655f",
+      "en": "Well, hey there! Don't think I've seen your face around yet.",
+      "ru": "О, привет! Что-то я раньше тебя тут не видела.",
+      "speaker": "Mel",
+      "stage": ""
+    },
+    {
+      "id": "p5-dlg-a1abde623fdd",
+      "en": "Might've heard of you, though. You were part of that whole... spider thing, right?",
+      "ru": "Зато, кажется, о тебе слышала. Ты же участвовал в той всей... истории с пауками, верно?",
+      "speaker": "Mel",
+      "stage": ""
     }
   ],
   "objectives": [
@@ -1029,8 +1085,8 @@
     },
     {
       "id": "objective-0010",
-      "en": "Bring Takan's badge to Amerigo at [978, 86, -1973].",
-      "ru": "Принести знак Такана Америго [978, 86, -1973].",
+      "en": "Bring Takan's Badge back to Amerigo at [<num>, <num>, <num>]",
+      "ru": "Принесите значок Такана обратно Америго [<num>, <num>, <num>]",
       "stage": "Stage 10"
     },
     {

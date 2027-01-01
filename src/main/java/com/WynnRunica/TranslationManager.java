@@ -23,6 +23,9 @@ public class TranslationManager {
     static final HashMap<String, String> questIds = new HashMap<>();
     static final HashMap<String, HashSet<String>> questSpeakers = new HashMap<>();
     static final HashMap<String, List<String>> questToKeys = new HashMap<>();
+    static final HashMap<String, List<String>> questSpeakerToKeys = new HashMap<>();
+    static final HashMap<String, List<String>> speakerToKeys = new HashMap<>();
+    static final HashMap<String, HashMap<String, String>> speakerTranslations = new HashMap<>();
     static final HashMap<String, HashMap<String, String>> questTranslations = new HashMap<>();
     static final HashMap<String, HashMap<String, String>> questChoiceTranslations = new HashMap<>();
     static final HashMap<String, HashMap<String, HashMap<String, String>>> questTranslationsByKind = new HashMap<>();
@@ -125,6 +128,9 @@ public class TranslationManager {
         questIds.clear();
         questSpeakers.clear();
         questToKeys.clear();
+        questSpeakerToKeys.clear();
+        speakerToKeys.clear();
+        speakerTranslations.clear();
         questTranslations.clear();
         questChoiceTranslations.clear();
         questTranslationsByKind.clear();
@@ -295,8 +301,13 @@ public class TranslationManager {
     }
 
     public static DialogueTypingMatcher.Result getTypingTranslation(String text, boolean settled) {
-        return dialogueTypingMatcher.find(lookupKey(text), detectCurrentQuest(), settled,
-                translations, questTranslations, questToKeys);
+        return getTypingTranslation(text, null, settled);
+    }
+
+    public static DialogueTypingMatcher.Result getTypingTranslation(String text, String speaker, boolean settled) {
+        return dialogueTypingMatcher.find(lookupKey(text), detectCurrentQuest(), speaker, settled,
+                translations, questTranslations, questToKeys,
+                questSpeakerToKeys, speakerToKeys, speakerTranslations);
     }
 
     public static void resetTypingTranslation() {
@@ -469,7 +480,40 @@ public class TranslationManager {
                 if (match.matches()) return fillTemplate(guiPattern.translationTemplate(), match);
             }
         }
+        for (String variant : variants) {
+            String toggled = translateToggledBullet(variant);
+            if (toggled != null) return toggled;
+        }
         if (text.endsWith(IN_PROGRESS)) return text.substring(0, text.length() - IN_PROGRESS.length()) + " - В процессе";
+        return null;
+    }
+
+    private static String translateToggledBullet(String text) {
+        String sourcePrefix;
+        String altPrefix;
+        if (text.startsWith("§f- §7")) {
+            sourcePrefix = "§f- §7";
+            altPrefix = "§7- §8";
+        } else if (text.startsWith("§7- §8")) {
+            sourcePrefix = "§7- §8";
+            altPrefix = "§f- §7";
+        } else {
+            return null;
+        }
+        String candidate = altPrefix + text.substring(sourcePrefix.length());
+        String exact = guiTranslations.get(candidate);
+        if (exact != null && exact.startsWith(altPrefix)) {
+            return fillTemplate(sourcePrefix + exact.substring(altPrefix.length()), List.of());
+        }
+        for (GuiPattern guiPattern : guiPatterns) {
+            Matcher match = guiPattern.pattern().matcher(candidate);
+            if (match.matches()) {
+                String filled = fillTemplate(guiPattern.translationTemplate(), match);
+                if (filled.startsWith(altPrefix)) {
+                    return sourcePrefix + filled.substring(altPrefix.length());
+                }
+            }
+        }
         return null;
     }
 
@@ -504,23 +548,29 @@ public class TranslationManager {
     }
 
     static String fillTemplate(String template, List<String> numbers) {
-        if (!template.contains("<num>") && !template.contains("<pl:")) return template;
+        if (!template.contains("<num>") && !template.contains("<abs>") && !template.contains("<pl:")) return template;
         StringBuilder out = new StringBuilder(template.length());
         String number = null;
         int next = 0;
         int i = 0;
         while (i < template.length()) {
-            if (template.startsWith("<num>", i)) {
+            boolean isNum = template.startsWith("<num>", i);
+            boolean isAbs = !isNum && template.startsWith("<abs>", i);
+            if (isNum || isAbs) {
                 number = null;
                 if (next < numbers.size()) number = numbers.get(next++);
                 if (number == null) {
-                    out.append("<num>");
+                    out.append(isAbs ? "<abs>" : "<num>");
                 } else {
                     if (number.startsWith("§")) removeTrailingColor(out);
-                    if (number.startsWith("-") && DASH_BEFORE_NUMBER.matcher(out).find()) number = number.substring(1);
+                    if (isAbs) {
+                        number = stripSign(number);
+                    } else if (number.startsWith("-") && DASH_BEFORE_NUMBER.matcher(out).find()) {
+                        number = number.substring(1);
+                    }
                     out.append(number);
                 }
-                i += "<num>".length();
+                i += 5;
                 continue;
             }
             if (template.startsWith("<pl:", i)) {
@@ -537,6 +587,18 @@ public class TranslationManager {
             i++;
         }
         return out.toString();
+    }
+
+    private static String stripSign(String value) {
+        int pos = 0;
+        while (pos + 1 < value.length() && value.charAt(pos) == '§') {
+            if (value.charAt(pos + 1) == '#' && pos + 8 <= value.length()) pos += 8;
+            else pos += 2;
+        }
+        if (pos < value.length() && (value.charAt(pos) == '-' || value.charAt(pos) == '+')) {
+            return value.substring(0, pos) + value.substring(pos + 1);
+        }
+        return value;
     }
 
     private static void removeTrailingColor(StringBuilder out) {

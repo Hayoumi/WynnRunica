@@ -65,8 +65,8 @@
     },
     {
       "id": "dialogue-0009",
-      "en": "Now, the villagers have very strict rules about humans living in their lands, and it's VERY illegal.",
-      "ru": "У жителей очень строгие правила насчёт людей на их землях. Селиться здесь людям СТРОГО запрещено.",
+      "en": "Now, the villagers have very strict rules about humans founding cities in their lands, and it's VERY illegal.",
+      "ru": "У жителей крайне строгие законы насчёт того, чтобы люди основывали города на их землях - это СОВЕРШЕННО незаконно.",
       "speaker": "Narder",
       "stage": "Stage 1"
     },
@@ -394,8 +394,8 @@
     },
     {
       "id": "dialogue-0056",
-      "en": "Requested to use a ship... I refused...",
-      "ru": "Просил дать ему корабль... я отказал...",
+      "en": "Demanded to use a ship... I refused...",
+      "ru": "Потребовали корабль... я отказал...",
       "speaker": "Hilan",
       "stage": "Stage 12"
     },
@@ -443,8 +443,8 @@
     },
     {
       "id": "dialogue-0063",
-      "en": "I will tell the mayor of Thesead all about this place, and claim my reward for doing so. I will be rich and if you want to stop me you will have to do it yourself!",
-      "ru": "Я расскажу мэру Тесеада всё про это место и заберу свою награду. Я стану богатым, а если хочешь меня остановить - придётся делать это своими руками!",
+      "en": "I will tell the mayor of Thesead all about this place, and claim my reward for doing so. I will be rich and if you want to stop me you'll have to do it yourself.",
+      "ru": "Я расскажу мэру Тесеада всё об этом месте и заберу свою награду. Я разбогатею, а если хочешь меня остановить - попробуй сделать это сам.",
       "speaker": "Ardulf",
       "stage": "Stage 14"
     },
@@ -568,6 +568,27 @@
       "ru": "Любовь между жительницей и человеком может показаться странной. Я знаю, но разница между нашими расами не помешала нам полюбить друг друга.",
       "speaker": "Thesead's Mayor",
       "stage": "Stage 15"
+    },
+    {
+      "id": "b5-dlg-b96000c19666",
+      "en": "Ah, it's always nice to see a new face around here.",
+      "ru": "А, всегда приятно увидеть здесь новое лицо.",
+      "speaker": "Lumilda",
+      "stage": ""
+    },
+    {
+      "id": "b5-dlg-a7a8ca92aee7",
+      "en": "Let's keep what happened here a secret, okay?",
+      "ru": "Давай сохраним в тайне всё, что здесь произошло, договорились?",
+      "speaker": "Thesead's Mayor",
+      "stage": ""
+    },
+    {
+      "id": "p5-dlg-a311f5178332",
+      "en": "You should not be here!",
+      "ru": "Тебе нельзя здесь находиться!",
+      "speaker": "Eltom Guard",
+      "stage": ""
     }
   ],
   "objectives": [
@@ -734,6 +755,76 @@
       "en": "Head up the Airbase's Tower to confront the hooded man",
       "ru": "Подняться на башню авиабазы и встретиться с человеком в капюшоне.",
       "stage": "Stage 13"
+    },
+    {
+      "id": "b5-obj-c3a549d83a12",
+      "en": "Talk to Narder at the Thesead Coal Mines at [<num>, <num>, <num>]",
+      "ru": "Поговорите с Нардером в угольных шахтах Тесеада [<num>, <num>, <num>]",
+      "speaker": "",
+      "stage": ""
+    },
+    {
+      "id": "b5-obj-ffbdda2b611a",
+      "en": "Talk to the Curious Villager",
+      "ru": "Поговорите с любопытным жителем",
+      "speaker": "",
+      "stage": ""
+    },
+    {
+      "id": "b5-obj-740b04ce13dc",
+      "en": "Find a way to get the Curious Villager out of the cave",
+      "ru": "Найдите способ вытащить любопытного жителя из пещеры",
+      "speaker": "",
+      "stage": ""
+    },
+    {
+      "id": "b5-obj-7cd596785094",
+      "en": "Return to the gate and inspect the loud noise",
+      "ru": "Вернитесь к воротам и проверьте источник громкого шума",
+      "speaker": "",
+      "stage": ""
+    },
+    {
+      "id": "b5-obj-b6e38fccc366",
+      "en": "Talk to Mayor Eoric in the town hall at [<num>, <num>, <num>]",
+      "ru": "Поговорите с мэром Эориком в ратуше [<num>, <num>, <num>]",
+      "speaker": "",
+      "stage": ""
+    },
+    {
+      "id": "b5-obj-9828f3a8d18c",
+      "en": "Inspect anything beyond the Eastern Exit at [<num>, <num>, <num>]",
+      "ru": "Осмотрите всё за восточным выходом [<num>, <num>, <num>]",
+      "speaker": "",
+      "stage": ""
+    },
+    {
+      "id": "b5-obj-5d9685fa5173",
+      "en": "Inspect the cave above at [<num>, <num>, <num>]",
+      "ru": "Осмотрите пещеру наверху [<num>, <num>, <num>]",
+      "speaker": "",
+      "stage": ""
+    },
+    {
+      "id": "b5-obj-914ff6a6a2ab",
+      "en": "Look for clues in Ardulf's house",
+      "ru": "Поищите улики в доме Ардульфа",
+      "speaker": "",
+      "stage": ""
+    },
+    {
+      "id": "b5-obj-43d3d5fcfd0c",
+      "en": "Head to Eltom's Airbase at [<num> <num>, <num>]",
+      "ru": "Отправляйтесь на авиабазу Эльтома [<num> <num>, <num>]",
+      "speaker": "",
+      "stage": ""
+    },
+    {
+      "id": "b5-obj-4f9fa8b38abf",
+      "en": "Talk to Thesead's Mayor at [<num>, <num>, <num>] at the top of Thesead",
+      "ru": "Поговорите с мэром Тесеада на вершине Тесеада [<num>, <num>, <num>]",
+      "speaker": "",
+      "stage": ""
     }
   ],
   "choices": []

@@ -92,7 +92,7 @@ public class TitleTrackerMixin {
                     : TranslationManager.hasExactTranslation(lookupKey);
             if (exactTranslation) TranslationManager.observeExactDialogue(lookupKey);
             DialogueTypingMatcher.Result typing = exactTranslation ? null
-                    : TranslationManager.getTypingTranslation(lookupKey, stabilized);
+                    : TranslationManager.getTypingTranslation(lookupKey, parts.speaker(), stabilized);
             if (dialogueOverlay) {
                 if (exactTranslation || typing != null)
                     DialogueInstantReveal.expect(exactTranslation ? lookupKey : typing.source());
@@ -105,9 +105,12 @@ public class TitleTrackerMixin {
                     : typing != null ? typing.visibleTranslation() : lookupKey;
 
             if (Config.isEnabled("Отправка строк")) {
+                boolean completeDialogue = (dialogueOverlay
+                        && DialogueInstantReveal.isComplete(message, !parts.choices().isEmpty()))
+                        || (!dialogueOverlay && !parts.text().isEmpty() && stabilized);
                 TelemetrySender.observeDialogue(lookupKey, exactTranslation ? translation : "",
                         parts.speaker(), questContext, trackedQuest.stage(), message,
-                        dialogueOverlay && DialogueInstantReveal.isComplete(message, !parts.choices().isEmpty()));
+                        completeDialogue);
             }
             if (stabilized) {
                 String quest = questContext;
@@ -326,31 +329,29 @@ public class TitleTrackerMixin {
         for (List<Integer> group : parts.choices().values()) {
             choiceIndex++;
             StringBuilder source = new StringBuilder();
-            int sourceWidth = 0;
             for (int index : group) {
                 source.append(extractCleanText(siblings.get(index).getString()));
-                sourceWidth += width(siblings.get(index));
             }
 
             String original = source.toString().trim();
             if (original.isEmpty()) continue;
+            ChoiceTicker.ChoiceParts choiceParts = ChoiceTicker.extractParts(siblings, group, TitleTrackerMixin::width);
             String originalKey = original.replace(playerName, "<playername>");
             QuestTracker.QuestInfo qInfo = QuestTracker.detect();
             String quest = !qInfo.name().isEmpty() ? qInfo.name() : TranslationManager.getCurrentQuest();
             if (stabilized) {
                 ChoiceFrameStitcher.observe(choiceSetKey, choiceIndex, originalKey,
-                        parts.speaker(), quest, qInfo.stage(), originalMessage, sourceWidth);
+                        parts.speaker(), quest, qInfo.stage(), originalMessage, choiceParts.visibleWidth());
             }
 
             String fullRu = ChoiceTranslator.findFullTranslation(originalKey, quest);
             if (fullRu == null) continue;
 
             int first = group.getFirst();
-            Style style = siblings.get(first).getStyle();
             List<Text> icons = new ArrayList<>();
             for (int index : group) icons.addAll(TextEmojiUtils.extract(siblings.get(index)).icons);
             MutableText replacement = ChoiceTicker.getOrUpdateSlot(
-                    choiceIndex, fullRu, sourceWidth, first, style, playerName, icons);
+                    choiceIndex, fullRu, choiceParts, first, playerName, icons);
             siblings.set(first, replacement);
             for (int i = 1; i < group.size(); i++) {
                 siblings.set(group.get(i), Text.literal(""));

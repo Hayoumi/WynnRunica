@@ -252,6 +252,89 @@ public final class TooltipStyleTest {
         int moved = TextEmojiUtils.width.applyAsInt(placed.get(1)) - TextEmojiUtils.width.applyAsInt(icons);
         expect(grown > 0 && moved == grown / 2,
                 "08.10: a row padded on both sides moves with the middle of the tooltip: " + grown + " " + moved);
+        String lead16 = new String(Character.toChars(0xD0000 + 16));
+        String kern7 = new String(Character.toChars(0xD0000 + 7));
+        String kern4 = new String(Character.toChars(0xD0000 + 4));
+        String gap40 = new String(Character.toChars(0xD0000 + 40));
+        Style spaceStyle = Style.EMPTY.withFont(space);
+        Text frameLine = Text.literal("==============================");
+        Text craftLvl = Text.empty()
+                .append(Text.literal(lead16).setStyle(spaceStyle))
+                .append(Text.literal("18 Crafting Level"));
+        Text canUse = Text.empty()
+                .append(Text.literal(lead16).setStyle(spaceStyle))
+                .append(Text.literal("Can be used in recipes for"));
+        Text profRow = Text.empty()
+                .append(Text.literal(lead16).setStyle(spaceStyle))
+                .append(Text.literal("\uE010 Armouring" + kern7 + " \uE011 Alchemism" + kern4));
+        Text durRow = Text.empty()
+                .append(Text.literal(lead16).setStyle(spaceStyle))
+                .append(Text.literal("Durability"))
+                .append(Text.literal(gap40).setStyle(spaceStyle))
+                .append(Text.literal("-31"));
+        Text centeredBadge = Text.empty()
+                .append(Text.literal(new String(Character.toChars(0xD0000 + 50))).setStyle(spaceStyle))
+                .append(Text.literal("Click To Track"));
+        List<Text> ingredientTip = List.of(frameLine, craftLvl, canUse, profRow, durRow, centeredBadge);
+        expect(!GuiTranslator.hasPotentialCenterLead(profRow),
+                "30.12: ingredient profession row with inner kerning is never treated as centered");
+        expect(!GuiTranslator.isGeometricallyCentered(profRow, ingredientTip, TextEmojiUtils.width),
+                "30.12: ingredient profession row stays left-aligned");
+        expect(!GuiTranslator.isGeometricallyCentered(canUse, ingredientTip, TextEmojiUtils.width),
+                "30.12: left-aligned header sharing tooltip margin is not centered");
+        expect(GuiTranslator.isGeometricallyCentered(centeredBadge, ingredientTip, TextEmojiUtils.width),
+                "30.12: genuinely centered line well inside tooltip margin stays centered");
+
+        var profFont = new StyleSpriteSource.Font(Identifier.of("minecraft", "profession"));
+        var dividerFont = new StyleSpriteSource.Font(Identifier.of("minecraft", "tooltip/divider"));
+        var tileFont = new StyleSpriteSource.Font(Identifier.of("minecraft", "chat/tile"));
+        String sp2 = new String(Character.toChars(0xD0002));
+        String sp1 = new String(Character.toChars(0xD0001));
+        String sp5 = new String(Character.toChars(0xD0005));
+        Text ingL4 = Text.empty().append(Text.literal(sp2).setStyle(spaceStyle)).append(Text.literal("18 Crafting Level"));
+        Text ingL5 = Text.empty().append(Text.literal(sp2).setStyle(spaceStyle)).append(Text.literal("Can be used in recipes"));
+        Text ingL6 = Text.empty().append(Text.literal(sp2).setStyle(spaceStyle))
+                .append(Text.literal(sp1 + "\uE005").setStyle(Style.EMPTY.withFont(profFont)))
+                .append(Text.literal(" Armouring  "))
+                .append(Text.literal(sp1 + "\uE004").setStyle(Style.EMPTY.withFont(profFont)))
+                .append(Text.literal(" Alchem"));
+        Text ingL7 = Text.empty().append(Text.literal(sp5).setStyle(spaceStyle))
+                .append(Text.literal("====================").setStyle(Style.EMPTY.withFont(dividerFont)));
+        Text ingL5Ru = Text.empty().append(Text.literal(sp2).setStyle(spaceStyle)).append(Text.literal("Можно использовать в рецептах:"));
+        Text ingL6Ru = Text.empty().append(Text.literal(sp2).setStyle(spaceStyle))
+                .append(Text.literal(sp1 + "\uE005").setStyle(Style.EMPTY.withFont(profFont)))
+                .append(Text.literal(" Бронное Дело  "))
+                .append(Text.literal(sp1 + "\uE004").setStyle(Style.EMPTY.withFont(profFont)))
+                .append(Text.literal(" Алхим"));
+        List<Text> widenedIng = GuiTranslator.widenColumns(
+                List.of(ingL4, ingL5, ingL6, ingL7),
+                List.of(ingL4, ingL5Ru, ingL6Ru, ingL7));
+        expect(widenedIng.get(2).getString().startsWith(sp2 + sp1 + "\uE005"),
+                "31.12: ingredient profession line keeps left edge without centering shift: " + widenedIng.get(2).getString());
+        expect(TextEmojiUtils.width.applyAsInt(widenedIng.get(3)) > TextEmojiUtils.width.applyAsInt(ingL7),
+                "31.12: tooltip divider stays centered when tooltip widens");
+
+        for (String[] pair : new String[][]{
+                {"Pets", "Питомцы"},
+                {"Crates", "Ящики"},
+                {"Use Items", "Использовать Предметы"},
+                {"Wardrobe", "Гардероб"}
+        }) {
+            Text badged = Text.literal("§7").setStyle(Style.EMPTY.withColor(0xFFFFFF))
+                    .append(Text.literal(pair[0]).setStyle(Style.EMPTY.withColor(0xFFAA00).withBold(true)))
+                    .append(Text.literal("\uF001").setStyle(Style.EMPTY.withFont(tileFont).withColor(0xFFFFFF)));
+            Text[] split = TextEmojiUtils.splitTrailingBanner(badged);
+            expect(split != null && split[1].getString().equals("\uF001"),
+                    "31.12: NEW! chat/tile badge splits cleanly from " + pair[0]);
+            var coreEx = TextEmojiUtils.extractTooltip(split[0]);
+            String coreRu = TranslationManager.getGuiTranslation(coreEx.key);
+            expect(coreRu.contains(pair[1]), "31.12: core title translates without NEW! badge: " + pair[0] + " -> " + coreRu);
+        }
+        Text midTile = Text.literal("\uF002").setStyle(Style.EMPTY.withFont(tileFont))
+                .append(Text.literal("\uE000").setStyle(Style.EMPTY.withFont(
+                        new StyleSpriteSource.Font(Identifier.of("minecraft", "tooltip/page")))));
+        expect(TextEmojiUtils.splitTrailingBanner(midTile) == null,
+                "31.12: mid-line chat/tile pager glyph is never split as a trailing badge");
         System.out.println("Tooltip caption style checks passed");
     }
 

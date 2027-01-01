@@ -2533,23 +2533,103 @@
       "title": {
         "id": "title",
         "en": "Myopic's Gambit",
-        "ru": ""
+        "ru": "Гамбит Близорукого"
       },
       "lines": [
         {
           "id": "remaining-gui-9519228bff7799894736",
           "en": "You deal <num>% less damage to",
-          "ru": "Вы наносите на <num>% меньше урона"
+          "ru": "Вы наносите на §f<num>%§7 меньше урона"
         },
         {
           "id": "remaining-gui-1b28dc371130a4764f7c",
           "en": "mobs that are <num> blocks or",
-          "ru": "мобам в <num> блоках от вас"
+          "ru": "мобам на расстоянии §f<num>§7 блоков"
         },
         {
           "id": "remaining-gui-2d2d859a6b19e985a170",
           "en": "more away from you",
-          "ru": "или дальше"
+          "ru": "или дальше от вас."
+        },
+        {
+          "id": "gambit-fix-001",
+          "en": "Myopic's Gambit",
+          "ru": "Гамбит Близорукого"
+        },
+        {
+          "id": "gambit-fix-002",
+          "en": "more away from you.",
+          "ru": "или дальше от вас."
+        },
+        {
+          "id": "gambit-fix-003",
+          "en": "§8Refreshes in <num> hour",
+          "ru": "§8Обновится через §7<num> час<pl:|а|ов>"
+        },
+        {
+          "id": "gambit-fix-004",
+          "en": "§8Refreshes in <num> hours",
+          "ru": "§8Обновится через §7<num> час<pl:|а|ов>"
+        },
+        {
+          "id": "gambit-fix-005",
+          "en": "§8Refreshes in <num> minute",
+          "ru": "§8Обновится через §7<num> минут<pl:у|ы|>"
+        },
+        {
+          "id": "gambit-fix-006",
+          "en": "§8Refreshes in <num> minutes",
+          "ru": "§8Обновится через §7<num> минут<pl:у|ы|>"
+        },
+        {
+          "id": "gambit-fix-007",
+          "en": "§bRewards for Enabling",
+          "ru": "§bНаграды за включение:"
+        },
+        {
+          "id": "gambit-fix-008",
+          "en": "§bRewards for Enabling:",
+          "ru": "§bНаграды за включение:"
+        },
+        {
+          "id": "gambit-fix-009",
+          "en": "§b- Reward Pulls: <num>",
+          "ru": "§b- §rПуллы наград: §f<num>§7"
+        },
+        {
+          "id": "gambit-fix-010",
+          "en": "§b- Aspect Pulls: <num>",
+          "ru": "§b- §rПуллы аспектов: §f<num>§7"
+        },
+        {
+          "id": "gambit-fix-011",
+          "en": "§8The more gambits you enable the",
+          "ru": "§8Чем больше гамбитов включено, тем"
+        },
+        {
+          "id": "gambit-fix-012",
+          "en": "§8more rewards next ones will give",
+          "ru": "§8больше наград дадут следующие."
+        },
+        {
+          "id": "gambit-fix-013",
+          "en": "§8more rewards next ones will give.",
+          "ru": "§8больше наград дадут следующие."
+        },
+        {
+          "id": "gambit-fix-014",
+          "en": "§aClick to Enable",
+          "ru": "§aНажмите, чтобы включить"
+        },
+        {
+          "id": "gambit-fix-015",
+          "en": "§eClick to Disable",
+          "ru": "§eНажмите, чтобы выключить"
+        },
+        {
+          "id": "gambit-fix-016",
+          "en": "§cUn-ready to change",
+          "ru": "§cСнимите готовность, чтобы изменить"
         }
       ]
     },
@@ -2714,7 +2794,6 @@
         }
       ]
     },
-    
     {
       "id": "remaining-gui-13aadaf39aec4db73e55",
       "match": {
