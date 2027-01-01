@@ -49,7 +49,7 @@
     {
       "id": "dialogue-0007",
       "en": "Look for the highest mountain in the swamp south-east from here. The Decay hasn't reached the peaks yet, you see!",
-      "ru": "Ищи самую высокую гору в болоте к юго-востоку отсюда. До вершин Гниль пока ещё не добралась, понимаешь!",
+      "ru": "§r§fИщи §r§bсамую высокую гору в болоте к юго-востоку§r§f отсюда. До вершин Гниль пока ещё не добралась, понимаешь!",
       "speaker": "Voer",
       "stage": "Stage 1"
     },
@@ -105,7 +105,7 @@
     {
       "id": "dialogue-0015",
       "en": "Aaah, this is a disaster! Human, please, Pink Pelulite acts quickly and intensely... Follow the pink trail on the ground, the flowers shed their petals. Get it back before something bad happens!",
-      "ru": "А-а-а, это катастрофа! Человек, прошу, розовый пелулит действует быстро и очень сильно... Иди по розовым лепесткам на земле. Верни цветок, пока не случилась беда!",
+      "ru": "§r§fА-а-а, это катастрофа! Человек, прошу, розовый пелулит действует быстро и очень сильно... Иди по §r§bрозовым лепесткам на земле§r§f. Верни цветок, пока не случилась беда!",
       "speaker": "Voer",
       "stage": "Stage 1"
     },
@@ -251,7 +251,7 @@
     {
       "id": "dialogue-u2611-048",
       "en": "I need Death Whistle in particular. It's not as deadly as it sounds, I promise- the name's just archaic, if I recall right from that- er, my book.",
-      "ru": "Особенно мне нужен свисток смерти. Он не так опасен, как можно подумать по названию, обещаю! Просто название старинное, если я верно помню по той- эм, моей книге.",
+      "ru": "Особенно мне нужен §bсвисток смерти§r. Он не так опасен, как можно подумать по названию, обещаю! Просто название старинное, если я верно помню по той- эм, моей книге.",
       "speaker": "Voer",
       "stage": "Stage 1"
     }
@@ -272,6 +272,27 @@
       "id": "objective-u2611-013",
       "en": "Talk to Voer at [<num>, <num>, <num>]",
       "ru": "Поговорить с Воером [<num>, <num>, <num>].",
+      "stage": ""
+    },
+    {
+      "id": "b3-obj-0ab1935baa73",
+      "en": "Find the mountain at [<num>, <num>, <num>] and a way up on it",
+      "ru": "Найдите гору [<num>, <num>, <num>] и путь на её вершину",
+      "speaker": "",
+      "stage": ""
+    },
+    {
+      "id": "b3-obj-b40077ea9406",
+      "en": "Get to the top of the mountain and get [<num> Death Whistle Leaf]",
+      "ru": "Поднимитесь на вершину горы и добудьте [<num> Лист Свиста Смерти]",
+      "speaker": "",
+      "stage": ""
+    },
+    {
+      "id": "b3-obj-3b3ee866bcd3",
+      "en": "Return to Voer at [<num>, <num>, <num>] with [<num> Death Whistle Leaf]",
+      "ru": "Вернитесь к Воеру [<num>, <num>, <num>] с [<num> Листом Свиста Смерти]",
+      "speaker": "",
       "stage": ""
     }
   ]

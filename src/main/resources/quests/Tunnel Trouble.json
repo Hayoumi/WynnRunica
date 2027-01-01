@@ -59,7 +59,7 @@
     {
       "id": "dialogue-0008",
       "en": "Uh... well, to start, we'll need to clear that debris. Just... give it a shove, or something. That'll probably do it.",
-      "ru": "Эм... сначала нужно расчистить тот завал. Просто... толкни его или что-нибудь в этом роде. Наверное, сработает.",
+      "ru": "§r§fЭм... сначала нужно расчистить тот завал. Просто... §r§bтолкни его§r§f или что-нибудь в этом роде. Наверное, сработает.",
       "speaker": "Miner Linton",
       "stage": "Stage 2"
     },
@@ -205,15 +205,15 @@
     },
     {
       "id": "dialogue-0029",
-      "en": "Go free the cows from the farmers before they're taken to the slaughterhouse! Oh man, the slaughterhouse...",
-      "ru": "Освободи коров от фермеров, пока их не увели на бойню! О боже, бойня...",
+      "en": "Go free those cows from the farmers before they're taken to the slaughterhouse! Oh man, the slaughterhouse...",
+      "ru": "Освободи тех коров от фермеров, пока их не увели на бойню! О боже, бойня...",
       "speaker": "Drale",
       "stage": "Stage 6"
     },
     {
       "id": "dialogue-0030",
       "en": "[!] Right-click the gates of the cow pens to open them and free the cows!",
-      "ru": "[!] ПКМ по воротам загонов, чтобы открыть их и выпустить коров!",
+      "ru": "§6[§e!§6] §7ПКМ по воротам загонов, чтобы открыть их и выпустить коров!",
       "speaker": "",
       "stage": "Stage 6"
     },
@@ -290,7 +290,7 @@
     {
       "id": "dialogue-0041",
       "en": "...Oh! Right! You were busy with something before you came to help me, weren't you? Hm... I think I might be able to help you with that as well! Let's go back to the tunnel!",
-      "ru": "...О! Точно! До того как помогать мне, ты ведь был занят чем-то другим, да? Хм... Думаю, я тоже смогу тебе с этим помочь! Пошли обратно в тоннель!",
+      "ru": "§r§f...О! Точно! До того как помогать мне, ты ведь был занят чем-то другим, да? Хм... Думаю, я тоже смогу тебе с этим помочь! Пошли §r§bобратно в тоннель§r§f!",
       "speaker": "Drale",
       "stage": "Stage 9"
     },
@@ -416,10 +416,17 @@
     {
       "id": "hub-alias-c46cf4914339",
       "en": "...Oh! Right! You were busy with something before you came to help me, weren't you? Hm... I think I might be able to help you with that as well! Let's go back to the tunnel",
-      "ru": "...О! Точно! До того как помогать мне, ты ведь был занят чем-то другим, да? Хм... Думаю, я тоже смогу тебе с этим помочь! Пошли обратно в тоннель!",
+      "ru": "§r§f...О! Точно! До того как помогать мне, ты ведь был занят чем-то другим, да? Хм... Думаю, я тоже смогу тебе с этим помочь! Пошли §r§bобратно в тоннель§r§f!",
       "speaker": "",
       "stage": "",
       "kind": "dialogue"
+    },
+    {
+      "id": "b6-d-0001",
+      "en": "You have your orders, recruit. Carry them out!",
+      "ru": "Приказ получен, новобранец. Выполняй!",
+      "stage": "",
+      "speaker": "Captain Fenor"
     }
   ],
   "objectives": [

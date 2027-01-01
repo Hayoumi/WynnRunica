@@ -64,7 +64,8 @@ public final class NameplateStyler {
         if (result == null) return null;
         Set<Integer> textColors = new HashSet<>();
         for (int i = 0; i < raw.length(); i++) {
-            if (!Character.isLetter(raw.charAt(i))) continue;
+            char ch = raw.charAt(i);
+            if (Character.isWhitespace(ch) || isIcon(ch)) continue;
             Style style = palette.get(charStyles.get(i));
             textColors.add(style.getColor() == null ? 0xFFFFFF : style.getColor().getValue());
         }
@@ -250,23 +251,58 @@ public final class NameplateStyler {
             matches.add(new int[] {words.start(), start, words.end() - words.start()});
             cursor = start + words.end() - words.start();
         }
+        boolean hasExplicitFormatting = translation.indexOf('§') >= 0;
+        boolean hasExplicitBold = translation.contains("§l") || translation.contains("§L") || translation.contains("§r") || translation.contains("§R");
         for (int[] match : matches) {
             for (int i = 0; i < match[2]; i++) {
                 Style override = explicit.get(match[0] + i);
                 int position = match[1] + i;
                 Style current = palette.get(result.styles()[position]);
-                if (override.getColor() != null && textColors.contains(override.getColor().getValue())) {
-                    current = current.withColor(override.getColor());
+                if (override.getColor() != null) {
+                    int targetRgb = override.getColor().getValue() & 0xFFFFFF;
+                    Integer matchedRgb = matchPaletteColor(targetRgb, textColors);
+                    if (matchedRgb != null) {
+                        current = current.withColor(matchedRgb);
+                    }
                 }
-                if (override.isBold()) current = current.withBold(true);
+                if (hasExplicitBold) {
+                    current = current.withBold(override.isBold());
+                } else if (override.isBold()) {
+                    current = current.withBold(true);
+                }
                 if (override.isItalic()) current = current.withItalic(true);
                 if (override.isUnderlined()) current = current.withUnderlined(true);
                 if (override.isStrikethrough()) current = current.withStrikethrough(true);
                 if (override.isObfuscated()) current = current.withObfuscated(true);
-                if (!palette.contains(current)) palette.add(current);
+                if (hasExplicitFormatting && !palette.contains(current)) palette.add(current);
+                else if (!palette.contains(current)) palette.add(current);
                 result.styles()[position] = palette.indexOf(current);
             }
         }
+    }
+
+    private static Integer matchPaletteColor(int targetRgb, Set<Integer> textColors) {
+        if (textColors.contains(targetRgb)) return targetRgb;
+        if (textColors.size() < 2) return null;
+        int tr = (targetRgb >> 16) & 0xFF;
+        int tg = (targetRgb >> 8) & 0xFF;
+        int tb = targetRgb & 0xFF;
+        int bestColor = -1;
+        int bestDist = Integer.MAX_VALUE;
+        for (int rgb : textColors) {
+            int r = (rgb >> 16) & 0xFF;
+            int g = (rgb >> 8) & 0xFF;
+            int b = rgb & 0xFF;
+            int dr = tr - r;
+            int dg = tg - g;
+            int db = tb - b;
+            int dist = dr * dr + dg * dg + db * db;
+            if (dist < bestDist) {
+                bestDist = dist;
+                bestColor = rgb;
+            }
+        }
+        return bestColor >= 0 && bestDist <= 26000 ? bestColor : null;
     }
 
     public static Result restyle(String raw, int[] styles, String translation) {
@@ -345,18 +381,46 @@ public final class NameplateStyler {
             footerStart = Math.max(headerEnd, lastLine - 1);
         }
         String body = en.substring(headerEnd, footerStart);
-        for (int i = 0; i < body.length(); i++) {
-            if (isIcon(body.charAt(i))) return null;
-        }
-
         List<int[]> enWords = new ArrayList<>();
         List<Integer> enLine = new ArrayList<>();
         List<Boolean> enNumber = new ArrayList<>();
+        List<Integer> lineStartBody = new ArrayList<>();
+        lineStartBody.add(0);
+        for (int i = 0; i < body.length(); i++) {
+            if (body.charAt(i) == '\n') lineStartBody.add(i + 1);
+        }
+        boolean[] sawTextOnLine = new boolean[lineStartBody.size()];
+        int[] lineLeadIconEnd = new int[lineStartBody.size()];
+        int[] lineFirstWordRaw = new int[lineStartBody.size()];
+        java.util.Arrays.fill(lineLeadIconEnd, -1);
+        java.util.Arrays.fill(lineFirstWordRaw, -1);
+
         Matcher word = ANY_WORD.matcher(body);
         while (word.find()) {
-            enWords.add(new int[] {rawIndex.get(headerEnd + word.start()), rawIndex.get(headerEnd + word.end() - 1) + 1});
-            enLine.add(lineOf(body, word.start()));
-            enNumber.add(isNumber(word.group()));
+            String token = word.group();
+            int ln = lineOf(body, word.start());
+            if (isPureIcon(token)) {
+                if (sawTextOnLine[ln]) return null;
+                lineLeadIconEnd[ln] = word.end();
+                continue;
+            }
+            int leadOffset = 0;
+            if (!sawTextOnLine[ln]) {
+                while (leadOffset < token.length() && isIcon(token.charAt(leadOffset))) leadOffset++;
+                if (leadOffset > 0) lineLeadIconEnd[ln] = word.start() + leadOffset;
+            }
+            String textPart = leadOffset > 0 ? token.substring(leadOffset) : token;
+            for (int i = 0; i < textPart.length(); i++) {
+                if (isIcon(textPart.charAt(i))) return null;
+            }
+            int wordRawStart = rawIndex.get(headerEnd + word.start() + leadOffset);
+            if (!sawTextOnLine[ln]) {
+                sawTextOnLine[ln] = true;
+                lineFirstWordRaw[ln] = wordRawStart;
+            }
+            enWords.add(new int[] {wordRawStart, rawIndex.get(headerEnd + word.end() - 1) + 1});
+            enLine.add(ln);
+            enNumber.add(isNumber(textPart));
         }
         List<String> ruWords = new ArrayList<>();
         List<String> ruSpaces = new ArrayList<>();
@@ -378,6 +442,11 @@ public final class NameplateStyler {
         for (int line = 0; line < lines && byLine; line++) {
             if (enLine.contains(line) != ruLine.contains(line)) byLine = false;
         }
+        boolean hasLeadIcons = false;
+        for (int v : lineLeadIconEnd) {
+            if (v >= 0) { hasLeadIcons = true; break; }
+        }
+        if (hasLeadIcons && !byLine) return null;
 
         Output out = new Output(raw, styles);
         if (headerEnd > 0) {
@@ -385,6 +454,7 @@ public final class NameplateStyler {
         }
         out.copyCodes(headerEnd == 0 ? 0 : rawIndex.get(headerEnd), enWords.getFirst()[0]);
         int reached = 0;
+        boolean[] emittedLineIcons = new boolean[lines];
         for (int j = 0; j < ruWords.size(); j++) {
             List<Integer> enSame = new ArrayList<>();
             List<Integer> ruSame = new ArrayList<>();
@@ -403,7 +473,13 @@ public final class NameplateStyler {
                     if (!byLine || ruLine.get(i).equals(ruLine.get(j))) ruSame.add(i);
                 }
             }
-            int k = enSame.get(ruSame.indexOf(j) * enSame.size() / ruSame.size());
+            int ruPos = ruSame.indexOf(j);
+            int k;
+            if (ruPos == ruSame.size() - 1 && ruSame.size() > 1 && enSame.size() > 1) {
+                k = enSame.getLast();
+            } else {
+                k = enSame.get(ruPos * enSame.size() / ruSame.size());
+            }
 
             int style = styles[enWords.get(k)[0]];
             while (reached < k) {
@@ -412,10 +488,28 @@ public final class NameplateStyler {
             }
             String space = ruSpaces.get(j);
             for (int c = 0; c < space.length(); c++) out.add(space.charAt(c), style);
+            int curLine = ruLine.get(j);
+            if (byLine && !emittedLineIcons[curLine] && lineLeadIconEnd[curLine] >= 0 && lineFirstWordRaw[curLine] >= 0) {
+                emittedLineIcons[curLine] = true;
+                int rawFrom = rawIndex.get(headerEnd + lineStartBody.get(curLine));
+                int rawTo = lineFirstWordRaw[curLine];
+                for (int r = rawFrom; r < rawTo; r++) {
+                    if (raw.charAt(r) == '§' && r + 1 < rawTo) { r++; continue; }
+                    out.add(raw.charAt(r), styles[r]);
+                }
+            }
             for (int c = 0; c < ruWords.get(j).length(); c++) out.add(ruWords.get(j).charAt(c), style);
         }
         if (footerStart < en.length()) out.copy(rawIndex.get(footerStart), raw.length());
         return new Result(out.text.toString(), toArray(out.textStyles));
+    }
+
+    private static boolean isPureIcon(String token) {
+        if (token.isEmpty()) return false;
+        for (int i = 0; i < token.length(); i++) {
+            if (!isIcon(token.charAt(i))) return false;
+        }
+        return true;
     }
 
     private static boolean isIcon(char c) {

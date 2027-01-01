@@ -17,11 +17,11 @@ import java.util.regex.Pattern;
 final class ChatMessageCatalog {
     private static final Pattern LEADING_LAYOUT = Pattern.compile(
             "^((?:§(?:#[0-9a-fA-F]{6}|[0-9a-fA-FklmnorKLMNOR]))*)[ \\t]+");
-    private static final Pattern SLOT = Pattern.compile("<(num|actor|territory)>");
+    private static final Pattern SLOT = Pattern.compile("<(num|actor|territory|area)>");
     private static final Pattern PLURAL = Pattern.compile("<pl:([^|<>]*)\\|([^|<>]*)\\|([^|<>]*)>");
     private static final Pattern CODE = Pattern.compile("§(?:#[0-9a-fA-F]{6}|.)");
     private static final Pattern NOT_TEXT_CODES = Pattern.compile("§(?:#[0-9a-fA-F]{6}|.)|<em>");
-    private static final Pattern NOT_TEXT = Pattern.compile("§(?:#[0-9a-fA-F]{6}|.)|<em>|\\s+|<(?:num|actor|territory)>");
+    private static final Pattern NOT_TEXT = Pattern.compile("§(?:#[0-9a-fA-F]{6}|.)|<em>|\\s+|<(?:num|actor|territory|area)>");
     private static volatile List<Rule> rules = List.of();
 
     private static final class Line {
@@ -82,6 +82,8 @@ final class ChatMessageCatalog {
             regex.append(Pattern.quote(en.substring(at, slot.start())));
             if (slot.group(1).equals("num")) {
                 regex.append("([+\\-]?\\d+(?:[.,/]\\d+)*)");
+            } else if (slot.group(1).equals("actor") && isSinglePlayerSlot(en, slot.start(), slot.end())) {
+                regex.append("((?:§(?:#[0-9a-fA-F]{6}|.))?[A-Za-z0-9_]{2,20}(?:§r)?)");
             } else {
                 regex.append("(.{1,64}?)");
             }
@@ -92,6 +94,12 @@ final class ChatMessageCatalog {
         line.pattern = Pattern.compile(regex.toString());
         findBase(line, en);
         return line;
+    }
+
+    private static boolean isSinglePlayerSlot(String en, int slotStart, int slotEnd) {
+        if (slotEnd != en.length()) return false;
+        String before = NOT_TEXT_CODES.matcher(en.substring(0, slotStart)).replaceAll("").trim();
+        return before.equals("Thank") || before.equals("Claim LootThank") || before.equals("by");
     }
 
     private static void findBase(Line line, String en) {
@@ -135,7 +143,94 @@ final class ChatMessageCatalog {
             }
         }
         if (conflict) return message;
-        return best;
+        if (best != null) return best;
+        if (lines.length > 1) return translateLineByLine(message, lines, codes);
+        return null;
+    }
+
+    private static String translateLineByLine(String message, String[] lines, String[] codes) {
+        String[] translated = new String[lines.length];
+        boolean anyRule = false;
+        boolean hasBannerHeader = false;
+        int lineStart = 0;
+        for (int i = 0; i < lines.length; i++) {
+            int lineEnd = lineStart + lines[i].length();
+            if (!lines[i].isBlank()) {
+                String single = matchSingleLine(lines[i], message, codes, lineStart, lineEnd);
+                if (single != null) {
+                    translated[i] = single;
+                    anyRule = true;
+                    String plain = CODE.matcher(lines[i]).replaceAll("").strip();
+                    if (plain.startsWith("[") && plain.endsWith("]") && plain.contains("Completed")) {
+                        hasBannerHeader = true;
+                    }
+                }
+            }
+            lineStart = lineEnd + 1;
+        }
+        if (!anyRule) return null;
+
+        StringBuilder out = new StringBuilder();
+        lineStart = 0;
+        for (int i = 0; i < lines.length; i++) {
+            int lineEnd = lineStart + lines[i].length();
+            if (i > 0) out.append("\n§r");
+            if (translated[i] != null) {
+                out.append(translated[i]);
+            } else if (hasBannerHeader && !lines[i].isBlank()) {
+                String place = translateBannerLine(lines[i], message, codes, lineStart, lineEnd);
+                out.append(place != null ? place : colored(message, lineStart, lineEnd, codes, ""));
+            } else {
+                out.append(colored(message, lineStart, lineEnd, codes, ""));
+            }
+            lineStart = lineEnd + 1;
+        }
+        return out.toString();
+    }
+
+    private static String matchSingleLine(String rawLine, String message, String[] codes, int lineStart, int lineEnd) {
+        String normalized = normalizeLayout(rawLine);
+        int shift = lineEnd - normalized.length();
+        String best = null;
+        int bestSlots = Integer.MAX_VALUE;
+        int bestLiteral = -1;
+        boolean conflict = false;
+        for (Rule rule : rules) {
+            if (rule.lines.size() != 1) continue;
+            Line line = rule.lines.getFirst();
+            if (line.ru.isBlank()) continue;
+            Matcher found = line.pattern.matcher(normalized);
+            if (!found.matches()) continue;
+            StringBuilder candidate = new StringBuilder();
+            Matcher layout = LEADING_LAYOUT.matcher(rawLine);
+            if (layout.find()) candidate.append(rawLine, 0, layout.end());
+            candidate.append(fill(line, found, message, codes, shift));
+            String value = candidate.toString();
+            if (rule.literal > bestLiteral || rule.literal == bestLiteral && rule.slots < bestSlots) {
+                bestLiteral = rule.literal;
+                bestSlots = rule.slots;
+                best = value;
+                conflict = false;
+            } else if (rule.literal == bestLiteral && rule.slots == bestSlots && !value.equals(best)) {
+                conflict = true;
+            }
+        }
+        return conflict ? null : best;
+    }
+
+    private static String translateBannerLine(String rawLine, String message, String[] codes, int lineStart, int lineEnd) {
+        String plain = CODE.matcher(rawLine).replaceAll("").strip();
+        if (plain.isEmpty() || plain.startsWith("-") || plain.startsWith("+")) return null;
+        String ru = MapTranslator.lookupDirect(plain);
+        if (ru == null || ru.equals(plain)) {
+            String questRu = QuestNameTranslator.translate(plain);
+            if (questRu != null && !questRu.equals(plain)) ru = questRu;
+        }
+        if (ru == null || ru.equals(plain)) return null;
+        int idx = rawLine.indexOf(plain);
+        if (idx < 0) return null;
+        String styleCode = lineStart + idx < codes.length ? codes[lineStart + idx] : "";
+        return rawLine.substring(0, idx) + styleCode + ru + rawLine.substring(idx + plain.length());
     }
 
     private static String apply(Rule rule, String message, String[] lines, String[] codes) {
@@ -185,7 +280,22 @@ final class ChatMessageCatalog {
             for (int i = 0; i < used.length; i++) {
                 if (used[i] || !line.slots.get(i).equals(slot.group(1))) continue;
                 used[i] = true;
-                value = colored(message, shift + found.start(i + 1), shift + found.end(i + 1), codes, active);
+                int sStart = shift + found.start(i + 1);
+                int sEnd = shift + found.end(i + 1);
+                if (slot.group(1).equals("area")) {
+                    String captured = message.substring(sStart, sEnd);
+                    String plain = CODE.matcher(captured).replaceAll("").strip();
+                    String mapRu = MapTranslator.lookupDirect(plain);
+                    if (mapRu != null && !mapRu.isBlank() && !mapRu.equals(plain)) {
+                        String leadColor = sStart < codes.length ? codes[sStart] : "";
+                        String trailReset = !leadColor.isEmpty() && !leadColor.equals(active) ? active : "";
+                        value = leadColor + captured.replace(plain, mapRu) + trailReset;
+                    } else {
+                        value = colored(message, sStart, sEnd, codes, active);
+                    }
+                } else {
+                    value = colored(message, sStart, sEnd, codes, active);
+                }
                 if (slot.group(1).equals("num")) number = found.group(i + 1);
                 break;
             }

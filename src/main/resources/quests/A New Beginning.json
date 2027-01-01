@@ -668,7 +668,7 @@
     {
       "id": "dialogue-0095",
       "en": "The m-message is: w-westward, the giant lays its roots. As the wind blows, they s-sing along.",
-      "ru": "С-сообщение такое: \"На з-западе великан пустил корни. Когда дует ветер, они ему п-подпевают.\"",
+      "ru": "§r§fС-сообщение такое: \"§r§bНа з-западе великан пустил корни. Когда дует ветер, они ему п-подпевают.§r§f\"",
       "speaker": "Zeph",
       "stage": "Stage 6"
     },
@@ -934,7 +934,7 @@
     {
       "id": "dialogue-0133",
       "en": "Thank you. I will take you to meet with the others, then. Our home is directly to the south-west, it should be hard to miss. I'll meet you there.",
-      "ru": "Спасибо. Тогда я отведу тебя к остальным. Наш дом прямо на юго-западе, пропустить его сложно. Встретимся там.",
+      "ru": "§r§fСпасибо. Тогда я отведу тебя к остальным. Наш дом §r§bпрямо на юго-западе§r§f, пропустить его сложно. Встретимся там.",
       "speaker": "Syndra",
       "stage": "Stage 9"
     },
@@ -1410,7 +1410,7 @@
     {
       "id": "dialogue-0201",
       "en": "You'll get s-spotted! Let's get in from above i-instead.",
-      "ru": "Т-тебя заметят! Лучше з-заберёмся сверху.",
+      "ru": "§r§fТ-тебя заметят! Лучше з-заберёмся §r§bсверху§r§f.",
       "speaker": "Zeph",
       "stage": "Stage 12"
     },
@@ -1563,8 +1563,8 @@
     },
     {
       "id": "dialogue-0223",
-      "en": "Sigh. You may as well come down now. Zeph, <playername>.",
-      "ru": "*Вздох* Можете спускаться. Зеф, <playername>.",
+      "en": "Sigh. You may as well come down now. Zeph, <playername>",
+      "ru": "Вздох. Можете уже спускаться. Зеф, <playername>.",
       "speaker": "Syndra",
       "stage": "Stage 13"
     },
@@ -2951,6 +2951,13 @@
       "ru": "Что ж, добро пожаловать в \"Листья на ветру\"! Прости за прежние сомнения. Проклятые... с ними непросто. Но если Синдра говорит, что ты нам не угрожаешь, я ей верю.",
       "speaker": "Mora",
       "stage": "Stage 11"
+    },
+    {
+      "id": "b4-dlg-cfc6a3f6b832",
+      "en": "Though, I am certainly no expert! But I can handle the tools well enough, and that is all that is needed for the task.",
+      "ru": "Правда, я точно не мастер! Но с инструментами управляюсь сносно, а для этого дела большего и не требуется.",
+      "speaker": "Mora",
+      "stage": ""
     }
   ],
   "objectives": [
@@ -2962,14 +2969,14 @@
     },
     {
       "id": "objective-0002",
-      "en": "Talk to the man at [-2095, 27, -1086].",
-      "ru": "Поговорить с мужчиной [-2095, 27, -1086].",
+      "en": "Talk to the man at [<num>, <num>, <num>].",
+      "ru": "Поговорить с мужчиной [<num>, <num>, <num>].",
       "stage": "Stage 2"
     },
     {
       "id": "objective-0003",
-      "en": "Find your report in the storage at [-1967, 23, -1238].",
-      "ru": "Найти своё донесение в хранилище [-1967, 23, -1238].",
+      "en": "Find your report in the storage at [<num>, <num>, <num>].",
+      "ru": "Найти своё досье в хранилище [<num>, <num>, <num>].",
       "stage": "Stage 3"
     },
     {
@@ -2986,8 +2993,8 @@
     },
     {
       "id": "objective-0006",
-      "en": "Talk to Rex and Zeph at [-1963, 27, -1284].",
-      "ru": "Поговорить с Рекс и Зефом [-1963, 27, -1284].",
+      "en": "Talk to Rex and Zeph at [<num>, <num>, <num>].",
+      "ru": "Поговорить с Рексом и Зефом [<num>, <num>, <num>].",
       "stage": "Stage 6"
     },
     {
@@ -3010,8 +3017,8 @@
     },
     {
       "id": "objective-0010",
-      "en": "Follow Syndra to the resistance base at [-2228, 24, -1190].",
-      "ru": "Следовать за Синдрой к базе сопротивления [-2228, 24, -1190].",
+      "en": "Follow Syndra to the resistance base at [<num>, <num>, <num>].",
+      "ru": "Следовать за Синдрой к базе сопротивления [<num>, <num>, <num>].",
       "stage": "Stage 10"
     },
     {
@@ -3022,14 +3029,14 @@
     },
     {
       "id": "objective-0012",
-      "en": "Meet up with Zeph outside the Frog Tavern at [-2251, 22, -1294].",
-      "ru": "Встретиться с Зефом у таверны \"Лягушка\" [-2251, 22, -1294].",
+      "en": "Meet up with Zeph outside the Frog Tavern at [<num>, <num>, <num>].",
+      "ru": "Встретиться с Зефом у таверны \"Лягушка\" [<num>, <num>, <num>].",
       "stage": "Stage 12"
     },
     {
       "id": "objective-0013",
-      "en": "Sneak into the Frog Tavern at [-2240, 32, -1306].",
-      "ru": "Пробраться в таверну \"Лягушка\" [-2240, 32, -1306].",
+      "en": "Sneak into the Frog Tavern at [<num>, <num>, <num>].",
+      "ru": "Пробраться в таверну \"Лягушка\" [<num>, <num>, <num>].",
       "stage": "Stage 13"
     },
     {
@@ -3072,6 +3079,97 @@
       "speaker": "",
       "stage": "Stage 11",
       "kind": "choice"
+    },
+    {
+      "id": "b4-ch-69a39b0975f3",
+      "en": "Well... are you?",
+      "ru": "Ну... а ты разве нет?",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b4-ch-d21d50e5a141",
+      "en": "Let's prove them wrong.",
+      "ru": "Давай докажем, что они ошибаются.",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b4-ch-4bf659df474b",
+      "en": "Thoughts on Zeph?",
+      "ru": "Что думаешь о Зефе?",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b4-ch-28d9a4f7fd5d",
+      "en": "Uh... nothing.",
+      "ru": "Эм... ничего.",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b4-ch-802c5130f11a",
+      "en": "Did I do something?",
+      "ru": "Я что-то не так сделал?",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b4-ch-ed5367c3faa2",
+      "en": "Is this everyone?",
+      "ru": "Это все?",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b4-ch-fe5226904847",
+      "en": "Where's Syndra going?",
+      "ru": "Куда пошла Синдра?",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b4-ch-4d499273e6a0",
+      "en": "What's with Rex?",
+      "ru": "Что не так с Рексом?",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b4-ch-80018c61d005",
+      "en": "What'd you get at Nixeph?",
+      "ru": "Что ты взял в Никсефе?",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b4-ch-dea95a49dac0",
+      "en": "...Yes.",
+      "ru": "...Да.",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b4-ch-2cf32b39b589",
+      "en": "...um.",
+      "ru": "...эм.",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b4-ch-017b44b01f54",
+      "en": "Big words for someone who won't try the potion.",
+      "ru": "Громкие слова от того, кто сам боится выпить зелье.",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b4-ch-3e79629fe45c",
+      "en": "Same to you.",
+      "ru": "Взаимно.",
+      "speaker": "Choice",
+      "stage": ""
     }
   ]
 }

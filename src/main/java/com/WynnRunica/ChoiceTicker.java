@@ -24,6 +24,10 @@ public final class ChoiceTicker {
     private static String choiceSet = "";
     private static MutableComponent activeOverlay;
 
+    public record ChoiceParts(Component lead, int leadWidth, int totalWidth, int visibleWidth, Style textStyle) {}
+
+    private record GlyphCell(int codePoint, Style style) {}
+
     private static final class SlotState {
         final String fullRu;
         final String playerName;
@@ -31,27 +35,31 @@ public final class ChoiceTicker {
         final List<Component> glyphs = new ArrayList<>();
         final int[] widths;
         final Marquee animation = new Marquee(System.nanoTime());
-        final int viewportWidth;
-        int sourceWidth;
+        Component lead;
+        int leadWidth;
+        int totalWidth;
+        int viewportWidth;
         int siblingIndex;
         int lastStart = -1;
 
-        SlotState(String fullRu, int sourceWidth, int siblingIndex, Style style,
+        SlotState(String fullRu, ChoiceParts parts, int siblingIndex,
                   String playerName, List<Component> icons) {
             this.fullRu = fullRu;
             this.playerName = playerName;
-            this.style = style;
-            this.sourceWidth = sourceWidth;
+            this.style = parts.textStyle();
+            this.lead = parts.lead();
+            this.leadWidth = parts.leadWidth();
+            this.totalWidth = parts.totalWidth();
             this.siblingIndex = siblingIndex;
             Component text = TextEmojiUtils.rebuildDialogue(
-                    fullRu.replace("<playername>", playerName), icons, style);
+                    fullRu.replace("<playername>", playerName), icons, parts.textStyle());
             text.visitUnbounded((glyphStyle, value) -> {
                 value.codePoints().forEach(codePoint -> glyphs.add(
                         Component.literal(new String(Character.toChars(codePoint))).setStyle(glyphStyle)));
                 return java.util.Optional.empty();
             }, Style.EMPTY);
             widths = glyphs.stream().mapToInt(ChoiceTicker::width).toArray();
-            this.viewportWidth = Math.max(sourceWidth, CHOICE_TEXT_WIDTH);
+            this.viewportWidth = Math.max(parts.visibleWidth(), CHOICE_TEXT_WIDTH);
         }
 
         int start(long now) {
@@ -60,14 +68,86 @@ public final class ChoiceTicker {
 
         MutableComponent window(int start) {
             MutableComponent result = Component.empty();
+            if (lead != null && !lead.getString().isEmpty()) {
+                result.append(lead.copy());
+            }
+            MutableComponent body = Component.empty();
             int end = Marquee.endAt(widths, start, viewportWidth);
-            for (int i = start; i < end; i++) result.append(glyphs.get(i));
-            compensate(result, sourceWidth - width(result));
+            for (int i = start; i < end; i++) body.append(glyphs.get(i));
+            int bodyWidth = width(body);
+            result.append(body);
+            compensate(result, totalWidth - leadWidth - bodyWidth);
             return result;
         }
     }
 
     private ChoiceTicker() {}
+
+    public static ChoiceParts extractParts(List<Component> siblings, List<Integer> group,
+                                           java.util.function.ToIntFunction<Component> measurer) {
+        List<GlyphCell> cells = new ArrayList<>();
+        int totalWidth = 0;
+        for (int index : group) {
+            Component sibling = siblings.get(index);
+            totalWidth += measurer.applyAsInt(sibling);
+            sibling.visitUnbounded((style, value) -> {
+                for (int i = 0; i < value.length(); ) {
+                    int cp = value.codePointAt(i);
+                    i += Character.charCount(cp);
+                    cells.add(new GlyphCell(cp, style));
+                }
+                return java.util.Optional.empty();
+            }, Style.EMPTY);
+        }
+
+        int firstVisible = -1;
+        int lastVisible = -1;
+        for (int i = 0; i < cells.size(); i++) {
+            int cp = cells.get(i).codePoint();
+            if (!isPositional(cp) && !Character.isWhitespace(cp)) {
+                if (firstVisible == -1) firstVisible = i;
+                lastVisible = i;
+            }
+        }
+
+        Style fallback = siblings.get(group.getFirst()).getStyle();
+        if (firstVisible == -1) {
+            return new ChoiceParts(Component.empty(), 0, totalWidth, Math.max(0, totalWidth), fallback);
+        }
+
+        MutableComponent lead = buildCells(cells, 0, firstVisible);
+        MutableComponent trail = buildCells(cells, lastVisible + 1, cells.size());
+        int leadWidth = lead.getString().isEmpty() ? 0 : measurer.applyAsInt(lead);
+        int trailWidth = trail.getString().isEmpty() ? 0 : measurer.applyAsInt(trail);
+        int visibleWidth = Math.max(0, totalWidth - leadWidth - trailWidth);
+        return new ChoiceParts(lead, leadWidth, totalWidth, visibleWidth, cells.get(firstVisible).style());
+    }
+
+    private static boolean isPositional(int cp) {
+        return cp >= 0xC0000 && cp <= 0xDFFFF;
+    }
+
+    private static MutableComponent buildCells(List<GlyphCell> cells, int from, int to) {
+        MutableComponent out = Component.empty();
+        if (from >= to) return out;
+        StringBuilder run = new StringBuilder();
+        Style current = cells.get(from).style();
+        for (int i = from; i < to; i++) {
+            GlyphCell cell = cells.get(i);
+            if (!cell.style().equals(current)) {
+                if (!run.isEmpty()) {
+                    out.append(Component.literal(run.toString()).setStyle(current));
+                    run.setLength(0);
+                }
+                current = cell.style();
+            }
+            run.appendCodePoint(cell.codePoint());
+        }
+        if (!run.isEmpty()) {
+            out.append(Component.literal(run.toString()).setStyle(current));
+        }
+        return out;
+    }
 
     public static void beginChoices(String key) {
         if (!choiceSet.equals(key)) {
@@ -85,17 +165,20 @@ public final class ChoiceTicker {
         activeOverlay = overlay;
     }
 
-    public static MutableComponent getOrUpdateSlot(int slotIndex, String fullRu, int sourceWidth,
-                                             int siblingIndex, Style style, String playerName,
+    public static MutableComponent getOrUpdateSlot(int slotIndex, String fullRu, ChoiceParts parts,
+                                             int siblingIndex, String playerName,
                                              List<Component> icons) {
         frameSlots.add(slotIndex);
         SlotState slot = activeSlots.get(slotIndex);
-        if (slot == null || !slot.fullRu.equals(fullRu) || !slot.style.equals(style)
+        if (slot == null || !slot.fullRu.equals(fullRu) || !slot.style.equals(parts.textStyle())
                 || !slot.playerName.equals(playerName)) {
-            slot = new SlotState(fullRu, sourceWidth, siblingIndex, style, playerName, icons);
+            slot = new SlotState(fullRu, parts, siblingIndex, playerName, icons);
             activeSlots.put(slotIndex, slot);
         } else {
-            slot.sourceWidth = sourceWidth;
+            slot.lead = parts.lead();
+            slot.leadWidth = parts.leadWidth();
+            slot.totalWidth = parts.totalWidth();
+            slot.viewportWidth = Math.max(parts.visibleWidth(), CHOICE_TEXT_WIDTH);
             slot.siblingIndex = siblingIndex;
         }
         slot.lastStart = slot.start(System.nanoTime());
@@ -142,7 +225,8 @@ public final class ChoiceTicker {
 
     private static void compensate(MutableComponent text, int pixels) {
         if (pixels != 0) {
-            text.append(Component.literal(new String(Character.toChars(0xD0000 + pixels)))
+            int clamped = Math.max(-65535, Math.min(65535, pixels));
+            text.append(Component.literal(new String(Character.toChars(0xD0000 + clamped)))
                     .setStyle(SPACE_STYLE));
         }
     }

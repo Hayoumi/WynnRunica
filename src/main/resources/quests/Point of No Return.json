@@ -549,7 +549,7 @@
     {
       "id": "dialogue-0078",
       "en": "All it does is take. More, and more, and more, until nothing is left... ha, ha, ha...",
-      "ru": "Оно только и делает, что забирает. Больше, и больше, и §oбольше§r, пока ничего не останется... ха, ха, ха...",
+      "ru": "§r§fОно только и делает, что забирает. Больше, и больше, и §r§#00EB34больше,§r§f пока ничего не останется... ха, ха, ха...",
       "speaker": "Lutho (добавлено с вики)",
       "stage": "Stage 12"
     },
@@ -639,7 +639,7 @@
     },
     {
       "id": "wiki-20261008-dialogues-0038",
-      "en": "Don't be fooled — everything you see around you is very real.",
+      "en": "Don't be fooled - everything you see around you is very real.",
       "ru": "Не обманывайся - всё, что ты видишь вокруг, вполне реально.",
       "stage": "Stage 10",
       "speaker": "Lutho Citizen"
@@ -647,7 +647,7 @@
     {
       "id": "wiki-20261008-dialogues-0048",
       "en": "I am... you. <playername>. <playername>. You can hear me.",
-      "ru": "Я... это ты. §o<playername>§r. <playername>. Ты меня слышишь.",
+      "ru": "Я... это ты. <playername>. §#00EB34<playername>.§r Ты меня слышишь.",
       "stage": "Stage 10",
       "speaker": "Player?"
     },
@@ -717,7 +717,7 @@
     {
       "id": "wiki-20261008-dialogues-0063",
       "en": "Changed... but still, but still... yourself.",
-      "ru": "Ты изменился... но всё же, всё §oже§r... остался собой.",
+      "ru": "§r§fТы изменился... но всё же, всё §r§#00EB34же§r§f... остался собой.",
       "stage": "Stage 10",
       "speaker": "Player?"
     },
@@ -801,7 +801,7 @@
     {
       "id": "wiki-20261008-dialogues-0088",
       "en": "I will be lost once more... and you will leave.",
-      "ru": "Я снова буду потерян... а ты §oуйдёшь§r.",
+      "ru": "§r§fЯ снова буду потерян... а ты §r§#00EB34уйдёшь.§r§f",
       "stage": "Stage 10",
       "speaker": "Player?"
     },
@@ -815,7 +815,7 @@
     {
       "id": "wiki-20261008-dialogues-0091",
       "en": "You will live. You have lived, already. In my absence, you have built yourself anew.",
-      "ru": "Ты будешь жить. Ты §oуже§r жил. Без меня ты заново создал себя.",
+      "ru": "§r§fТы будешь жить. Ты §r§#00EB34уже§r§f жил. Без меня ты заново создал себя.",
       "stage": "Stage 10",
       "speaker": "Player?"
     },
@@ -982,6 +982,18 @@
       "en": "Talk to the Lutho Citizen at [<num>, <num>, <num>].",
       "ru": "Поговорить с жительницей Лутхо [1014, 77, -675].",
       "stage": "Stage 1"
+    },
+    {
+      "id": "b6-o-0001",
+      "en": "Point of No Return",
+      "ru": "Точка невозврата",
+      "stage": ""
+    },
+    {
+      "id": "b6-o-0002",
+      "en": "All Eyes on Me (<num>m <num>s left)",
+      "ru": "Все взгляды на мне (осталось <num>м <num>с)",
+      "stage": ""
     }
   ],
   "choices": [

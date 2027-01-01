@@ -331,15 +331,15 @@
     },
     {
       "id": "dialogue-0047",
-      "en": "So the blue rock is soft enough to crack with the explosives. But the detonator's stuck here.",
-      "ru": "Итак, синий камень достаточно мягкий, чтобы его разбило взрывом. Но детонатор должен остаться здесь.",
+      "en": "So the blue rock is soft enough to crack through with the explosives. But the detonator's stuck here.",
+      "ru": "Значит, синяя порода достаточно мягкая, чтобы пробить её взрывчаткой. Но детонатор застрял здесь.",
       "speaker": "Paxon",
       "stage": "Stage 6"
     },
     {
       "id": "dialogue-0048",
       "en": "So we need to use the TNT Placer to daisy-chain blasts from the detonator, without blasting any tents, crates, or walls.",
-      "ru": "Нужно поставить заряды установщиком ТНТ так, чтобы взрыв дошёл от детонатора до камня, не задев палатки, ящики и стены.",
+      "ru": "§r§fНужно поставить заряды §r§6установщиком ТНТ§r§f так, чтобы §r§bвзрыв дошёл от детонатора§r§f до камня, не задев §r§bпалатки, ящики и стены§r§f.",
       "speaker": "Paxon",
       "stage": "Stage 6"
     },
@@ -500,21 +500,21 @@
     {
       "id": "dialogue-0071",
       "en": "You can find good stuff in caves, like the one just next to me, so hop to it.",
-      "ru": "В пещерах попадаются хорошие вещи. Хотя бы в той, что рядом со мной. Так что поторопись.",
+      "ru": "§r§fВ пещерах попадаются хорошие вещи. Хотя бы в той, что §r§bрядом со мной§r§f. Так что поторопись.",
       "speaker": "Soldier",
       "stage": "Stage 10"
     },
     {
       "id": "dialogue-0072",
-      "en": "Like I said, coming or going. No matter what, you should gear up by looting the cave here before heading onwards.",
-      "ru": "Как я и сказал, неважно, куда ты идёшь. Сначала загляни в пещеру и найди снаряжение, а потом уже продолжай путь.",
+      "en": "Like I said- coming or going. No matter what, you should gear up by looting the cave here before heading onwards.",
+      "ru": "Как я и сказал - туда или обратно, без разницы. В любом случае сначала раздобудь снаряжение в этой пещере, прежде чем идти дальше.",
       "speaker": "Soldier",
       "stage": "Stage 10"
     },
     {
       "id": "dialogue-0073",
       "en": "Good stuff. There's a loot chest in that cave there, so you should find everything you need. Get to it!",
-      "ru": "Вот и ладно. В той пещере стоит сундук, там найдёшь всё, что нужно. Давай, вперёд!",
+      "ru": "§r§fВот и ладно. В той пещере стоит §r§bсундук§r§f, там найдёшь всё, что нужно. Давай, вперёд!",
       "speaker": "Soldier",
       "stage": "Stage 10"
     },
@@ -1419,7 +1419,7 @@
     {
       "id": "dialogue-935ee1cc3b1c",
       "en": "That looks like the stuff. You can take that armor to an Item Identifier right there, and then you can wear it once identified.",
-      "ru": "Похоже, то что надо. Можешь отнести эту броню к Опознавателю Предметов вон там, а потом спокойно наденешь её после опознания.",
+      "ru": "§r§fПохоже, то что надо. Можешь отнести эту броню к §r§bОпознавателю Предметов§r§f вон там, а потом спокойно наденешь её после опознания.",
       "speaker": "Soldier",
       "stage": ""
     },
@@ -1516,6 +1516,13 @@
       "speaker": "",
       "stage": "",
       "kind": "dialogue"
+    },
+    {
+      "id": "b4-dlg-e030ed31ba82",
+      "en": "Do you want to fight to escape Fort Torann? Or return to Ragni to better prepare?",
+      "ru": "Хотите с боем выбраться из форта Торанн или вернуться в Рагни, чтобы лучше подготовиться?",
+      "speaker": "",
+      "stage": ""
     }
   ],
   "objectives": [
@@ -1768,6 +1775,13 @@
       "speaker": "",
       "stage": "",
       "kind": "objective"
+    },
+    {
+      "id": "b4-obj-2bc79d72e463",
+      "en": "A Journey Home",
+      "ru": "Дорога домой",
+      "speaker": "",
+      "stage": ""
     }
   ],
   "choices": [
@@ -1840,6 +1854,62 @@
       "stage": "Stage 19",
       "dialogueId": "dialogue-0161",
       "id": "choice-0010"
+    },
+    {
+      "id": "b4-ch-6ce629418e49",
+      "en": "Who is paying you? And for wh",
+      "ru": "Кто тебе платит? И за что?",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b4-ch-cffe4d434ccd",
+      "en": "Who is paying you? And for wha",
+      "ru": "Кто тебе платит? И за что?",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b4-ch-0e9f556e1d70",
+      "en": "Who is paying you? And for what",
+      "ru": "Кто тебе платит? И за что?",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b4-ch-1d166c381b52",
+      "en": "How is your name pronounced?",
+      "ru": "Как вообще произносится твоё имя?",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b4-ch-78bf4d1a586d",
+      "en": "Do you know Professor Eih?",
+      "ru": "Ты знаешь профессора Эйха?",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b4-ch-3c766da6e000",
+      "en": "What... are you?",
+      "ru": "Что... ты такое?",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b4-ch-3ab891294f9a",
+      "en": "What do you do around here?",
+      "ru": "Чем ты тут занимаешься?",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b4-ch-033763e6ddd4",
+      "en": "Return",
+      "ru": "Вернуться",
+      "speaker": "Choice",
+      "stage": ""
     }
   ]
 }

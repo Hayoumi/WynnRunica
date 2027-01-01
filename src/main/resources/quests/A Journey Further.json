@@ -574,6 +574,34 @@
       "speaker": "",
       "stage": "",
       "kind": "dialogue"
+    },
+    {
+      "id": "b4-dlg-fa5965b13ff5",
+      "en": "Please don't leave me!",
+      "ru": "Пожалуйста, не бросай меня!",
+      "speaker": "Aledar",
+      "stage": ""
+    },
+    {
+      "id": "b4-dlg-fd9c1fd62240",
+      "en": "Hey! Don't go back!",
+      "ru": "Эй! Не возвращайся назад!",
+      "speaker": "Aledar",
+      "stage": ""
+    },
+    {
+      "id": "b4-dlg-904cff24a957",
+      "en": "You need to go through void holes to see if you can get across these spikes.",
+      "ru": "Тебе нужно пройти через разломы Бездны, чтобы проверить, можно ли перебраться через эти шипы.",
+      "speaker": "Aledar",
+      "stage": ""
+    },
+    {
+      "id": "b4-dlg-2749b71f5ce0",
+      "en": "Restart the mission? Okay, I'll be waiting here, come back when you are ready.",
+      "ru": "Начать задание заново? Ладно, я подожду здесь - возвращайся, когда будешь готов.",
+      "speaker": "Aledar",
+      "stage": ""
     }
   ],
   "objectives": [
@@ -658,5 +686,13 @@
       "kind": "objective"
     }
   ],
-  "choices": []
+  "choices": [
+    {
+      "id": "b4-ch-0f52576b5cd1",
+      "en": "Close Book",
+      "ru": "Закрыть книгу",
+      "speaker": "Choice",
+      "stage": ""
+    }
+  ]
 }

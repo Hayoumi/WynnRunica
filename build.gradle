@@ -73,7 +73,7 @@ sourceSets {
 
 tasks.register('testChoiceMarquee', JavaExec) {
     dependsOn marqueeTestClasses
-    classpath = sourceSets.marqueeTest.runtimeClasspath
+    classpath = sourceSets.marqueeTest.runtimeClasspath + sourceSets.main.compileClasspath
     mainClass = 'com.WynnRunica.ChoiceMarqueeTest'
 }
 

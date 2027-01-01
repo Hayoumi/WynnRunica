@@ -58,14 +58,14 @@
     {
       "id": "dialogue-0008",
       "en": "Sayrr is out on his boat, but the cave next to me is a quick way over to where he does his fishing. Be careful on the way, though.",
-      "ru": "Сэйрр сейчас на лодке, но через пещеру рядом со мной можно быстро добраться до места, где он рыбачит. Только по дороге не зевай.",
+      "ru": "§r§fСэйрр сейчас на лодке, но §r§bчерез пещеру рядом со мной можно быстро добраться§r§f до места, где он рыбачит. Только по дороге не зевай.",
       "speaker": "Omango",
       "stage": "Stage 1"
     },
     {
       "id": "dialogue-0009",
       "en": "When you finally have the helmet, explore the ship and bring me back [4 Ancient Treasure]. Good luck.",
-      "ru": "Когда добудешь шлем, обследуй корабль и принеси мне [4 Ancient Treasure]. Удачи.",
+      "ru": "§r§fКогда добудешь шлем, обследуй корабль и принеси мне §r§3[4 Ancient Treasure]§r§f. Удачи.",
       "speaker": "Omango",
       "stage": "Stage 1"
     },
@@ -165,6 +165,48 @@
       "en": "But recently, a small hole has opened in the shipwreck here. It is believed that our fortune is hidden within it.",
       "ru": "§r§fНо недавно в корпусе этой посудины открылась маленькая дыра. Говорят, внутри спрятано наше сокровище.",
       "speaker": "Omango",
+      "stage": ""
+    },
+    {
+      "id": "b4-dlg-c3f29c444881",
+      "en": "I will need those [<num> Gudgeon Meat] from the cave if you want that helmet!",
+      "ru": "Если хочешь этот шлем, мне понадобится §3[<num> Gudgeon Meat]§r из той пещеры!",
+      "speaker": "Sayrr",
+      "stage": ""
+    },
+    {
+      "id": "b4-dlg-9b0d1a9f9daa",
+      "en": "You have lost the helmet already?",
+      "ru": "Ты уже успел потерять шлем?",
+      "speaker": "Sayrr",
+      "stage": ""
+    },
+    {
+      "id": "b4-dlg-2d63f2240a36",
+      "en": "Let me help you then! Bring me back [<num> Gudgeon Meat] from the cave just like last time and i will give you one back! Deal?",
+      "ru": "Ладно, помогу тебе! Принеси мне §3[<num> Gudgeon Meat]§r из пещеры, как в прошлый раз, и я выдам новый! По рукам?",
+      "speaker": "Sayrr",
+      "stage": ""
+    },
+    {
+      "id": "p5-dlg-f6531cbac9e2",
+      "en": "Go through the cave and talk with my friend Sayrr, he can give you the helmet. After that, explore the ship and bring me [<num> Ancient Treasure].",
+      "ru": "Пройди через пещеру и поговори с моим другом Сэйрром - он может дать тебе шлем. После этого обследуй корабль и принеси мне §3[<num> Ancient Treasure]§r.",
+      "speaker": "Omango",
+      "stage": ""
+    },
+    {
+      "id": "playtest-dlg-omango-madness",
+      "en": "It would be madness to explore this hole without a breathing helmet!",
+      "ru": "Лезть в эту дыру без дыхательного шлема - чистое безумие!",
+      "speaker": "Omango",
+      "stage": ""
+    },
+    {
+      "id": "playtest-dlg-omango-treasure",
+      "en": "This must be the treasure Omango was talking about!",
+      "ru": "Должно быть, это и есть то сокровище, о котором говорил Оманго!",
+      "speaker": "",
       "stage": ""
     }
   ],

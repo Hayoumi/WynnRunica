@@ -122,7 +122,8 @@ public class TextEmojiUtils {
         boolean banner = false;
         while (cut > 0) {
             Style style = styles.get(cut - 1);
-            boolean isBanner = style.getFont() instanceof FontDescription.Resource font && font.id().getPath().startsWith("banner/");
+            boolean isBanner = style.getFont() instanceof FontDescription.Resource font
+                    && (font.id().getPath().startsWith("banner/") || font.id().getPath().equals("chat/tile"));
             if (!isBanner && !parts.get(cut - 1).isBlank()) break;
             banner |= isBanner;
             cut--;
@@ -397,7 +398,6 @@ public class TextEmojiUtils {
             resetStyle = resetStyle.withItalic(false);
         }
         Style current = baseStyle;
-        boolean ownColor = false;
         StringBuilder buf = new StringBuilder();
         int iconIdx = 0;
         boolean[] usedIcons = dialogue ? new boolean[icons.size()] : null;
@@ -428,19 +428,6 @@ public class TextEmojiUtils {
             }
 
             char c = translated.charAt(i);
-            if (dialogue && c == '[' && !ownColor) {
-                int end = translated.indexOf(']', i);
-                if (end >= 0 && translated.indexOf('§', i) > end || end >= 0 && translated.indexOf('§', i) < 0) {
-                    if (buf.length() > 0) {
-                        appendStyled(run, buf.toString(), current);
-                        buf.setLength(0);
-                    }
-                    appendStyled(run, translated.substring(i, end + 1),
-                            baseStyle.withColor(ChatFormatting.LIGHT_PURPLE));
-                    i = end;
-                    continue;
-                }
-            }
             if (c == '§' && i + 1 < translated.length()) {
 
                 if (buf.length() > 0) {
@@ -453,7 +440,6 @@ public class TextEmojiUtils {
                     String hex = translated.substring(i + 2, i + 8);
                     try {
                         current = resetStyle.withColor(Integer.parseInt(hex, 16));
-                        ownColor = true;
                         i += 7;
                         continue;
                     } catch (NumberFormatException ignored) {}
@@ -463,10 +449,8 @@ public class TextEmojiUtils {
                 if (fmt != null) {
                     if (fmt == ChatFormatting.RESET) {
                         current = resetStyle;
-                        ownColor = false;
                     } else if (TextColor.fromLegacyFormat(fmt) != null) {
                         current = resetStyle.withColor(fmt);
-                        ownColor = true;
                     } else {
                         current = current.applyFormat(fmt);
                     }
@@ -566,7 +550,7 @@ public class TextEmojiUtils {
         return -1;
     }
 
-    private static void appendStyled(MutableComponent result, String value, Style style) {
+    static void appendStyled(MutableComponent result, String value, Style style) {
         if (value == null || value.isEmpty()) return;
 
         FontDescription font = style.getFont();
@@ -574,6 +558,7 @@ public class TextEmojiUtils {
         boolean isDialogue = fontName.contains("hud/dialogue/text/");
         boolean canUseCyrillicPixel = !isDialogue
                 && (fontName.contains("wynncraft")
+                || fontName.contains("language/")
                 || fontName.contains("banner")
                 || fontName.contains("tooltip")
                 || fontName.contains("offset")

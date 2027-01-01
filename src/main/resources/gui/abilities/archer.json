@@ -8,17 +8,17 @@
         {
           "id": "description-01",
           "en": "§7Boltslingers deal massive",
-          "ru": "§7Болтслингеры обрушивают шквал"
+          "ru": "§7Стрелки обрушивают шквал"
         },
         {
           "id": "description-02",
           "en": "§7amounts of hits and excel at",
-          "ru": "§7ударов и сильны на"
+          "ru": "§7выстрелов и особенно сильны"
         },
         {
           "id": "description-03",
           "en": "§7close range. §8(Speed, Damage",
-          "ru": "§7ближней дистанции. §8(Скорость,"
+          "ru": "§7в ближнем бою. §8(Скорость,"
         },
         {
           "id": "description-04",
@@ -35,12 +35,12 @@
         {
           "id": "description-01",
           "en": "§7Sharpshooters excel at aiming",
-          "ru": "§7Снайперы метко целятся"
+          "ru": "§7Снайперы бьют издалека"
         },
         {
           "id": "description-02",
           "en": "§7and can deal brutal hits.",
-          "ru": "§7и бьют беспощадно."
+          "ru": "§7и наносят сокрушительные удары."
         },
         {
           "id": "description-03",
@@ -57,12 +57,12 @@
         {
           "id": "description-01",
           "en": "§7Trappers can trap enemies and",
-          "ru": "§7Трапперы ловят врагов в ловушки"
+          "ru": "§7Ловчие ставят ловушки и"
         },
         {
           "id": "description-02",
           "en": "§7use beasts. §8(Delayed Damage,",
-          "ru": "§7и зовут зверей. §8(Отложенный Урон,"
+          "ru": "§7призывают зверей. §8(Отложенный Урон,"
         },
         {
           "id": "description-03",
@@ -261,7 +261,7 @@
         },
         {
           "en": "§7Required Ability: §fArrow Bomb",
-          "ru": "§7Требуется Способность: §fВзрывная Стрела",
+          "ru": "§7Требуется способность: §fВзрывная Стрела",
           "id": "descriptio-002"
         }
       ],
@@ -333,7 +333,7 @@
         },
         {
           "en": "§7will deal additional damage.",
-          "ru": "§7нанесут дополнительный урон.",
+          "ru": "§7наносит дополнительный урон.",
           "id": "descriptio-003"
         }
       ],
@@ -546,7 +546,7 @@
         },
         {
           "en": "§cUnlocking will block:",
-          "ru": "§cОткроет, но заблокирует:",
+          "ru": "§cОткрытие заблокирует:",
           "id": "descriptio-003"
         },
         {
@@ -703,7 +703,7 @@
         },
         {
           "en": "§7Required Ability: §fEscape",
-          "ru": "§7Требуется Способность: §fПобег",
+          "ru": "§7Требуется способность: §fПобег",
           "id": "descriptio-002"
         }
       ],
@@ -809,7 +809,7 @@
         },
         {
           "en": "§7§7will take damage and be knocked away. (<num> charges)",
-          "ru": "§7получают урон и отбрасываются. (<num> заряда)",
+          "ru": "§7получают урон и отбрасываются. (<num> <pl:заряд|заряда|зарядов>)",
           "id": "propertie-002"
         },
         {
@@ -1328,7 +1328,7 @@
         },
         {
           "en": "§7§7shoots §f<num>§7 arrows per stream.",
-          "ru": "§7выпускает §f<num>§7 стрел за поток.",
+          "ru": "§7выпускает на §f<abs>§7 <pl:стрелу|стрелы|стрел> больше за поток.",
           "id": "descriptio-002"
         },
         {
@@ -1338,7 +1338,7 @@
         },
         {
           "en": "§7Required Ability: §fArrow Storm",
-          "ru": "§7Требуется Способность: §fШторм Стрел",
+          "ru": "§7Требуется способность: §fШторм Стрел",
           "id": "descriptio-004"
         }
       ],
@@ -1421,7 +1421,7 @@
         },
         {
           "en": "§7Required Ability: §fArrow Shield",
-          "ru": "§7Требуется Способность: §fЩит Стрел",
+          "ru": "§7Требуется способность: §fЩит Стрел",
           "id": "descriptio-004"
         }
       ],
@@ -1505,14 +1505,14 @@
         },
         {
           "en": "§7Required Ability: §fDouble Shots",
-          "ru": "§7Требуется Способность: §fДвойные Выстрелы",
+          "ru": "§7Требуется способность: §fДвойные Выстрелы",
           "id": "descriptio-003"
         }
       ],
       "properties": [
         {
           "en": "§7§f<num>% §7of normal §nMain Attack§7 arrow damage.",
-          "ru": "§7наносит §f<num>% §7от обычного урона стрелы §nОсновной Атаки§7.",
+          "ru": "§7наносит на §f<abs>%§7 меньше обычного урона §nОсновной Атаки§7.",
           "id": "propertie-001"
         },
         {
@@ -1594,7 +1594,7 @@
         },
         {
           "en": "§7Required Ability: §fArrow Storm",
-          "ru": "§7Требуется Способность: §fШторм Стрел",
+          "ru": "§7Требуется способность: §fШторм Стрел",
           "id": "descriptio-005"
         },
         {
@@ -1815,12 +1815,12 @@
         },
         {
           "en": "§cUnlocking will block:",
-          "ru": "§cОткроет, но заблокирует:",
+          "ru": "§cОткрытие заблокирует:",
           "id": "descriptio-003"
         },
         {
           "en": "§7Required Ability: §fArrow Storm",
-          "ru": "§7Требуется Способность: §fШторм Стрел",
+          "ru": "§7Требуется способность: §fШторм Стрел",
           "id": "descriptio-007"
         }
       ],
@@ -1907,12 +1907,12 @@
       "description": [
         {
           "en": "§7§7Your §nArrow Shield§7 turns into §f<num>§7 sentient bows",
-          "ru": "§7§nЩит Стрел§r§7 превращается в §f<num> §7разумных лука,",
+          "ru": "§7Щит Стрел превращается в §f<num>§7 разумн<pl:ый лук|ых лука|ых луков>,",
           "id": "descriptio-001"
         },
         {
           "en": "§7§7that fire at nearby enemies every §f<num>s§7, each",
-          "ru": "§7стреляющих по врагам раз в §f<num>с§r§7,",
+          "ru": "§7стреляющих по ближайшим врагам каждые §f<num>с§7,",
           "id": "descriptio-002"
         },
         {
@@ -1927,7 +1927,7 @@
         },
         {
           "en": "§7Required Ability: §fArrow Shield",
-          "ru": "§7Требуется Способность: §fЩит Стрел",
+          "ru": "§7Требуется способность: §fЩит Стрел",
           "id": "descriptio-005"
         },
         {
@@ -1947,7 +1947,7 @@
         },
         {
           "en": "§8enemies away or provide resistance)",
-          "ru": "§8врагов и не даёт сопротивление)",
+          "ru": "§7врагов и не даёт сопротивления)",
           "id": "descriptio-009"
         }
       ],
@@ -2057,7 +2057,7 @@
         },
         {
           "en": "§7an §bExplosive Trap§7 that damages enemies. §8(Max <num> Traps)",
-          "ru": "§bВзрывная Ловушка§7, которая ранит врагов. §8(Макс. <num> Ловуш<pl:ка|ки|ек>)",
+          "ru": "§7§bВзрывная Ловушка§7, наносящая урон врагам. §8(Макс. <num> Ловуш<pl:ка|ки|ек>)",
           "id": "update-2611-1"
         },
         {
@@ -2069,7 +2069,7 @@
       "properties": [
         {
           "en": "§7§7a §bTrap§7 that damages enemies. §7(Max <num> Traps)",
-          "ru": "§7§bЛовушка§r§7, наносящая урон врагам. §8(Максимум <num> ловушки)",
+          "ru": "§7§bЛовушка§7, наносящая урон врагам. §8(Макс. <num> <pl:ловушка|ловушки|ловушек>)",
           "id": "propertie-001"
         },
         {
@@ -2162,7 +2162,7 @@
         },
         {
           "en": "§cUnlocking will block:",
-          "ru": "§cОткроет, но заблокирует:",
+          "ru": "§cОткрытие заблокирует:",
           "id": "descriptio-002"
         },
         {
@@ -2194,7 +2194,7 @@
       "properties": [
         {
           "en": "§7§7blocks away, gain §b<num> Focus <em>§7. (Max <num>)",
-          "ru": "§7блоков, вы получаете §f<num> §bФокус §e<em>§7. §8(Максимум <num>)",
+          "ru": "§7блоков, вы получаете §f<abs> §bФокус §e<em>§7. §8(Макс. <num>)",
           "id": "propertie-001"
         },
         {
@@ -2359,7 +2359,7 @@
         },
         {
           "en": "§7Required Ability: §fArrow Storm",
-          "ru": "§7Требуется Способность: §fШторм Стрел",
+          "ru": "§7Требуется способность: §fШторм Стрел",
           "id": "descriptio-002"
         }
       ],
@@ -2527,19 +2527,19 @@
       "description": [
         {
           "en": "§7§7Gives §nArrow Shield§7 §f<num> §7extra charges.",
-          "ru": "§7Даёт §nЩиту Стрел§r§7 §f<num> §7дополнительных заряда.",
+          "ru": "§7Даёт §nЩиту Стрел§7 §f<abs>§7 доп. <pl:заряд|заряда|зарядов>.",
           "id": "descriptio-001"
         },
         {
           "en": "§7Required Ability: §fArrow Shield",
-          "ru": "§7Требуется Способность: §fЩит Стрел",
+          "ru": "§7Требуется способность: §fЩит Стрел",
           "id": "descriptio-002"
         }
       ],
       "properties": [
         {
           "en": "§7§7§nGuardian Angels§7 will deal §c<num>%§7 damage.",
-          "ru": "§7§nАнгелы-Хранители§r§7 наносят §c<num>%§7 урона.",
+          "ru": "§7§nАнгелы-Хранители§7 наносят на §c<abs>%§7 меньше урона.",
           "id": "propertie-001"
         },
         {
@@ -2769,7 +2769,7 @@
       "description": [
         {
           "en": "§7§7Increase your maximum §bTraps§7 by §f<num>§7.",
-          "ru": "§7Увеличивает максимум §bЛовушек§r§7 на §f<num>§7.",
+          "ru": "§7Увеличивает максимум §bЛовушек§7 на §f<abs>§7.",
           "id": "descriptio-001"
         },
         {
@@ -2779,12 +2779,12 @@
         },
         {
           "en": "§7Required Ability: §fBasaltic Trap",
-          "ru": "§7Требуется Способность: §fБазальтовая Ловушка",
+          "ru": "§7Требуется способность: §fБазальтовая Ловушка",
           "id": "descriptio-003"
         },
         {
           "en": "§7Your §bExplosive Traps§7 will deal §f<num>%§7 more damage",
-          "ru": "§7Ваши §bВзрывные Ловушки§7 получают §f<num>%§7 к урону",
+          "ru": "§7Ваши §bВзрывные Ловушки§7 наносят на §f<abs>%§7 больше урона",
           "id": "update-2611-0"
         },
         {
@@ -2794,19 +2794,19 @@
         },
         {
           "en": "§7Increase your maximum §bExplosive Traps§7 by §f<num>§7.",
-          "ru": "§7Увеличивает максимум §bВзрывных Ловушек§7 на §f<num>§7.",
+          "ru": "§7Увеличивает максимум §bВзрывных Ловушек§7 на §f<abs>§7.",
           "id": "update-2611-2"
         }
       ],
       "properties": [
         {
           "en": "§7§7Your §bTraps§7 will deal §f<num>%§7 more damage",
-          "ru": "§7Ваши §bЛовушки§7 наносят §f<num>%§7 урона",
+          "ru": "§7Ваши §bЛовушки§7 наносят на §f<abs>%§7 больше урона",
           "id": "propertie-001"
         },
         {
           "en": "§7§7for every second it's active. (Max <num>%)",
-          "ru": "§7за каждую секунду, пока стоят. §8(Максимум <num>%)",
+          "ru": "§7за каждую секунду работы. §8(Макс. <num>%)",
           "id": "propertie-002"
         },
         {
@@ -2951,7 +2951,7 @@
       "description": [
         {
           "en": "§7§7Increase your maximum §bFocus <em> §7by §f<num>§7.",
-          "ru": "§7Увеличивает максимум §bФокуса §e<em> §7на §f<num>§7.",
+          "ru": "§7Увеличивает максимум §bФокуса §e<em>§7 на §f<abs>§7.",
           "id": "descriptio-001"
         },
         {
@@ -2961,7 +2961,7 @@
         },
         {
           "en": "§7Required Ability: §fFocus",
-          "ru": "§7Требуется Способность: §fФокус",
+          "ru": "§7Требуется способность: §fФокус",
           "id": "descriptio-003"
         }
       ],
@@ -3031,7 +3031,7 @@
         },
         {
           "en": "§7Required Ability: §fBasaltic Trap",
-          "ru": "§7Требуется Способность: §fБазальтовая Ловушка",
+          "ru": "§7Требуется способность: §fБазальтовая Ловушка",
           "id": "descriptio-004"
         }
       ],
@@ -3189,7 +3189,7 @@
         },
         {
           "en": "§7Required Ability: §fPhantom Ray",
-          "ru": "§7Требуется Способность: §fФантомный Луч",
+          "ru": "§7Требуется способность: §fФантомный Луч",
           "id": "descriptio-003"
         }
       ],
@@ -3261,12 +3261,12 @@
       "description": [
         {
           "en": "§7§7§nArrow Storm§7 will shoot §f<num> §7stream",
-          "ru": "§7§nШторм Стрел§7 выпускает §f<num> §7поток",
+          "ru": "§7§nШторм Стрел§7 выпускает на §f<abs>§7 <pl:поток|потока|потоков> больше",
           "id": "descriptio-001"
         },
         {
           "en": "§7of arrows and §f<num>§7 extra arrows per stream.",
-          "ru": "§7стрел и §f<num>§7 стрелы в каждом потоке.",
+          "ru": "§7и по §f<abs>§7 доп. <pl:стреле|стрелы|стрел> в каждом потоке.",
           "id": "descriptio-002"
         },
         {
@@ -3276,12 +3276,12 @@
         },
         {
           "en": "§cUnlocking will block:",
-          "ru": "§cОткроет, но заблокирует:",
+          "ru": "§cОткрытие заблокирует:",
           "id": "descriptio-004"
         },
         {
           "en": "§7Required Ability: §fArrow Storm",
-          "ru": "§7Требуется Способность: §fШторм Стрел",
+          "ru": "§7Требуется способность: §fШторм Стрел",
           "id": "descriptio-006"
         }
       ],
@@ -3462,7 +3462,7 @@
         },
         {
           "en": "§7Required Ability: §fBryophyte Roots",
-          "ru": "§7Требуется Способность: §fМоховые Корни",
+          "ru": "§7Требуется способность: §fМоховые Корни",
           "id": "descriptio-005"
         },
         {
@@ -3623,7 +3623,7 @@
         },
         {
           "en": "§7Required Ability: §fFocus",
-          "ru": "§7Требуется Способность: §fФокус",
+          "ru": "§7Требуется способность: §fФокус",
           "id": "descriptio-005"
         },
         {
@@ -3745,7 +3745,7 @@
         },
         {
           "en": "§7§f<num>%§7 of §7the bonus decays every second.",
-          "ru": "§7Бонус убывает: §f<num>%§7 в секунду.",
+          "ru": "§7Бонус снижается на §f<abs>%§7 каждую секунду.",
           "id": "propertie-002"
         },
         {
@@ -3901,7 +3901,7 @@
         },
         {
           "en": "§7Required Ability: §fArrow Bomb",
-          "ru": "§7Требуется Способность: §fВзрывная Стрела",
+          "ru": "§7Требуется способность: §fВзрывная Стрела",
           "id": "descriptio-003"
         }
       ],
@@ -3973,7 +3973,7 @@
         },
         {
           "en": "§7Required Ability: §fFire Creep",
-          "ru": "§7Требуется Способность: §fОгненный След",
+          "ru": "§7Требуется способность: §fОгненный След",
           "id": "descriptio-003"
         },
         {
@@ -4060,7 +4060,7 @@
       "description": [
         {
           "en": "§7§7Increase your maximum §bTraps§7 by §f<num>§7.",
-          "ru": "§7Увеличивает максимум §bЛовушек§r§7 на §f<num>§7.",
+          "ru": "§7Увеличивает максимум §bЛовушек§7 на §f<abs>§7.",
           "id": "descriptio-001"
         },
         {
@@ -4070,7 +4070,7 @@
         },
         {
           "en": "§7Required Ability: §fBasaltic Trap",
-          "ru": "§7Требуется Способность: §fБазальтовая Ловушка",
+          "ru": "§7Требуется способность: §fБазальтовая Ловушка",
           "id": "descriptio-003"
         }
       ],
@@ -4131,7 +4131,7 @@
       "description": [
         {
           "en": "§7§7§nGuardian Angels§7 gain §f<num>§7 additional ammunition.",
-          "ru": "§7§nАнгелы-Хранители§7 получают ещё §f<num>§7 стрел.",
+          "ru": "§7§nАнгелы-Хранители§7 получают ещё §f<abs>§7 стрел.",
           "id": "descriptio-001"
         },
         {
@@ -4146,12 +4146,12 @@
         },
         {
           "en": "§7§7Casting §nArrow Storm§7 will cause them to",
-          "ru": "§7После §nШторма Стрел§7 они стреляют",
+          "ru": "§7После §nШторма Стрел§7 они",
           "id": "descriptio-004"
         },
         {
           "en": "§7shoot §f<num>x §7faster while §nArrow Storm§7 is active",
-          "ru": "§7в §f<num>x §7быстрее, пока §nШторм Стрел§7 активен.",
+          "ru": "§7стреляют в §f<num>§7 раза быстрее, пока §nШторм Стрел§7 активен.",
           "id": "descriptio-005"
         },
         {
@@ -4166,7 +4166,7 @@
         },
         {
           "en": "§7Required Ability: §fGuardian Angels",
-          "ru": "§7Требуется Способность: §fАнгелы-Хранители",
+          "ru": "§7Требуется способность: §fАнгелы-Хранители",
           "id": "descriptio-008"
         },
         {
@@ -4176,12 +4176,12 @@
         },
         {
           "en": "§7§nGuardian Angels§7 gain §f<num>§7 additional ammunition",
-          "ru": "§7§nАнгелы-Хранители§7 получают §f<num>§7 доп. боезапаса",
+          "ru": "§7§nАнгелы-Хранители§7 получают §f<abs>§7 доп. боезапаса",
           "id": "descriptio-010"
         },
         {
           "en": "§7and §f<num>§7 maximum ammunition.",
-          "ru": "§7и §f<num>§7 к максимальному боезапасу.",
+          "ru": "§7и увеличивают максимум боезапаса на §f<abs>§7.",
           "id": "descriptio-011"
         },
         {
@@ -4193,7 +4193,7 @@
       "properties": [
         {
           "en": "§7§7shoot explosive shots, dealing §f<num>%§7 damage.",
-          "ru": "§7взрываются и наносят §f<num>%§7 урона.",
+          "ru": "§7взрываются и наносят на §f<abs>%§7 больше урона.",
           "id": "propertie-001"
         },
         {
@@ -4274,7 +4274,7 @@
         },
         {
           "en": "§7Required Ability: §fArrow Shield",
-          "ru": "§7Требуется Способность: §fЩит Стрел",
+          "ru": "§7Требуется способность: §fЩит Стрел",
           "id": "descriptio-002"
         }
       ],
@@ -4339,22 +4339,22 @@
       "description": [
         {
           "en": "§7§7§nArrow Shield§7's radius, knockback,",
-          "ru": "§7Радиус, откидывание",
+          "ru": "§7Радиус, отбрасывание",
           "id": "descriptio-001"
         },
         {
           "en": "§7§7and damage is increased.",
-          "ru": "§7и урон §nЩита Стрел§r§7 усилены.",
+          "ru": "§7и урон §nЩита Стрел§7 увеличены.",
           "id": "descriptio-002"
         },
         {
           "en": "§7§7§nGuardian Angels§7' damage is increased.",
-          "ru": "§7Урон §nАнгелов-Хранителей§r§7 усилен.",
+          "ru": "§7Урон §nАнгелов-Хранителей§7 увеличен.",
           "id": "descriptio-003"
         },
         {
           "en": "§7Required Ability: §fArrow Shield",
-          "ru": "§7Требуется Способность: §fЩит Стрел",
+          "ru": "§7Требуется способность: §fЩит Стрел",
           "id": "descriptio-004"
         }
       ],
@@ -4452,7 +4452,7 @@
         },
         {
           "en": "§7Required Ability: §fArrow Bomb",
-          "ru": "§7Требуется Способность: §fВзрывная Стрела",
+          "ru": "§7Требуется способность: §fВзрывная Стрела",
           "id": "descriptio-004"
         },
         {
@@ -4549,7 +4549,7 @@
         },
         {
           "en": "§7Required Ability: §fWindy Feet",
-          "ru": "§7Требуется Способность: §fВетряные Ноги",
+          "ru": "§7Требуется способность: §fВетряные Ноги",
           "id": "descriptio-004"
         },
         {
@@ -4634,7 +4634,7 @@
         },
         {
           "en": "§7Required Ability: §fLeap",
-          "ru": "§7Требуется Способность: §fПрыжок",
+          "ru": "§7Требуется способность: §fПрыжок",
           "id": "descriptio-003"
         }
       ],
@@ -4764,7 +4764,7 @@
       "description": [
         {
           "en": "§7§7When any of your projectiles miss, gain §f<num> §7Mana.",
-          "ru": "§7При промахе любого снаряда вы получаете §f<num> §7Маны.",
+          "ru": "§7При промахе любого снаряда вы получаете §f<abs>§7 Маны.",
           "id": "descriptio-001"
         },
         {
@@ -4850,7 +4850,7 @@
         },
         {
           "en": "§7§7Increase your maximum §bTraps§7 by §f<num>§7.",
-          "ru": "§7Увеличивает максимум §bЛовушек§r§7 на §f<num>§7.",
+          "ru": "§7Увеличивает максимум §bЛовушек§7 на §f<abs>§7.",
           "id": "descriptio-004"
         },
         {
@@ -4860,7 +4860,7 @@
         },
         {
           "en": "§7Required Ability: §fBasaltic Trap",
-          "ru": "§7Требуется Способность: §fБазальтовая Ловушка",
+          "ru": "§7Требуется способность: §fБазальтовая Ловушка",
           "id": "descriptio-006"
         },
         {
@@ -4880,7 +4880,7 @@
         },
         {
           "en": "§7Increase your maximum §bExplosive Traps§7 by §f<num>§7.",
-          "ru": "§7Увеличивает максимум §bВзрывных Ловушек§7 на §f<num>§7.",
+          "ru": "§7Увеличивает максимум §bВзрывных Ловушек§7 на §f<abs>§7.",
           "id": "update-2611-2"
         }
       ],
@@ -4962,7 +4962,7 @@
         },
         {
           "en": "§7Required Ability: §fEscape",
-          "ru": "§7Требуется Способность: §fПобег",
+          "ru": "§7Требуется способность: §fПобег",
           "id": "descriptio-002"
         }
       ],
@@ -5041,14 +5041,14 @@
         },
         {
           "en": "§7Required Ability: §fFocus",
-          "ru": "§7Требуется Способность: §fФокус",
+          "ru": "§7Требуется способность: §fФокус",
           "id": "descriptio-004"
         }
       ],
       "properties": [
         {
           "en": "§7§7will deal §f<num>%§7 damage and add §b<num> Focus <em>§7.",
-          "ru": "§7нанесёт §f<num>%§7 урона и даст §b<num> к Фокусу §e<em>§7.",
+          "ru": "§7наносит на §f<abs>%§7 больше урона и даёт §b<abs> к Фокусу §e<em>§7.",
           "id": "propertie-001"
         },
         {
@@ -5103,12 +5103,12 @@
       "description": [
         {
           "en": "§7Fierce Stomp sends out 3 waves of",
-          "ru": "§7§nЛютый Топот§7 посылает перед вами 3 волны",
+          "ru": "§7§nЛютый Топот§7 выпускает 3 волны",
           "id": "descriptio-001"
         },
         {
           "en": "§7heavenly light in front of you.",
-          "ru": "§7небесного света.",
+          "ru": "§7небесного света перед вами.",
           "id": "descriptio-002"
         },
         {
@@ -5123,7 +5123,7 @@
         },
         {
           "en": "§7Required Ability: §fFierce Stomp",
-          "ru": "§7Требуется Способность: §fЛютый Топот",
+          "ru": "§7Требуется способность: §fЛютый Топот",
           "id": "descriptio-005"
         }
       ],
@@ -5220,7 +5220,7 @@
         },
         {
           "en": "§7Required Ability: §fGuardian Angels",
-          "ru": "§7Требуется Способность: §fАнгелы-Хранители",
+          "ru": "§7Требуется способность: §fАнгелы-Хранители",
           "id": "descriptio-005"
         }
       ],
@@ -5329,7 +5329,7 @@
         },
         {
           "en": "§7Required Ability: §fArrow Shield",
-          "ru": "§7Требуется Способность: §fЩит Стрел",
+          "ru": "§7Требуется способность: §fЩит Стрел",
           "id": "descriptio-005"
         },
         {
@@ -5436,7 +5436,7 @@
         },
         {
           "en": "§7Required Ability: §fPhantom Ray",
-          "ru": "§7Требуется Способность: §fФантомный Луч",
+          "ru": "§7Требуется способность: §fФантомный Луч",
           "id": "descriptio-003"
         }
       ],
@@ -5839,7 +5839,7 @@
         },
         {
           "en": "§7Required Ability: §fArrow Storm",
-          "ru": "§7Требуется Способность: §fШторм Стрел",
+          "ru": "§7Требуется способность: §fШторм Стрел",
           "id": "descriptio-002"
         }
       ],
@@ -5910,7 +5910,7 @@
         },
         {
           "en": "§7Required Ability: §fArrow Shield",
-          "ru": "§7Требуется Способность: §fЩит Стрел",
+          "ru": "§7Требуется способность: §fЩит Стрел",
           "id": "descriptio-002"
         }
       ],
@@ -5988,7 +5988,7 @@
         },
         {
           "en": "§7Required Ability: §fGrappling Hook",
-          "ru": "§7Требуется Способность: §fАбордажный Крюк",
+          "ru": "§7Требуется способность: §fАбордажный Крюк",
           "id": "descriptio-004"
         },
         {
@@ -6151,7 +6151,7 @@
       "description": [
         {
           "en": "§7§7§nArrow Storm§7 will shoot §f<num>§7 extra streams of arrows.",
-          "ru": "§7§nШторм Стрел§r§7 пускает §f<num>§7 дополнительных потока стрел.",
+          "ru": "§7§nШторм Стрел§7 выпускает на §f<abs>§7 <pl:поток|потока|потоков> стрел больше.",
           "id": "descriptio-001"
         },
         {
@@ -6161,7 +6161,7 @@
         },
         {
           "en": "§cUnlocking will block:",
-          "ru": "§cОткроет, но заблокирует:",
+          "ru": "§cОткрытие заблокирует:",
           "id": "descriptio-003"
         },
         {
@@ -6171,7 +6171,7 @@
         },
         {
           "en": "§7Required Ability: §fWindstorm",
-          "ru": "§7Требуется Способность: §fУраган",
+          "ru": "§7Требуется способность: §fУраган",
           "id": "descriptio-006"
         },
         {
@@ -6240,12 +6240,12 @@
       "description": [
         {
           "en": "§7§7Increase your maximum §bSnakes§7 by §f<num>§7.",
-          "ru": "§7Увеличивает максимум §bЗмей§r§7 на §f<num>§7.",
+          "ru": "§7Увеличивает максимум §bЗмей§7 на §f<abs>§7.",
           "id": "descriptio-001"
         },
         {
           "en": "§7§7Increase your maximum §bCrows§7 by §f<num>§7.",
-          "ru": "§7Увеличивает максимум §bВоронов§r§7 на §f<num>§7.",
+          "ru": "§7Увеличивает максимум §bВоронов§7 на §f<abs>§7.",
           "id": "descriptio-002"
         },
         {
@@ -6255,7 +6255,7 @@
         },
         {
           "en": "§cUnlocking will block:",
-          "ru": "§cОткроет, но заблокирует:",
+          "ru": "§cОткрытие заблокирует:",
           "id": "descriptio-004"
         },
         {
@@ -6265,7 +6265,7 @@
         },
         {
           "en": "§7Required Ability: §fCall of the Hound",
-          "ru": "§7Требуется Способность: §fЗов Гончей",
+          "ru": "§7Требуется способность: §fЗов Гончей",
           "id": "descriptio-007"
         },
         {
@@ -6275,7 +6275,7 @@
         },
         {
           "en": "§7Increase your maximum §bHounds§7 by §f<num>§7.",
-          "ru": "§7Увеличивает максимум §bГончих§7 на §f<num>§7.",
+          "ru": "§7Увеличивает максимум §bГончих§7 на §f<abs>§7.",
           "id": "update-2611-2"
         }
       ],
@@ -6364,7 +6364,7 @@
         },
         {
           "en": "§7Required Ability: §fShocking Bomb",
-          "ru": "§7Требуется Способность: §fШокирующая Бомба",
+          "ru": "§7Требуется способность: §fШокирующая Бомба",
           "id": "descriptio-004"
         }
       ],
@@ -6496,22 +6496,22 @@
       "description": [
         {
           "en": "§7§7Attach an icy snare to §7§nBasaltic Trap§7,",
-          "ru": "§7К §nБазальтовой Ловушке§7 крепятся ледяные силки.",
+          "ru": "§7Крепит ледяные силки к §nБазальтовой Ловушке§7,",
           "id": "descriptio-001"
         },
         {
           "en": "§7§7drastically inhibiting and damaging nearby",
-          "ru": "§7После её срабатывания они сильно замедляют и ранят врагов",
+          "ru": "§7которые сильно замедляют и ранят ближайших",
           "id": "descriptio-002"
         },
         {
           "en": "§7§7enemies every §f<num>s§7 after it detonates.",
-          "ru": "§7рядом каждые §f<num>с§7.",
+          "ru": "§7врагов каждые §f<num>с§7 после её взрыва.",
           "id": "descriptio-003"
         },
         {
           "en": "§7§7Increase your maximum §bTraps§7 by §f<num>§7.",
-          "ru": "§7Увеличивает максимум §bЛовушек§r§7 на §f<num>§7.",
+          "ru": "§7Увеличивает максимум §bЛовушек§7 на §f<abs>§7.",
           "id": "descriptio-004"
         },
         {
@@ -6521,7 +6521,7 @@
         },
         {
           "en": "§7Required Ability: §fBasaltic Trap",
-          "ru": "§7Требуется Способность: §fБазальтовая Ловушка",
+          "ru": "§7Требуется способность: §fБазальтовая Ловушка",
           "id": "descriptio-006"
         },
         {
@@ -6633,14 +6633,14 @@
         },
         {
           "en": "§7Required Ability: §fArsenal Synergy",
-          "ru": "§7Требуется Способность: §fСинергия Арсенала",
+          "ru": "§7Требуется способность: §fСинергия Арсенала",
           "id": "descriptio-003"
         }
       ],
       "properties": [
         {
           "en": "§7§7§nArrow Storm§7 shoot §f<num>§7 arrow per stream. §8(Max <num>)",
-          "ru": "§7следующему §nШторму Стрел§7 §f<num>§7 стрелу в каждом потоке. §8(Максимум <num>)",
+          "ru": "§7следующему §nШторму Стрел§7 §f<abs>§7 <pl:стрелу|стрелы|стрел> в каждый поток. §8(Макс. <num>)",
           "id": "propertie-001"
         },
         {
@@ -6695,7 +6695,7 @@
       "description": [
         {
           "en": "§7§7Increase your maximum §bTraps§7 by §f<num>§7.",
-          "ru": "§7Увеличивает максимум §bЛовушек§r§7 на §f<num>§7.",
+          "ru": "§7Увеличивает максимум §bЛовушек§7 на §f<abs>§7.",
           "id": "descriptio-001"
         },
         {
@@ -6705,19 +6705,19 @@
         },
         {
           "en": "§7Required Ability: §fPatient Hunter",
-          "ru": "§7Требуется Способность: §fТерпеливый Охотник",
+          "ru": "§7Требуется способность: §fТерпеливый Охотник",
           "id": "descriptio-003"
         }
       ],
       "properties": [
         {
           "en": "§7§7§nPatient Hunter§7 will increase its damage by §f<num>%",
-          "ru": "§7Урон §nТерпеливого Охотника§7 растёт на §f<num>%",
+          "ru": "§7Урон §nТерпеливого Охотника§7 растёт на §f<abs>%",
           "id": "propertie-001"
         },
         {
           "en": "§7§7per second, and increase its Max Damage by §f<num>%§7.",
-          "ru": "§7в секунду, а его предел увеличен на §f<num>%§7.",
+          "ru": "§7в секунду, а его предел увеличен на §f<abs>%§7.",
           "id": "propertie-002"
         },
         {
@@ -6773,12 +6773,12 @@
       "description": [
         {
           "en": "§7§7If you have §b<num>+ Focus <em>§7, casting §nArrow Storm",
-          "ru": "§7Если у вас §b<num>+ Фокуса §e<em>§7, §b§nШторм Стрел",
+          "ru": "§7При §b<num>+ Фокуса §e<em>§7 применение §nШторма Стрел",
           "id": "descriptio-001"
         },
         {
           "en": "§7§7while §f<num>+ §7blocks above the ground will cause",
-          "ru": "§7на высоте от §f<num>+ §7блоков над землёй поднимает",
+          "ru": "§7на высоте от §f<num>+§7 блоков над землёй заставляет",
           "id": "descriptio-002"
         },
         {
@@ -6793,7 +6793,7 @@
         },
         {
           "en": "§7§7While in this state, lose §c<num> §bFocus <em> §7every §f<num>s§7.",
-          "ru": "§7В этом режиме вы теряете §c<num> §bФокус §e<em> §7каждые §f<num>с§7.",
+          "ru": "§7В этом состоянии вы теряете §c<abs> §bФокус §e<em>§7 каждые §f<num>с§7.",
           "id": "descriptio-005"
         },
         {
@@ -6803,7 +6803,7 @@
         },
         {
           "en": "§7Required Ability: §fArrow Storm",
-          "ru": "§7Требуется Способность: §fШторм Стрел",
+          "ru": "§7Требуется способность: §fШторм Стрел",
           "id": "descriptio-007"
         },
         {
@@ -6896,7 +6896,7 @@
         },
         {
           "en": "§cUnlocking will block:",
-          "ru": "§cОткроет, но заблокирует:",
+          "ru": "§cОткрытие заблокирует:",
           "id": "descriptio-002"
         },
         {
@@ -6906,7 +6906,7 @@
         },
         {
           "en": "§7Required Ability: §fArrow Storm",
-          "ru": "§7Требуется Способность: §fШторм Стрел",
+          "ru": "§7Требуется способность: §fШторм Стрел",
           "id": "descriptio-005"
         },
         {
@@ -7045,7 +7045,7 @@
         },
         {
           "en": "§7Required Ability: §fArrow Bomb",
-          "ru": "§7Требуется Способность: §fВзрывная Стрела",
+          "ru": "§7Требуется способность: §fВзрывная Стрела",
           "id": "descriptio-002"
         }
       ],
@@ -7107,7 +7107,7 @@
       "description": [
         {
           "en": "§7§7Increase your maximum §bFocus <em> §7by §f<num>§7.",
-          "ru": "§7Увеличивает максимум §bФокуса §e<em> §7на §f<num>§7.",
+          "ru": "§7Увеличивает максимум §bФокуса §e<em>§7 на §f<abs>§7.",
           "id": "descriptio-001"
         },
         {
@@ -7117,7 +7117,7 @@
         },
         {
           "en": "§7Required Ability: §fFocus",
-          "ru": "§7Требуется Способность: §fФокус",
+          "ru": "§7Требуется способность: §fФокус",
           "id": "descriptio-003"
         }
       ],
@@ -7179,19 +7179,19 @@
         },
         {
           "en": "§7Required Ability: §fFrenzy",
-          "ru": "§7Требуется Способность: §fБешенство",
+          "ru": "§7Требуется способность: §fБешенство",
           "id": "descriptio-002"
         }
       ],
       "properties": [
         {
           "en": "§7§7Increase your §nMain Attack§7's damage by §f<num>%§7",
-          "ru": "§7Усиливает урон §nОсновной Атаки§r§7 на §f<num>%",
+          "ru": "§7Увеличивает урон §nОсновной Атаки§7 на §f<abs>%",
           "id": "propertie-001"
         },
         {
           "en": "§7§7for every §f<num>%§7 Walk Speed you gain from §nFrenzy§7.",
-          "ru": "§7за каждые §f<num>%§r§7 Скорости Ходьбы от §nБешенства§r§7.",
+          "ru": "§7за каждые §f<abs>%§7 Скорости Ходьбы от §nБешенства§7.",
           "id": "propertie-002"
         },
         {
@@ -7251,12 +7251,12 @@
         },
         {
           "en": "§7§7inside of §nChilling Snare§7 for §f<num>s§7.",
-          "ru": "§7в §nЛеденящих Силках§r§7 §f§f<num>с§7§r§7.",
+          "ru": "§7в §nЛеденящих Силках§7 §f<num>с§7.",
           "id": "descriptio-002"
         },
         {
           "en": "§7§7Increase your maximum §bTraps§7 by §f<num>§7.",
-          "ru": "§7Увеличивает максимум §bЛовушек§r§7 на §f<num>§7.",
+          "ru": "§7Увеличивает максимум §bЛовушек§7 на §f<abs>§7.",
           "id": "descriptio-003"
         },
         {
@@ -7266,7 +7266,7 @@
         },
         {
           "en": "§7Required Ability: §fChilling Snare",
-          "ru": "§7Требуется Способность: §fЛеденящие Силки",
+          "ru": "§7Требуется способность: §fЛеденящие Силки",
           "id": "descriptio-005"
         }
       ],
@@ -7355,7 +7355,7 @@
         },
         {
           "en": "§7§7enemies for §f<num>s§7, dealing damage",
-          "ru": "§7врагов на §f§f<num>с§7§r§7, нанося урон",
+          "ru": "§7врагов на §f<num>с§7, нанося урон",
           "id": "descriptio-004"
         },
         {
@@ -7370,7 +7370,7 @@
         },
         {
           "en": "§7Required Ability: §fArrow Shield",
-          "ru": "§7Требуется Способность: §fЩит Стрел",
+          "ru": "§7Требуется способность: §fЩит Стрел",
           "id": "descriptio-007"
         },
         {
@@ -7481,7 +7481,7 @@
         },
         {
           "en": "§7Required Ability: §fArrow Storm",
-          "ru": "§7Требуется Способность: §fШторм Стрел",
+          "ru": "§7Требуется способность: §fШторм Стрел",
           "id": "descriptio-003"
         }
       ],
@@ -7587,7 +7587,7 @@
         },
         {
           "en": "§7Required Ability: §fBryophyte Roots",
-          "ru": "§7Требуется Способность: §fМоховые Корни",
+          "ru": "§7Требуется способность: §fМоховые Корни",
           "id": "descriptio-003"
         }
       ],
@@ -7752,7 +7752,7 @@
         },
         {
           "en": "§7Required Ability: §fCall of the Hound",
-          "ru": "§7Требуется Способность: §fЗов Гончей",
+          "ru": "§7Требуется способность: §fЗов Гончей",
           "id": "descriptio-003"
         },
         {
@@ -7841,7 +7841,7 @@
         },
         {
           "en": "§7§7Reduce this ability's cooldown by §f<num>s§7",
-          "ru": "§7Перезарядка этой способности снижается на §f<num>с",
+          "ru": "§7Сокращает перезарядку этой способности на §f<abs>с",
           "id": "descriptio-003"
         },
         {
@@ -7856,7 +7856,7 @@
         },
         {
           "en": "§7Required Ability: §fArrow Shield",
-          "ru": "§7Требуется Способность: §fЩит Стрел",
+          "ru": "§7Требуется способность: §fЩит Стрел",
           "id": "descriptio-006"
         }
       ],
@@ -7938,12 +7938,12 @@
         },
         {
           "en": "§7§7become much hotter, increasing",
-          "ru": "§7становятся горячее, усиливая",
+          "ru": "§7сильно раскаляются, увеличивая",
           "id": "descriptio-002"
         },
         {
           "en": "§7§7the damage of their explosion.",
-          "ru": "§7урон взрыва.",
+          "ru": "§7урон от взрыва.",
           "id": "descriptio-003"
         },
         {
@@ -8039,7 +8039,7 @@
       "description": [
         {
           "en": "§7§7Increase your maximum §bHounds§7 by §f<num>§7.",
-          "ru": "§7Увеличивает максимум §bГончих§r§7 на §f<num>§7.",
+          "ru": "§7Увеличивает максимум §bГончих§7 на §f<abs>§7.",
           "id": "descriptio-001"
         },
         {
@@ -8049,7 +8049,7 @@
         },
         {
           "en": "§7Required Ability: §fCall of the Hound",
-          "ru": "§7Требуется Способность: §fЗов Гончей",
+          "ru": "§7Требуется способность: §fЗов Гончей",
           "id": "descriptio-003"
         },
         {
@@ -8129,7 +8129,7 @@
         },
         {
           "en": "§7Required Ability: §fCrepuscular Ray",
-          "ru": "§7Требуется Способность: §fСумеречный Луч",
+          "ru": "§7Требуется способность: §fСумеречный Луч",
           "id": "descriptio-003"
         }
       ],
@@ -8287,17 +8287,17 @@
       "description": [
         {
           "en": "§7Call upon the power of the Light",
-          "ru": "§7Вы взываете к силе Света: ваши атаки",
+          "ru": "§7Вы взываете к силе Света,",
           "id": "descriptio-001"
         },
         {
           "en": "§7to empower your attacks for <num>s",
-          "ru": "§7усилены на §f<num>с",
+          "ru": "§7усиливая свои атаки на §f<num>с",
           "id": "descriptio-002"
         },
         {
           "en": "§7and make Leap have no cooldown.",
-          "ru": "§7и у §nПрыжка§7 нет перезарядки.",
+          "ru": "§7и убирая перезарядку у §nПрыжка§7.",
           "id": "descriptio-003"
         },
         {
@@ -8312,17 +8312,17 @@
         },
         {
           "en": "§7and releases in a tighter spread",
-          "ru": "§7и бьёт кучнее.",
+          "ru": "§7и летит более кучным залпом.",
           "id": "descriptio-006"
         },
         {
           "en": "§7Arrow Bomb will smite enemies it hits",
-          "ru": "§7§nВзрывная Стрела§7 обрушивает на врагов, в которых попала,",
+          "ru": "§7§nВзрывная Стрела§7 поражает задетых врагов",
           "id": "descriptio-007"
         },
         {
           "en": "§7directly with a bolt from the heavens.",
-          "ru": "§7молнию с небес.",
+          "ru": "§7прямым ударом молнии с небес.",
           "id": "descriptio-008"
         },
         {
@@ -8332,7 +8332,7 @@
         },
         {
           "en": "§7and trigger Buckshot after firing <num> volleys.",
-          "ru": "§7а каждые §f<num>§7 залпов они запускают §nКартечь§7.",
+          "ru": "§7а после каждых §f<num>§7 залпов они запускают §nКартечь§7.",
           "id": "descriptio-010"
         },
         {
@@ -8364,7 +8364,7 @@
         },
         {
           "en": "§7that deal <num>% more damage over <num>s.",
-          "ru": "§7которые наносят §f<num>%§7 урона в течение §f<num>с§7.",
+          "ru": "§7наносящие на §f<abs>%§7 больше урона за §f<num>с§7.",
           "id": "propertie-002"
         },
         {
@@ -8811,7 +8811,7 @@
       "properties": [
         {
           "en": "§d<em> §7Trap Duration: §c-<num>s",
-          "ru": "§d<em> §7Длительность Ловушки: §c-<num>с",
+          "ru": "§d<em> §7Длительность Ловушки: §c-<abs>с",
           "id": "propertie-001"
         },
         {
@@ -8862,7 +8862,7 @@
         },
         {
           "en": "§7inflicting §f+<num>s§7 of §bBleeding §#F93131<em> §8(Max <num>s)",
-          "ru": "§7накладывает §f+<num>с§7 §bКровотечения §#F93131<em> §8(Макс. <num>с)",
+          "ru": "§7накладывает §f+<abs>с§7 §bКровотечения §#F93131<em> §8(Макс. <num>с)",
           "id": "descriptio-004"
         },
         {
@@ -8877,7 +8877,7 @@
         },
         {
           "en": "§7inflicting §f<num>s§7 of §cBleeding §c<em> §8(Max <num>s)",
-          "ru": "§7накладывая §f<num>с§7 §cКровотечения §c<em> §8(Макс. <num>с)",
+          "ru": "§7накладывая §f<abs>с§7 §cКровотечения §c<em> §8(Макс. <num>с)",
           "id": "descriptio-007"
         }
       ],
@@ -8945,22 +8945,22 @@
         },
         {
           "en": "§7by §f+<num>§7 and maximum §bBear Traps§7 by §f+<num>§7.",
-          "ru": "§7на §f+<num>§7 и максимум §bКапканов§7 на §f+<num>§7.",
+          "ru": "§7на §f<abs>§7 и максимум §bКапканов§7 на §f<abs>§7.",
           "id": "descriptio-002"
         },
         {
           "en": "§nGrape Bomb§7 gains §f+<num>§7 grape.",
-          "ru": "§nШрапнельная Бомба§7 получает §f+<num>§7 снаряд.",
+          "ru": "§nШрапнельная Бомба§7 получает §f<abs>§7 доп. снаряд.",
           "id": "descriptio-003"
         },
         {
           "en": "§7by §f<num>§7 and maximum §bBear Traps§7 by §f<num>§7.",
-          "ru": "§7на §f<num>§7, а максимум §bКапканов§7 на §f<num>§7.",
+          "ru": "§7на §f<abs>§7, а максимум §bКапканов§7 на §f<abs>§7.",
           "id": "update-2611-1"
         },
         {
           "en": "§7§nGrape Bomb§7 gains §f<num>§7 grape.",
-          "ru": "§7§nКассетная Бомба§7 получает §f<num>§7 снаряд.",
+          "ru": "§7§nШрапнельная Бомба§7 получает §f<abs>§7 доп. снаряд.",
           "id": "descriptio-005"
         }
       ],
@@ -9056,7 +9056,7 @@
         },
         {
           "en": "§7with §bBleeding §#F93131<em> §7for §f+<num>s§7 per hit. §8(Max <num>s).",
-          "ru": "§bКровотечение §#F93131<em> §7на §f+<num>с§7 за попадание. §8(Макс. <num>с).",
+          "ru": "§bКровотечение §#F93131<em> §7на §f<abs>с§7 за попадание. §8(Макс. <num>с).",
           "id": "descriptio-002"
         },
         {
@@ -9081,7 +9081,7 @@
         },
         {
           "en": "§7with §cBleeding §c<em>§7 for §f<num>s§7 per hit. §8(Max <num>s).",
-          "ru": "§7§cКровотечением §c<em>§7 на §f<num>с§7 за удар. §8(Макс. <num>с).",
+          "ru": "§cКровотечение §c<em>§7 на §f<abs>с§7 за попадание. §8(Макс. <num>с).",
           "id": "descriptio-007"
         }
       ],
@@ -9093,7 +9093,7 @@
         },
         {
           "en": "§e<em> §7Effect: §f+<num>% §7Damage Bonus to Pets",
-          "ru": "§e<em> §7Эффект: §f+<num>% §7Бонус к урону питомцев",
+          "ru": "§e<em> §7Эффект: §f+<abs>% §7Бонус к урону питомцев",
           "id": "propertie-002"
         },
         {
@@ -9129,12 +9129,12 @@
         },
         {
           "en": "§7Increase your maximum §bExplosive Traps§7 by §f+<num>§7.",
-          "ru": "§7Увеличивает максимум §bВзрывных Ловушек§7 на §f+<num>§7.",
+          "ru": "§7Увеличивает максимум §bВзрывных Ловушек§7 на §f<abs>§7.",
           "id": "descriptio-003"
         },
         {
           "en": "§7Increase your maximum §bExplosive Traps§7 by §f<num>§7.",
-          "ru": "§7Увеличивает максимум §bВзрывных Ловушек§7 на §f<num>§7.",
+          "ru": "§7Увеличивает максимум §bВзрывных Ловушек§7 на §f<abs>§7.",
           "id": "descriptio-004"
         }
       ],

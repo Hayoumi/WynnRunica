@@ -30,8 +30,8 @@
     },
     {
       "id": "dialogue-0004",
-      "en": "But despite my efforts, he just sat in silence with his eyes closed. He must of known I wasn't a threat because he was totally exposed. He had no interest in speaking with me, though.",
-      "ru": "Но, несмотря на все мои попытки, он просто сидел молча с закрытыми глазами. Должно быть, он понял, что я не представляю угрозы, раз был совершенно беззащитен. Вот только говорить со мной ему было неинтересно.",
+      "en": "But despite my efforts, he just sat in silence with his eyes closed. He must've known I wasn't a threat because he was totally exposed. He had no interest in speaking with me, though.",
+      "ru": "Но, несмотря на все мои попытки, он просто сидел молча с закрытыми глазами. Должно быть, понял, что я не представляю угрозы, раз был совершенно беззащитен. Вот только говорить со мной ему было неинтересно.",
       "speaker": "Krattson",
       "stage": "Stage 2"
     },
@@ -45,7 +45,7 @@
     {
       "id": "dialogue-0006",
       "en": "Follow this path to the north. Keep going past the pond and the path will split to the West and to the East. Take the West path, and you will see the Shaman.",
-      "ru": "Иди по этой тропе на север. За прудом она разделится: одна дорога ведёт на запад, другая на восток. Сворачивай на запад, и увидишь шамана.",
+      "ru": "§r§bИди по этой тропе на север. За прудом она разделится: одна дорога ведёт на запад, другая на восток. Сворачивай на запад, и увидишь шамана.§r§f",
       "speaker": "Krattson",
       "stage": "Stage 2"
     },
@@ -87,7 +87,7 @@
     {
       "id": "dialogue-0012",
       "en": "Now, please go seek out Ka L'argwit.",
-      "ru": "А теперь, прошу, разыщи Ка Л'аргвита.",
+      "ru": "§r§fА теперь, прошу, §r§bразыщи Ка Л'аргвита.§r§f",
       "speaker": "Инрекеи",
       "stage": "Stage 2"
     },
@@ -143,7 +143,7 @@
     {
       "id": "dialogue-0020",
       "en": "Simply follow the path of destruction. It started at the roots, so you should make your way in from there. Be cautious, and may Entamis guide you.",
-      "ru": "Иди по следам разрушений. Всё началось у корней, так что оттуда и проникай внутрь. Будь осторожен, и да направит тебя Энтамис.",
+      "ru": "§r§bИди по следам разрушений.§r§f Всё началось у корней, так что оттуда и проникай внутрь. Будь осторожен, и да направит тебя Энтамис.",
       "speaker": "Ка Л'аргвит",
       "stage": "Stage 2"
     },
@@ -199,14 +199,14 @@
     {
       "id": "dialogue-0028",
       "en": "Fa yna tuusat! Dra sykel uv drec cylnat dnaa ryc paah lunnibdat.",
-      "ru": "",
+      "ru": "Фа ина туусат! Дра сикел ув дрес силнат днаа рис паах луннибдат.",
       "speaker": "ВЫБОРЫ И РЕПЛИКИ (добито по вики)",
       "stage": "Stage 2"
     },
     {
       "id": "dialogue-0029",
       "en": "Oui tuh'd ihtancdyht y funt E ys cyoehk. Dryd kio Krattson ybbaync du cbayg ouin myhkiyka.",
-      "ru": "",
+      "ru": "§r§fУи тух'д ихтансдихт и фунт И ис сиоэхк. Дрид кио §r§bКраттсон§r§f иббайис ду сбайг уин михкийка.",
       "speaker": "ВЫБОРЫ И РЕПЛИКИ (добито по вики)",
       "stage": "Stage 2"
     },
@@ -237,6 +237,55 @@
       "ru": "Прошу, возьми это. Это лишь скромный дар. Ваши деньги для нас ничего не значат. В час беды немногие решаются рискнуть жизнью ради незнакомцев.",
       "speaker": "Inrekei",
       "stage": "Stage 2"
+    },
+    {
+      "id": "b8-d-0001",
+      "en": "For as long as I am able to recall upon, my people have called this tree our guardian. She shares her magic with those who respect her and keep her healthy.",
+      "ru": "Сколько я себя помню, мой народ называл это дерево нашим хранителем. Она делится своей магией с теми, кто чтит её и бережёт её здоровье.",
+      "stage": "",
+      "speaker": "Ka L'argwit"
+    },
+    {
+      "id": "b8-d-0002",
+      "en": "It is as I suspected. I am so sorry, I must ask you to return to Entamis and bring me [<num> Insect of Corruption].",
+      "ru": "Как я и подозревал. Прости меня, но я должен попросить тебя вернуться к Энтамис и принести мне §3[<num> Insect of Corruption]§r.",
+      "stage": "",
+      "speaker": "Inrekei"
+    },
+    {
+      "id": "b8-d-0003",
+      "en": "Hello again. I am grateful you have returned safely. You don't need to say anything, though. I no longer can sense Entamis. I know she has died...",
+      "ru": "С возвращением. Рад, что ты вернулся целым. Можешь ничего не говорить. Я больше не чувствую Энтамис. Я знаю, что она погибла...",
+      "stage": "",
+      "speaker": "Inrekei"
+    },
+    {
+      "id": "b8-d-0004",
+      "en": "This insect appears to be the Queen. I'll need to perform a ritual to kill it permanently. But never mind that, I can do that in my own time...",
+      "ru": "Похоже, это насекомое - королева. Мне придётся провести ритуал, чтобы уничтожить её навсегда. Но не переживай, с этим я справлюсь сам...",
+      "stage": "",
+      "speaker": "Inrekei"
+    },
+    {
+      "id": "b8-d-0005",
+      "en": "We won't make it out there...",
+      "ru": "Там снаружи нам не выжить...",
+      "stage": "",
+      "speaker": "Tribe Member"
+    },
+    {
+      "id": "b8-d-0006",
+      "en": "We won't make it in here. We're almost out of food.",
+      "ru": "И здесь мы долго не протянем. Еды почти не осталось.",
+      "stage": "",
+      "speaker": "Tribe Member"
+    },
+    {
+      "id": "mega-dlg-ff8fe8056cc2",
+      "en": "Oui ryja y bufanvim vaam ypuid oui, cdnyhkan. So baubma yna eh tyhkan. Bmayca, dyga drec yht ramb dras.",
+      "ru": "Уи риджа и буфанвим ваам ипуид уи, сднихкан. Со баубма ина эх тихкан. Бмайса, дига дрес ихт рамб драс.",
+      "speaker": "Inrekei",
+      "stage": ""
     }
   ],
   "objectives": [
@@ -283,6 +332,42 @@
       "speaker": "",
       "stage": "",
       "kind": "objective"
+    },
+    {
+      "id": "b7-o-0001",
+      "en": "Speak with Ka L'argwit at [<num>, <num>, <num>] in Dernel.",
+      "ru": "Поговорить с Ка Л'аргвитом в Дернеле [<num>, <num>, <num>].",
+      "stage": ""
+    },
+    {
+      "id": "b7-o-0002",
+      "en": "Talk to Krattson in the Dernel Village at [<num>, <num>, <num>]",
+      "ru": "Поговорить с Краттсоном в деревне Дернела [<num>, <num>, <num>].",
+      "stage": ""
+    },
+    {
+      "id": "b7-o-0003",
+      "en": "Find the Tribe Shaman at the fork in the road at [<num>, <num>, <num>]",
+      "ru": "Найти шамана племени на развилке [<num>, <num>, <num>].",
+      "stage": ""
+    },
+    {
+      "id": "b7-o-0004",
+      "en": "Return to Ka L'argwit at [<num>, <num>, <num>]",
+      "ru": "Вернуться к Ка Л'аргвиту [<num>, <num>, <num>].",
+      "stage": ""
+    },
+    {
+      "id": "b7-o-0005",
+      "en": "Kill the monster at the bottom and bring [<num> Insect of Corruption] to Inrekei.",
+      "ru": "Убить чудовище внизу и принести [<num> Insect of Corruption] Инрекеи.",
+      "stage": ""
+    },
+    {
+      "id": "b7-o-0006",
+      "en": "Kill Aenara and give [<num> Insect of Corruption] to Inrekei at [<num>, <num>, <num>].",
+      "ru": "Убить Аэнару и отдать [<num> Insect of Corruption] Инрекеи [<num>, <num>, <num>].",
+      "stage": ""
     }
   ],
   "choices": []

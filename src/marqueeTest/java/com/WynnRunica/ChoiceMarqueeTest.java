@@ -1,6 +1,12 @@
 package com.WynnRunica;
 
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.FontDescription;
+import net.minecraft.network.chat.Style;
+import net.minecraft.resources.Identifier;
+
 import java.util.Arrays;
+import java.util.List;
 
 public final class ChoiceMarqueeTest {
     public static void main(String[] args) {
@@ -43,7 +49,34 @@ public final class ChoiceMarqueeTest {
             expect(ChoiceTicker.Marquee.endAt(uniform, start, 60) - start == 10,
                     "Window does not delete trailing characters on its own");
         }
+        Style choiceStyle = Style.EMPTY.withFont(new FontDescription.Resource(
+                Identifier.fromNamespaceAndPath("minecraft", "hud/dialogue/text/wynncraft/choice_3")));
+        Style purpleChoice = choiceStyle.withColor(0xFF55FF);
+        Component wrappedChoice = Component.empty().setStyle(choiceStyle)
+                .append(Component.literal(new String(Character.toChars(0xD002A))).setStyle(choiceStyle))
+                .append(Component.literal("Where did they go?").setStyle(purpleChoice))
+                .append(Component.literal(new String(Character.toChars(0xD0000 - 132))).setStyle(choiceStyle));
+        ChoiceTicker.ChoiceParts extracted = ChoiceTicker.extractParts(
+                List.of(wrappedChoice), List.of(0), ChoiceMarqueeTest::mockWidth);
+        expect(extracted.leadWidth() == 42, "Choice lead shift must be preserved: " + extracted.leadWidth());
+        expect(extracted.totalWidth() == 0, "Choice total width must stay zero: " + extracted.totalWidth());
+        expect(extracted.visibleWidth() == 90, "Choice visible text width: " + extracted.visibleWidth());
+        expect(purpleChoice.equals(extracted.textStyle()), "Choice text style must come from visible text");
         System.out.println("Choice marquee checks passed");
+    }
+
+    private static int mockWidth(Component component) {
+        int[] total = {0};
+        component.visitUnbounded((style, value) -> {
+            for (int i = 0; i < value.length(); ) {
+                int cp = value.codePointAt(i);
+                i += Character.charCount(cp);
+                if (cp >= 0xC0000 && cp <= 0xDFFFF) total[0] += cp - 0xD0000;
+                else total[0] += 5;
+            }
+            return java.util.Optional.empty();
+        }, Style.EMPTY);
+        return total[0];
     }
 
     private static long ms(long value) {

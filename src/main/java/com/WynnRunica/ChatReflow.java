@@ -23,8 +23,12 @@ public final class ChatReflow {
 
     static final int DEFAULT_CHAT_WIDTH = 320;
     private static final int SERVER_CENTER = 160;
+    private static final int CENTER_MIN = 120;
+    private static final int CENTER_MAX = 192;
     private static final int CENTER_TOLERANCE = 32;
-    private static final int CARD_CENTER_TOLERANCE = 44;
+    private static final int CARD_RIGHT_MIN_LEFT = 150;
+    private static final int CARD_RIGHT_MIN_CENTER = 190;
+    private static final int CARD_RIGHT_MAX_CENTER = 275;
     private static final int COLUMN_GAP = 4;
     private static final int MIN_COLUMN_WIDTH = 24;
     private static final Style SPACE = Style.EMPTY.withFont(
@@ -35,9 +39,41 @@ public final class ChatReflow {
     private static int lastLineLead = -1;
     private static int lastLineBody;
     private static boolean lastLineSingle;
+    private static boolean lastLineBullet;
     private static long lastLineAt;
 
     private ChatReflow() {}
+
+    public static void observe(Component message) {
+        if (message == null) return;
+        Minecraft client = Minecraft.getInstance();
+        if (client == null || client.font == null) return;
+        observe(message, (text, style) -> client.font.width(Component.literal(text).setStyle(style)));
+    }
+
+    static void observe(Component message, ToIntBiFunction<String, Style> width) {
+        if (message == null) return;
+        List<List<Cell>> en = lines(message);
+        if (en.isEmpty()) return;
+        List<Cell> last = en.getLast();
+        int barEnd = prefixBarEnd(last);
+        int originX = barEnd > 0 ? measure(last.subList(0, barEnd), width) : 0;
+        List<Cell> slice = barEnd > 0 ? last.subList(barEnd, last.size()) : last;
+        List<Column> cols = columns(slice, originX, width);
+        boolean isSingle = cols.size() == 1 && barEnd == 0;
+        if (cols.size() == 1) {
+            lastLineLead = cols.getFirst().left();
+            lastLineBody = cols.getFirst().width();
+            lastLineBullet = isBulletBody(cols.getFirst().body());
+        } else {
+            int lead = leadEnd(last);
+            lastLineLead = measure(last.subList(0, lead), width);
+            lastLineBody = measure(last.subList(lead, last.size()), width);
+            lastLineBullet = false;
+        }
+        lastLineSingle = isSingle;
+        lastLineAt = System.nanoTime();
+    }
 
     public static Parts split(Component message) {
         List<List<Cell>> lines = new ArrayList<>();
@@ -140,6 +176,7 @@ public final class ChatReflow {
         int[] leads = new int[en.size()];
         int[] bodies = new int[en.size()];
         boolean[] single = new boolean[en.size()];
+        boolean[] bullet = new boolean[en.size()];
         int[] origins = new int[en.size()];
         List<List<Column>> enAllCols = new ArrayList<>(en.size());
         for (int i = 0; i < en.size(); i++) {
@@ -153,6 +190,7 @@ public final class ChatReflow {
             if (cols.size() == 1) {
                 leads[i] = cols.getFirst().left();
                 bodies[i] = cols.getFirst().width();
+                bullet[i] = isBulletBody(cols.getFirst().body());
             } else {
                 int lead = leadEnd(line);
                 leads[i] = measure(line.subList(0, lead), width);
@@ -169,15 +207,6 @@ public final class ChatReflow {
             List<Cell> enLine = en.get(i);
             List<Column> enCols = enAllCols.get(i);
 
-            boolean listed = leads[i] > 0 && single[i]
-                    && (i > 0 && single[i - 1] && leads[i - 1] == leads[i] && bodies[i - 1] != bodies[i]
-                    || i + 1 < leads.length && single[i + 1] && leads[i + 1] == leads[i] && bodies[i + 1] != bodies[i]
-                    || i == 0 && afterRecent && lastLineSingle && lastLineLead == leads[i] && lastLineBody != bodies[i]);
-            if (listed) {
-                appendListedLine(result, ruLine, leads[i], effectiveWidth, width);
-                continue;
-            }
-
             int enBarEnd = prefixBarEnd(enLine);
             int ruBarEnd = enBarEnd > 0 ? prefixBarEnd(ruLine) : 0;
             Component prefixBar = (enBarEnd > 0 && ruBarEnd > 0) ? text(enLine.subList(0, enBarEnd)) : null;
@@ -186,12 +215,22 @@ public final class ChatReflow {
             List<Cell> ruSlice = prefixBar != null ? ruLine.subList(ruBarEnd, ruLine.size()) : ruLine;
             List<Column> ruCols = columns(ruSlice, originX, width);
 
+            boolean listed = leads[i] > 0 && single[i]
+                    && (bullet[i]
+                    || i > 0 && isListedPair(leads[i], bodies[i], bullet[i], leads[i - 1], bodies[i - 1], single[i - 1], bullet[i - 1])
+                    || i + 1 < leads.length && isListedPair(leads[i], bodies[i], bullet[i], leads[i + 1], bodies[i + 1], single[i + 1], bullet[i + 1])
+                    || i == 0 && afterRecent && isListedPair(leads[i], bodies[i], bullet[i], lastLineLead, lastLineBody, lastLineSingle, lastLineBullet));
+            if (listed) {
+                appendListedLine(result, ruLine, leads[i], effectiveWidth, width);
+                continue;
+            }
+
             if (enCols.size() >= 2 && ruCols.size() == enCols.size()) {
                 appendColumns(result, prefixBar, originX, effectiveWidth, enCols, ruCols, width);
                 continue;
             }
 
-            if (enCols.size() == 1 && ruCols.size() == 1 && cardColumns(enSlice, enCols)) {
+            if (enCols.size() == 1 && ruCols.size() == 1 && !bullet[i] && cardColumns(enSlice, enCols)) {
                 appendSingleCardColumn(result, prefixBar, originX, effectiveWidth, enCols.getFirst(), ruCols.getFirst(), width);
                 continue;
             }
@@ -201,9 +240,12 @@ public final class ChatReflow {
                 Column ruCol = ruCols.getFirst();
                 boolean hasIndent = enCol.left() > originX || hasLeadingSpaceFont(enSlice);
                 int center = enCol.center();
-                boolean centered = hasIndent && Math.abs(center - SERVER_CENTER) <= CENTER_TOLERANCE;
+                boolean centered = hasIndent && center >= CENTER_MIN && center <= CENTER_MAX;
                 if (centered && ruCol.width() > 0) {
-                    appendCenteredSingle(result, prefixBar, originX, effectiveWidth, center, ruCol, width);
+                    int targetCenter = effectiveWidth < DEFAULT_CHAT_WIDTH
+                            ? originX + (effectiveWidth - originX) / 2
+                            : center;
+                    appendCenteredSingle(result, prefixBar, originX, effectiveWidth, targetCenter, ruCol, width);
                     continue;
                 }
             }
@@ -215,6 +257,7 @@ public final class ChatReflow {
             lastLineLead = leads[leads.length - 1];
             lastLineBody = bodies[leads.length - 1];
             lastLineSingle = single[leads.length - 1];
+            lastLineBullet = bullet[leads.length - 1];
             lastLineAt = now;
         }
         return result;
@@ -286,12 +329,71 @@ public final class ChatReflow {
         return Math.max(160, Math.min(640, w));
     }
 
+    private static boolean isListedPair(int lead, int body, boolean bullet,
+                                        int otherLead, int otherBody, boolean otherSingle, boolean otherBullet) {
+        if (!otherSingle || otherLead != lead || otherBody == body) return false;
+        if (bullet || otherBullet) return true;
+        int center = lead + body / 2;
+        int otherCenter = otherLead + otherBody / 2;
+        if (lead >= 60 && center >= CENTER_MIN && center <= CENTER_MAX
+                && otherCenter >= CENTER_MIN && otherCenter <= CENTER_MAX) {
+            return false;
+        }
+        if (center >= 130 && center <= 172
+                && otherCenter >= 130 && otherCenter <= 172
+                && Math.abs(center - otherCenter) <= 10) {
+            return false;
+        }
+        return true;
+    }
+
+    private static boolean isBulletBody(List<Cell> body) {
+        int i = 0;
+        while (i < body.size()) {
+            int step = formattingLength(body, i);
+            if (step > 0) {
+                i += step;
+                continue;
+            }
+            int cp = body.get(i).codePoint();
+            if (cp == ' ') {
+                i++;
+                continue;
+            }
+            if ((cp == '-' || cp == '\u2022' || cp == '+')
+                    && i + 1 < body.size() && body.get(i + 1).codePoint() == ' ') {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
     private static boolean cardColumns(List<Cell> line, List<Column> columns) {
         if (columns.size() >= 2) return true;
         if (columns.size() != 1 || !hasAnySpaceFont(line)) return false;
-        int center = columns.getFirst().center();
-        return Math.abs(center - SERVER_CENTER / 2) <= CARD_CENTER_TOLERANCE
-                || Math.abs(center - SERVER_CENTER * 3 / 2) <= CARD_CENTER_TOLERANCE;
+        Column col = columns.getFirst();
+        if (isBulletBody(col.body())) return false;
+        int center = col.center();
+        if (col.left() >= CARD_RIGHT_MIN_LEFT
+                && center >= CARD_RIGHT_MIN_CENTER && center <= CARD_RIGHT_MAX_CENTER) {
+            return true;
+        }
+        return hasTrailingSpaceAfterBody(line) && center < CENTER_MIN;
+    }
+
+    private static boolean hasTrailingSpaceAfterBody(List<Cell> line) {
+        boolean sawSpaceAtEnd = false;
+        for (int i = line.size() - 1; i >= 0; i--) {
+            Cell cell = line.get(i);
+            if (isSpaceCell(cell)) {
+                sawSpaceAtEnd = true;
+                continue;
+            }
+            if (cell.codePoint() == ' ') continue;
+            return sawSpaceAtEnd;
+        }
+        return false;
     }
 
     private static void appendListedLine(MutableComponent result, List<Cell> ruLine, int leftEdge,
@@ -343,18 +445,23 @@ public final class ChatReflow {
                                                ToIntBiFunction<String, Style> width) {
         int minLeft = prefixBar != null ? originX + 2 : originX;
         int center = enCol.center();
-        int slotLeft = center >= SERVER_CENTER + CENTER_TOLERANCE ? Math.max(minLeft, SERVER_CENTER + COLUMN_GAP / 2) : minLeft;
-        int slotRight = center <= SERVER_CENTER - CENTER_TOLERANCE ? Math.min(chatWidth, SERVER_CENTER - COLUMN_GAP / 2) : chatWidth;
+        boolean rightCard = enCol.left() >= CARD_RIGHT_MIN_LEFT && center >= CARD_RIGHT_MIN_CENTER;
+        boolean leftCard = !rightCard && center < CENTER_MIN;
+        int slotLeft = rightCard ? Math.max(minLeft, SERVER_CENTER + COLUMN_GAP / 2) : minLeft;
+        int slotRight = leftCard ? Math.min(chatWidth, SERVER_CENTER - COLUMN_GAP / 2) : chatWidth;
         if (slotRight - slotLeft < MIN_COLUMN_WIDTH) {
             slotLeft = minLeft;
             slotRight = chatWidth;
         }
+        int targetCenter = (leftCard && enCol.left() < minLeft)
+                ? slotLeft + (slotRight - slotLeft) / 2
+                : center;
         int slotWidth = slotRight - slotLeft;
         List<List<Cell>> rows;
         if (ruCol.width() <= slotWidth) {
             rows = List.of(ruCol.body());
         } else {
-            int symRoom = 2 * Math.min(center - slotLeft, slotRight - center);
+            int symRoom = 2 * Math.min(targetCenter - slotLeft, slotRight - targetCenter);
             int wrapWidth = (symRoom >= 48 && symRoom >= slotWidth / 2) ? symRoom : slotWidth;
             rows = wrapColumn(ruCol.body(), Math.max(MIN_COLUMN_WIDTH, wrapWidth), width);
         }
@@ -363,7 +470,7 @@ public final class ChatReflow {
             if (prefixBar != null) result.append(prefixBar.copy());
             List<Cell> body = rows.get(r);
             int size = measure(body, width);
-            int left = Math.max(slotLeft, Math.min(slotRight - size, center - size / 2));
+            int left = Math.max(slotLeft, Math.min(slotRight - size, targetCenter - size / 2));
             left = Math.max(minLeft, left);
             appendShift(result, left - originX);
             if (!ruCol.leadingCodes().isEmpty()) result.append(text(ruCol.leadingCodes()));
@@ -548,7 +655,7 @@ public final class ChatReflow {
             }
         }
         if (!sawPrefix) return 0;
-        return hasTrailingSpaceCell(line, i) ? i : 0;
+        return i;
     }
 
     private static boolean hasTrailingSpaceCell(List<Cell> line, int start) {
@@ -778,11 +885,24 @@ public final class ChatReflow {
 
     private static int measure(List<Cell> cells, ToIntBiFunction<String, Style> width) {
         int total = 0;
-        int start = 0;
-        for (int i = 1; i <= cells.size(); i++) {
-            if (i < cells.size() && cells.get(i).style().equals(cells.get(start).style())) continue;
-            total += width.applyAsInt(string(cells.subList(start, i)), cells.get(start).style());
-            start = i;
+        StringBuilder run = new StringBuilder();
+        Style runStyle = null;
+        for (int i = 0; i < cells.size(); ) {
+            int step = formattingLength(cells, i);
+            if (step > 0) {
+                i += step;
+                continue;
+            }
+            Cell cell = cells.get(i++);
+            if (runStyle != null && !cell.style().equals(runStyle)) {
+                total += width.applyAsInt(run.toString(), runStyle);
+                run.setLength(0);
+            }
+            runStyle = cell.style();
+            run.appendCodePoint(cell.codePoint());
+        }
+        if (!run.isEmpty() && runStyle != null) {
+            total += width.applyAsInt(run.toString(), runStyle);
         }
         return total;
     }

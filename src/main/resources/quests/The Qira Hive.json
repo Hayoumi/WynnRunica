@@ -175,7 +175,7 @@
     {
       "id": "dialogue-0025",
       "en": "Next you must tackle the Air division, featuring some of her tougher creations.",
-      "ru": "Теперь тебе предстоит Воздушное подразделение, где тебя встретят более грозные её творения.",
+      "ru": "§r§bТеперь тебе предстоит Воздушное подразделение, где тебя встретят более грозные её творения.§r§f",
       "speaker": "Yansur",
       "stage": "Stage 1"
     },
@@ -245,7 +245,7 @@
     {
       "id": "dialogue-0035",
       "en": "Your next objective is to clear the Earth division. Some of the most powerful, raw creatures ever hatched.",
-      "ru": "Дальше тебе предстоит пройти Земное подразделение. Там ждут существа, чья необузданная мощь превосходит почти всё, что когда-либо рождалось в Улье.",
+      "ru": "§r§fДальше тебе предстоит §r§bпройти Земное подразделение.§r§f Там ждут существа, чья необузданная мощь превосходит почти всё, что когда-либо рождалось в Улье.",
       "speaker": "Yansur",
       "stage": "Stage 1"
     },
@@ -301,7 +301,7 @@
     {
       "id": "dialogue-0043",
       "en": "It is of no consequence, however, for the Water division is your next challenge. I am sure you will not succeed.",
-      "ru": "Впрочем, это не имеет значения: впереди Водное подразделение. Уверен, его тебе не одолеть.",
+      "ru": "§r§fВпрочем, это не имеет значения: §r§bвпереди Водное подразделение.§r§f Уверен, его тебе не одолеть.",
       "speaker": "Yansur",
       "stage": "Stage 1"
     },
@@ -371,7 +371,7 @@
     {
       "id": "dialogue-0053",
       "en": "You must now face the division of Fire, and it will be sure to burn you.",
-      "ru": "Теперь тебе придётся пройти Огненное подразделение, и оно тебя точно сожжёт.",
+      "ru": "§r§fТеперь тебе придётся §r§bпройти Огненное подразделение,§r§f и оно тебя точно сожжёт.",
       "speaker": "Yansur",
       "stage": "Stage 1"
     },
@@ -469,7 +469,7 @@
     {
       "id": "dialogue-0067",
       "en": "I await you in my chambers...",
-      "ru": "Я жду тебя в своих покоях...",
+      "ru": "§r§b§lЯ жду тебя в своих покоях...§r§f",
       "speaker": "Qira",
       "stage": "Stage 1"
     },
@@ -676,6 +676,27 @@
       "ru": "Ну как тебе первое знакомство с Ульем? Твой бой с Психомантом получился довольно зрелищным, ахаха...",
       "speaker": "Qira",
       "stage": "Stage 1"
+    },
+    {
+      "id": "b6-d-0001",
+      "en": "After nine floors of normal troops, you will face a Division Leader.",
+      "ru": "После девяти этажей с обычными войсками ты встретишься с главой подразделения.",
+      "stage": "",
+      "speaker": "Qira"
+    },
+    {
+      "id": "b6-d-0002",
+      "en": "These exceptionally powerful members of my army will be fought alone, and you will only need one catalyst from them to pass.",
+      "ru": "С этими исключительно сильными бойцами моей армии ты будешь сражаться по одному, и для прохода дальше нужен лишь один их катализатор.",
+      "stage": "",
+      "speaker": "Qira"
+    },
+    {
+      "id": "b6-d-0003",
+      "en": "Defeat feels strange, after so long. You fought valiantly, and with great zeal, however. It would be a lie to say I am disappointed.",
+      "ru": "Я так давно не знал поражений... Странное чувство. Но ты сражался храбро и с большим пылом. Я бы солгал, сказав, что разочарован.",
+      "stage": "",
+      "speaker": "Solar Vanguard"
     }
   ],
   "choices": [],
@@ -738,6 +759,168 @@
       "id": "objective-u2611-250",
       "en": "Prepare to enter the Air division",
       "ru": "§7Приготовиться войти в Воздушное подразделение.",
+      "stage": ""
+    },
+    {
+      "id": "b6-o-0001",
+      "en": "Talk to Yansur at [<num>, <num>, <num>] and begin the Hive Challenge",
+      "ru": "Поговорить с Янсуром [<num>, <num>, <num>] и начать Испытание Улья.",
+      "stage": ""
+    },
+    {
+      "id": "b6-o-0002",
+      "en": "Prepare to enter the Fire division(Recommended Level: <num><num>)",
+      "ru": "Приготовиться войти в Огненное подразделение (рекомендуемый уровень: <num><num>).",
+      "stage": ""
+    },
+    {
+      "id": "b6-o-0003",
+      "en": "Collect <num> Thunder Catalyst I",
+      "ru": "Собрать <num> Thunder Catalyst I",
+      "stage": ""
+    },
+    {
+      "id": "b6-o-0004",
+      "en": "Collect <num> Thunder Catalyst II",
+      "ru": "Собрать <num> Thunder Catalyst II",
+      "stage": ""
+    },
+    {
+      "id": "b6-o-0005",
+      "en": "Collect <num> Thunder Catalyst III",
+      "ru": "Собрать <num> Thunder Catalyst III",
+      "stage": ""
+    },
+    {
+      "id": "b6-o-0006",
+      "en": "Collect <num> Thunder Catalyst IV",
+      "ru": "Собрать <num> Thunder Catalyst IV",
+      "stage": ""
+    },
+    {
+      "id": "b6-o-0007",
+      "en": "Collect <num> Thunder Catalyst V",
+      "ru": "Собрать <num> Thunder Catalyst V",
+      "stage": ""
+    },
+    {
+      "id": "b6-o-0008",
+      "en": "Collect <num> Thunder Catalyst VI",
+      "ru": "Собрать <num> Thunder Catalyst VI",
+      "stage": ""
+    },
+    {
+      "id": "b6-o-0009",
+      "en": "Collect <num> Thunder Catalyst VII",
+      "ru": "Собрать <num> Thunder Catalyst VII",
+      "stage": ""
+    },
+    {
+      "id": "b6-o-0010",
+      "en": "Collect <num> Thunder Catalyst VIII",
+      "ru": "Собрать <num> Thunder Catalyst VIII",
+      "stage": ""
+    },
+    {
+      "id": "b6-o-0011",
+      "en": "Collect <num> Thunder Catalyst IX",
+      "ru": "Собрать <num> Thunder Catalyst IX",
+      "stage": ""
+    },
+    {
+      "id": "b6-o-0012",
+      "en": "Defeat the Oceanic Judge and collect <num> Water Catalyst X",
+      "ru": "Победить Океанического Судью и забрать <num> Water Catalyst X.",
+      "stage": ""
+    },
+    {
+      "id": "b6-o-0013",
+      "en": "Talk to Yansur to receive your prize for overcoming the Water Division",
+      "ru": "Поговорить с Янсуром и получить награду за Водное подразделение.",
+      "stage": ""
+    },
+    {
+      "id": "b6-o-0014",
+      "en": "Defeat the Solar Vanguard and collect <num> Fire Catalyst X",
+      "ru": "Победить Солнечный Авангард и забрать <num> Fire Catalyst X.",
+      "stage": ""
+    },
+    {
+      "id": "b6-o-0015",
+      "en": "Defeat Genesis-Revorse and collect <num> Earth Catalyst X",
+      "ru": "Победить Генезис-Реворса и забрать <num> Earth Catalyst X.",
+      "stage": ""
+    },
+    {
+      "id": "b6-o-0016",
+      "en": "Talk to Yansur to receive your prize for overcoming the Fire Division and complete the Hive Challenge",
+      "ru": "Поговорить с Янсуром, получить награду за Огненное подразделение и завершить Испытание Улья.",
+      "stage": ""
+    },
+    {
+      "id": "b6-o-0017",
+      "en": "Prepare to enter the chambers of Mistress Qira (Recommended Level: <num>+)",
+      "ru": "Приготовиться войти в покои госпожи Киры (рекомендуемый уровень: <num>+).",
+      "stage": ""
+    },
+    {
+      "id": "b6-o-0018",
+      "en": "Talk to Yansur and truly complete the Hive Challenge",
+      "ru": "Поговорить с Янсуром и окончательно завершить Испытание Улья.",
+      "stage": ""
+    },
+    {
+      "id": "b7-o-0001",
+      "en": "Prepare to enter the Thunder division (Recommended Level: <num><num>)",
+      "ru": "Приготовиться войти в Громовое подразделение (рекомендуемый уровень: <num><num>).",
+      "stage": ""
+    },
+    {
+      "id": "b7-o-0002",
+      "en": "Defeat the Psychomancer and collect <num> Thunder Catalyst X",
+      "ru": "Победить Психоманта и забрать <num> Thunder Catalyst X.",
+      "stage": ""
+    },
+    {
+      "id": "b7-o-0003",
+      "en": "Talk to Yansur to receive your prize for overcoming the Thunder Division",
+      "ru": "Поговорить с Янсуром и получить награду за Громовое подразделение.",
+      "stage": ""
+    },
+    {
+      "id": "b7-o-0004",
+      "en": "Prepare to enter the Air division(Recommended Level: <num><num>)",
+      "ru": "Приготовиться войти в Воздушное подразделение (рекомендуемый уровень: <num><num>).",
+      "stage": ""
+    },
+    {
+      "id": "b7-o-0005",
+      "en": "Defeat the Spirit of Gale and collect <num> Air Catalyst X",
+      "ru": "Победить Духа Бури и забрать <num> Air Catalyst X.",
+      "stage": ""
+    },
+    {
+      "id": "b7-o-0006",
+      "en": "Talk to Yansur to receive your prize for overcoming the Air Division",
+      "ru": "Поговорить с Янсуром и получить награду за Воздушное подразделение.",
+      "stage": ""
+    },
+    {
+      "id": "b7-o-0007",
+      "en": "Prepare to enter the Earth division(Recommended Level: <num><num>)",
+      "ru": "Приготовиться войти в Земное подразделение (рекомендуемый уровень: <num><num>).",
+      "stage": ""
+    },
+    {
+      "id": "b7-o-0008",
+      "en": "Talk to Yansur to receive your prize for overcoming the Earth Division",
+      "ru": "Поговорить с Янсуром и получить награду за Земное подразделение.",
+      "stage": ""
+    },
+    {
+      "id": "b7-o-0009",
+      "en": "Prepare to enter the Water division(Recommended Level: <num><num>)",
+      "ru": "Приготовиться войти в Водное подразделение (рекомендуемый уровень: <num><num>).",
       "stage": ""
     }
   ]

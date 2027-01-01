@@ -92,6 +92,23 @@ public final class ChatCardLayoutTest {
         check(!ChatReflow.hasCardColumns(list, ChatCardLayoutTest::width), "ordinary indented lists stay outside card processing");
         check(ChatReflow.recenter(list, list, ChatCardLayoutTest::width).getString().equals(list.getString()), "ordinary list layout stays unchanged");
 
+        Component blizzEn = Component.empty()
+                .append(shift(61)).append(Component.literal("Complete daily and weekly objectives"))
+                .append(Component.literal("\n"))
+                .append(shift(61)).append(Component.literal("to gain Icy Blizzard Crates for free!"));
+        Component blizzRu = Component.empty()
+                .append(shift(61)).append(Component.literal("Выполняйте ежедневные и еженедельные задания,"))
+                .append(Component.literal("\n"))
+                .append(shift(61)).append(Component.literal("чтобы получить Ледяные Ящики Метели бесплатно!"));
+        Component blizzFixed = ChatReflow.recenter(blizzRu, blizzEn, 320, ChatCardLayoutTest::width);
+        String[] blizzLines = blizzFixed.getString().split("\n", -1);
+        check(blizzLines.length == 2, "centered Blizzard description lines must not wrap as left-aligned list: " + blizzLines.length);
+        List<Column> blizzCols = columns(blizzFixed);
+        check(blizzCols.size() == 2
+                        && Math.abs(blizzCols.get(0).center() - 160) <= 12
+                        && Math.abs(blizzCols.get(1).center() - 160) <= 12,
+                "adjacent same-lead centered lines must stay centered, got " + blizzCols);
+
         Style pill = Style.EMPTY.withFont(new FontDescription.Resource(Identifier.parse("minecraft:banner/pill")));
         String pillGlyphs = "\ue060" + new String(Character.toChars(0xCFFFF)) + "\ue037"
                 + new String(Character.toChars(0xCFFFF)) + "\ue062"
@@ -177,6 +194,59 @@ public final class ChatCardLayoutTest {
         var layouts = ChatReflow.captureLayouts(original, 320, ChatCardLayoutTest::width);
         check(layouts.size() == 1 && layouts.getFirst().get("chatWidth").getAsInt() == 320
                 && layouts.getFirst().getAsJsonArray("columns").size() == 2, "captureLayouts exports column geometry");
+
+        Component rewardFirstEn = Component.empty().append(shift(50)).append(Component.literal("- +6 Ability Shards"));
+        Component rewardFirstRu = Component.empty().append(shift(50)).append(Component.literal("- +6 Осколков Способностей"));
+        Component rewardFirstFixed = ChatReflow.recenter(rewardFirstRu, rewardFirstEn, 320, ChatCardLayoutTest::width);
+        List<Column> rewardFirstCols = columns(rewardFirstFixed);
+        check(rewardFirstCols.size() == 1 && rewardFirstCols.getFirst().left() == 50,
+                "standalone bullet reward must keep left=50 and not be stolen by cardColumns: " + rewardFirstCols);
+
+        Component rewardWideEn = Component.empty().append(shift(5)).append(Component.literal("- +5000 Combat Experience Points"));
+        Component rewardWideRu = Component.empty().append(shift(5)).append(Component.literal("- +5000 Очков Боевого Опыта и Бонус"));
+        Component rewardWideFixed = ChatReflow.recenter(rewardWideRu, rewardWideEn, 320, ChatCardLayoutTest::width);
+        check(!rewardWideFixed.getString().contains("\n") && columns(rewardWideFixed).getFirst().left() == 5,
+                "wide bullet reward must stay single-line left-aligned at x=5");
+
+        Component accessRewardEn = Component.literal("§d            - §7+Access to fast travel between Ragni and Detlas");
+        Component accessRewardRu = Component.literal("§d            - §7+Доступ к быстрому перемещению между Рагни и Детласом");
+        ChatReflow.observe(Component.literal("§d            - §7+1 Dimachaerus"), ChatCardLayoutTest::width);
+        Component accessRewardFixed = ChatReflow.recenter(accessRewardRu, accessRewardEn, 320, ChatCardLayoutTest::width);
+        check(columns(accessRewardFixed).getFirst().left() == 48,
+                "long space-indented bullet reward must stay at left=48, not recenter");
+
+        Component miniEn = Component.empty().append(shift(42)).append(Component.literal("Mini-Quest - Gather Light Logs II"));
+        Component miniRu = Component.empty().append(shift(42)).append(Component.literal("Мини-Квест - Собрать Светлые Брёвна II"));
+        Component miniFixed = ChatReflow.recenter(miniRu, miniEn, 320, ChatCardLayoutTest::width);
+        check(Math.abs(columns(miniFixed).getFirst().center() - columns(miniEn).getFirst().center()) <= 1,
+                "mini-quest header centered around 125px must keep its centre");
+
+        Component negCardEn = Component.empty().append(shift(-40)).append(Component.literal("chest, spawn 1 Flying Chest")).append(shift(37));
+        Component negCardRu = Component.empty().append(shift(-40)).append(Component.literal("сундук, даёт 1 Летающий Сундук")).append(shift(37));
+        Component negCardFixed = ChatReflow.recenter(negCardRu, negCardEn, 320, ChatCardLayoutTest::width);
+        for (Column c : columns(negCardFixed)) {
+            check(c.left() >= 0 && c.left() + c.width() <= 158, "negative-lead left card wraps inside left slot [0, 158]: " + c);
+        }
+
+        Component discEn = Component.literal("   §7The Queen claims that, prior to her arrival, Fruma was\n   §7in peace without her protection yet sites show");
+        Component discRu = Component.literal("   §7Королева утверждает, что до её прихода во Фруме царил\n   §7мир без её защиты, однако эти руины говорят о другом");
+        Component discFixed = ChatReflow.recenter(discRu, discEn, 320, ChatCardLayoutTest::width);
+        List<Column> discCols = columns(discFixed);
+        check(discCols.size() == 2 && Math.abs(discCols.get(0).center() - 150) <= 15
+                        && Math.abs(discCols.get(1).center() - 150) <= 15,
+                "discovery lore lines with same space indent stay centered, not list-aligned: " + discCols);
+
+        Style gold = Style.EMPTY.withColor(0xFFAA00);
+        Component qcHeaderEn = Component.literal("                         [Quest Completed]").setStyle(gold);
+        Component qcHeaderRu = Component.literal("                         [Квест Завершён]").setStyle(gold);
+        Component qcTitleEn = Component.literal("                         The Sewers of Ragni").setStyle(title);
+        Component qcTitleRu = Component.literal("                         Канализация Рагни").setStyle(title);
+        ChatReflow.recenter(qcHeaderRu, qcHeaderEn, 320, ChatCardLayoutTest::width);
+        Component qcTitleFixed = ChatReflow.recenter(qcTitleRu, qcTitleEn, 320, ChatCardLayoutTest::width);
+        Column qcEnCol = columnsWithPills(qcTitleEn).getFirst();
+        Column qcRuCol = columnsWithPills(qcTitleFixed).getFirst();
+        check(Math.abs(qcRuCol.center() - qcEnCol.center()) <= 1 && qcRuCol.left() != qcEnCol.left(),
+                "30.12: centered quest banner title sharing lead with [Quest Completed] stays centered: " + qcRuCol + " vs " + qcEnCol);
     }
 
     private static List<Column> columnsWithPills(Component text) {

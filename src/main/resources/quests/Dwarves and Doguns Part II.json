@@ -171,7 +171,7 @@
     {
       "id": "dialogue-0024",
       "en": "Aaah! Charge them! HEY, STOP RIGHT THERE, SOLDIERS!",
-      "ru": "Ааах! В атаку! ЭЙ, СТОЯТЬ, СОЛДАТЫ!",
+      "ru": "§r§fАаах! §r§bВ атаку!§r§f ЭЙ, СТОЯТЬ, СОЛДАТЫ!",
       "speaker": "Axelus",
       "stage": "Stage 3"
     },
@@ -199,7 +199,7 @@
     {
       "id": "dialogue-0028",
       "en": "Well, I said there's another way, but it's not a guarantee. Hurry, follow me.",
-      "ru": "Я говорил, что есть другой путь, но не уверен, что получится. Скорее, за мной.",
+      "ru": "§r§fЯ говорил, что есть другой путь, но не уверен, что получится. Скорее, §r§bза мной.§r§f",
       "speaker": "Axelus",
       "stage": "Stage 4"
     },
@@ -360,7 +360,7 @@
     {
       "id": "dialogue-0051",
       "en": "We need to find a way to ignite this explosive. Can you take a look around?",
-      "ru": "Нам нужно как-то поджечь эту взрывчатку. Можешь оглядеться?",
+      "ru": "§r§fНам нужно как-то поджечь эту взрывчатку. §r§bМожешь оглядеться?§r§f",
       "speaker": "Axelus",
       "stage": "Stage 8"
     },
@@ -507,7 +507,7 @@
     {
       "id": "hub-20261019-dialogue-8e5cff9172b3",
       "en": "[New Quest Started: Dwarves and Doguns Part II]",
-      "ru": "Новый квест: §#FFFF55Dwarves and Doguns Part II",
+      "ru": "§r§6§lНовый квест: §r§e§lDwarves and Doguns Part II§r§f",
       "speaker": "Dogun Chieftain",
       "stage": ""
     },
@@ -541,8 +541,8 @@
     },
     {
       "id": "objective-0004",
-      "en": "Defeat the Rodoroc Guards outside the armory.",
-      "ru": "Победить стражников Родорока возле оружейной.",
+      "en": "Defeat the guards outside the armory.",
+      "ru": "Победить стражников у оружейной.",
       "stage": "Stage 4"
     },
     {
@@ -559,8 +559,8 @@
     },
     {
       "id": "objective-0007",
-      "en": "Follow Axelus deeper into Rodoroc and destroy the power source of the city, the Rodoroc Power Core.",
-      "ru": "Следовать за Акселусом вглубь Родорока и уничтожить источник энергии города, энергетическое ядро Родорока.",
+      "en": "Follow Axelus deeper into Rodoroc and destroy the power source of the city.",
+      "ru": "Следовать за Акселусом вглубь Родорока и уничтожить источник энергии города.",
       "stage": "Stage 7"
     },
     {
@@ -606,6 +606,18 @@
       "en": "Explore the slums of Rodoroc.",
       "ru": "Исследовать трущобы Родорока.",
       "stage": "Stage 8"
+    },
+    {
+      "id": "b7-o-0001",
+      "en": "Leave the Royal Palace at the end of the palace.",
+      "ru": "Покинуть Королевский дворец через дальний выход.",
+      "stage": ""
+    },
+    {
+      "id": "b8-o-0001",
+      "en": "Return to the Dogun village at [<num>, <num>, <num>] with a Dogun Badge of Trust and talk to the leader of the town.",
+      "ru": "Вернуться в деревню догунов [<num>, <num>, <num>] со Знаком доверия догунов и поговорить со старейшиной.",
+      "stage": ""
     }
   ],
   "choices": []

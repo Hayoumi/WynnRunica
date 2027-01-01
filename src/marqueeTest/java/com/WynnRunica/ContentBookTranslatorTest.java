@@ -153,6 +153,21 @@ public final class ContentBookTranslatorTest {
             check(noPeriodJoined.contains("Осмотреть дом и найти зацепки"),
                     "wrapped objective without trailing period must still match: " + noPeriodJoined);
 
+            Component eohHeader = Component.empty()
+                    .append(Component.literal("Ensemble of Hope").setStyle(Style.EMPTY.withColor(0x55FF55)))
+                    .append(Component.literal(" [Quest]").setStyle(Style.EMPTY.withColor(0xAAAAAA)));
+            List<Component> coordWrapTooltip = List.of(
+                    eohHeader,
+                    Component.literal("Blossom of Blades Part II - Currently tracking").setStyle(Style.EMPTY.withColor(0x55FF55)),
+                    Component.empty(),
+                    Component.literal("Leave through the tunnel at").setStyle(Style.EMPTY.withColor(0xAAAAAA)),
+                    Component.literal("[-1551, 129, -795].").setStyle(Style.EMPTY.withColor(0xFFFFFF))
+            );
+            List<Component> coordWrapTranslated = ContentBookTranslator.translateTooltipHeader(coordWrapTooltip);
+            String coordWrapJoined = coordWrapTranslated.stream().map(Component::getString).reduce("", (a, b) -> a + " " + b);
+            check(coordWrapJoined.contains("Уйти через туннель") && coordWrapJoined.contains("[-1551, 129, -795]"),
+                    "wrapped objective with coord-only second line must translate: " + coordWrapJoined);
+
             Component trialHeader = Component.literal("§7Abyssal Aerobatics [Time Trial]");
             List<Component> trialTooltip = List.of(
                     trialHeader,
@@ -165,6 +180,35 @@ public final class ContentBookTranslatorTest {
                     "time trial tag must translate: " + trialTranslated.get(0).getString());
             check(trialJoined.contains("В глубинах Бездны собиратели") && trialJoined.contains("ищут добычу среди обломков"),
                     "scoped content book tooltip lines must translate using original English header: " + trialJoined);
+
+            Style spaceStyle = Style.EMPTY.withFont(new net.minecraft.network.chat.FontDescription.Resource(
+                    net.minecraft.resources.Identifier.fromNamespaceAndPath("minecraft", "space")));
+            String indent12 = new String(Character.toChars(0xD0000 + 12));
+            String indent42 = new String(Character.toChars(0xD0000 + 42));
+            Component cbTitle = Component.literal("Aelumia Metalmill [Cave]");
+            Component cbReq = Component.literal("✔ Recommended Combat Lv: 119");
+            Component cbDist = Component.empty().append(Component.literal(indent12).setStyle(spaceStyle))
+                    .append(Component.literal("Distance: Near (60 Blocks)"));
+            Component cbLen = Component.empty().append(Component.literal(indent12).setStyle(spaceStyle))
+                    .append(Component.literal("Length: Medium (1m)"));
+            Component cbDiff = Component.empty().append(Component.literal(indent12).setStyle(spaceStyle))
+                    .append(Component.literal("Difficulty: Hard"));
+            Component cbRew = Component.empty().append(Component.literal(indent12).setStyle(spaceStyle))
+                    .append(Component.literal("Rewards:"));
+            Component cbTrack = Component.empty().append(Component.literal(indent42).setStyle(spaceStyle))
+                    .append(Component.literal("Click To Track"));
+            List<Component> cbTooltip = List.of(cbTitle, cbReq, cbDist, cbLen, cbDiff, cbRew, cbTrack);
+            java.util.function.ToIntFunction<Component> mono = c -> c.getString().length() * 6;
+            check(!GuiTranslator.isGeometricallyCentered(cbDist, cbTooltip, mono),
+                    "Distance line with left icon indent must NOT be centered");
+            check(!GuiTranslator.isGeometricallyCentered(cbLen, cbTooltip, mono),
+                    "Length line with left icon indent must NOT be centered");
+            check(!GuiTranslator.isGeometricallyCentered(cbDiff, cbTooltip, mono),
+                    "Difficulty line with left icon indent must NOT be centered");
+            check(!GuiTranslator.isGeometricallyCentered(cbRew, cbTooltip, mono),
+                    "Rewards header with left icon indent must NOT be centered");
+            check(GuiTranslator.isGeometricallyCentered(cbTrack, cbTooltip, mono),
+                    "Click To Track line in the middle MUST be centered");
 
             ContentBookTranslator.setQuestNamesRuForTest(false);
             QuestNameTranslator.setEnabledForTest(false);

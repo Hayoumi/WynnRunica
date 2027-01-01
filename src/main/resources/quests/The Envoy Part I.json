@@ -150,7 +150,7 @@
     {
       "id": "dialogue-0021",
       "en": "We soon developed our own. The rare power of Electromagic.",
-      "ru": "Вскоре мы создали свою - редкую силу электромагии.",
+      "ru": "§r§fВскоре мы создали свою - редкую силу §r§bэлектромагии§r§f.",
       "speaker": "Corkus Delegate",
       "stage": "Stage 4"
     },
@@ -234,7 +234,7 @@
     {
       "id": "dialogue-0033",
       "en": "Go through the western gate and head to the diner for your free feast. Enjoy!",
-      "ru": "Пройди через западные ворота и загляни в закусочную: тебя ждёт бесплатное угощение. Приятного аппетита!",
+      "ru": "§r§bПройди через западные ворота и загляни в закусочную: тебя ждёт бесплатное угощение. Приятного аппетита!§r§f",
       "speaker": "Corkus Delegate",
       "stage": "Stage 4"
     },
@@ -500,7 +500,7 @@
     {
       "id": "dialogue-0071",
       "en": "Are you okay? Good. Meet me at the entrance where we met. We need to report to Corkus City!",
-      "ru": "Ты в порядке? Хорошо. Встретимся у входа, где мы виделись. Надо срочно доложить в город Коркус!",
+      "ru": "§r§fТы в порядке? Хорошо. §r§bВстретимся у входа, где мы виделись.§r§f Надо срочно доложить в город Коркус!",
       "speaker": "Maxie",
       "stage": "Stage 9"
     },
@@ -584,7 +584,7 @@
     {
       "id": "dialogue-0083",
       "en": "Something is going on at the diner, you should hurry.",
-      "ru": "Что-то происходит в закусочной, надо поторопиться.",
+      "ru": "§r§7Что-то происходит в закусочной, надо поторопиться.§r§f",
       "speaker": "Corkus Citizen",
       "stage": "Stage 11"
     },
@@ -747,7 +747,7 @@
     {
       "id": "dialogue-u2611-134",
       "en": "Don't worry about the guards, they're disabled for now. Follow me!",
-      "ru": "Не беспокойся об охране: сейчас она отключена. Иди за мной!",
+      "ru": "§r§fНе беспокойся об охране: сейчас она отключена. §r§bИди за мной!§r§f",
       "speaker": "Maxie",
       "stage": "Stage 10"
     },
@@ -764,6 +764,48 @@
       "ru": "Приходи ко мне домой, когда достигнешь <num> уровня. Вот ключ, чтобы ты мог войти. Нам нужно подготовиться к проникновению на фабрику.",
       "speaker": "Maxie",
       "stage": "Stage 11"
+    },
+    {
+      "id": "b5-dlg-064925e1ea8a",
+      "en": "It's really hard to miss. Just hop on!",
+      "ru": "Его трудно не заметить. Просто запрыгивай!",
+      "speaker": "Olivin",
+      "stage": ""
+    },
+    {
+      "id": "b5-dlg-4a7d89f5b633",
+      "en": "[<num> Blank Powder IV]",
+      "ru": "[<num> Пустой порошок IV]",
+      "speaker": "Corkus Delegate",
+      "stage": ""
+    },
+    {
+      "id": "b5-dlg-e907458a0377",
+      "en": "Mo'in. How was Corkus?",
+      "ru": "Моин. Как тебе Коркус?",
+      "speaker": "Corkus Delegate",
+      "stage": ""
+    },
+    {
+      "id": "b5-dlg-42975509801b",
+      "en": "The boat is down at the dock.",
+      "ru": "Корабль стоит внизу у причала.",
+      "speaker": "Olivin",
+      "stage": ""
+    },
+    {
+      "id": "b5-dlg-e160ab212528",
+      "en": "We're throwing you a feast at the luxurious Five Gears Diner!",
+      "ru": "Мы устраиваем пир в твою честь в роскошной закусочной \"Пять шестерёнок\"!",
+      "speaker": "Corkus Delegate",
+      "stage": ""
+    },
+    {
+      "id": "b5-dlg-1eb1696cf571",
+      "en": "Just head through the western gate and follow the signs to get there.",
+      "ru": "Просто выйди через западные ворота и иди по указателям.",
+      "speaker": "Corkus Delegate",
+      "stage": ""
     }
   ],
   "objectives": [
@@ -832,6 +874,76 @@
       "en": "Talk to Maxie and Corkus Delegate in Corkus City.",
       "ru": "Поговорить с Макси и делегатом Коркуса в Коркусе.",
       "stage": "Stage 11"
+    },
+    {
+      "id": "b5-obj-2cfb0c6a2a83",
+      "en": "Talk to Olivin in Selchar at [<num>, <num>, <num>]",
+      "ru": "Поговорите с Оливином в Селчаре [<num>, <num>, <num>]",
+      "speaker": "",
+      "stage": ""
+    },
+    {
+      "id": "b5-obj-d1f129f146c3",
+      "en": "Hop aboard the C.S.S Wavebreaker ship at the dock and enter Corkus.",
+      "ru": "Поднимитесь на борт C.S.S. Wavebreaker у причала и отправляйтесь на Коркус.",
+      "speaker": "",
+      "stage": ""
+    },
+    {
+      "id": "b5-obj-f2dcd1817e69",
+      "en": "Talk to the Corkus delegate at [<num>, <num>, <num>].",
+      "ru": "Поговорите с делегатом Коркуса [<num>, <num>, <num>].",
+      "speaker": "",
+      "stage": ""
+    },
+    {
+      "id": "b5-obj-7067559f50b7",
+      "en": "Find the Five Gears Diner at [<num>, <num>, <num>]",
+      "ru": "Найдите закусочную \"Пять шестерёнок\" [<num>, <num>, <num>]",
+      "speaker": "",
+      "stage": ""
+    },
+    {
+      "id": "b5-obj-188d85254aa2",
+      "en": "Speak with Maxie.",
+      "ru": "Поговорите с Макси.",
+      "speaker": "",
+      "stage": ""
+    },
+    {
+      "id": "b5-obj-4917cd67c684",
+      "en": "Find your way out of the vent.",
+      "ru": "Выберитесь из вентиляции.",
+      "speaker": "",
+      "stage": ""
+    },
+    {
+      "id": "b5-obj-d8ad8f0269cb",
+      "en": "Infiltrate the diner.",
+      "ru": "Проникните в закусочную.",
+      "speaker": "",
+      "stage": ""
+    },
+    {
+      "id": "b5-obj-f0b0d84ee8c7",
+      "en": "Stop the mechs from taking over the diner.",
+      "ru": "Не дайте мехам захватить закусочную.",
+      "speaker": "",
+      "stage": ""
+    },
+    {
+      "id": "b5-obj-88fd286f254f",
+      "en": "Find the exit at [<num>, <num>, <num>]",
+      "ru": "Найдите выход [<num>, <num>, <num>]",
+      "speaker": "",
+      "stage": ""
+    },
+    {
+      "id": "b5-obj-a84ca4ffaf14",
+      "en": "Tell the delegate what happened.",
+      "ru": "Расскажите делегату, что произошло.",
+      "speaker": "",
+      "stage": ""
     }
   ],
   "choices": []

@@ -2480,8 +2480,8 @@
     },
     {
       "id": "dialogue-0354",
-      "en": "Regarding what happened in the cafeteria, another recruit and I were taken to the guard's barracks.",
-      "ru": "Насчёт случившегося в столовой: меня и ещё одного рекрута отвели в казармы стражников.",
+      "en": "Regarding what happened in the cafeteria, another recruit and I were taken to the guard barracks.",
+      "ru": "Насчёт того случая в столовой - меня и ещё одного рекрута увели в казармы стражи.",
       "stage": "Stage 13",
       "speaker": "Arnol"
     },
@@ -3474,8 +3474,8 @@
     },
     {
       "id": "dialogue-0496",
-      "en": "What is that supposed to mean? I thought instructors were supposed to encourage us, helping us to do better in the training.",
-      "ru": "Что это значит? Разве инструкторы не должны поддерживать нас и помогать лучше справляться с обучением?",
+      "en": "What is that supposed to mean? I thought instructors were supposed to encourage us, helping us do better in the training.",
+      "ru": "Что это вообще должно значить? Я думал, инструкторы должны подбадривать нас и помогать становиться лучше.",
       "stage": "Stage 20",
       "speaker": "Arnol"
     },
@@ -3496,7 +3496,7 @@
     {
       "id": "dialogue-0499",
       "en": "I'll keep the summary short since I'm sure most of you remember the gist of the test from yesterday.",
-      "ru": "Кратко напомню правила: §oбольшинство§r наверняка помнит суть вчерашнего испытания.",
+      "ru": "§r§fКратко напомню правила: §r§#00EB34большинство§r§f наверняка помнит суть вчерашнего испытания.",
       "stage": "Stage 20",
       "speaker": "Military Instructor"
     },
@@ -5545,6 +5545,573 @@
       "ru": "Я много раз оставлял себя открытым для атаки, но он не смог нанести ни одного удара. Когда этот фарс мне надоел, я жестоко ответил...",
       "speaker": "Adder",
       "stage": "Stage 22"
+    },
+    {
+      "id": "b4-dlg-1fd8be1d998d",
+      "en": "Alright, that's enough, the duel is over.",
+      "ru": "Всё, хватит, дуэль окончена.",
+      "speaker": "Commander Ferreo",
+      "stage": ""
+    },
+    {
+      "id": "b4-dlg-4dc385ff5a94",
+      "en": "Both of you wait there. I want to discuss something with you two, face to face.",
+      "ru": "Оба ждите здесь. Я хочу кое-что обсудить с вами с глазу на глаз.",
+      "speaker": "Commander Ferreo",
+      "stage": ""
+    },
+    {
+      "id": "b4-dlg-6c1223ab69a8",
+      "en": "Quickly now, head into the large door and join the rest of the recruits!",
+      "ru": "Живее, проходи в большую дверь и присоединяйся к остальным рекрутам!",
+      "speaker": "Recruiter Effal",
+      "stage": ""
+    },
+    {
+      "id": "b4-dlg-b83da3b85c5d",
+      "en": "Warning: Choosing this name will make the quest more difficult. Are you sure you want to continue?",
+      "ru": "Предупреждение: выбор этого имени усложнит квест. Вы уверены, что хотите продолжить?",
+      "speaker": "",
+      "stage": ""
+    },
+    {
+      "id": "b4-dlg-cb34826e8518",
+      "en": "A nametag was left on the table, do you wish to change your name? (This cannot be undone)",
+      "ru": "На столе оставлена табличка с именем. Хотите сменить имя? (Это действие нельзя отменить)",
+      "speaker": "",
+      "stage": ""
+    },
+    {
+      "id": "b4-dlg-0a65005d2b4b",
+      "en": "Will you challenge Adder again? You may return as long as you do not advance the quest stage.",
+      "ru": "Бросите вызов Эддеру ещё раз? Вы можете вернуться, пока не перешли к следующему этапу квеста.",
+      "speaker": "",
+      "stage": ""
+    },
+    {
+      "id": "b4-dlg-7aaf2b22d3b7",
+      "en": "I'll make you beg for mercy!",
+      "ru": "Я заставлю тебя молить о пощаде!",
+      "speaker": "Commander Ferreo",
+      "stage": ""
+    },
+    {
+      "id": "b4-dlg-67489c8b41e2",
+      "en": "I saw your score on the ranking board, incredible! I'm sure you'll become a great soldier.",
+      "ru": "Я видел твой результат на доске рекордов - невероятно! Уверен, из тебя выйдет отличный солдат.",
+      "speaker": "Arnol",
+      "stage": ""
+    },
+    {
+      "id": "b4-dlg-0c46c498ac30",
+      "en": "That wasn't the performance I was looking for from you, let's hope you'll do better on the other challenges.",
+      "ru": "Не такого результата я от тебя ждал. Надеюсь, в остальных испытаниях ты покажешь себя лучше.",
+      "speaker": "Recruiter Effal",
+      "stage": ""
+    },
+    {
+      "id": "b4-dlg-4e1aeceb617e",
+      "en": "Cursed... Had overheard our conversation and begged that I take them instead.",
+      "ru": "Проклятый... Подслушал наш разговор и стал умолять взять его вместо себя.",
+      "speaker": "Recruiter Effal",
+      "stage": ""
+    },
+    {
+      "id": "b4-dlg-2ea91a818c06",
+      "en": "It's your turn Cursed, stand on that plate to start the test.",
+      "ru": "Твоя очередь, Проклятый, вставай на плиту, чтобы начать испытание.",
+      "speaker": "Military Instructor",
+      "stage": ""
+    },
+    {
+      "id": "b4-dlg-17217dc52ec8",
+      "en": "Hey Cursed, I am ashamed to say it, but things didn't go well for me...",
+      "ru": "Эй, Проклятый, стыдно признаться, но у меня всё пошло наперекосяк...",
+      "speaker": "Arnol",
+      "stage": ""
+    },
+    {
+      "id": "b4-dlg-985e1acb9e6c",
+      "en": "Good job Cursed! I am glad that you managed to finish. We should talk more about it later.",
+      "ru": "Отличная работа, Проклятый! Рад, что ты сумел дойти до конца. Надо будет обсудить это позже.",
+      "speaker": "Arnol",
+      "stage": ""
+    },
+    {
+      "id": "b4-dlg-20937180be88",
+      "en": "Good job Cursed! I am glad that one of us was able to do well. I'd like to learn about how you did it later.",
+      "ru": "Отличная работа, Проклятый! Рад, что хоть кто-то из нас справился. Потом расскажешь, как у тебя вышло.",
+      "speaker": "Arnol",
+      "stage": ""
+    },
+    {
+      "id": "b4-dlg-9268d7d1ffd4",
+      "en": "You're up Cursed, good luck!",
+      "ru": "Твой выход, Проклятый, удачи!",
+      "speaker": "Military Instructor",
+      "stage": ""
+    },
+    {
+      "id": "b4-dlg-08e9f909b9be",
+      "en": "You're not sitting with anyone? You're a strange one, Cursed.",
+      "ru": "Сидишь один? Странный ты тип, Проклятый.",
+      "speaker": "Military Recruiter",
+      "stage": ""
+    },
+    {
+      "id": "b4-dlg-b683e91c6a93",
+      "en": "Cursed is the victor.",
+      "ru": "Победитель - Проклятый.",
+      "speaker": "Commander Ferreo",
+      "stage": ""
+    },
+    {
+      "id": "b4-dlg-29601497ce3f",
+      "en": "Hey Cursed. It feels like it's been a while since we've last seen each other.",
+      "ru": "Привет, Проклятый. Кажется, целая вечность прошла с нашей последней встречи.",
+      "speaker": "Arnol",
+      "stage": ""
+    },
+    {
+      "id": "b4-dlg-efd7802bf78f",
+      "en": "There's something I want to tell you in a more private area Cursed. Before you go to bed, talk to me in the barracks.",
+      "ru": "Мне нужно кое-что сказать тебе наедине, Проклятый. Перед отбоем поговори со мной в казарме.",
+      "speaker": "Arnol",
+      "stage": ""
+    },
+    {
+      "id": "b4-dlg-8ce972fbc143",
+      "en": "I want to apologize to you Cursed. Earlier today, when I told you my reason for wanting to become a soldier, I lied.",
+      "ru": "Я хочу извиниться перед тобой, Проклятый. Сегодня днём, когда я рассказал, почему решил стать солдатом, я соврал.",
+      "speaker": "Arnol",
+      "stage": ""
+    },
+    {
+      "id": "b4-dlg-b1cb40911c1d",
+      "en": "This doesn't seem right, Cursed... Why would Commander Ferreo see that as an \"opportunity\"? What could that mean...",
+      "ru": "Что-то тут нечисто, Проклятый... Почему командир Феррео назвал это \"возможностью\"? Что бы это могло значить...",
+      "speaker": "Arnol",
+      "stage": ""
+    },
+    {
+      "id": "b4-dlg-7c1b183dd9c1",
+      "en": "You're up Cursed, do your best!",
+      "ru": "Твоя очередь, Проклятый, покажи всё, на что способен!",
+      "speaker": "Military Instructor",
+      "stage": ""
+    },
+    {
+      "id": "b4-dlg-1b8441892c30",
+      "en": "Alright, Cursed, stand on that plate in front of you to start the test.",
+      "ru": "Итак, Проклятый, вставай на плиту перед собой, чтобы начать испытание.",
+      "speaker": "Military Instructor",
+      "stage": ""
+    },
+    {
+      "id": "b4-dlg-5a7880d7d921",
+      "en": "Hey Cursed, I think the challenge went well. I managed to complete it at least, although I can't say for certain if I made good time.",
+      "ru": "Эй, Проклятый, по-моему, испытание прошло неплохо. По крайней мере, я его завершил, хотя не уверен, хорошее ли у меня время.",
+      "speaker": "Arnol",
+      "stage": ""
+    },
+    {
+      "id": "b4-dlg-41a162f76739",
+      "en": "Ah, you're here, Cursed, come on, let's go ask Adder about how his duel went yesterday...",
+      "ru": "А, вот и ты, Проклятый, пойдём спросим Эддера, как у него вчера прошла дуэль...",
+      "speaker": "Arnol",
+      "stage": ""
+    },
+    {
+      "id": "b4-dlg-a8e5857dfdaa",
+      "en": "Cursed and I were wondering how the duel went for you yesterday. We erm... Both did poorly on it and wanted to know how you won yours, just tell us what happened during the fight.",
+      "ru": "Мы с Проклятым хотели узнать, как у тебя вчера прошла дуэль. Мы оба, эм... выступили так себе и хотели понять, как ты победил - просто расскажи, что было в бою.",
+      "speaker": "Arnol",
+      "stage": ""
+    },
+    {
+      "id": "b4-dlg-f3d9d5183385",
+      "en": "No true soldier would ever intentionally injure an ally... Let's go, Cursed this conversation is over.",
+      "ru": "Ни один настоящий солдат не станет намеренно калечить союзника... Пойдём, Проклятый, этот разговор окончен.",
+      "speaker": "Arnol",
+      "stage": ""
+    },
+    {
+      "id": "b4-dlg-e62186dafeb1",
+      "en": "Speak with me first, Cursed.",
+      "ru": "Сначала поговори со мной, Проклятый.",
+      "speaker": "Commander Ferreo",
+      "stage": ""
+    },
+    {
+      "id": "b4-dlg-9b2c5979abee",
+      "en": "Cursed is the winner, clearly.",
+      "ru": "Победа явно за Проклятым.",
+      "speaker": "Commander Ferreo",
+      "stage": ""
+    },
+    {
+      "id": "b4-dlg-8d260219061c",
+      "en": "You're becoming a lost cause, Arnol. Now go, there is something I would like to discuss with Cursed in private.",
+      "ru": "Ты становишься безнадёжным, Арнол. А теперь иди - мне нужно поговорить с Проклятым наедине.",
+      "speaker": "Commander Ferreo",
+      "stage": ""
+    },
+    {
+      "id": "b4-dlg-36cb6ef96802",
+      "en": "What is this about, Cursed? Why are you waking me up so early in the morning?",
+      "ru": "В чём дело, Проклятый? Зачем ты будишь меня в такую рань?",
+      "speaker": "Arnol",
+      "stage": ""
+    },
+    {
+      "id": "b4-dlg-1fa448a269b6",
+      "en": "If you're telling me this now, you must have some idea on how to help me with this mess. What is your plan, Cursed?",
+      "ru": "Раз ты говоришь мне это сейчас, у тебя наверняка есть идея, как вытащить меня из этой передряги. Каков план, Проклятый?",
+      "speaker": "Arnol",
+      "stage": ""
+    },
+    {
+      "id": "b4-dlg-f19932378121",
+      "en": "Behind you, Cursed...",
+      "ru": "За тобой, Проклятый...",
+      "speaker": "Arnol",
+      "stage": ""
+    },
+    {
+      "id": "b4-dlg-1bfd0eb5bbe5",
+      "en": "Ivan... Had overheard our conversation and begged that I take them instead.",
+      "ru": "Иван... Подслушал наш разговор и стал умолять взять его вместо себя.",
+      "speaker": "Recruiter Effal",
+      "stage": ""
+    },
+    {
+      "id": "b4-dlg-b14e80b89162",
+      "en": "It's your turn Ivan, stand on that plate to start the test.",
+      "ru": "Твоя очередь, Иван, вставай на плиту, чтобы начать испытание.",
+      "speaker": "Military Instructor",
+      "stage": ""
+    },
+    {
+      "id": "b4-dlg-d3f2bc14e951",
+      "en": "Hey Ivan, I am ashamed to say it, but things didn't go well for me...",
+      "ru": "Эй, Иван, стыдно признаться, но у меня всё пошло наперекосяк...",
+      "speaker": "Arnol",
+      "stage": ""
+    },
+    {
+      "id": "b4-dlg-78f08e48fa5d",
+      "en": "Good job Ivan! I am glad that you managed to finish. We should talk more about it later.",
+      "ru": "Отличная работа, Иван! Рад, что ты сумел дойти до конца. Надо будет обсудить это позже.",
+      "speaker": "Arnol",
+      "stage": ""
+    },
+    {
+      "id": "b4-dlg-3ab213647270",
+      "en": "Good job Ivan! I am glad that one of us was able to do well. I'd like to learn about how you did it later.",
+      "ru": "Отличная работа, Иван! Рад, что хоть кто-то из нас справился. Потом расскажешь, как у тебя вышло.",
+      "speaker": "Arnol",
+      "stage": ""
+    },
+    {
+      "id": "b4-dlg-c3f19e8e2e86",
+      "en": "You're up Ivan, good luck!",
+      "ru": "Твой выход, Иван, удачи!",
+      "speaker": "Military Instructor",
+      "stage": ""
+    },
+    {
+      "id": "b4-dlg-0551596bfecb",
+      "en": "You're not sitting with anyone? You're a strange one, Ivan.",
+      "ru": "Сидишь один? Странный ты тип, Иван.",
+      "speaker": "Military Recruiter",
+      "stage": ""
+    },
+    {
+      "id": "b4-dlg-94e43a2ced1e",
+      "en": "Ivan is the victor.",
+      "ru": "Победитель - Иван.",
+      "speaker": "Commander Ferreo",
+      "stage": ""
+    },
+    {
+      "id": "b4-dlg-ce0de14ae4bc",
+      "en": "Hey Ivan. It feels like it's been a while since we've last seen each other.",
+      "ru": "Привет, Иван. Кажется, целая вечность прошла с нашей последней встречи.",
+      "speaker": "Arnol",
+      "stage": ""
+    },
+    {
+      "id": "b4-dlg-1a1df0318ccf",
+      "en": "There's something I want to tell you in a more private area Ivan. Before you go to bed, talk to me in the barracks.",
+      "ru": "Мне нужно кое-что сказать тебе наедине, Иван. Перед отбоем поговори со мной в казарме.",
+      "speaker": "Arnol",
+      "stage": ""
+    },
+    {
+      "id": "b4-dlg-3b9177e29d59",
+      "en": "I want to apologize to you Ivan. Earlier today, when I told you my reason for wanting to become a soldier, I lied.",
+      "ru": "Я хочу извиниться перед тобой, Иван. Сегодня днём, когда я рассказал, почему решил стать солдатом, я соврал.",
+      "speaker": "Arnol",
+      "stage": ""
+    },
+    {
+      "id": "b4-dlg-3e91ae3ca66a",
+      "en": "This doesn't seem right, Ivan... Why would Commander Ferreo see that as an \"opportunity\"? What could that mean...",
+      "ru": "Что-то тут нечисто, Иван... Почему командир Феррео назвал это \"возможностью\"? Что бы это могло значить...",
+      "speaker": "Arnol",
+      "stage": ""
+    },
+    {
+      "id": "b4-dlg-779929a08902",
+      "en": "You're up Ivan, do your best!",
+      "ru": "Твоя очередь, Иван, покажи всё, на что способен!",
+      "speaker": "Military Instructor",
+      "stage": ""
+    },
+    {
+      "id": "b4-dlg-22d0e2409baa",
+      "en": "Alright, Ivan, stand on that plate in front of you to start the test.",
+      "ru": "Итак, Иван, вставай на плиту перед собой, чтобы начать испытание.",
+      "speaker": "Military Instructor",
+      "stage": ""
+    },
+    {
+      "id": "b4-dlg-7a76ff627a7c",
+      "en": "Hey Ivan, I think the challenge went well. I managed to complete it at least, although I can't say for certain if I made good time.",
+      "ru": "Эй, Иван, по-моему, испытание прошло неплохо. По крайней мере, я его завершил, хотя не уверен, хорошее ли у меня время.",
+      "speaker": "Arnol",
+      "stage": ""
+    },
+    {
+      "id": "b4-dlg-9b025cb1d7cf",
+      "en": "Ah, you're here, Ivan, come on, let's go ask Adder about how his duel went yesterday...",
+      "ru": "А, вот и ты, Иван, пойдём спросим Эддера, как у него вчера прошла дуэль...",
+      "speaker": "Arnol",
+      "stage": ""
+    },
+    {
+      "id": "b4-dlg-306cdd9bcd44",
+      "en": "Ivan and I were wondering how the duel went for you yesterday. We erm... Both did poorly on it and wanted to know how you won yours, just tell us what happened during the fight.",
+      "ru": "Мы с Иваном хотели узнать, как у тебя вчера прошла дуэль. Мы оба, эм... выступили так себе и хотели понять, как ты победил - просто расскажи, что было в бою.",
+      "speaker": "Arnol",
+      "stage": ""
+    },
+    {
+      "id": "b4-dlg-14c7c6f63f5b",
+      "en": "No true soldier would ever intentionally injure an ally... Let's go, Ivan this conversation is over.",
+      "ru": "Ни один настоящий солдат не станет намеренно калечить союзника... Пойдём, Иван, этот разговор окончен.",
+      "speaker": "Arnol",
+      "stage": ""
+    },
+    {
+      "id": "b4-dlg-468b1c474c16",
+      "en": "Speak with me first, Ivan.",
+      "ru": "Сначала поговори со мной, Иван.",
+      "speaker": "Commander Ferreo",
+      "stage": ""
+    },
+    {
+      "id": "b4-dlg-6dfbf0771ae8",
+      "en": "Ivan is the winner, clearly.",
+      "ru": "Победа явно за Иваном.",
+      "speaker": "Commander Ferreo",
+      "stage": ""
+    },
+    {
+      "id": "b4-dlg-c5ebe3fe1aa8",
+      "en": "You're becoming a lost cause, Arnol. Now go, there is something I would like to discuss with Ivan in private.",
+      "ru": "Ты становишься безнадёжным, Арнол. А теперь иди - мне нужно поговорить с Иваном наедине.",
+      "speaker": "Commander Ferreo",
+      "stage": ""
+    },
+    {
+      "id": "b4-dlg-ce3155395741",
+      "en": "What is this about, Ivan? Why are you waking me up so early in the morning?",
+      "ru": "В чём дело, Иван? Зачем ты будишь меня в такую рань?",
+      "speaker": "Arnol",
+      "stage": ""
+    },
+    {
+      "id": "b4-dlg-2d73ec305145",
+      "en": "If you're telling me this now, you must have some idea on how to help me with this mess. What is your plan, Ivan?",
+      "ru": "Раз ты говоришь мне это сейчас, у тебя наверняка есть идея, как вытащить меня из этой передряги. Каков план, Иван?",
+      "speaker": "Arnol",
+      "stage": ""
+    },
+    {
+      "id": "b4-dlg-b9111fea4bad",
+      "en": "Behind you, Ivan...",
+      "ru": "За тобой, Иван...",
+      "speaker": "Arnol",
+      "stage": ""
+    },
+    {
+      "id": "b4-dlg-970fe3e04270",
+      "en": "Wearon... Had overheard our conversation and begged that I take them instead.",
+      "ru": "Веарон... Подслушал наш разговор и стал умолять взять его вместо себя.",
+      "speaker": "Recruiter Effal",
+      "stage": ""
+    },
+    {
+      "id": "b4-dlg-af07aa19e1c5",
+      "en": "It's your turn Wearon, stand on that plate to start the test.",
+      "ru": "Твоя очередь, Веарон, вставай на плиту, чтобы начать испытание.",
+      "speaker": "Military Instructor",
+      "stage": ""
+    },
+    {
+      "id": "b4-dlg-ea1b06b437b7",
+      "en": "Hey Wearon, I am ashamed to say it, but things didn't go well for me...",
+      "ru": "Эй, Веарон, стыдно признаться, но у меня всё пошло наперекосяк...",
+      "speaker": "Arnol",
+      "stage": ""
+    },
+    {
+      "id": "b4-dlg-8ae3bdec7088",
+      "en": "Good job Wearon! I am glad that you managed to finish. We should talk more about it later.",
+      "ru": "Отличная работа, Веарон! Рад, что ты сумел дойти до конца. Надо будет обсудить это позже.",
+      "speaker": "Arnol",
+      "stage": ""
+    },
+    {
+      "id": "b4-dlg-7ddc3d56219f",
+      "en": "Good job Wearon! I am glad that one of us was able to do well. I'd like to learn about how you did it later.",
+      "ru": "Отличная работа, Веарон! Рад, что хоть кто-то из нас справился. Потом расскажешь, как у тебя вышло.",
+      "speaker": "Arnol",
+      "stage": ""
+    },
+    {
+      "id": "b4-dlg-ce02d5431bd1",
+      "en": "You're up Wearon, good luck!",
+      "ru": "Твой выход, Веарон, удачи!",
+      "speaker": "Military Instructor",
+      "stage": ""
+    },
+    {
+      "id": "b4-dlg-b93ea37de6c6",
+      "en": "You're not sitting with anyone? You're a strange one, Wearon.",
+      "ru": "Сидишь один? Странный ты тип, Веарон.",
+      "speaker": "Military Recruiter",
+      "stage": ""
+    },
+    {
+      "id": "b4-dlg-7ae54daf2501",
+      "en": "Wearon is the victor.",
+      "ru": "Победитель - Веарон.",
+      "speaker": "Commander Ferreo",
+      "stage": ""
+    },
+    {
+      "id": "b4-dlg-8220cdba01a6",
+      "en": "Hey Wearon. It feels like it's been a while since we've last seen each other.",
+      "ru": "Привет, Веарон. Кажется, целая вечность прошла с нашей последней встречи.",
+      "speaker": "Arnol",
+      "stage": ""
+    },
+    {
+      "id": "b4-dlg-2e3375f4faae",
+      "en": "There's something I want to tell you in a more private area Wearon. Before you go to bed, talk to me in the barracks.",
+      "ru": "Мне нужно кое-что сказать тебе наедине, Веарон. Перед отбоем поговори со мной в казарме.",
+      "speaker": "Arnol",
+      "stage": ""
+    },
+    {
+      "id": "b4-dlg-f829df66127c",
+      "en": "I want to apologize to you Wearon. Earlier today, when I told you my reason for wanting to become a soldier, I lied.",
+      "ru": "Я хочу извиниться перед тобой, Веарон. Сегодня днём, когда я рассказал, почему решил стать солдатом, я соврал.",
+      "speaker": "Arnol",
+      "stage": ""
+    },
+    {
+      "id": "b4-dlg-c8dca11d8b40",
+      "en": "This doesn't seem right, Wearon... Why would Commander Ferreo see that as an \"opportunity\"? What could that mean...",
+      "ru": "Что-то тут нечисто, Веарон... Почему командир Феррео назвал это \"возможностью\"? Что бы это могло значить...",
+      "speaker": "Arnol",
+      "stage": ""
+    },
+    {
+      "id": "b4-dlg-f0604e97b21b",
+      "en": "You're up Wearon, do your best!",
+      "ru": "Твоя очередь, Веарон, покажи всё, на что способен!",
+      "speaker": "Military Instructor",
+      "stage": ""
+    },
+    {
+      "id": "b4-dlg-e3ef77b8552a",
+      "en": "Alright, Wearon, stand on that plate in front of you to start the test.",
+      "ru": "Итак, Веарон, вставай на плиту перед собой, чтобы начать испытание.",
+      "speaker": "Military Instructor",
+      "stage": ""
+    },
+    {
+      "id": "b4-dlg-05f110347ee6",
+      "en": "Hey Wearon, I think the challenge went well. I managed to complete it at least, although I can't say for certain if I made good time.",
+      "ru": "Эй, Веарон, по-моему, испытание прошло неплохо. По крайней мере, я его завершил, хотя не уверен, хорошее ли у меня время.",
+      "speaker": "Arnol",
+      "stage": ""
+    },
+    {
+      "id": "b4-dlg-40f83015f67e",
+      "en": "Ah, you're here, Wearon, come on, let's go ask Adder about how his duel went yesterday...",
+      "ru": "А, вот и ты, Веарон, пойдём спросим Эддера, как у него вчера прошла дуэль...",
+      "speaker": "Arnol",
+      "stage": ""
+    },
+    {
+      "id": "b4-dlg-7afddb965b3c",
+      "en": "Wearon and I were wondering how the duel went for you yesterday. We erm... Both did poorly on it and wanted to know how you won yours, just tell us what happened during the fight.",
+      "ru": "Мы с Веароном хотели узнать, как у тебя вчера прошла дуэль. Мы оба, эм... выступили так себе и хотели понять, как ты победил - просто расскажи, что было в бою.",
+      "speaker": "Arnol",
+      "stage": ""
+    },
+    {
+      "id": "b4-dlg-24ba1b637a68",
+      "en": "No true soldier would ever intentionally injure an ally... Let's go, Wearon this conversation is over.",
+      "ru": "Ни один настоящий солдат не станет намеренно калечить союзника... Пойдём, Веарон, этот разговор окончен.",
+      "speaker": "Arnol",
+      "stage": ""
+    },
+    {
+      "id": "b4-dlg-1a27eef28b6c",
+      "en": "Speak with me first, Wearon.",
+      "ru": "Сначала поговори со мной, Веарон.",
+      "speaker": "Commander Ferreo",
+      "stage": ""
+    },
+    {
+      "id": "b4-dlg-14a2c2e2bfd1",
+      "en": "Wearon is the winner, clearly.",
+      "ru": "Победа явно за Веароном.",
+      "speaker": "Commander Ferreo",
+      "stage": ""
+    },
+    {
+      "id": "b4-dlg-f9dcbea758e8",
+      "en": "You're becoming a lost cause, Arnol. Now go, there is something I would like to discuss with Wearon in private.",
+      "ru": "Ты становишься безнадёжным, Арнол. А теперь иди - мне нужно поговорить с Веароном наедине.",
+      "speaker": "Commander Ferreo",
+      "stage": ""
+    },
+    {
+      "id": "b4-dlg-ed0a677422c3",
+      "en": "What is this about, Wearon? Why are you waking me up so early in the morning?",
+      "ru": "В чём дело, Веарон? Зачем ты будишь меня в такую рань?",
+      "speaker": "Arnol",
+      "stage": ""
+    },
+    {
+      "id": "b4-dlg-76fe4a624c24",
+      "en": "If you're telling me this now, you must have some idea on how to help me with this mess. What is your plan, Wearon?",
+      "ru": "Раз ты говоришь мне это сейчас, у тебя наверняка есть идея, как вытащить меня из этой передряги. Каков план, Веарон?",
+      "speaker": "Arnol",
+      "stage": ""
+    },
+    {
+      "id": "b4-dlg-4cebbd02a93c",
+      "en": "Behind you, Wearon...",
+      "ru": "За тобой, Веарон...",
+      "speaker": "Arnol",
+      "stage": ""
     }
   ],
   "objectives": [
@@ -5985,6 +6552,13 @@
       "en": "Enter the next room and recieve instructions for the next challenge.",
       "ru": "Войдите в следующую комнату и получите указания для следующего испытания.",
       "stage": "Stage 20"
+    },
+    {
+      "id": "b4-obj-7b20edfb0138",
+      "en": "Find a way to unscrew the vent at [<num>, <num>, <num>]",
+      "ru": "Найдите способ открутить решётку вентиляции [<num>, <num>, <num>]",
+      "speaker": "",
+      "stage": ""
     }
   ],
   "choices": [
@@ -6267,6 +6841,76 @@
       "ru": "Будь осторожен.",
       "stage": "Post-Quest",
       "dialogueId": "dialogue-0775"
+    },
+    {
+      "id": "b4-ch-250fabf46439",
+      "en": "<num>. Saldin",
+      "ru": "<num>. Салдин",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b4-ch-0d4464603522",
+      "en": "<num>. Kyren",
+      "ru": "<num>. Кирен",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b4-ch-9adfa958cdb2",
+      "en": "<num>. Adder",
+      "ru": "<num>. Эддер",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b4-ch-54555f6b0747",
+      "en": "<num>. Halbe",
+      "ru": "<num>. Халбе",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b4-ch-2588020c0680",
+      "en": "<num>. Ivan",
+      "ru": "<num>. Иван",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b4-ch-03af86a53747",
+      "en": "<num>. Matilda",
+      "ru": "<num>. Матильда",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b4-ch-6ed79c8e49d6",
+      "en": "<num>. Dogi",
+      "ru": "<num>. Доги",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b4-ch-279994e600d1",
+      "en": "<num>. Petur",
+      "ru": "<num>. Петур",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b4-ch-2b607a70019f",
+      "en": "Return to Fort Tericen.",
+      "ru": "Вернуться в Форт Терисен.",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b4-ch-ef636eaa338f",
+      "en": "Restart the fight.",
+      "ru": "Начать бой заново.",
+      "speaker": "Choice",
+      "stage": ""
     }
   ]
 }

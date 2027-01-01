@@ -135,8 +135,8 @@
     },
     {
       "id": "dialogue-0019",
-      "en": "But, erm...more importantly, who's the buck in the fancy armour there?",
-      "ru": "Но, эм... важнее другое: кто этот парень в нарядных доспехах?",
+      "en": "But, erm...more importantly, who's the bucko in the fancy armour there?",
+      "ru": "Но, эм... что важнее, кто этот франт в нарядной броне?",
       "speaker": "Edula",
       "stage": "Stage 4"
     },
@@ -164,21 +164,21 @@
     {
       "id": "dialogue-0023",
       "en": "You will need [10 Fire Webs]. The Heatscar Spiders under the town make them, there's a cave right by the entrance arch.",
-      "ru": "Тебе нужно [10 Fire Webs]. Их делают жарошрамные пауки под городом, там пещера прямо у входной арки.",
+      "ru": "§r§fТебе нужно §r§3[10 Fire Webs]§r§f. Их делают жарошрамные пауки под городом, там пещера прямо у входной арки.",
       "speaker": "Edula",
       "stage": "Stage 4"
     },
     {
       "id": "dialogue-0024",
       "en": "Then, [3 Magmatic Crystals] from the Maex mines. I'd get them myself, but...I'm banned from there since the rubber mallet incident.",
-      "ru": "Потом [3 Magmatic Crystals] из шахт Маэкса. За ними можно было бы сходить и без твоей помощи, но... мне туда нельзя после того случая с резиновой киянкой.",
+      "ru": "§r§fПотом §r§3[3 Magmatic Crystals]§r§f из шахт Маэкса. За ними можно было бы сходить и без твоей помощи, но... мне туда нельзя после того случая с резиновой киянкой.",
       "speaker": "Edula",
       "stage": "Stage 4"
     },
     {
       "id": "dialogue-0025",
       "en": "Lastly, [1 Crystallized Lava]. The closest source is in the lava lake just outside Maex. There's a protruding crater in the lake.",
-      "ru": "И наконец, [1 Crystallized Lava]. Ближайший источник - лавовое озеро сразу за Маэксом. Там над лавой выступает кратер.",
+      "ru": "§r§fИ наконец, §r§3[1 Crystallized Lava]§r§f. Ближайший источник - лавовое озеро сразу за Маэксом. Там над лавой выступает кратер.",
       "speaker": "Edula",
       "stage": "Stage 4"
     },
@@ -332,7 +332,7 @@
     {
       "id": "dialogue-0047",
       "en": "If you bring me [4 True Ice] I can make a staff capable of harnessing it...and we can freeze Garahath in its tracks.",
-      "ru": "Если принесёшь [4 True Ice], я сделаю посох, способный направлять его силу... и мы заморозим Гарахета на месте.",
+      "ru": "§r§fЕсли принесёшь §r§3[4 True Ice]§r§f, я сделаю посох, способный направлять его силу... и мы заморозим Гарахета на месте.",
       "speaker": "Sanba",
       "stage": "Stage 8"
     },
@@ -416,7 +416,7 @@
     {
       "id": "dialogue-0059",
       "en": "This is it... The thing that... Killed my families... [4 True Ice].",
-      "ru": "Вот оно... То, что... убило моих родных... [4 True Ice].",
+      "ru": "Вот оно... То, что... убило моих родных... §3[4 True Ice]§r.",
       "speaker": "Korzim",
       "stage": "Stage 9"
     },
@@ -472,14 +472,14 @@
     {
       "id": "dialogue-0067",
       "en": "Korzim reads the message on the tablet silently. His expression is inscrutable.",
-      "ru": "Корзим молча читает послание на табличке. Его лицо непроницаемо.",
+      "ru": "§r§7Корзим молча читает послание на табличке. Его лицо непроницаемо.§r§f",
       "speaker": "НАРРАТИВ (без говорящего)",
       "stage": "Stage 10"
     },
     {
       "id": "dialogue-0068",
       "en": "A door slamming open is heard in the distance...",
-      "ru": "Где-то вдали с грохотом распахнулась дверь...",
+      "ru": "§r§7Где-то вдали с грохотом распахнулась дверь...§r§f",
       "speaker": "Sanba",
       "stage": "Stage 10"
     },
@@ -507,17 +507,17 @@
     },
     {
       "id": "hub-alias-7f0e4c142b5e",
-      "en": "<playername>... This... This used to be...a Dogun town. The Dwarves rendered it barren.",
-      "ru": "... Это... Это когда-то был... город Догунов. Дварфы превратили его в мёртвое место.",
-      "speaker": "",
+      "en": "<playername> ... This... This used to be...a Dogun town. The Dwarves rendered it barren.",
+      "ru": "<playername>... Когда-то... здесь был город догунов. Дварфы превратили его в пустошь.",
+      "speaker": "Korzim",
       "stage": "",
       "kind": "dialogue"
     },
     {
       "id": "hub-alias-d3e7bf4d19fc",
-      "en": "Here is the staff, <playername>. Keep it safe, and don't you go dying on us.",
-      "ru": "Вот посох. Береги его. И не вздумай погибнуть!",
-      "speaker": "",
+      "en": "Here is the staff, <playername> . Keep it safe, and don't you go dying on us.",
+      "ru": "Вот посох, <playername>. Береги его и смотри не помри там у нас.",
+      "speaker": "Sanba",
       "stage": "",
       "kind": "dialogue"
     },
@@ -543,6 +543,13 @@
       "ru": "Впечатляет, вы двое. Наверняка добыть это было нелегко... а Корзиму особенно.",
       "speaker": "Sanba",
       "stage": "Stage 10"
+    },
+    {
+      "id": "b4-dlg-c3d6bbed96de",
+      "en": "If you're having trouble finding the crater, look for the reddest rocks in amongst the others in the lake. They should lead you to it.",
+      "ru": "Если не можешь найти кратер, ищи самые красные камни среди остальных в озере. Они выведут прямо к нему.",
+      "speaker": "Edula",
+      "stage": ""
     }
   ],
   "objectives": [
@@ -560,8 +567,8 @@
     },
     {
       "id": "objective-0003",
-      "en": "Travel to Maex and meet Korzim at the entrance. [1446,35,-5280]",
-      "ru": "Отправиться в Маэкс и встретиться с Корзимом у входа [1446,35,-5280].",
+      "en": "Travel to Maex and meet Korzim at the entrance at [<num>, <num>, <num>].",
+      "ru": "Отправляйтесь в Маэкс и встретьтесь с Корзимом у входа [<num>, <num>, <num>].",
       "stage": "Stage 3"
     },
     {
@@ -605,6 +612,69 @@
       "en": "Return to the enchanter with the True Ice.",
       "ru": "Вернуться к зачарователю с Истинным льдом.",
       "stage": "Stage 10"
+    },
+    {
+      "id": "b4-obj-19d3ebdad691",
+      "en": "Return to the Dogun village with the letter and speak to Korzim at [<num>, <num>, <num>].",
+      "ru": "Вернитесь в деревню догунов с письмом и поговорите с Корзимом [<num>, <num>, <num>].",
+      "speaker": "",
+      "stage": ""
+    },
+    {
+      "id": "b4-obj-1bb01fdf416a",
+      "en": "Investigate the structure to the south at [<num>, <num>, <num>]",
+      "ru": "Осмотрите постройку к югу [<num>, <num>, <num>]",
+      "speaker": "",
+      "stage": ""
+    },
+    {
+      "id": "b4-obj-c75b115893df",
+      "en": "Talk to the blacksmith in Maex [<num>, <num>, <num>].",
+      "ru": "Поговорите с кузнецом в Маэксе [<num>, <num>, <num>].",
+      "speaker": "",
+      "stage": ""
+    },
+    {
+      "id": "b4-obj-8acf13d26e23",
+      "en": "Bring back [<num> Fire Webs] from [<num>, <num>, <num>] and [<num> Magmatic Crystals] from the Maex mines and [<num> Crystallized lava] from [<num>, <num>, <num>]",
+      "ru": "Принесите [<num> Огненной паутины] из [<num>, <num>, <num>], [<num> Магматических кристаллов] из шахт Маэкса и [<num> Кристаллизованной лавы] из [<num>, <num>, <num>]",
+      "speaker": "",
+      "stage": ""
+    },
+    {
+      "id": "b4-obj-a86713e8593d",
+      "en": "Craft the amulet in the crafting table at [<num>, <num>, <num>].",
+      "ru": "Создайте амулет на верстаке [<num>, <num>, <num>].",
+      "speaker": "",
+      "stage": ""
+    },
+    {
+      "id": "b4-obj-8e87baa323e7",
+      "en": "Go to the enchanter and enchant the amulet at [<num>, <num>, <num>].",
+      "ru": "Идите к зачарователю и зачаруйте амулет [<num>, <num>, <num>].",
+      "speaker": "",
+      "stage": ""
+    },
+    {
+      "id": "b4-obj-d79bb8ff6237",
+      "en": "Travel to the frozen heights and get [<num> True Ice] at [<num>, <num>, <num>].",
+      "ru": "Отправляйтесь на Ледяные Вершины и добудьте [<num> Истинный лёд] [<num>, <num>, <num>].",
+      "speaker": "",
+      "stage": ""
+    },
+    {
+      "id": "b4-obj-42409d7b95b3",
+      "en": "Travel through the Freezing Heights and get [<num> True Ice].",
+      "ru": "Пройдите через Ледяные Вершины и добудьте [<num> Истинный лёд].",
+      "speaker": "",
+      "stage": ""
+    },
+    {
+      "id": "b4-obj-194337907aab",
+      "en": "Return to the enchanter with [<num> True Ice].",
+      "ru": "Вернитесь к зачарователю с [<num> Истинным льдом].",
+      "speaker": "",
+      "stage": ""
     }
   ],
   "choices": []

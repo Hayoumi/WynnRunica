@@ -1,0 +1,355 @@
+{
+  "quest": "A Sticky Situation",
+  "level": 118,
+  "difficulty": "Medium",
+  "length": "Short",
+  "schemaVersion": 2,
+  "domain": "quest",
+  "id": "a-sticky-situation",
+  "dialogues": [
+    {
+      "id": "dialogue-0001",
+      "speaker": "Barnabas",
+      "stage": "Stage 1",
+      "en": "Pff, sending me to find glue, like some lap dog. I barely get a lunch break as it is and I'm being sent on erra- hey, you there! Watch where you're going.",
+      "ru": "Пфф, послали меня за клеем, как какую-то ручную собачонку. У меня и так на обед времени в обрез, а тут ещё бегай по поруче- эй, ты! Смотри, куда прёшь."
+    },
+    {
+      "id": "dialogue-0002",
+      "speaker": "Barnabas",
+      "stage": "Stage 1",
+      "en": "Well?",
+      "ru": "Ну?"
+    },
+    {
+      "id": "dialogue-0003",
+      "speaker": "Barnabas",
+      "stage": "Stage 1",
+      "en": "Ugh, save your apologies! You've made a bad day worse. Get out of my sight, an-",
+      "ru": "Тьфу, оставь свои извинения при себе! И без того паршивый день испортил. Сгинь с глаз моих, и-"
+    },
+    {
+      "id": "dialogue-0004",
+      "speaker": "Barnabas",
+      "stage": "Stage 1",
+      "en": "Hmm...",
+      "ru": "Хмм..."
+    },
+    {
+      "id": "dialogue-0005",
+      "speaker": "Barnabas",
+      "stage": "Stage 1",
+      "en": "Actually, wait a minute. Have you visited the Aelumia University?",
+      "ru": "Постой-ка минутку. Ты бывал в Университете Аэлумии?"
+    },
+    {
+      "id": "dialogue-0006",
+      "speaker": "Barnabas",
+      "stage": "Stage 1",
+      "en": "Actually, don't bother answering, someone as clumsy as you would never be admitted.",
+      "ru": "Впрочем, можешь не отвечать - такого неуклюжего типа туда бы всё равно не приняли."
+    },
+    {
+      "id": "dialogue-0007",
+      "speaker": "Barnabas",
+      "stage": "Stage 1",
+      "en": "Anyway. We have, in our possession, a full Adasaur skeleton. Remarkable, I know. But we need some glue to hold it in place.",
+      "ru": "Короче. В нашем распоряжении оказался целый скелет адазавра. Поразительно, знаю. Вот только нам нужен клей, чтобы всё это скрепить."
+    },
+    {
+      "id": "dialogue-0008",
+      "speaker": "Barnabas",
+      "stage": "Stage 1",
+      "en": "Despite your clumsiness, you do look like a resourceful individual. If you can go and find me some, I'll reward you for your efforts.",
+      "ru": "При всей твоей неловкости, на вид ты человек находчивый. Сходи добудь мне клей - и я щедро отблагодарю за труды."
+    },
+    {
+      "id": "dialogue-0009",
+      "speaker": "Barnabas",
+      "stage": "Stage 1",
+      "en": "As I understand, glue can either be made from horses, or obtained from merchants - just be careful who you buy from, there are some shady folk around.",
+      "ru": "Насколько я понимаю, клей можно либо добыть из лошадей, либо купить у торговцев - только гляди, у кого берёшь, здесь хватает мутных типов."
+    },
+    {
+      "id": "dialogue-0010",
+      "speaker": "Barnabas",
+      "stage": "Stage 1",
+      "en": "Let me know what you'd like to do and I'll scribble down some notes in that book of yours.",
+      "ru": "Скажи, какой вариант выберешь, а я черкну пару заметок в твою книжонку."
+    },
+    {
+      "id": "dialogue-0011",
+      "speaker": "Barnabas",
+      "stage": "Stage 1",
+      "en": "So, what would you like to do?",
+      "ru": "Итак, что выберешь?"
+    },
+    {
+      "id": "dialogue-0012",
+      "speaker": "Barnabas",
+      "stage": "Stage 1",
+      "en": "Very well. If you'd like to change your decision, speak to me again.",
+      "ru": "Отлично. Если передумаешь - подойди ко мне снова."
+    },
+    {
+      "id": "dialogue-0013",
+      "speaker": "Shady Merchant",
+      "stage": "Stage 2",
+      "en": "Hey there matey, whatcha buyin'?",
+      "ru": "Здорово, приятель, чего прикупить хочешь?"
+    },
+    {
+      "id": "dialogue-0014",
+      "speaker": "Shady Merchant",
+      "stage": "Stage 2",
+      "en": "Got anything here you could possibly desire, eheheh... only the highest quality...",
+      "ru": "У меня тут есть всё, чего душа пожелает, эхехех... товар высшего сорта..."
+    },
+    {
+      "id": "dialogue-0015",
+      "speaker": "Shady Merchant",
+      "stage": "Stage 2",
+      "en": "Glue, eh? Yeah, sure, got some back here somewhere...",
+      "ru": "Клей, говоришь? Ага, найдётся, где-то тут на складе завалялся..."
+    },
+    {
+      "id": "dialogue-0016",
+      "speaker": "Shady Merchant",
+      "stage": "Stage 2",
+      "en": "Gonna set you back... <num> emeralds... eheh, a small sum for someone like you, I'm sure.",
+      "ru": "Обойдётся тебе в... <num> изумрудов... эхех, сущая мелочь для такого, как ты, я уверен."
+    },
+    {
+      "id": "dialogue-0017",
+      "speaker": "Shady Merchant",
+      "stage": "Stage 2",
+      "en": "Very well, for you my friend, a special price... <num> emeralds! But only because I like you. You're practically robbing me here!",
+      "ru": "Ладно уж, специально для тебя, дружище, особая цена... <num> изумрудов! И то лишь потому, что ты мне нравишься. Ты меня тут просто грабишь!"
+    },
+    {
+      "id": "dialogue-0018",
+      "speaker": "Shady Merchant",
+      "stage": "Stage 2",
+      "en": "Sold! Sold your way for <num> emeralds. No take-backsies, no refunds!",
+      "ru": "Продано! Забирай за <num> изумрудов. Обмену и возврату не подлежит!"
+    },
+    {
+      "id": "dialogue-0019",
+      "speaker": "Shady Merchant",
+      "stage": "Stage 2",
+      "en": "Looks like you haven't got that kind of cash on hand! Come back when you're a little... mmmm... richer!",
+      "ru": "Похоже, таких денег у тебя с собой нет! Приходи, когда станешь чуточку... мммм... побогаче!"
+    },
+    {
+      "id": "dialogue-0020",
+      "speaker": "Shady Merchant",
+      "stage": "Stage 2",
+      "en": "That's as low as I can go, my friend... come back if you change your mind.",
+      "ru": "Ниже скинуть уже не могу, дружище... возвращайся, если передумаешь."
+    },
+    {
+      "id": "dialogue-0021",
+      "speaker": "Shady Merchant",
+      "stage": "Stage 2",
+      "en": "Eheheh, my favourite customer! Reconsidered, then?",
+      "ru": "Эхехех, мой любимый покупатель! Значит, передумал?"
+    },
+    {
+      "id": "dialogue-0022",
+      "speaker": "Shady Merchant",
+      "stage": "Stage 2",
+      "en": "No money back, no guarantee...",
+      "ru": "Денег не возвращаю, гарантий не даю..."
+    },
+    {
+      "id": "dialogue-0023",
+      "speaker": "Barnabas",
+      "stage": "Stage 3",
+      "en": "There you are! Took you long enough.",
+      "ru": "А вот и ты! Долго же ты возился."
+    },
+    {
+      "id": "dialogue-0024",
+      "speaker": "Barnabas",
+      "stage": "Stage 3",
+      "en": "A strange looking glue... much thinner than any I've seen before. But I'm sure you know what you're doing.",
+      "ru": "Странный какой-то клей... куда жиже, чем всё, что я видел раньше. Впрочем, уверен, ты знаешь, что делаешь."
+    },
+    {
+      "id": "dialogue-0025",
+      "speaker": "Barnabas",
+      "stage": "Stage 3",
+      "en": "Very well, a reward I promised, and a reward you shall receive.",
+      "ru": "Что ж, награду я обещал - награду ты и получишь."
+    },
+    {
+      "id": "dialogue-0026",
+      "speaker": "Barnabas",
+      "stage": "Stage 3",
+      "en": "Right, I'd better get this to Mowa. He's nothing if not enthusiastic...",
+      "ru": "Ладно, отнесу это Мове. Уж чего у него не отнять, так это энтузиазма..."
+    },
+    {
+      "id": "dialogue-0027",
+      "speaker": "Barnabas",
+      "stage": "Stage 3",
+      "en": "Perhaps you might find it in yourself to come and see the completed sculpture in a few days.",
+      "ru": "Может, через пару дней заглянешь поглядеть на готовую экспозицию."
+    },
+    {
+      "id": "dialogue-0028",
+      "speaker": "Barnabas",
+      "stage": "Stage 3",
+      "en": "Then again, I doubt it would be of much interest to one like yourself... I truly do not know why they let you in to our university.",
+      "ru": "Хотя сомневаюсь, что такому, как ты, это вообще интересно... Ума не приложу, за что тебя пустили в наш университет."
+    },
+    {
+      "id": "dialogue-0029",
+      "speaker": "Barnabas",
+      "stage": "Stage 3",
+      "en": "Adieu!",
+      "ru": "Адьё!"
+    },
+    {
+      "id": "dialogue-0030",
+      "speaker": "Barnabas",
+      "stage": "Stage 3",
+      "en": "I'll get this to Mowa... just as soon as I've had a nap. He can wait a little longer.",
+      "ru": "Отнесу это Мове... как только немного вздремну. Подождёт ещё чуток."
+    },
+    {
+      "id": "dialogue-0031",
+      "speaker": "Mowa",
+      "stage": "Epilogue",
+      "en": "I finished assembling the skeleton! Isn't she magnificent?",
+      "ru": "Я закончил собирать скелет! Правда, красавица?"
+    },
+    {
+      "id": "dialogue-0032",
+      "speaker": "Mowa",
+      "stage": "Epilogue",
+      "en": "...This is going to take so long to clean up.",
+      "ru": "...Это ж сколько теперь всё это убирать."
+    },
+    {
+      "id": "dialogue-0033",
+      "speaker": "Mowa",
+      "stage": "Epilogue",
+      "en": "And I couldn't have done it without you, so here's a little something from me. Don't tell Barnabas!",
+      "ru": "Без тебя я бы не справился, так что вот небольшая благодарность от меня. Только Барнабасу ни слова!"
+    },
+    {
+      "id": "b7-d-0001",
+      "en": "I'd say I'll see you later, but I truly doubt that will happen.",
+      "ru": "Я бы сказал \"до встречи\", но сильно сомневаюсь, что мы ещё увидимся.",
+      "stage": "",
+      "speaker": "Barnabas"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "objective-0001",
+      "stage": "Stage 1",
+      "en": "Speak to Barnabas at [<num>, <num>, <num>], or find Mowa in the Royal University",
+      "ru": "Поговорить с Барнабасом [<num>, <num>, <num>] или найти Мову в Королевском Университете."
+    },
+    {
+      "id": "objective-0002",
+      "stage": "Stage 2",
+      "en": "Look for merchants around [<num>, <num>, <num>]",
+      "ru": "Поискать торговцев возле [<num>, <num>, <num>]."
+    },
+    {
+      "id": "objective-0003",
+      "stage": "Stage 2",
+      "en": "Slay a Patrolling Cavalier in the Auburn Forest to obtain Crazy Horse Glue.",
+      "ru": "Победить Дозорного Рыцаря в Аубёрнском лесу и добыть Crazy Horse Glue."
+    },
+    {
+      "id": "objective-0004",
+      "stage": "Stage 3",
+      "en": "Return to Barnabas at [<num>, <num>, <num>] with the glue",
+      "ru": "Вернуться с клеем к Барнабасу [<num>, <num>, <num>]."
+    },
+    {
+      "id": "objective-0005",
+      "stage": "Stage 3",
+      "en": "Give the Crazy Horse Glue to Barnabas.",
+      "ru": "Отдать Crazy Horse Glue Барнабасу."
+    }
+  ],
+  "choices": [
+    {
+      "id": "choice-0001",
+      "stage": "Stage 1",
+      "en": "Sorry, I didn't mean to-",
+      "ru": "Извини, я не нарочно-"
+    },
+    {
+      "id": "choice-0002",
+      "stage": "Stage 1",
+      "en": "It was an acciden-",
+      "ru": "Это вышло случай-"
+    },
+    {
+      "id": "choice-0003",
+      "stage": "Stage 1",
+      "en": "Yes, I ha-",
+      "ru": "Да, быв-"
+    },
+    {
+      "id": "choice-0004",
+      "stage": "Stage 1",
+      "en": "No, not ye-",
+      "ru": "Нет, пока н-"
+    },
+    {
+      "id": "choice-0005",
+      "stage": "Stage 1",
+      "en": "Buy some glue from a merchant",
+      "ru": "Купить клей у торговца"
+    },
+    {
+      "id": "choice-0006",
+      "stage": "Stage 1",
+      "en": "Obtain it from a horse",
+      "ru": "Добыть его из лошади"
+    },
+    {
+      "id": "choice-0007",
+      "stage": "Stage 2",
+      "en": "Got any glue?",
+      "ru": "Клей есть?"
+    },
+    {
+      "id": "choice-0008",
+      "stage": "Stage 2",
+      "en": "Deal. [<num>E]",
+      "ru": "По рукам. [<num>E]"
+    },
+    {
+      "id": "choice-0009",
+      "stage": "Stage 2",
+      "en": "Deal. [<num>]",
+      "ru": "По рукам. [<num>]"
+    },
+    {
+      "id": "choice-0010",
+      "stage": "Stage 2",
+      "en": "Seems a little steep...",
+      "ru": "Как-то дороговато..."
+    },
+    {
+      "id": "choice-0011",
+      "stage": "Stage 2",
+      "en": "Still too much.",
+      "ru": "Всё равно слишком дорого."
+    },
+    {
+      "id": "choice-0012",
+      "stage": "Stage 2",
+      "en": "Never mind...",
+      "ru": "Да ладно, неважно..."
+    }
+  ]
+}

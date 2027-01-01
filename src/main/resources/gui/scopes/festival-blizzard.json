@@ -1,0 +1,227 @@
+{
+  "schemaVersion": 2,
+  "domain": "gui-scope",
+  "id": "festival-blizzard",
+  "scopes": [
+    {
+      "id": "blizzard-scope-festival-banner",
+      "match": {
+        "title": "<em>Festival of the Blizzard",
+        "anchors": [],
+        "priority": 8000
+      },
+      "title": {
+        "id": "title",
+        "en": "<em>Festival of the Blizzard",
+        "ru": "<em>Фестиваль Метели"
+      },
+      "lines": [
+        {
+          "id": "blizzard-line-a94ec0ba9249",
+          "en": "§7Claim your Free Blizzard Crates",
+          "ru": "§7Заберите бесплатные Ящики Метели"
+        },
+        {
+          "id": "blizzard-line-f77c10cf4da9",
+          "en": "§7packed with limited-time cosmetics!",
+          "ru": "§7с временной праздничной косметикой!"
+        },
+        {
+          "id": "blizzard-line-283dc5c7126e",
+          "en": "§7Complete your Daily and Weekly",
+          "ru": "§7Выполняйте ежедневные и еженедельные"
+        },
+        {
+          "id": "blizzard-line-e0b4aa5a0d85",
+          "en": "§7Objective for more Blizzard crates!",
+          "ru": "§7задания ради новых Ящиков Метели!"
+        },
+        {
+          "id": "blizzard-line-0d998fb78cb9",
+          "en": "§7Objective for more Spirits crates!",
+          "ru": "§7задания ради новых праздничных ящиков!"
+        }
+      ]
+    },
+    {
+      "id": "blizzard-scope-wynnter-invitations",
+      "match": {
+        "title": "§b§lWynnter Invitations",
+        "anchors": [],
+        "priority": 8000
+      },
+      "title": {
+        "id": "title",
+        "en": "§b§lWynnter Invitations",
+        "ru": "§b§lЗимние Приглашения"
+      },
+      "lines": [
+        {
+          "id": "blizzard-line-48fb66738263",
+          "en": "§7It's the §fWynnter Season§7, and the Festival",
+          "ru": "§7Наступил §fЗимний Сезон§7, и Фестиваль"
+        },
+        {
+          "id": "blizzard-line-13102168737d",
+          "en": "§7is in full swing in the city of Detlas! Share",
+          "ru": "§7уже в самом разгаре в Детласе! Разделите"
+        },
+        {
+          "id": "blizzard-line-20de1adda53b",
+          "en": "§7the festivities by §finviting §7various §fcharacters",
+          "ru": "§7праздник, §fприглашая §7разных §fперсонажей§7,"
+        },
+        {
+          "id": "blizzard-line-9c32508caf48",
+          "en": "§7you've encountered on your journey!",
+          "ru": "§7которых вы встретили в своих странствиях!"
+        },
+        {
+          "id": "blizzard-line-40ccad1b4add",
+          "en": "§7Each §finvitee §7will have a §fgift §7to give once they",
+          "ru": "§7У каждого §fприглашённого §7будет для вас §fподарок§7,"
+        },
+        {
+          "id": "blizzard-line-bf4c8143e8ca",
+          "en": "§7arrive in §fDetlas§7! Speak to them to receive it.",
+          "ru": "§7как только он прибудет в §fДетлас§7! Поговорите с ним."
+        },
+        {
+          "id": "blizzard-line-47856c3a4f71",
+          "en": "§7For every §f3 invites §7you give out, you will",
+          "ru": "§7За каждые §f3 приглашения§7, которые вы раздадите,"
+        },
+        {
+          "id": "blizzard-line-29aaf85275c3",
+          "en": "§7For every §f<num> invites §7you give out, you will",
+          "ru": "§7За каждые §f<num> приглашения§7, которые вы раздадите,"
+        },
+        {
+          "id": "blizzard-line-4abeaaba4830",
+          "en": "§7unlock a new set of §f5 characters §7to invite.",
+          "ru": "§7откроется новая пятёрка §fперсонажей §7для приглашения."
+        },
+        {
+          "id": "blizzard-line-afe9f024f2a5",
+          "en": "§7unlock a new set of §f<num> characters §7to invite.",
+          "ru": "§7откроется новая группа из §f<num> персонажей §7для приглашения."
+        }
+      ]
+    },
+    {
+      "id": "blizzard-scope-emblem",
+      "match": {
+        "title": "§bEmblem of the Blizzard",
+        "anchors": [],
+        "priority": 8000
+      },
+      "title": {
+        "id": "title",
+        "en": "§bEmblem of the Blizzard",
+        "ru": "§bЭмблема Метели"
+      },
+      "lines": [
+        {
+          "id": "blizzard-line-cddf7f5f9724",
+          "en": "§8§o\"Forget your troubles, and don't",
+          "ru": "§8§o\"Забудь о тревогах и не"
+        },
+        {
+          "id": "blizzard-line-bec659a07139",
+          "en": "§8§ostop moving. The friends you meet",
+          "ru": "§8§oостанавливайся. Друзья, которых ты"
+        },
+        {
+          "id": "blizzard-line-355ef2e0dcff",
+          "en": "§8§oalong the way will keep you company",
+          "ru": "§8§oвстретишь в пути, составят тебе компанию"
+        },
+        {
+          "id": "blizzard-line-943bb439a8e9",
+          "en": "§8§othrough it all.\"",
+          "ru": "§8§oв любых испытаниях.\""
+        },
+        {
+          "id": "blizzard-line-ae693e56eb31",
+          "en": "§8Thank you for participating in",
+          "ru": "§8Спасибо за участие в"
+        },
+        {
+          "id": "blizzard-line-facd65665afd",
+          "en": "§8the 2025 Festival of the Blizzard!",
+          "ru": "§8Фестивале Метели 2025!"
+        },
+        {
+          "id": "blizzard-line-a5aefad2b3c3",
+          "en": "§8the <num> Festival of the Blizzard!",
+          "ru": "§8Фестивале Метели <num>!"
+        }
+      ]
+    },
+    {
+      "id": "blizzard-scope-brawl",
+      "match": {
+        "title": "Blizzard Brawl",
+        "anchors": [],
+        "priority": 5900
+      },
+      "title": {
+        "id": "title",
+        "en": "Blizzard Brawl",
+        "ru": "Снежная Потасовка"
+      },
+      "lines": [
+        {
+          "id": "blizzard-line-7322516c1d86",
+          "en": "§8This will automatically find you a",
+          "ru": "§8Автоматически подбирает вам группу"
+        },
+        {
+          "id": "blizzard-line-c99947bc4b71",
+          "en": "§8party taking into account the entrance",
+          "ru": "§8с учётом ограничений на вход"
+        },
+        {
+          "id": "blizzard-line-31e4434a6b21",
+          "en": "§8limitations and entry price.",
+          "ru": "§8и стоимости участия."
+        },
+        {
+          "id": "blizzard-line-8840d167188a",
+          "en": "§aClick to join the queue",
+          "ru": "§aНажмите, чтобы встать в очередь"
+        }
+      ]
+    },
+    {
+      "id": "blizzard-scope-craftmas-gift",
+      "match": {
+        "title": "Craftmas Gift",
+        "anchors": [],
+        "priority": 5900
+      },
+      "title": {
+        "id": "title",
+        "en": "Craftmas Gift",
+        "ru": "Подарок на Крафтмас"
+      },
+      "lines": [
+        {
+          "id": "blizzard-line-5f1b2690d956",
+          "en": "§7Can be exchanged for items at",
+          "ru": "§7Можно обменять на предметы"
+        },
+        {
+          "id": "blizzard-line-ce4bd54bef11",
+          "en": "§7the Wynnter Fair",
+          "ru": "§7на Зимней Ярмарке"
+        },
+        {
+          "id": "blizzard-line-45a1c914003a",
+          "en": "§7Untradable",
+          "ru": "§7Непередаваемо"
+        }
+      ]
+    }
+  ]
+}

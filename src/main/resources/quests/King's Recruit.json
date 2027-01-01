@@ -227,7 +227,7 @@
     {
       "id": "dialogue-0032",
       "en": "Aledar!",
-      "ru": "Аледар!",
+      "ru": "§r§#FFEB18Аледар!§r§f",
       "speaker": "Tasim",
       "stage": "Stage 7"
     },
@@ -366,8 +366,8 @@
     },
     {
       "id": "dialogue-0052",
-      "en": "If you enter the cave, you should be able to find some armour to protect you. After that return to me.",
-      "ru": "Если §bзайдёте туда§r, должны §bнайти какую-нибудь броню§r для защиты. Потом возвращайтесь ко мне.",
+      "en": "If you enter the cave , you should be able to find some armour to protect you. After that return to me",
+      "ru": "§r§fЕсли §r§bзайдёшь в пещеру§r§f, сможешь §r§bнайти там броню§r§f для защиты. Потом возвращайся ко мне.",
       "speaker": "Guard",
       "stage": "Stage 10"
     },
@@ -507,7 +507,7 @@
     {
       "id": "dialogue-0072",
       "en": "Quick, you have to use an ability!",
-      "ru": "Быстро, используй способность!",
+      "ru": "§r§#49EB28Быстро, используй способность!§r§f",
       "speaker": "Lieutenant",
       "stage": "Stage 17"
     },
@@ -626,7 +626,7 @@
     {
       "id": "dialogue-0122",
       "en": "There's a blacksmith here too, you could sell your old helmet there for some emeralds.",
-      "ru": "Здесь есть и кузнец. Ему §bможно продать старый шлем§r за несколько изумрудов.",
+      "ru": "§r§fЗдесь есть и кузнец. Ему §r§bможно продать старый шлем§r§f за несколько изумрудов.",
       "speaker": "Tasim",
       "stage": "Stage 21"
     },
@@ -876,7 +876,7 @@
       "stage": ""
     },
     {
-      "id": "dialogue-0122",
+      "id": "dialogue-0122-item",
       "speaker": "",
       "en": "[+1 Ragni Teleportation Scroll]",
       "ru": "[+1 Ragni Teleportation Scroll]",
@@ -913,7 +913,7 @@
     {
       "id": "audit-f840772064db5a79",
       "en": "Ha ha, very funny... Oh, <playername>, there seems to be an Item Identifier here for you to  identify that rare helmet.",
-      "ru": "Ха-ха, очень смешно... А, <playername>, здесь как раз есть §dОпознаватель Предметов§r. Можешь §bопознать тот редкий шлем§r.",
+      "ru": "Ха-ха, очень смешно... А, <playername>, здесь как раз есть <em> §dОпознаватель Предметов§r. Можешь §bопознать тот редкий шлем§r.",
       "speaker": "Aledar",
       "stage": ""
     },
@@ -1084,8 +1084,8 @@
     },
     {
       "id": "hub-20261019-dialogue-50fb39b92bea",
-      "en": "Oh! I almost forgot to tell you, <playername>. There's this handy item we were given, the Content Book. It displays most things you can do in this world and lets you track them, creating beacons for you to follow.",
-      "ru": "§r§fО! Чуть не забыл тебе рассказать, <playername>. Нам выдали полезную вещь - §r§dContent Book§r§f. В ней можно найти почти всё, чем стоит заняться в этом мире, и §r§bвыбрать, куда отправиться§r§f. Тогда появятся маяки, которые укажут путь.",
+      "en": "Oh! I almost forgot to tell you, <playername>. There's this handy item we were given, the Content Book. It displays most things you can do in this world and lets you track them, creating beacons for you to follow",
+      "ru": "О! Чуть не забыл сказать тебе, <playername>. Нам же выдали полезную штуку - Книгу Контента. В ней собрано почти всё, чем можно заняться в этом мире, и любую цель можно отслеживать по маякам.",
       "speaker": "Tasim",
       "stage": ""
     },
@@ -1121,7 +1121,7 @@
     {
       "id": "hub-alias-016514f6d63e",
       "en": "Ha ha, very funny... Oh, <playername>, there seems to be an Item Identifier here for you to identify that rare helmet.",
-      "ru": "Ха-ха, очень смешно... А, <playername>, здесь как раз есть §dОпознаватель Предметов§r. Можешь §bопознать тот редкий шлем§r.",
+      "ru": "Ха-ха, очень смешно... А, <playername>, здесь как раз есть <em> §dОпознаватель Предметов§r. Можешь §bопознать тот редкий шлем§r.",
       "speaker": "",
       "stage": "",
       "kind": "dialogue"
@@ -1137,16 +1137,16 @@
     {
       "id": "hub-alias-08dd95dc721c",
       "en": "Ha ha, very funny... Oh, <playername>, there seems to be an Item Identifier here for you to identify that rare helmet",
-      "ru": "Ха-ха, очень смешно... А, <playername>, здесь как раз есть §dОпознаватель Предметов§r. Можешь §bопознать тот редкий шлем§r.",
+      "ru": "Ха-ха, очень смешно... А, <playername>, здесь как раз есть <em> §dОпознаватель Предметов§r. Можешь §bопознать тот редкий шлем§r.",
       "speaker": "",
       "stage": "",
       "kind": "dialogue"
     },
     {
       "id": "hub-alias-9270ab88e1f0",
-      "en": "Oh! I almost forgot to tell you, <playername>. There's this handy item we were given, the Content Book . It displays most things you can do in this world and lets you track them , creating beacons for you to follow.",
-      "ru": "О! Чуть не забыл тебе рассказать, <playername>. Нам выдали полезную вещь - §r§dContent Book§r§f. В ней можно найти почти всё, чем стоит заняться в этом мире, и §r§bвыбрать, куда отправиться§r§f. Тогда появятся маяки, которые укажут путь.",
-      "speaker": "",
+      "en": "Oh! I almost forgot to tell you, <playername>. There's this handy item we were given, the Content Book . It displays most things you can do in this world and lets you track them , creating beacons for you to follow",
+      "ru": "§r§fО! Чуть не забыл сказать тебе, <playername>. Нам же выдали полезную штуку - §r§dКнигу Контента§r§f. В ней собрано почти всё, чем можно заняться в этом мире, и любую цель §r§bможно отслеживать§r§f по маякам.",
+      "speaker": "Tasim",
       "stage": "",
       "kind": "dialogue"
     },
@@ -1165,6 +1165,90 @@
       "speaker": "",
       "stage": "",
       "kind": "dialogue"
+    },
+    {
+      "id": "b3-dlg-126e23fb17fa",
+      "en": "What are you waiting for recruits? Go identify your helmet at the Item Identifier and then equip it in your helmet slot!",
+      "ru": "Чего вы ждёте, рекруты? Идите опознайте свой шлем у Опознавателя предметов и наденьте его!",
+      "speaker": "Guard",
+      "stage": ""
+    },
+    {
+      "id": "b3-dlg-810e373c8541",
+      "en": "Unless you'd rather stand around here all day, that's fine by me too.",
+      "ru": "Ну, или можете торчать тут хоть весь день - мне без разницы.",
+      "speaker": "Guard",
+      "stage": ""
+    },
+    {
+      "id": "b3-dlg-354aaf8332b7",
+      "en": "If you enter the cave, you should be able to find some armour to protect you. After that return to me",
+      "ru": "Если зайдёшь в пещеру, сможешь найти там броню для защиты. Потом возвращайся ко мне.",
+      "speaker": "Guard",
+      "stage": ""
+    },
+    {
+      "id": "b3-dlg-6f6d7b3e35f7",
+      "en": "That works for me. <playername>, you go into the cave, and I'll defend Ope up here while you do that.",
+      "ru": "Меня устраивает. <playername>, спускайся в пещеру, а я пока прикрою Оупа здесь наверху.",
+      "speaker": "Tasim",
+      "stage": ""
+    },
+    {
+      "id": "b3-dlg-fd3de9d15fba",
+      "en": "Come on, we need to tell the mayor what happened!",
+      "ru": "Пошли скорее, нужно рассказать мэру о том, что случилось!",
+      "speaker": "Tasim",
+      "stage": ""
+    },
+    {
+      "id": "b3-dlg-b2088f6f75d3",
+      "en": "I am! The elements are... Fire, Air, Earth, Thunder, and... Water?",
+      "ru": "Да! Стихии - это... Огонь, Воздух, Земля, Молния и... Вода?",
+      "speaker": "Tasim",
+      "stage": ""
+    },
+    {
+      "id": "b3-dlg-cda502824db0",
+      "en": "...There's also a note on top of the machine. 'SOLD OUT. Sorry for the inconvenience!'",
+      "ru": "...Наверху автомата приклеена записка: \"РАСПРОДАНО. Приносим извинения за неудобства!\"",
+      "speaker": "",
+      "stage": ""
+    },
+    {
+      "id": "mega-dlg-2e22b918ff93",
+      "en": "No, but... We can worry about that later. For now, we need to find a way past this ravine. Aledar, <playername>, you should look around for a way across . I'll keep looking here.",
+      "ru": "§r§fНет, но... об этом подумаем позже. Сейчас нам нужно перебраться через ущелье. Аледар, <playername>, §r§bпоищите путь на ту сторону§r§f. Я пока осмотрюсь здесь.",
+      "speaker": "Tasim",
+      "stage": ""
+    },
+    {
+      "id": "p5-dlg-55a4a8a78c49",
+      "en": "Oh! I almost forgot to tell you, <playername>. There's this handy item we were given, the Content Book . It displays most things you can do in this world and lets you track them , creating beacons for you to",
+      "ru": "О! Чуть не забыл сказать тебе, <playername>. Нам же выдали полезную штуку - §dКнигу Контента§r. В ней собрано почти всё, чем можно заняться в этом мире, и любую цель §bможно отслеживать§r по маякам.",
+      "speaker": "Tasim",
+      "stage": ""
+    },
+    {
+      "id": "p5-dlg-d4a7c8c180d8",
+      "en": "The bridge did what? Oh, whatever, that issue is way above my paygrade, just figure out some other way to get across for now.",
+      "ru": "§#00EB10Мост что сделал?§r Ай, неважно, мне за такое не платят - просто придумай пока §bкакой-нибудь другой способ§r перебраться.",
+      "speaker": "Soldier",
+      "stage": ""
+    },
+    {
+      "id": "p5-dlg-8706aa8c3a61",
+      "en": "The bridge did what? Oh, whatever, that issue is way above my paygrade, just figure out some other way to get across for now",
+      "ru": "§#00EB10Мост сделал что?§r Ой, да без разницы, мне за такое не доплачивают - пока просто придумай §bкакой-нибудь другой способ§r перебраться.",
+      "speaker": "Soldier",
+      "stage": ""
+    },
+    {
+      "id": "p5-dlg-5b97a0d52011",
+      "en": "What are you waiting for recruits? Enter that cave and find some armour.",
+      "ru": "Чего вы ждёте, новобранцы? §bЗайдите в ту пещеру§r и найдите себе броню.",
+      "speaker": "Guard",
+      "stage": ""
     }
   ],
   "objectives": [
@@ -1182,14 +1266,14 @@
     },
     {
       "id": "objective-0003",
-      "en": "Walk down the path towards the gate to the Wynn Province at [-1529, 54, -1539].",
-      "ru": "Идти по тропе к воротам провинции Винн [-1529, 54, -1539].",
+      "en": "Walk down the path towards the gate to the Wynn Province at [<num>, <num>, <num>]",
+      "ru": "Пройдите по тропе к воротам в провинцию Винн [<num>, <num>, <num>]",
       "stage": "Stage 3"
     },
     {
       "id": "objective-0004",
-      "en": "Enter the Province of Wynn at [-1472, 51, -1538].",
-      "ru": "Войти в провинцию Винн [-1472, 51, -1538].",
+      "en": "Enter the Province of Wynn at [<num>, <num>, <num>]",
+      "ru": "Войдите в провинцию Винн [<num>, <num>, <num>]",
       "stage": "Stage 4"
     },
     {
@@ -1200,26 +1284,26 @@
     },
     {
       "id": "objective-0006",
-      "en": "Talk to the Soldier at [-1457, 54, -1531].",
-      "ru": "Поговорить с солдатом [-1457, 54, -1531].",
+      "en": "Talk to the Soldier at [<num>, <num>, <num>]",
+      "ru": "Поговорите с солдатом [<num>, <num>, <num>]",
       "stage": "Stage 6"
     },
     {
       "id": "objective-0007",
-      "en": "Cross the bridge at [-1376, 53, -1529].",
-      "ru": "Перейти мост [-1376, 53, -1529].",
+      "en": "Cross the bridge at [<num>, <num>, <num>]",
+      "ru": "Перейдите мост [<num>, <num>, <num>]",
       "stage": "Stage 7"
     },
     {
       "id": "objective-0008",
-      "en": "Search for another way across the ravine at [-1394, 54, -1553].",
-      "ru": "Найти другой путь через ущелье [-1394, 54, -1553].",
+      "en": "Find another way across the ravine at [<num>, <num>, <num>]",
+      "ru": "Найдите другой способ перебраться через ущелье [<num>, <num>, <num>]",
       "stage": "Stage 8"
     },
     {
       "id": "objective-0009",
-      "en": "Continue onwards to [-1298, 53, -1584].",
-      "ru": "Продолжить путь к [-1298, 53, -1584].",
+      "en": "Continue onwards to [<num>, <num>, <num>]",
+      "ru": "Идите дальше к [<num>, <num>, <num>]",
       "stage": "Stage 9"
     },
     {
@@ -1230,8 +1314,8 @@
     },
     {
       "id": "objective-0011",
-      "en": "Enter the cave and find some armour at [-1301, 52, -1560].",
-      "ru": "Войти в пещеру и найти доспехи [-1301, 52, -1560].",
+      "en": "Enter the cave and find some armour at [<num>, <num>, <num>]",
+      "ru": "Зайдите в пещеру и найдите броню [<num>, <num>, <num>]",
       "stage": "Stage 11"
     },
     {
@@ -1242,14 +1326,14 @@
     },
     {
       "id": "objective-0013",
-      "en": "Enter the underpass at [-1288, 52, -1584].",
-      "ru": "Войти в подземный проход [-1288, 52, -1584].",
+      "en": "Enter the underpass at [<num>, <num>, <num>]",
+      "ru": "Войдите в подземный проход [<num>, <num>, <num>]",
       "stage": "Stage 13"
     },
     {
       "id": "objective-0014",
-      "en": "Continue through the underpass to [-1042, 67, -21517].",
-      "ru": "Пройти по подземному проходу до [-1042, 67, -21517].",
+      "en": "Continue through the underpass to [<num>, <num>, <num>]",
+      "ru": "Продвигайтесь дальше по подземному проходу к [<num>, <num>, <num>]",
       "stage": "Stage 14"
     },
     {
@@ -1266,8 +1350,8 @@
     },
     {
       "id": "objective-0017",
-      "en": "Talk to the Lieutenant at [-1001, 67, -21554].",
-      "ru": "Поговорить с лейтенантом [-1001, 67, -21554].",
+      "en": "Talk to the Lieutenant at [<num>, <num>, <num>]",
+      "ru": "Поговорите с лейтенантом [<num>, <num>, <num>]",
       "stage": "Stage 17"
     },
     {
@@ -1342,7 +1426,57 @@
       "speaker": "",
       "stage": "",
       "kind": "objective"
+    },
+    {
+      "id": "b3-obj-e5c925beae4e",
+      "en": "Identify your helmet at the Item Identifier at [<num>, <num>, <num>] and equip it in your helmet slot",
+      "ru": "Опознайте шлем у Опознавателя предметов [<num>, <num>, <num>] и наденьте его",
+      "speaker": "",
+      "stage": ""
+    },
+    {
+      "id": "b3-obj-0b037e4c5bb2",
+      "en": "King's Recruit",
+      "ru": "Королевский рекрут",
+      "speaker": "",
+      "stage": ""
     }
   ],
-  "choices": []
+  "choices": [
+    {
+      "id": "b3-ch-e041de41cabf",
+      "en": "How long have you been mayor?",
+      "ru": "Давно вы на посту мэра?",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b3-ch-77aa412532d5",
+      "en": "What's the deal with Ope?",
+      "ru": "Что вообще не так с Оупом?",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b3-ch-7e23b064c7ed",
+      "en": "Just passing through.",
+      "ru": "Просто прохожу мимо.",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b3-ch-6e89db05b163",
+      "en": "What are your plans for the spiders in Nivla",
+      "ru": "Какие у вас планы насчёт пауков в лесу Нивла?",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b3-ch-4d8167b5a7b3",
+      "en": "What are your plans for the spiders in Nivla Woods?",
+      "ru": "Какие у вас планы насчёт пауков в лесу Нивла?",
+      "speaker": "Choice",
+      "stage": ""
+    }
+  ]
 }

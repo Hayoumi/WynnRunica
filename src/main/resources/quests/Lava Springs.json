@@ -94,14 +94,14 @@
     {
       "id": "dialogue-0013",
       "en": "Don't have much to go on, but I'm pretty damn sure the password is Bob, or something. After the hero himself.",
-      "ru": "Точно не скажу, но я почти уверен, что пароль - Боб или что-то вроде того. В честь самого героя.",
+      "ru": "§r§fТочно не скажу, но я почти уверен, что пароль - §r§bБоб§r§f или что-то вроде того. В честь самого героя.",
       "speaker": "Colonel Gailard",
       "stage": "Stage 3"
     },
     {
       "id": "dialogue-0014",
       "en": "Right, ye're headin' there to find a potion that can keep ya weak little hide safe from the heat, understand? Here, let me write down the location in that book of yours.",
-      "ru": "Так что отправляйся туда за зельем, которое защитит твою слабенькую шкурку от жара, понял? Вот, я сейчас запишу это место в твою книжку.",
+      "ru": "§r§fТак что §r§bотправляйся туда за зельем, которое защитит твою слабенькую шкурку от жара,§r§f понял? Вот, я сейчас запишу это место в твою книжку.",
       "speaker": "Colonel Gailard",
       "stage": "Stage 3"
     },
@@ -220,7 +220,7 @@
     {
       "id": "dialogue-0031",
       "en": "Had a small chat with the brass, earlier. They got a hunch that there's a heart to the Corruption that's pumpin' out all the lava!",
-      "ru": "Я тут недавно поговорил с командованием. Они подозревают, что у этой Порчи есть сердце, которое выкачивает наружу всю эту лаву!",
+      "ru": "§r§fЯ тут недавно поговорил с командованием. Они подозревают, что §r§bу этой Порчи есть сердце§r§f, которое выкачивает наружу всю эту лаву!",
       "speaker": "Colonel Gailard",
       "stage": "Stage 6"
     },
@@ -269,7 +269,7 @@
     {
       "id": "hub-alias-3f0203a00770",
       "en": "Had a small chat with the brass, earlier. They got a hunch that there's a heart to the Corruption that's pumpin' out all the lava",
-      "ru": "Я тут недавно поговорил с командованием. Они подозревают, что у этой Порчи есть сердце, которое выкачивает наружу всю эту лаву!",
+      "ru": "Я тут недавно поговорил с командованием. Они подозревают, что есть §bсердце Порчи§r, которое выкачивает наружу всю эту лаву!",
       "speaker": "",
       "stage": "",
       "kind": "dialogue"
@@ -277,10 +277,31 @@
     {
       "id": "hub-alias-cfd149e3e184",
       "en": "Right, ye're headin' there to find a potion that can keep ya weak little hide safe from the heat, understand? Here, let me write down the location in that book of yours",
-      "ru": "Так что отправляйся туда за зельем, которое защитит твою слабенькую шкурку от жара, понял? Вот, я сейчас запишу это место в твою книжку.",
+      "ru": "§r§fТак что §r§bотправляйся туда за зельем, которое защитит твою слабенькую шкурку от жара,§r§f понял? Вот, я сейчас запишу это место в твою книжку.",
       "speaker": "",
       "stage": "",
       "kind": "dialogue"
+    },
+    {
+      "id": "b5-dlg-1ddedce545fa",
+      "en": "Oi, ya got my evidence yet? We need three pieces of [Corrupted Evidence] to show to high command.",
+      "ru": "Эй, ты уже добыл мои улики? Нам нужны три части §3[Осквернённых улик]§r, чтобы показать верховному командованию.",
+      "speaker": "Colonel Gailard",
+      "stage": ""
+    },
+    {
+      "id": "b5-dlg-006c03279026",
+      "en": "Jump into the hole!",
+      "ru": "Прыгай в яму!",
+      "speaker": "Colonel Gailard",
+      "stage": ""
+    },
+    {
+      "id": "p5-dlg-d7bcd2be7d7c",
+      "en": "Drink it and jump into the hole!",
+      "ru": "Выпей его и прыгай в яму!",
+      "speaker": "Colonel Gailard",
+      "stage": ""
     }
   ],
   "objectives": [
@@ -338,5 +359,20 @@
       "ru": "Выпить зелье обсидиановой кожи, войти в лавовый источник через скважину [<num>, <num>, <num>] и найти заражённое сердце."
     }
   ],
-  "choices": []
+  "choices": [
+    {
+      "id": "b5-ch-10643d8d1858",
+      "en": "I need some more time to decide.",
+      "ru": "Мне нужно ещё немного времени, чтобы решить.",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b5-ch-9ddb6d3dde25",
+      "en": "Aledar.",
+      "ru": "Аледар.",
+      "speaker": "Choice",
+      "stage": ""
+    }
+  ]
 }

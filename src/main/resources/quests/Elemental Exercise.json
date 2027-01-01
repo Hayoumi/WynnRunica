@@ -610,6 +610,41 @@
       "speaker": "",
       "stage": "",
       "kind": "dialogue"
+    },
+    {
+      "id": "b6-d-0001",
+      "en": "Hm... So if I attack this one, I'll deal more Air and less Earth ...",
+      "ru": "Хм... Значит, если ударить этого, я нанесу больше урона Воздухом и меньше Землёй...",
+      "stage": "",
+      "speaker": "Tasim"
+    },
+    {
+      "id": "b6-d-0002",
+      "en": "Oh, <playername>. Don't mind me, I'm just trying to wrap my head around this all.",
+      "ru": "О, <playername>. Не обращай внимания, я просто пытаюсь во всём этом разобраться.",
+      "stage": "",
+      "speaker": "Tasim"
+    },
+    {
+      "id": "b6-d-0003",
+      "en": "...So, what're you two planning to do next? I think I'll speak to the Admiral about finding an assignment somewhere.",
+      "ru": "...Ну и что вы оба собираетесь делать дальше? Я, наверное, поговорю с адмиралом насчёт какого-нибудь нового назначения.",
+      "stage": "",
+      "speaker": "Tasim"
+    },
+    {
+      "id": "p5-dlg-84d116b8d11b",
+      "en": "Ah! One moment. I'm afraid I'll have to take that training weapon back. You're only permitted to use it in this room.",
+      "ru": "А! Одну минуту. Боюсь, мне придётся забрать это учебное оружие обратно. Им разрешено пользоваться только в этом зале.",
+      "speaker": "Captain Ragon",
+      "stage": ""
+    },
+    {
+      "id": "p5-dlg-64b41e6fa9cc",
+      "en": "You return! Here, I will return your training weapon to you. Try it out on the elemental dummies in this room, and speak to me when you're finished.",
+      "ru": "Ты вернулся! Вот, возвращаю тебе учебное оружие. Опробуй его на стихийных манекенах в этом зале и §bпоговори со мной§r, когда закончишь.",
+      "speaker": "Captain Ragon",
+      "stage": ""
     }
   ],
   "objectives": [
@@ -633,8 +668,8 @@
     },
     {
       "id": "objective-0004",
-      "en": "Return to Tasim at [528, 52, -1669] for a duel.",
-      "ru": "Вернуться к Тасиму для поединка [528, 52, -1669].",
+      "en": "Return to Tasim at [<num>, <num>, <num>] for a duel",
+      "ru": "Вернуться к Тасиму для поединка [<num>, <num>, <num>].",
       "stage": "Stage 3.5"
     },
     {
@@ -737,5 +772,12 @@
       "kind": "objective"
     }
   ],
-  "choices": []
+  "choices": [
+    {
+      "id": "b6-c-0001",
+      "en": "I might explore a little, see what else there is out t",
+      "ru": "Пожалуй, немного осмотрюсь, погляжу, что ещё тут есть",
+      "stage": ""
+    }
+  ]
 }

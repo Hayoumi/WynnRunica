@@ -45,7 +45,7 @@
     {
       "id": "dialogue-c5ca852948bc",
       "en": "Break into *cough* the emerald storage, but don't take anything... come back to me immediately after, if you make it out alive, heheh...",
-      "ru": "Вломись *кхе* в хранилище изумрудов, только ничего не бери... и сразу возвращайся ко мне, если вообще выберешься оттуда живым, хехех...",
+      "ru": "§r§bВломись *кхе* в хранилище изумрудов, только ничего не бери... и сразу возвращайся ко мне, если вообще выберешься оттуда живым, хехех...§r§f",
       "speaker": "Worid",
       "stage": "Stage 1"
     },
@@ -135,8 +135,8 @@
     },
     {
       "id": "dialogue-0017",
-      "en": "It is guarded with tons of well trained Guard Golem, who can easily kill any adventurer.",
-      "ru": "Его стерегут толпы отлично обученных големов-стражей, которые без проблем прикончат любого приключенца.",
+      "en": "It is guarded with tons of well trained Guard Golems, who can kill anyone in one hit.",
+      "ru": "Его охраняет куча отменно обученных големов-стражей, способных прикончить любого с одного удара.",
       "speaker": "Worid",
       "stage": "Stage 4"
     },
@@ -244,6 +244,20 @@
       "ru": "§r§fПривет! Рад, что могу хоть с кем-то поговорить.",
       "speaker": "Almuj Banker",
       "stage": ""
+    },
+    {
+      "id": "b3-dlg-b5f9bddc1198",
+      "en": "I needed to make sure you could easily break into a bank. So i came here by myself to see if you could do it.",
+      "ru": "Мне нужно было убедиться, что ты без труда сможешь вломиться в банк. Вот я и пришёл сюда сам, чтобы проверить, справишься ли ты.",
+      "speaker": "Worid",
+      "stage": ""
+    },
+    {
+      "id": "b3-dlg-2b6f6b46d873",
+      "en": "Hey! Are you done with what I asked?",
+      "ru": "Эй! Ты уже сделал то, о чём я просил?",
+      "speaker": "Worid",
+      "stage": ""
     }
   ],
   "objectives": [
@@ -294,5 +308,13 @@
       "ru": "Снова поговорить с Воридом [<num>, <num>, <num>]."
     }
   ],
-  "choices": []
+  "choices": [
+    {
+      "id": "b3-ch-a9002dfaca45",
+      "en": "Just looking.",
+      "ru": "Просто осматриваюсь.",
+      "speaker": "Choice",
+      "stage": ""
+    }
+  ]
 }

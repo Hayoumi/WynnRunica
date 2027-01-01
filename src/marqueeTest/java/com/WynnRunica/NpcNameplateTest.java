@@ -84,6 +84,47 @@ public final class NpcNameplateTest {
                 "08.10: the bonus line declines the word by its number");
         expect(NpcNameResolver.resolveNameplate(dummy.getString()) == null,
                 "08.10: with the poison line the whole dummy plate has no translation, this was the bug");
+        var keybindStyle = Style.EMPTY.withFont(new FontDescription.Resource(
+                Identifier.fromNamespaceAndPath("minecraft", "keybind"))).withColor(0xFFFFFF);
+        Component gudgeonSrc = Component.empty()
+                .append(Component.literal("Gudgeon\n§a✔§f Ⓚ§7 Fishing Lv. Min: §f1\n\n").withStyle(s -> s.withColor(0x55FFFF)))
+                .append(Component.literal("\uF000").setStyle(keybindStyle))
+                .append(Component.literal(" ").withStyle(s -> s.withColor(0x55FFFF)))
+                .append(Component.literal("Left-Click for Oil\n").withStyle(s -> s.withColor(0x555555)))
+                .append(Component.literal("\uF001").setStyle(keybindStyle))
+                .append(Component.literal(" ").withStyle(s -> s.withColor(0x55FFFF)))
+                .append(Component.literal("Right-Click for Meat").withStyle(s -> s.withColor(0x555555)));
+        String gudgeonComplete = NpcNameResolver.resolveNameplate(gudgeonSrc.getString());
+        expect(gudgeonComplete != null && gudgeonComplete.contains("Пескарь") && gudgeonComplete.contains("ЛКМ - масло"),
+                "30.12: Gudgeon gathering node resolves from catalog: " + gudgeonComplete);
+        Component gudgeonRu = NameplateStyler.apply(gudgeonSrc, gudgeonComplete);
+        expect(gudgeonRu != null
+                        && gudgeonRu.getString().contains("Пескарь")
+                        && gudgeonRu.getString().contains("Рыболовство Мин. Уровень: 1")
+                        && gudgeonRu.getString().contains("\uF000 ЛКМ - масло")
+                        && gudgeonRu.getString().contains("\uF001 ПКМ - мясо"),
+                "30.12: Gudgeon gathering node keeps both LMB/RMB icons and full translation: "
+                        + (gudgeonRu == null ? "null" : gudgeonRu.getString()));
+        expect(colorOf(gudgeonRu, "Пескарь") == 0x55FFFF
+                        && colorOf(gudgeonRu, "✔") == 0x55FF55
+                        && colorOf(gudgeonRu, "1") == 0xFFFFFF
+                        && colorOf(gudgeonRu, "ЛКМ") == 0x555555
+                        && colorOf(gudgeonRu, "ПКМ") == 0x555555,
+                "30.12: Gudgeon gathering node preserves source colors");
+        expect(TelemetrySender.serialize(gudgeonRu).stream()
+                        .filter(s -> s.text().equals("\uF000") || s.text().equals("\uF001"))
+                        .allMatch(s -> "minecraft:keybind".equals(s.font()) && "#FFFFFF".equals(s.color())),
+                "30.12: Gudgeon mouse icons preserve keybind font and white color");
+        Component gudgeonGlued = Component.empty()
+                .append(Component.literal("Gudgeon\n§a✔§f Ⓚ§7 Fishing Lv. Min: §f1\n\n").withStyle(s -> s.withColor(0x55FFFF)))
+                .append(Component.literal("\uF000").setStyle(keybindStyle))
+                .append(Component.literal("Left-Click for Oil\n").withStyle(s -> s.withColor(0x555555)))
+                .append(Component.literal("\uF001").setStyle(keybindStyle))
+                .append(Component.literal("Right-Click for Meat").withStyle(s -> s.withColor(0x555555)));
+        Component gudgeonGluedRu = NameplateStyler.apply(gudgeonGlued, gudgeonComplete);
+        expect(gudgeonGluedRu != null && gudgeonGluedRu.getString().contains("\uF000ЛКМ - масло")
+                        && gudgeonGluedRu.getString().contains("\uF001ПКМ - мясо"),
+                "30.12: Glued leading mouse icons also survive gathering node translation");
         expect(NpcNameplateCapture.captureKey(segments).equals("Party Finder Find a party or queue for a raid"),
                 "One nameplate produces one key including its description");
         var icon = Component.literal("\uF001").setStyle(Style.EMPTY.withFont(
@@ -183,9 +224,10 @@ public final class NpcNameplateTest {
                 "05.10: an icon header above the text does not cancel the nameplate translation");
         expect(TextEmojiUtils.activeLegacyCodes("§7").equals("§7") && TextEmojiUtils.activeLegacyCodes("§c§lA §7").equals("§7"),
                 "05.10: a replaced tooltip label keeps the colour code that stood before it");
-        Component autoPink = TextEmojiUtils.rebuildDialogue("Нажми [ПКМ] тут", java.util.List.of(), Style.EMPTY);
+        Component keepBase = TextEmojiUtils.rebuildDialogue("Нажми [ПКМ] тут", java.util.List.of(),
+                Style.EMPTY.withColor(0x00AAAA));
         Component ownGreen = TextEmojiUtils.rebuildDialogue("Нажми §a[ПКМ]§r тут", java.util.List.of(), Style.EMPTY);
-        expect(colorOf(autoPink, "[ПКМ]") == 0xFF55FF, "Brackets in a dialogue are pink by default");
+        expect(colorOf(keepBase, "[ПКМ]") == 0x00AAAA, "30.12: brackets in a dialogue keep base style instead of forced pink");
         expect(colorOf(ownGreen, "[ПКМ]") == 0x55FF55, "06.10: a colour set by the translator for brackets is kept");
         Component legacy = Component.literal("§6§lFast Travel\n§fWagon Driver\n").append(merchantIcon);
         Component styledLegacy = NameplateStyler.apply(legacy, "§6§lБыстрое Перемещение\n§fВозница");
@@ -207,6 +249,51 @@ public final class NpcNameplateTest {
         Component dimmedRu = NameplateStyler.apply(dimmedWithIcon, "§fНедоступный вариант");
         expect(colorOf(dimmedRu, "Недоступный") == 0x555555,
                 "A white icon cannot activate the color of an inactive caption");
+        Component wynnle = Component.empty()
+                .append(Component.literal("Type a ").withStyle(s -> s.withColor(0x55FFFF)))
+                .append(Component.literal("5-letter-long guess").withStyle(s -> s.withColor(0x55FFFF).withBold(true)))
+                .append(Component.literal(" in chat.\nA ").withStyle(s -> s.withColor(0xFFFFFF)))
+                .append(Component.literal("green").withStyle(s -> s.withColor(0x4FC24F)))
+                .append(Component.literal(" letter.\nAn ").withStyle(s -> s.withColor(0xFFFFFF)))
+                .append(Component.literal("orange").withStyle(s -> s.withColor(0xE6B43C)))
+                .append(Component.literal(" letter.\nA ").withStyle(s -> s.withColor(0xFFFFFF)))
+                .append(Component.literal("gray").withStyle(s -> s.withColor(0x888888)))
+                .append(Component.literal(" letter.").withStyle(s -> s.withColor(0xFFFFFF)));
+        Component wynnleRu = NameplateStyler.apply(wynnle,
+                "§bВведите §lслово из 5 букв§r§b в чат§f.\n§aЗелёная§f буква.\n§6Оранжевая§f буква.\n§7Серая§f буква.");
+        expect(colorOf(wynnleRu, "Зелёная") == 0x4FC24F
+                        && colorOf(wynnleRu, "Оранжевая") == 0xE6B43C
+                        && colorOf(wynnleRu, "Серая") == 0x888888,
+                "Multi-color explicit codes must match closest source RGB shades: green="
+                        + Integer.toHexString(colorOf(wynnleRu, "Зелёная"))
+                        + " orange=" + Integer.toHexString(colorOf(wynnleRu, "Оранжевая"))
+                        + " gray=" + Integer.toHexString(colorOf(wynnleRu, "Серая")));
+        expect(TelemetrySender.serialize(wynnleRu).stream().noneMatch(s -> s.text().contains("чат") && s.bold()),
+                "Explicit non-bold segment must clear inherited bold from word-index spread");
+        Component graniteSrc = Component.empty()
+                .append(Component.literal("Granite\n§7§a✔ §7").withStyle(s -> s.withColor(0xFFFFFF)))
+                .append(Component.literal("Ⓑ ").withStyle(s -> s.withColor(0xFFFFFF)))
+                .append(Component.literal("Mining Lv Min: §f10\n§7§c✖ §7Equipped Tool: §fPickaxe").withStyle(s -> s.withColor(0xAAAAAA)));
+        Component graniteRu = NameplateStyler.apply(graniteSrc,
+                "§fГранит\n§7§c✖ §fⒷ §7Горное Дело Мин. Уровень: §f10§7\n§c✖ §7Инструмент: §fКирка");
+        expect(graniteRu != null && graniteRu.getString().contains("✔") && graniteRu.getString().contains("✖"),
+                "Multi-mark gathering node must keep source ✔ and ✖ marks: " + (graniteRu == null ? "null" : graniteRu.getString()));
+        expect(colorOf(graniteRu, "✔") == 0x55FF55
+                        && colorOf(graniteRu, "✖") == 0xFF5555
+                        && colorOf(graniteRu, "10") == 0xFFFFFF
+                        && colorOf(graniteRu, "Кирка") == 0xFFFFFF
+                        && colorOf(graniteRu, "Горное Дело") == 0xAAAAAA,
+                "Gathering node must preserve ✔ green, ✖ red, level/tool white and label gray: "
+                        + "check=" + Integer.toHexString(colorOf(graniteRu, "✔"))
+                        + " cross=" + Integer.toHexString(colorOf(graniteRu, "✖"))
+                        + " lvl=" + Integer.toHexString(colorOf(graniteRu, "10"))
+                        + " tool=" + Integer.toHexString(colorOf(graniteRu, "Кирка")));
+        Component granitePlain = NameplateStyler.apply(graniteSrc,
+                "Гранит\n✖ Ⓑ Горное Дело Мин. Уровень: 10\n✖ Инструмент: Кирка");
+        expect(granitePlain != null && colorOf(granitePlain, "✔") == 0x55FF55
+                        && colorOf(granitePlain, "✖") == 0xFF5555
+                        && colorOf(granitePlain, "Кирка") == 0xFFFFFF,
+                "Even colorless gathering node translation must preserve ✔ green, ✖ red, and trailing white tool");
         System.out.println("NPC nameplate checks passed");
     }
 

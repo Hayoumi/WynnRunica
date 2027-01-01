@@ -17,7 +17,7 @@
     {
       "id": "dialogue-0002",
       "en": "What all these people are here for? Don't tell me you don't know about the Siegfried contest.",
-      "ru": "Не понимаешь, чего тут столько людей? Только не говори, что ты не знаешь про конкурс Зигфрида.",
+      "ru": "§r§fНе понимаешь, чего тут столько людей? Только не говори, что ты не знаешь про §r§bконкурс Зигфрида.§r§f",
       "speaker": "Excited Fan",
       "stage": "Stage 1"
     },
@@ -45,7 +45,7 @@
     {
       "id": "dialogue-0006",
       "en": "Huh? Oh, you want this ticket? No way, this one's mine. Go get your own at that little shop.",
-      "ru": "А? О, тебе этот билет нужен? Неа, этот мой. Иди бери себе свой вон в той лавке.",
+      "ru": "§r§fА? О, тебе §r§bэтот билет§r§f нужен? Неа, этот мой. Иди бери себе свой §r§bвон в той лавке§r§f.",
       "speaker": "Excited Fan",
       "stage": "Stage 1"
     },
@@ -402,14 +402,14 @@
     {
       "id": "dialogue-0057",
       "en": "Heh, you can even bring all three and you're practically guaranteed to win!",
-      "ru": "Хех, можешь даже принести все три - и победа тебе практически гарантирована!",
+      "ru": "§r§fХех, можешь даже §r§bпринести все три§r§f - и победа тебе практически гарантирована!",
       "speaker": "Сборщик билетов",
       "stage": "Stage 2"
     },
     {
       "id": "dialogue-0058",
       "en": "Here, take the ticket. Come back with your items and you'll be entered into the draw.",
-      "ru": "Вот, возьми билет. Возвращайся с предметами и сможешь участвовать в розыгрыше.",
+      "ru": "§r§fВот, возьми билет. §r§bВозвращайся с предметами§r§f и сможешь участвовать в розыгрыше.",
       "speaker": "Сборщик билетов",
       "stage": "Stage 2"
     },
@@ -444,14 +444,14 @@
     {
       "id": "dialogue-0063",
       "en": "Okay, I've entered you into the draw. The event's taking place at the Golden Eagle Theatre.",
-      "ru": "Так, теперь ты участвуешь в розыгрыше. Всё пройдёт в театре \"Золотой орёл\".",
+      "ru": "§r§fТак, теперь ты участвуешь в розыгрыше. Всё пройдёт в §r§bтеатре \"Золотой орёл\"§r§f.",
       "speaker": "Сборщик билетов",
       "stage": "Stage 3"
     },
     {
       "id": "dialogue-0064",
       "en": "Just turn toward the bank and follow the signs, the winner will be selected when everyone gets there.",
-      "ru": "Просто поверни к банку и иди по указателям, победителя выберут, когда все соберутся.",
+      "ru": "§r§fПросто поверни §r§bк банку и иди по указателям§r§f, победителя выберут, когда все соберутся.",
       "speaker": "Сборщик билетов",
       "stage": "Stage 3"
     },
@@ -549,7 +549,7 @@
     {
       "id": "dialogue-0078",
       "en": "<playername>, please head to the backstage area to my right for your adventure. Thank you everyone!!",
-      "ru": "<playername>, прошу, пройди за кулисы справа от меня, чтобы отправиться в приключение. Спасибо всем!!",
+      "ru": "§r§f<playername>, прошу, §r§bпройди за кулисы справа от меня§r§f, чтобы отправиться в приключение. Спасибо всем!!",
       "speaker": "Зигфрид",
       "stage": "Stage 4"
     },
@@ -570,7 +570,7 @@
     {
       "id": "dialogue-0081",
       "en": "And to get there, we'll ride in the great Siegfried Airship!",
-      "ru": "А чтобы добраться туда, мы полетим на великом дирижабле Зигфрида!",
+      "ru": "§r§fА чтобы добраться туда, мы полетим на великом §r§bдирижабле Зигфрида§r§f!",
       "speaker": "Зигфрид",
       "stage": "Stage 5"
     },
@@ -1305,7 +1305,7 @@
     {
       "id": "dialogue-0186",
       "en": "Look over there! Those must be fireworks to celebrate my victory!",
-      "ru": "Гляньте туда! Это, должно быть, фейерверк в честь моей победы!",
+      "ru": "§r§bГляньте туда! Это, должно быть, фейерверк в честь моей победы!§r§f",
       "speaker": "Зигфрид",
       "stage": "Stage 12"
     },
@@ -1333,7 +1333,7 @@
     {
       "id": "dialogue-0190",
       "en": "[+1 Scavenger Hunt Ticket]",
-      "ru": "[+1 Scavenger Hunt Ticket]",
+      "ru": "§r§d[+1 Scavenger Hunt Ticket]§r§f",
       "speaker": "Зигфрид",
       "stage": "Stage 2"
     },
@@ -1343,6 +1343,76 @@
       "ru": "§#FFAA00Новый квест: §#FFFF55The Hero of Gavel",
       "speaker": "",
       "stage": "Stage 2"
+    },
+    {
+      "id": "b5-dlg-0d98ce76b593",
+      "en": "Participating in the Siegfried Scavenger Hunt? If you are, the theatre's right behind me.",
+      "ru": "Участвуешь в охоте за сокровищами Зигфрида? Если да, театр прямо за моей спиной.",
+      "speaker": "Siegfried Agent",
+      "stage": ""
+    },
+    {
+      "id": "b5-dlg-261dc5691d48",
+      "en": "It's up at the airship docks - I'll teleport us there!",
+      "ru": "Он наверху, у причалов дирижаблей - я телепортирую нас туда!",
+      "speaker": "Siegfried",
+      "stage": ""
+    },
+    {
+      "id": "b5-dlg-0e8679815590",
+      "en": "How much lon- Oh, you brought the map! Thanks.",
+      "ru": "Сколько ещё ждать... О, ты принёс карту! Спасибо.",
+      "speaker": "Siegfried",
+      "stage": ""
+    },
+    {
+      "id": "b5-dlg-ba89423f867c",
+      "en": "Anyway, we're about to land now - be careful not to fall off!",
+      "ru": "Ладно, идём на посадку - смотри не свались!",
+      "speaker": "Siegfried",
+      "stage": ""
+    },
+    {
+      "id": "b5-dlg-d26746324620",
+      "en": "The path seems to be across those yellow shards, maybe we can cross them?",
+      "ru": "Похоже, путь лежит через те жёлтые осколки - может, сможем по ним перебраться?",
+      "speaker": "Gurix",
+      "stage": ""
+    },
+    {
+      "id": "b5-dlg-b605d61fb41d",
+      "en": "Good thing we got past that chasm! Let's keep going!",
+      "ru": "Хорошо, что преодолели эту пропасть! Идём дальше!",
+      "speaker": "Gurix",
+      "stage": ""
+    },
+    {
+      "id": "b5-dlg-3a89c14e2a63",
+      "en": "<playername>, are you sure you can't find a parachute , some sort of soft boots for me? The fall is certainly going to hurt quite a bit.",
+      "ru": "<playername>, точно не найдёшь для меня парашют или какие-нибудь мягкие сапоги? Падать отсюда точно будет очень больно.",
+      "speaker": "Gurix",
+      "stage": ""
+    },
+    {
+      "id": "b5-dlg-1560e75d1ce8",
+      "en": "What? I- I've been REPLACED?!",
+      "ru": "Что? М-меня ЗАМЕНИЛИ?!",
+      "speaker": "Gurix",
+      "stage": ""
+    },
+    {
+      "id": "b5-dlg-812a0b369e34",
+      "en": "Hah, don't mind that jokester over there. He does have an impressive costume though!",
+      "ru": "Ха, не обращай внимания на того шутника. Хотя костюмчик у него и правда впечатляющий!",
+      "speaker": "Siegfried",
+      "stage": ""
+    },
+    {
+      "id": "b5-dlg-41aa0760239d",
+      "en": "Even though it was your own mistake, I'll return you the emeralds you spent on the scavenger hunt.. and some more as compensation. That'll be.. [<num> Liquified Emeralds] !",
+      "ru": "Хоть ты и сам виноват, я верну тебе изумруды, потраченные на охоту за сокровищами... и докину сверху в качестве компенсации. Итого.. §3[<num> Жидких Изумрудов]§r!",
+      "speaker": "Siegfried",
+      "stage": ""
     }
   ],
   "objectives": [
@@ -1384,14 +1454,14 @@
     },
     {
       "id": "objective-0007",
-      "en": "Enter the perilous cave on the eastern edge of the Sky Islands with Siegfried at [1493, 104, -4805]",
-      "ru": "Войти с Зигфридом в опасную пещеру на восточном краю Небесных островов [1493, 104, -4805].",
+      "en": "Enter the perilous cave on the eastern edge of Sky Islands with Siegfried at [<num>, <num>, <num>]",
+      "ru": "Войдите вместе с Зигфридом в опасную пещеру на восточном краю Небесных островов [<num>, <num>, <num>]",
       "stage": "Stage 7"
     },
     {
       "id": "objective-0008",
-      "en": "Follow Siegfried through the cave on the eastern edge of the Sky Islands at [1493, 104, -4805]",
-      "ru": "Следовать за Зигфридом через пещеру на восточном краю Небесных островов [1493, 104, -4805].",
+      "en": "Follow Siegfried through the cave on the eastern edge of Sky Islands at [<num>, <num>, <num>]",
+      "ru": "Следуйте за Зигфридом через пещеру на восточном краю Небесных островов [<num>, <num>, <num>]",
       "stage": "Stage 8"
     },
     {
@@ -1459,6 +1529,20 @@
       "en": "???",
       "ru": "???",
       "stage": "Stage 22"
+    },
+    {
+      "id": "b5-obj-4c5519fdc9d6",
+      "en": "Find a way deeper into the cave and lead Siegfried there with you.",
+      "ru": "Найдите путь вглубь пещеры и проведите туда Зигфрида.",
+      "speaker": "",
+      "stage": ""
+    },
+    {
+      "id": "b5-obj-911f147db801",
+      "en": "Return to the cave on the eastern border of Sky Islands at [<num>, <num>, <num>]",
+      "ru": "Вернитесь к пещере на восточной границе Небесных островов [<num>, <num>, <num>]",
+      "speaker": "",
+      "stage": ""
     }
   ],
   "choices": []

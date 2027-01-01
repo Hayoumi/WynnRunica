@@ -65,8 +65,8 @@
     },
     {
       "id": "dialogue-0009",
-      "en": "Although... we have heard a couple of nasty rumors floating about - farmers disappearing from their houses and the such.",
-      "ru": "Хотя... до нас тут дошло несколько неприятных слухов - будто фермеры начали пропадать прямо из домов и всё такое.",
+      "en": "Although... we have heard a couple nasty rumours floating about - farmers disappearing from their houses and the such.",
+      "ru": "Хотя... до нас тут дошла пара неприятных слухов - будто фермеры начали пропадать прямо из домов и всё такое.",
       "speaker": "Cikal",
       "stage": "Stage 1"
     },
@@ -157,7 +157,7 @@
     {
       "id": "dialogue-0022",
       "en": "Go to the gert camp west of here and find out how they are doing all of this!",
-      "ru": "Сходи в лагерь гертов к западу отсюда и выясни, как именно они всё это проворачивают!",
+      "ru": "§r§bСходи в лагерь гертов к западу отсюда и выясни, как именно они всё это проворачивают!§r§f",
       "speaker": "Jitak",
       "stage": "Stage 2"
     },
@@ -234,7 +234,7 @@
     {
       "id": "dialogue-0033",
       "en": "There's a pumpkin farm near here at [-248, 37, -5425]... maybe you could get one from there?",
-      "ru": "Рядом есть тыквенная ферма, координаты [-248, 37, -5425]... Может, возьмёшь одну оттуда?",
+      "ru": "§r§fРядом есть тыквенная ферма, координаты §r§3[-248, 37, -5425]§r§f... Может, возьмёшь одну оттуда?",
       "speaker": "Jitak",
       "stage": "Stage 7"
     },
@@ -626,7 +626,7 @@
     {
       "id": "dialogue-0089",
       "en": "Okay, head over to the main camp at [-4, 33, -5516] and see if you can find the tunnel!",
-      "ru": "Ладно, отправляйся в главный лагерь [-4, 33, -5516] и попробуй найти туннель!",
+      "ru": "§r§fЛадно, отправляйся в главный лагерь §r§3[-4, 33, -5516]§r§f и попробуй найти туннель!",
       "speaker": "Jitak",
       "stage": "Stage 12"
     },
@@ -710,7 +710,7 @@
     {
       "id": "dialogue-0101",
       "en": "tell the chief what we heard! It might be time to fight back at the watch house!",
-      "ru": "Расскажи вождю, что мы слышали! Может, пора ударить в ответ по сторожке!",
+      "ru": "§r§bРасскажи вождю, что мы слышали! Может, пора ударить в ответ по сторожке!§r§f",
       "speaker": "Gert",
       "stage": "Stage 13"
     },
@@ -899,7 +899,7 @@
     {
       "id": "dialogue-0128",
       "en": "What would you like to do?",
-      "ru": "Что хотите сделать?",
+      "ru": "§r§7Что хотите сделать?§r§f",
       "speaker": "",
       "stage": "Stage 14"
     },
@@ -1048,6 +1048,13 @@
       "speaker": "",
       "stage": "",
       "kind": "dialogue"
+    },
+    {
+      "id": "b7-d-0001",
+      "en": "Why do you not eat?",
+      "ru": "Почему ты не есть?",
+      "stage": "",
+      "speaker": "Gert"
     }
   ],
   "objectives": [
@@ -1240,5 +1247,18 @@
       "kind": "objective"
     }
   ],
-  "choices": []
+  "choices": [
+    {
+      "id": "b7-c-0001",
+      "en": "CLICK TO LEAVE",
+      "ru": "НАЖМИТЕ, ЧТОБЫ ВЫЙТИ",
+      "stage": ""
+    },
+    {
+      "id": "b7-c-0002",
+      "en": "Confront Cikal about the Watch's actions.",
+      "ru": "Предъявить Сикалу за действия Стражи.",
+      "stage": ""
+    }
+  ]
 }

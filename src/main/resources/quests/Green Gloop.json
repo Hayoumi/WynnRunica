@@ -66,7 +66,7 @@
     {
       "id": "dialogue-0009",
       "en": "I'll need [8 Slimey Goo] since we'll need a big batch of drinks. If you help, I'll be sure to tell my friend, and he'll probably let you into his shop.",
-      "ru": "Мне нужно [8 Slimey Goo], потому что понадобится большая партия напитка. Если поможешь, я замолвлю словечко перед другом, и он, скорее всего, пустит тебя в свою лавку.",
+      "ru": "Мне нужно §3[8 Slimey Goo]§r, потому что понадобится большая партия напитка. Если поможешь, я замолвлю словечко перед другом, и он, скорее всего, пустит тебя в свою лавку.",
       "speaker": "Eluzterp",
       "stage": "Stage 1"
     },
@@ -100,15 +100,15 @@
     },
     {
       "id": "dialogue-0014",
-      "en": "Anyways, for me to make you a scooper you'll need to get [5 Soft Sand].",
-      "ru": "Короче, чтобы я сделал тебе сборник, принеси [5 Soft Sand].",
+      "en": "Anyways, for me to make you a scooper you'll need to get [<num> Soft Sand].",
+      "ru": "§r§fВ общем, чтобы я сделал тебе черпак, принеси §r§3[<num> Soft Sand]§r§f.",
       "speaker": "Yodbon",
       "stage": "Stage 2"
     },
     {
       "id": "dialogue-0015",
       "en": "Come back to me once you've gotten ahold of it. You can dig it up from those sand piles 'round the desert.",
-      "ru": "Вернёшься, когда добудешь. Копай вон те песчаные кучи по пустыне.",
+      "ru": "§r§fВернёшься, когда добудешь. §r§bКопай вон те песчаные кучи по пустыне.§r§f",
       "speaker": "Yodbon",
       "stage": "Stage 2"
     },
@@ -220,7 +220,7 @@
     {
       "id": "hub-alias-583d5a539e8f",
       "en": "I'll need [<num> Slimey Goo] since we'll need a big batch of drinks. If you help, I'll be sure to tell my friend, and he^ll probably let you into his shop.",
-      "ru": "Мне нужно [8 Slimey Goo], потому что понадобится большая партия напитка. Если поможешь, я замолвлю словечко перед другом, и он, скорее всего, пустит тебя в свою лавку.",
+      "ru": "Мне нужно §3[<num> Slimey Goo]§r, потому что понадобится большая партия напитка. Если поможешь, я замолвлю словечко перед другом, и он, скорее всего, пустит тебя в свою лавку.",
       "speaker": "",
       "stage": "",
       "kind": "dialogue"
@@ -232,6 +232,20 @@
       "speaker": "",
       "stage": "",
       "kind": "dialogue"
+    },
+    {
+      "id": "b7-d-0001",
+      "en": "Ah, you've got the scooper! Head into the cave now - remember, I need [<num> Slimey Goo] to make the drink!",
+      "ru": "А, черпак у тебя! Бегом в пещеру - помни, мне нужно §3[<num> Slimey Goo]§r, чтобы сварить напиток!",
+      "stage": "",
+      "speaker": "Eluzterp"
+    },
+    {
+      "id": "b7-d-0002",
+      "en": "You gotten me [<num> Soft Sand] yet? You can dig it up from all those sand piles 'round the desert.",
+      "ru": "Ты уже добыл для меня §3[<num> Soft Sand]§r? Его можно накопать из тех песчаных куч по всей пустыне.",
+      "stage": "",
+      "speaker": "Yodbon"
     }
   ],
   "objectives": [

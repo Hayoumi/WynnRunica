@@ -2847,7 +2847,7 @@
       "title": {
         "id": "title",
         "en": "Outworn Soldier's Gambit",
-        "ru": ""
+        "ru": "Гамбит Измотанного Солдата"
       },
       "lines": [
         {
@@ -2858,17 +2858,17 @@
         {
           "id": "line-002",
           "en": "§bRewards for Enabling",
-          "ru": "§bНаграды за Включение:"
+          "ru": "§bНаграды за включение:"
         },
         {
           "id": "line-003",
           "en": "§b- Reward Pulls: <num>",
-          "ru": "§b- §r§7Пуллов Награды: §f<num>§7"
+          "ru": "§b- §rПуллы наград: §f<num>§7"
         },
         {
           "id": "line-004",
           "en": "§b- Aspect Pulls: <num>",
-          "ru": "§b- §r§7Аспектных Пуллов: §f<num>§7"
+          "ru": "§b- §rПуллы аспектов: §f<num>§7"
         },
         {
           "id": "line-005",
@@ -2878,17 +2878,17 @@
         {
           "id": "line-006",
           "en": "§8more rewards next ones will give",
-          "ru": "§8больше наград дадут следующие"
+          "ru": "§8больше наград дадут следующие."
         },
         {
           "id": "line-007",
           "en": "§aClick to Enable",
-          "ru": "§aНажмите, чтобы Включить"
+          "ru": "§aНажмите, чтобы включить"
         },
         {
           "id": "line-008",
           "en": "§eClick to Disable",
-          "ru": "§eНажмите, чтобы Выключить"
+          "ru": "§eНажмите, чтобы выключить"
         },
         {
           "id": "line-009",
@@ -2899,6 +2899,46 @@
           "id": "line-010",
           "en": "§8Refreshes in <num> hour",
           "ru": "§8Обновится через §7<num> час<pl:|а|ов>"
+        },
+        {
+          "id": "gambit-fix-001",
+          "en": "Outworn Soldier's Gambit",
+          "ru": "Гамбит Измотанного Солдата"
+        },
+        {
+          "id": "gambit-fix-002",
+          "en": "Your spells cost at least <num>",
+          "ru": "Ваши заклинания расходуют минимум §f<num>§7"
+        },
+        {
+          "id": "gambit-fix-003",
+          "en": "mana",
+          "ru": "маны."
+        },
+        {
+          "id": "gambit-fix-004",
+          "en": "mana.",
+          "ru": "маны."
+        },
+        {
+          "id": "gambit-fix-005",
+          "en": "§8Refreshes in <num> minute",
+          "ru": "§8Обновится через §7<num> минут<pl:у|ы|>"
+        },
+        {
+          "id": "gambit-fix-006",
+          "en": "§8Refreshes in <num> minutes",
+          "ru": "§8Обновится через §7<num> минут<pl:у|ы|>"
+        },
+        {
+          "id": "gambit-fix-007",
+          "en": "§bRewards for Enabling:",
+          "ru": "§bНаграды за включение:"
+        },
+        {
+          "id": "gambit-fix-008",
+          "en": "§8more rewards next ones will give.",
+          "ru": "§8больше наград дадут следующие."
         }
       ]
     },
@@ -2917,7 +2957,7 @@
       "title": {
         "id": "title",
         "en": "Farsighted's Gambit",
-        "ru": ""
+        "ru": "Гамбит Дальнозоркого"
       },
       "lines": [
         {
@@ -2928,17 +2968,17 @@
         {
           "id": "line-002",
           "en": "§bRewards for Enabling",
-          "ru": "§bНаграды за Включение:"
+          "ru": "§bНаграды за включение:"
         },
         {
           "id": "line-003",
           "en": "§b- Reward Pulls: <num>",
-          "ru": "§b- §r§7Пуллов Награды: §f<num>§7"
+          "ru": "§b- §rПуллы наград: §f<num>§7"
         },
         {
           "id": "line-004",
           "en": "§b- Aspect Pulls: <num>",
-          "ru": "§b- §r§7Аспектных Пуллов: §f<num>§7"
+          "ru": "§b- §rПуллы аспектов: §f<num>§7"
         },
         {
           "id": "line-005",
@@ -2948,12 +2988,12 @@
         {
           "id": "line-006",
           "en": "§8more rewards next ones will give",
-          "ru": "§8больше наград дадут следующие"
+          "ru": "§8больше наград дадут следующие."
         },
         {
           "id": "line-007",
           "en": "§aClick to Enable",
-          "ru": "§aНажмите, чтобы Включить"
+          "ru": "§aНажмите, чтобы включить"
         },
         {
           "id": "line-008",
@@ -2968,7 +3008,52 @@
         {
           "id": "line-010",
           "en": "§eClick to Disable",
-          "ru": "§eНажмите, чтобы Выключить"
+          "ru": "§eНажмите, чтобы выключить"
+        },
+        {
+          "id": "gambit-fix-001",
+          "en": "Farsighted's Gambit",
+          "ru": "Гамбит Дальнозоркого"
+        },
+        {
+          "id": "gambit-fix-002",
+          "en": "You deal <num>% less damage to",
+          "ru": "Вы наносите на §f<num>%§7 меньше урона"
+        },
+        {
+          "id": "gambit-fix-003",
+          "en": "mobs that are <num> blocks or",
+          "ru": "мобам на расстоянии §f<num>§7 блоков"
+        },
+        {
+          "id": "gambit-fix-004",
+          "en": "less away from you",
+          "ru": "или ближе к вам."
+        },
+        {
+          "id": "gambit-fix-005",
+          "en": "less away from you.",
+          "ru": "или ближе к вам."
+        },
+        {
+          "id": "gambit-fix-006",
+          "en": "§8Refreshes in <num> minute",
+          "ru": "§8Обновится через §7<num> минут<pl:у|ы|>"
+        },
+        {
+          "id": "gambit-fix-007",
+          "en": "§8Refreshes in <num> minutes",
+          "ru": "§8Обновится через §7<num> минут<pl:у|ы|>"
+        },
+        {
+          "id": "gambit-fix-008",
+          "en": "§bRewards for Enabling:",
+          "ru": "§bНаграды за включение:"
+        },
+        {
+          "id": "gambit-fix-009",
+          "en": "§8more rewards next ones will give.",
+          "ru": "§8больше наград дадут следующие."
         }
       ]
     },
@@ -2987,7 +3072,7 @@
       "title": {
         "id": "title",
         "en": "Arcane Incontinent's Gambit",
-        "ru": ""
+        "ru": "Гамбит Расточителя Маны"
       },
       "lines": [
         {
@@ -2998,27 +3083,27 @@
         {
           "id": "line-002",
           "en": "Main Attacks now cost <num> mana",
-          "ru": "Основные атаки теперь стоят §f<num>§7 §7маны"
+          "ru": "Основные атаки расходуют §f<num>§7 маны"
         },
         {
           "id": "line-003",
           "en": "to use",
-          "ru": "для использования"
+          "ru": "за применение."
         },
         {
           "id": "line-004",
           "en": "§bRewards for Enabling",
-          "ru": "§bНаграды за Включение:"
+          "ru": "§bНаграды за включение:"
         },
         {
           "id": "line-005",
           "en": "§b- Reward Pulls: <num>",
-          "ru": "§b- §r§7Пуллов Награды: §f<num>§7"
+          "ru": "§b- §rПуллы наград: §f<num>§7"
         },
         {
           "id": "line-006",
           "en": "§b- Aspect Pulls: <num>",
-          "ru": "§b- §r§7Аспектных Пуллов: §f<num>§7"
+          "ru": "§b- §rПуллы аспектов: §f<num>§7"
         },
         {
           "id": "line-007",
@@ -3028,12 +3113,12 @@
         {
           "id": "line-008",
           "en": "§8more rewards next ones will give",
-          "ru": "§8больше наград дадут следующие"
+          "ru": "§8больше наград дадут следующие."
         },
         {
           "id": "line-009",
           "en": "§aClick to Enable",
-          "ru": "§aНажмите, чтобы Включить"
+          "ru": "§aНажмите, чтобы включить"
         },
         {
           "id": "line-010",
@@ -3043,7 +3128,42 @@
         {
           "id": "line-011",
           "en": "§eClick to Disable",
-          "ru": "§eНажмите, чтобы Выключить"
+          "ru": "§eНажмите, чтобы выключить"
+        },
+        {
+          "id": "gambit-fix-001",
+          "en": "Arcane Incontinent's Gambit",
+          "ru": "Гамбит Расточителя Маны"
+        },
+        {
+          "id": "gambit-fix-002",
+          "en": "to use.",
+          "ru": "за применение."
+        },
+        {
+          "id": "gambit-fix-003",
+          "en": "§8Refreshes in <num> minute",
+          "ru": "§8Обновится через §7<num> минут<pl:у|ы|>"
+        },
+        {
+          "id": "gambit-fix-004",
+          "en": "§8Refreshes in <num> minutes",
+          "ru": "§8Обновится через §7<num> минут<pl:у|ы|>"
+        },
+        {
+          "id": "gambit-fix-005",
+          "en": "§bRewards for Enabling:",
+          "ru": "§bНаграды за включение:"
+        },
+        {
+          "id": "gambit-fix-006",
+          "en": "§8more rewards next ones will give.",
+          "ru": "§8больше наград дадут следующие."
+        },
+        {
+          "id": "gambit-fix-007",
+          "en": "§cUn-ready to change",
+          "ru": "§cСнимите готовность, чтобы изменить"
         }
       ]
     },
@@ -3062,7 +3182,7 @@
       "title": {
         "id": "title",
         "en": "Dull Blade's Gambit",
-        "ru": ""
+        "ru": "Гамбит Тупого Клинка"
       },
       "lines": [
         {
@@ -3073,17 +3193,17 @@
         {
           "id": "line-002",
           "en": "§bRewards for Enabling",
-          "ru": "§bНаграды за Включение:"
+          "ru": "§bНаграды за включение:"
         },
         {
           "id": "line-003",
           "en": "§b- Reward Pulls: <num>",
-          "ru": "§b- §r§7Пуллов Награды: §f<num>§7"
+          "ru": "§b- §rПуллы наград: §f<num>§7"
         },
         {
           "id": "line-004",
           "en": "§b- Aspect Pulls: <num>",
-          "ru": "§b- §r§7Аспектных Пуллов: §f<num>§7"
+          "ru": "§b- §rПуллы аспектов: §f<num>§7"
         },
         {
           "id": "line-005",
@@ -3093,22 +3213,72 @@
         {
           "id": "line-006",
           "en": "§8more rewards next ones will give",
-          "ru": "§8больше наград дадут следующие"
+          "ru": "§8больше наград дадут следующие."
         },
         {
           "id": "line-007",
           "en": "§aClick to Enable",
-          "ru": "§aНажмите, чтобы Включить"
+          "ru": "§aНажмите, чтобы включить"
         },
         {
           "id": "line-008",
           "en": "§eClick to Disable",
-          "ru": "§eНажмите, чтобы Выключить"
+          "ru": "§eНажмите, чтобы выключить"
         },
         {
           "id": "line-009",
           "en": "§8Refreshes in <num> hour",
           "ru": "§8Обновится через §7<num> час<pl:|а|ов>"
+        },
+        {
+          "id": "gambit-fix-001",
+          "en": "Dull Blade's Gambit",
+          "ru": "Гамбит Тупого Клинка"
+        },
+        {
+          "id": "gambit-fix-002",
+          "en": "Your attacks cannot deal more",
+          "ru": "Одна ваша атака не может снять больше"
+        },
+        {
+          "id": "gambit-fix-003",
+          "en": "than <num>% of a mob's max",
+          "ru": "§f<num>%§7 макс. здоровья моба"
+        },
+        {
+          "id": "gambit-fix-004",
+          "en": "health per hit",
+          "ru": "за удар."
+        },
+        {
+          "id": "gambit-fix-005",
+          "en": "health per hit.",
+          "ru": "за удар."
+        },
+        {
+          "id": "gambit-fix-006",
+          "en": "§8Refreshes in <num> minute",
+          "ru": "§8Обновится через §7<num> минут<pl:у|ы|>"
+        },
+        {
+          "id": "gambit-fix-007",
+          "en": "§8Refreshes in <num> minutes",
+          "ru": "§8Обновится через §7<num> минут<pl:у|ы|>"
+        },
+        {
+          "id": "gambit-fix-008",
+          "en": "§bRewards for Enabling:",
+          "ru": "§bНаграды за включение:"
+        },
+        {
+          "id": "gambit-fix-009",
+          "en": "§8more rewards next ones will give.",
+          "ru": "§8больше наград дадут следующие."
+        },
+        {
+          "id": "gambit-fix-010",
+          "en": "§cUn-ready to change",
+          "ru": "§cСнимите готовность, чтобы изменить"
         }
       ]
     },
@@ -5911,7 +6081,7 @@
       "title": {
         "id": "title",
         "en": "Cursed Alchemist's Gambit",
-        "ru": ""
+        "ru": "Гамбит Проклятого Алхимика"
       },
       "lines": [
         {
@@ -5927,27 +6097,27 @@
         {
           "id": "line-003",
           "en": "consumables throughout the",
-          "ru": "расходников на протяжении"
+          "ru": "расходников за всё время"
         },
         {
           "id": "line-004",
           "en": "raid",
-          "ru": "рейда"
+          "ru": "рейда."
         },
         {
           "id": "line-005",
           "en": "§bRewards for Enabling",
-          "ru": "§bНаграды за Включение:"
+          "ru": "§bНаграды за включение:"
         },
         {
           "id": "line-006",
           "en": "§b- Reward Pulls: <num>",
-          "ru": "§b- §r§7Пуллов Награды: §f<num>§7"
+          "ru": "§b- §rПуллы наград: §f<num>§7"
         },
         {
           "id": "line-007",
           "en": "§b- Aspect Pulls: <num>",
-          "ru": "§b- §r§7Аспектных Пуллов: §f<num>§7"
+          "ru": "§b- §rПуллы аспектов: §f<num>§7"
         },
         {
           "id": "line-008",
@@ -5957,17 +6127,57 @@
         {
           "id": "line-009",
           "en": "§8more rewards next ones will give",
-          "ru": "§8больше наград дадут следующие"
+          "ru": "§8больше наград дадут следующие."
         },
         {
           "id": "line-010",
           "en": "§aClick to Enable",
-          "ru": "§aНажмите, чтобы Включить"
+          "ru": "§aНажмите, чтобы включить"
         },
         {
           "id": "line-011",
           "en": "§cUn-ready to change",
           "ru": "§cСнимите готовность, чтобы изменить"
+        },
+        {
+          "id": "gambit-fix-001",
+          "en": "Cursed Alchemist's Gambit",
+          "ru": "Гамбит Проклятого Алхимика"
+        },
+        {
+          "id": "gambit-fix-002",
+          "en": "raid.",
+          "ru": "рейда."
+        },
+        {
+          "id": "gambit-fix-003",
+          "en": "§8Refreshes in <num> hour",
+          "ru": "§8Обновится через §7<num> час<pl:|а|ов>"
+        },
+        {
+          "id": "gambit-fix-004",
+          "en": "§8Refreshes in <num> minute",
+          "ru": "§8Обновится через §7<num> минут<pl:у|ы|>"
+        },
+        {
+          "id": "gambit-fix-005",
+          "en": "§8Refreshes in <num> minutes",
+          "ru": "§8Обновится через §7<num> минут<pl:у|ы|>"
+        },
+        {
+          "id": "gambit-fix-006",
+          "en": "§bRewards for Enabling:",
+          "ru": "§bНаграды за включение:"
+        },
+        {
+          "id": "gambit-fix-007",
+          "en": "§8more rewards next ones will give.",
+          "ru": "§8больше наград дадут следующие."
+        },
+        {
+          "id": "gambit-fix-008",
+          "en": "§eClick to Disable",
+          "ru": "§eНажмите, чтобы выключить"
         }
       ]
     },
@@ -5985,7 +6195,7 @@
       "title": {
         "id": "title",
         "en": "Shattered Mortal's Gambit",
-        "ru": ""
+        "ru": "Гамбит Сломленного Смертного"
       },
       "lines": [
         {
@@ -5996,22 +6206,22 @@
         {
           "id": "line-002",
           "en": "raid",
-          "ru": "рейда"
+          "ru": "рейда."
         },
         {
           "id": "line-003",
           "en": "§bRewards for Enabling",
-          "ru": "§bНаграды за Включение:"
+          "ru": "§bНаграды за включение:"
         },
         {
           "id": "line-004",
           "en": "§b- Reward Pulls: <num>",
-          "ru": "§b- §r§7Пуллов Награды: §f<num>§7"
+          "ru": "§b- §rПуллы наград: §f<num>§7"
         },
         {
           "id": "line-005",
           "en": "§b- Aspect Pulls: <num>",
-          "ru": "§b- §r§7Аспектных Пуллов: §f<num>§7"
+          "ru": "§b- §rПуллы аспектов: §f<num>§7"
         },
         {
           "id": "line-006",
@@ -6021,17 +6231,67 @@
         {
           "id": "line-007",
           "en": "§8more rewards next ones will give",
-          "ru": "§8больше наград дадут следующие"
+          "ru": "§8больше наград дадут следующие."
         },
         {
           "id": "line-008",
           "en": "§aClick to Enable",
-          "ru": "§aНажмите, чтобы Включить"
+          "ru": "§aНажмите, чтобы включить"
         },
         {
           "id": "line-009",
           "en": "§eClick to Disable",
-          "ru": "§eНажмите, чтобы Выключить"
+          "ru": "§eНажмите, чтобы выключить"
+        },
+        {
+          "id": "gambit-fix-001",
+          "en": "Shattered Mortal's Gambit",
+          "ru": "Гамбит Сломленного Смертного"
+        },
+        {
+          "id": "gambit-fix-002",
+          "en": "Each time you die, deal <num>%",
+          "ru": "С каждой смертью вы наносите §f<num>%§7"
+        },
+        {
+          "id": "gambit-fix-003",
+          "en": "damage for the rest of the",
+          "ru": "урона до конца"
+        },
+        {
+          "id": "gambit-fix-004",
+          "en": "raid.",
+          "ru": "рейда."
+        },
+        {
+          "id": "gambit-fix-005",
+          "en": "§8Refreshes in <num> hour",
+          "ru": "§8Обновится через §7<num> час<pl:|а|ов>"
+        },
+        {
+          "id": "gambit-fix-006",
+          "en": "§8Refreshes in <num> minute",
+          "ru": "§8Обновится через §7<num> минут<pl:у|ы|>"
+        },
+        {
+          "id": "gambit-fix-007",
+          "en": "§8Refreshes in <num> minutes",
+          "ru": "§8Обновится через §7<num> минут<pl:у|ы|>"
+        },
+        {
+          "id": "gambit-fix-008",
+          "en": "§bRewards for Enabling:",
+          "ru": "§bНаграды за включение:"
+        },
+        {
+          "id": "gambit-fix-009",
+          "en": "§8more rewards next ones will give.",
+          "ru": "§8больше наград дадут следующие."
+        },
+        {
+          "id": "gambit-fix-010",
+          "en": "§cUn-ready to change",
+          "ru": "§cСнимите готовность, чтобы изменить"
         }
       ]
     },
@@ -6049,7 +6309,7 @@
       "title": {
         "id": "title",
         "en": "Anemic's Gambit",
-        "ru": ""
+        "ru": "Гамбит Анемика"
       },
       "lines": [
         {
@@ -6060,27 +6320,27 @@
         {
           "id": "line-002",
           "en": "You cannot heal more than <num>%",
-          "ru": "Нельзя восстановить более §f<num>%§7"
+          "ru": "Нельзя восстановить больше §f<num>%§7"
         },
         {
           "id": "line-003",
           "en": "max health over <num> second",
-          "ru": "макс. здоровья за §f<num>§7 §7секунд<pl:у|ы|>"
+          "ru": "макс. здоровья за §f<num>§7 секунд<pl:у|ы|>."
         },
         {
           "id": "line-004",
           "en": "§bRewards for Enabling",
-          "ru": "§bНаграды за Включение:"
+          "ru": "§bНаграды за включение:"
         },
         {
           "id": "line-005",
           "en": "§b- Reward Pulls: <num>",
-          "ru": "§b- §r§7Пуллов Награды: §f<num>§7"
+          "ru": "§b- §rПуллы наград: §f<num>§7"
         },
         {
           "id": "line-006",
           "en": "§b- Aspect Pulls: <num>",
-          "ru": "§b- §r§7Аспектных Пуллов: §f<num>§7"
+          "ru": "§b- §rПуллы аспектов: §f<num>§7"
         },
         {
           "id": "line-007",
@@ -6090,17 +6350,67 @@
         {
           "id": "line-008",
           "en": "§8more rewards next ones will give",
-          "ru": "§8больше наград дадут следующие"
+          "ru": "§8больше наград дадут следующие."
         },
         {
           "id": "line-009",
           "en": "§aClick to Enable",
-          "ru": "§aНажмите, чтобы Включить"
+          "ru": "§aНажмите, чтобы включить"
         },
         {
           "id": "line-010",
           "en": "§cUn-ready to change",
           "ru": "§cСнимите готовность, чтобы изменить"
+        },
+        {
+          "id": "gambit-fix-001",
+          "en": "Anemic's Gambit",
+          "ru": "Гамбит Анемика"
+        },
+        {
+          "id": "gambit-fix-002",
+          "en": "max health over <num> second.",
+          "ru": "макс. здоровья за §f<num>§7 секунд<pl:у|ы|>."
+        },
+        {
+          "id": "gambit-fix-003",
+          "en": "max health over <num> seconds",
+          "ru": "макс. здоровья за §f<num>§7 секунд<pl:у|ы|>."
+        },
+        {
+          "id": "gambit-fix-004",
+          "en": "max health over <num> seconds.",
+          "ru": "макс. здоровья за §f<num>§7 секунд<pl:у|ы|>."
+        },
+        {
+          "id": "gambit-fix-005",
+          "en": "§8Refreshes in <num> hour",
+          "ru": "§8Обновится через §7<num> час<pl:|а|ов>"
+        },
+        {
+          "id": "gambit-fix-006",
+          "en": "§8Refreshes in <num> minute",
+          "ru": "§8Обновится через §7<num> минут<pl:у|ы|>"
+        },
+        {
+          "id": "gambit-fix-007",
+          "en": "§8Refreshes in <num> minutes",
+          "ru": "§8Обновится через §7<num> минут<pl:у|ы|>"
+        },
+        {
+          "id": "gambit-fix-008",
+          "en": "§bRewards for Enabling:",
+          "ru": "§bНаграды за включение:"
+        },
+        {
+          "id": "gambit-fix-009",
+          "en": "§8more rewards next ones will give.",
+          "ru": "§8больше наград дадут следующие."
+        },
+        {
+          "id": "gambit-fix-010",
+          "en": "§eClick to Disable",
+          "ru": "§eНажмите, чтобы выключить"
         }
       ]
     },
@@ -6118,7 +6428,7 @@
       "title": {
         "id": "title",
         "en": "Famished's Gambit",
-        "ru": ""
+        "ru": "Гамбит Голодного"
       },
       "lines": [
         {
@@ -6129,17 +6439,17 @@
         {
           "id": "line-002",
           "en": "§bRewards for Enabling",
-          "ru": "§bНаграды за Включение:"
+          "ru": "§bНаграды за включение:"
         },
         {
           "id": "line-003",
           "en": "§b- Reward Pulls: <num>",
-          "ru": "§b- §r§7Пуллов Награды: §f<num>§7"
+          "ru": "§b- §rПуллы наград: §f<num>§7"
         },
         {
           "id": "line-004",
           "en": "§b- Aspect Pulls: <num>",
-          "ru": "§b- §r§7Аспектных Пуллов: §f<num>§7"
+          "ru": "§b- §rПуллы аспектов: §f<num>§7"
         },
         {
           "id": "line-005",
@@ -6149,17 +6459,77 @@
         {
           "id": "line-006",
           "en": "§8more rewards next ones will give",
-          "ru": "§8больше наград дадут следующие"
+          "ru": "§8больше наград дадут следующие."
         },
         {
           "id": "line-007",
           "en": "§aClick to Enable",
-          "ru": "§aНажмите, чтобы Включить"
+          "ru": "§aНажмите, чтобы включить"
         },
         {
           "id": "line-008",
           "en": "§cUn-ready to change",
           "ru": "§cСнимите готовность, чтобы изменить"
+        },
+        {
+          "id": "gambit-fix-001",
+          "en": "Famished's Gambit",
+          "ru": "Гамбит Голодного"
+        },
+        {
+          "id": "gambit-fix-002",
+          "en": "You have <num> less Raid Buff",
+          "ru": "На §f<num>§7 вариант рейдового усиления"
+        },
+        {
+          "id": "gambit-fix-003",
+          "en": "choice.",
+          "ru": "меньше."
+        },
+        {
+          "id": "gambit-fix-004",
+          "en": "choice",
+          "ru": "меньше."
+        },
+        {
+          "id": "gambit-fix-005",
+          "en": "choices.",
+          "ru": "меньше."
+        },
+        {
+          "id": "gambit-fix-006",
+          "en": "choices",
+          "ru": "меньше."
+        },
+        {
+          "id": "gambit-fix-007",
+          "en": "§8Refreshes in <num> hour",
+          "ru": "§8Обновится через §7<num> час<pl:|а|ов>"
+        },
+        {
+          "id": "gambit-fix-008",
+          "en": "§8Refreshes in <num> minute",
+          "ru": "§8Обновится через §7<num> минут<pl:у|ы|>"
+        },
+        {
+          "id": "gambit-fix-009",
+          "en": "§8Refreshes in <num> minutes",
+          "ru": "§8Обновится через §7<num> минут<pl:у|ы|>"
+        },
+        {
+          "id": "gambit-fix-010",
+          "en": "§bRewards for Enabling:",
+          "ru": "§bНаграды за включение:"
+        },
+        {
+          "id": "gambit-fix-011",
+          "en": "§8more rewards next ones will give.",
+          "ru": "§8больше наград дадут следующие."
+        },
+        {
+          "id": "gambit-fix-012",
+          "en": "§eClick to Disable",
+          "ru": "§eНажмите, чтобы выключить"
         }
       ]
     },
@@ -7120,7 +7490,7 @@
       "title": {
         "id": "title",
         "en": "§7Pets<em>",
-        "ru": ""
+        "ru": "§#FFAA00§lПитомцы<em>"
       },
       "lines": [
         {

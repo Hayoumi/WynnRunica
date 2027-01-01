@@ -86,8 +86,8 @@
     },
     {
       "id": "dialogue-0012",
-      "en": "It's so nice that the Caritats are donating all of these supplies to the struggling people in the forest.",
-      "ru": "Как же здорово, что Каритаты отдают все эти припасы нуждающимся людям в лесу.",
+      "en": "It's so kind of the Caritats to donate these supplies to the struggling people in the forest.",
+      "ru": "Как же благородно со стороны Каритатов пожертвовать эти припасы бедствующим жителям леса.",
       "speaker": "Maid",
       "stage": "Stage 3"
     },
@@ -380,8 +380,8 @@
     },
     {
       "id": "dialogue-0054",
-      "en": "Wait, you got it from my STUDY?! You...you idiot! Do you have any idea what you stupidly, yet inadvertently have done?! You must NEVER go in my study!!",
-      "ru": "Погоди, ты взял её из моего КАБИНЕТА?! Ты... ты идиот! Ты вообще понимаешь, что по глупости натворил, пусть и не нарочно?! Тебе НИКОГДА нельзя туда входить!!",
+      "en": "Wait, you got it from my STUDY?! You... You idiot! Do you have any idea what you have done?! You must NEVER go in my study !!",
+      "ru": "Постой, ты взял это из моего КАБИНЕТА?! Ты... идиот! Ты хоть понимаешь, что натворил?! Тебе НИКОГДА нельзя заходить в мой кабинет!!",
       "speaker": "Mr. Caritat",
       "stage": "Stage 11"
     },
@@ -780,16 +780,51 @@
     {
       "id": "dialogue-u2611-216",
       "en": "THAT WHICH STARTED THIS WAR SHALL RISE ONCE MORE. FROM THE REALM OF SHADOWS, DECEIT AND PAIN.",
-      "ru": "ТО, ЧТО НАЧАЛО ВОЙНУ, ПОДНИМЕТСЯ ВНОВЬ. ИЗ МИРА ТЕНЕЙ, ОБМАНА И БОЛИ.",
+      "ru": "ТО, ЧТО НАЧАЛО §dВОЙНУ§r, ПОДНИМЕТСЯ ВНОВЬ. ИЗ §dМИРА ТЕНЕЙ§r, ОБМАНА И БОЛИ.",
       "speaker": "Mr. Caritat",
       "stage": "Stage 15"
     },
     {
       "id": "dialogue-u2611-217",
       "en": "FOREVER TRAPPED, FROM WHENCE IT CAME. THROUGH THE WEAK POINT BETWEEN REALMS IT. SHALL. RISE. AGAIN!",
-      "ru": "НАВЕКИ ЗАПЕРТОЕ ТАМ, ОТКУДА ПРИШЛО. ЧЕРЕЗ СЛАБОЕ МЕСТО МЕЖ МИРАМИ ОНО. СНОВА. ПОДНИМЕТСЯ!",
+      "ru": "НАВЕКИ §dЗАПЕРТОЕ§r ТАМ, ОТКУДА ПРИШЛО. ЧЕРЕЗ СЛАБОЕ МЕСТО МЕЖ §dМИРАМИ§r ОНО. СНОВА. §dПОДНИМЕТСЯ§r!",
       "speaker": "Mr. Caritat",
       "stage": "Stage 15"
+    },
+    {
+      "id": "b5-dlg-4664e04ebc5c",
+      "en": "Come on, Timmy. Mr. Caritat is crazily sweet. I doubt he'd be upset, even if you'd thrown it down there on purpose.",
+      "ru": "Да брось, Тимми. Мистер Каритат - сама доброта. Вряд ли он расстроится, даже если бы ты бросил её туда нарочно.",
+      "speaker": "Maid",
+      "stage": ""
+    },
+    {
+      "id": "b5-dlg-a9c7d8222b69",
+      "en": "Do you wish to enter the mansion again?",
+      "ru": "Хотите снова войти в особняк?",
+      "speaker": "",
+      "stage": ""
+    },
+    {
+      "id": "b5-dlg-fce0c0ca226f",
+      "en": "Never, never!! That study is off-limits to everyone, even your mother! If I had known back then, I'd... I'd have... urgh...",
+      "ru": "Никогда, никогда!! В этот кабинет нет хода никому, даже твоей матери! Знай я тогда, я бы... я бы... ургх...",
+      "speaker": "Mr. Caritat",
+      "stage": ""
+    },
+    {
+      "id": "b5-dlg-89f5ee59e5f1",
+      "en": "I don't think it's wise you enter the mansion ever again...",
+      "ru": "Не думаю, что тебе стоит когда-либо ещё входить в этот особняк...",
+      "speaker": "Atisun",
+      "stage": ""
+    },
+    {
+      "id": "p5-dlg-8bf7fb1c47b8",
+      "en": "I've forgotten, where should I look for my Library Key?",
+      "ru": "Я забыл, где мне искать мой ключ от библиотеки?",
+      "speaker": "Timmy",
+      "stage": ""
     }
   ],
   "objectives": [
@@ -819,8 +854,8 @@
     },
     {
       "id": "objective-0005",
-      "en": "Enter the library of Caritat Mansion.",
-      "ru": "Войти в библиотеку особняка Каритат.",
+      "en": "Explore the library of Caritat Mansion",
+      "ru": "Осмотрите библиотеку особняка Каритата",
       "stage": "Stage 5"
     },
     {
@@ -1068,7 +1103,85 @@
       "en": "Speak to the people who haven't fled from the disaster",
       "ru": "Поговорить с теми, кто ещё не бежал от бедствия.",
       "stage": "Stage 11"
+    },
+    {
+      "id": "b5-obj-2162467944eb",
+      "en": "Speak to Atisun in front of Caritat Mansion at [<num>, <num>, <num>]",
+      "ru": "Поговорите с Атисуном перед особняком Каритата [<num>, <num>, <num>]",
+      "speaker": "",
+      "stage": ""
+    },
+    {
+      "id": "b5-obj-3b232aec18ee",
+      "en": "Enter Caritat Mansion",
+      "ru": "Войдите в особняк Каритата",
+      "speaker": "",
+      "stage": ""
+    },
+    {
+      "id": "b5-obj-7f1001f76244",
+      "en": "Enter the hole in the wall at [<num>, <num>, <num>]",
+      "ru": "Залезьте в пролом в стене [<num>, <num>, <num>]",
+      "speaker": "",
+      "stage": ""
+    },
+    {
+      "id": "b5-obj-5f0806aaf2af",
+      "en": "Return the spoon from the fireplace to the Kitchen",
+      "ru": "Верните ложку из камина на кухню",
+      "speaker": "",
+      "stage": ""
+    },
+    {
+      "id": "b5-obj-07e02539642d",
+      "en": "Look around the study at [<num>, <num>, <num>]",
+      "ru": "Осмотрите кабинет [<num>, <num>, <num>]",
+      "speaker": "",
+      "stage": ""
+    },
+    {
+      "id": "b5-obj-8e68ab2deaf1",
+      "en": "Look around the chandelier at the stairs.",
+      "ru": "Осмотрите люстру у лестницы.",
+      "speaker": "",
+      "stage": ""
+    },
+    {
+      "id": "b5-obj-27973b374603",
+      "en": "Learn the origins of the Caritat Mansion",
+      "ru": "Узнайте историю особняка Каритата",
+      "speaker": "",
+      "stage": ""
     }
   ],
-  "choices": []
+  "choices": [
+    {
+      "id": "b5-ch-f64dc22c9dca",
+      "en": "No, stay away.",
+      "ru": "Нет, держаться подальше.",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b5-ch-0dbed8713cc3",
+      "en": "Yes, enter the mansion.",
+      "ru": "Да, войти в особняк.",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b5-ch-ddda692997ee",
+      "en": "Can you give me the rundown again?",
+      "ru": "Можешь ещё раз вкратце пересказать?",
+      "speaker": "Choice",
+      "stage": ""
+    },
+    {
+      "id": "b5-ch-1d66c8df7c56",
+      "en": "That was all.",
+      "ru": "На этом всё.",
+      "speaker": "Choice",
+      "stage": ""
+    }
+  ]
 }

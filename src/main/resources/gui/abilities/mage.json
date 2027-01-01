@@ -13,12 +13,12 @@
         {
           "id": "description-02",
           "en": "§7and become stronger as they",
-          "ru": "§7и становятся сильнее по мере"
+          "ru": "§7и становятся сильнее, исцеляя"
         },
         {
           "id": "description-03",
           "en": "§7heal. §8(Support, Buffs)",
-          "ru": "§7того, как лечат. §8(Поддержка, Баффы)"
+          "ru": "§7их. §8(Поддержка, Усиления)"
         }
       ],
       "id": "priest"
@@ -30,7 +30,7 @@
         {
           "id": "description-01",
           "en": "§7§7Riftwalkers bend time and",
-          "ru": "§7Странники Разлома гнут время и"
+          "ru": "§7Странники Разлома искажают время и"
         },
         {
           "id": "description-02",
@@ -40,12 +40,12 @@
         {
           "id": "description-03",
           "en": "§7fights drag on. §8(Mobility,",
-          "ru": "§7по мере затягивания боёв. §8(Мобильность,"
+          "ru": "§7в затяжных боях. §8(Мобильность,"
         },
         {
           "id": "description-04",
           "en": "§8Stack Damage)",
-          "ru": "§8Урон по Стаку)"
+          "ru": "§8Накопление Урона)"
         }
       ],
       "id": "blitz"
@@ -57,17 +57,17 @@
         {
           "id": "description-01",
           "en": "§7§7Arcanists cause destructive",
-          "ru": "§7Арканисты наносят разрушительный"
+          "ru": "§7Арканисты сеют разрушение"
         },
         {
           "id": "description-02",
           "en": "§7damage and chaos. §8(Burst",
-          "ru": "§7урон и создают хаос. §8(Взрывной урон,"
+          "ru": "§7и хаос. §8(Взрывной"
         },
         {
           "id": "description-03",
           "en": "§8Damage, Mana)",
-          "ru": "§8Урон, Мана)"
+          "ru": "§8урон, Мана)"
         }
       ],
       "id": "arcane"
@@ -192,7 +192,7 @@
       "description": [
         {
           "en": "§8§8Improve your §nMain Attack§8's damage",
-          "ru": "§8Улучшает урон §nОсновной Атаки§r§8",
+          "ru": "§8Усиливает урон §nОсновной Атаки§8",
           "id": "descriptio-001"
         },
         {
@@ -263,7 +263,7 @@
         },
         {
           "en": "§7Required Ability: §fMeteor",
-          "ru": "§7Требуется Способность: §fМетеор",
+          "ru": "§7Требуется способность: §fМетеор",
           "id": "descriptio-002"
         }
       ],
@@ -393,7 +393,7 @@
         },
         {
           "en": "§cUnlocking will block:",
-          "ru": "§cОткроет, но заблокирует:",
+          "ru": "§cОткрытие заблокирует:",
           "id": "descriptio-003"
         },
         {
@@ -533,7 +533,7 @@
       "description": [
         {
           "en": "§cUnlocking will block:",
-          "ru": "§cОткроет, но заблокирует:",
+          "ru": "§cОткрытие заблокирует:",
           "id": "descriptio-001"
         },
         {
@@ -699,7 +699,7 @@
         },
         {
           "en": "§7Required Ability: §fTeleport",
-          "ru": "§7Требуется Способность: §fТелепорт",
+          "ru": "§7Требуется способность: §fТелепорт",
           "id": "descriptio-002"
         }
       ],
@@ -1249,7 +1249,7 @@
         },
         {
           "en": "§7Required Ability: §fHeal",
-          "ru": "§7Требуется Способность: §fЛечение",
+          "ru": "§7Требуется способность: §fЛечение",
           "id": "descriptio-006"
         },
         {
@@ -1293,6 +1293,16 @@
           "en": "§7Ability Points: §f<num>",
           "ru": "§7Очки Способностей: §f<num>",
           "id": "propertie-004"
+        },
+        {
+          "en": "§c<em> §7Total Damage: §f<num>% §8(of your DPS, per hit)",
+          "ru": "§c<em> §7Общий Урон: §f<num>% §8(от вашего DPS, за удар)",
+          "id": "api-tot-hit"
+        },
+        {
+          "en": "§d<em> §7Duration: §f<num>s",
+          "ru": "§d<em> §7Длительность: §f<num>с",
+          "id": "api-dur"
         }
       ],
       "requirements": [
@@ -1443,7 +1453,7 @@
         },
         {
           "en": "§7Required Ability: §fTeleport",
-          "ru": "§7Требуется Способность: §fТелепорт",
+          "ru": "§7Требуется способность: §fТелепорт",
           "id": "descriptio-004"
         }
       ],
@@ -1530,7 +1540,7 @@
         },
         {
           "en": "§7Required Ability: §fMeteor",
-          "ru": "§7Требуется Способность: §fМетеор",
+          "ru": "§7Требуется способность: §fМетеор",
           "id": "descriptio-003"
         },
         {
@@ -1638,7 +1648,7 @@
         },
         {
           "en": "§cUnlocking will block:",
-          "ru": "§cОткроет, но заблокирует:",
+          "ru": "§cОткрытие заблокирует:",
           "id": "descriptio-005"
         },
         {
@@ -1648,7 +1658,7 @@
         },
         {
           "en": "§7Required Ability: §fMeteor",
-          "ru": "§7Требуется Способность: §fМетеор",
+          "ru": "§7Требуется способность: §fМетеор",
           "id": "descriptio-010"
         },
         {
@@ -1769,17 +1779,17 @@
         },
         {
           "en": "§7to §f<num> §bDistortion §#D599FF<em>§7 per §f<num>s§7.",
-          "ru": "§7до §f<num> §bИскажения §#D599FF<em>§7 за §f<num>с§7.",
+          "ru": "§7до §f<abs> §bИскажения §#D599FF<em>§7 за §f<num>с§7.",
           "id": "descriptio-002"
         },
         {
           "en": "§7Each §bDistortion §#D599FF<em>§7 gives §f<num>§7 Raw Damage",
-          "ru": "§7Каждая единица §bИскажения §#D599FF<em>§7 даёт §f<num>§7 к Чистому Урону.",
+          "ru": "§7Каждая единица §bИскажения §#D599FF<em>§7 даёт §f<abs>§7 к Чистому Урону",
           "id": "descriptio-003"
         },
         {
           "en": "§7and decays at a rate of §f<num>§7 per second,",
-          "ru": "§7Искажение убывает: §f<num>§7 в секунду,",
+          "ru": "§7и спадает со скоростью §f<abs>§7 в секунду,",
           "id": "descriptio-004"
         },
         {
@@ -1794,7 +1804,7 @@
         },
         {
           "en": "§7Required Ability: §fEtheric Slash",
-          "ru": "§7Требуется Способность: §fЭфирный Разрез",
+          "ru": "§7Требуется способность: §fЭфирный Разрез",
           "id": "descriptio-007"
         },
         {
@@ -1865,12 +1875,12 @@
       "description": [
         {
           "en": "§7§7Casting §nTeleport§7 while sneaking places an",
-          "ru": "§7§nТелепорт§7 в приседе оставляет на вашем",
+          "ru": "§7Применение §nТелепорта§7 в приседе оставляет",
           "id": "descriptio-001"
         },
         {
           "en": "§7§7ethereal image of yourself at your location.",
-          "ru": "§7месте ваш эфирный образ.",
+          "ru": "§7на вашем месте ваш эфирный образ.",
           "id": "descriptio-002"
         },
         {
@@ -1885,7 +1895,7 @@
         },
         {
           "en": "§7Required Ability: §fTeleport",
-          "ru": "§7Требуется Способность: §fТелепорт",
+          "ru": "§7Требуется способность: §fТелепорт",
           "id": "descriptio-005"
         }
       ],
@@ -1956,7 +1966,7 @@
       "description": [
         {
           "en": "§8§8§nMeteor§8, §nIce Snake§8, and §nEtheric Slash§8 will add §7<num>§8 Mana to",
-          "ru": "§7§nМетеор§7, §nЛедяная Змея§7 и §nЭфирный Разрез§7 добавляют §f<num>§7 Маны в",
+          "ru": "§7§nМетеор§7, §nЛедяная Змея§7 и §nЭфирный Разрез§7 добавляют §f<abs>§7 Маны в",
           "id": "descriptio-001"
         },
         {
@@ -1966,22 +1976,22 @@
         },
         {
           "en": "§7Frozen Tornado and Meteor Shower will add <num> Mana.",
-          "ru": "§7§nЛедяной Торнадо§7 и §nМетеоритный Дождь§7 добавляют §f<num>§7 Маны.",
+          "ru": "§7§nЛедяной Торнадо§7 и §nМетеоритный Дождь§7 добавляют §f<abs>§7 Маны.",
           "id": "descriptio-003"
         },
         {
           "en": "§7§7§nHeal§7 will now transfer the contents of your",
-          "ru": "§7§nЛечение§7 больше не лечит, а переводит содержимое",
+          "ru": "§7§nЛечение§7 переводит содержимое вашего",
           "id": "descriptio-004"
         },
         {
           "en": "§7§bMana Bank ✺§7 into usable Mana instead of healing.",
-          "ru": "§bБанка Маны ✺§7 в вашу ману.",
+          "ru": "§bБанка Маны ✺§7 в доступную ману вместо лечения.",
           "id": "descriptio-005"
         },
         {
           "en": "§cUnlocking will block:",
-          "ru": "§cОткроет, но заблокирует:",
+          "ru": "§cОткрытие заблокирует:",
           "id": "descriptio-006"
         },
         {
@@ -1991,7 +2001,7 @@
         },
         {
           "en": "§7Required Ability: §fHeal",
-          "ru": "§7Требуется Способность: §fЛечение",
+          "ru": "§7Требуется способность: §fЛечение",
           "id": "descriptio-010"
         },
         {
@@ -2240,7 +2250,7 @@
         },
         {
           "en": "§7Required Ability: §fHeal",
-          "ru": "§7Требуется Способность: §fЛечение",
+          "ru": "§7Требуется способность: §fЛечение",
           "id": "descriptio-002"
         }
       ],
@@ -2316,7 +2326,7 @@
         },
         {
           "en": "§7For every §f<num>§7 §bDistortion §#D599FF<em>§7, the tornado gains",
-          "ru": "§7За каждые §f<num>§r§7 §bИскажения§r§7 <em>§7 торнадо получает",
+          "ru": "§7За §f<abs>§7 ед. §bИскажения §#D599FF<em>§7 торнадо получает",
           "id": "descriptio-003"
         },
         {
@@ -2326,14 +2336,14 @@
         },
         {
           "en": "§7Required Ability: §fDistortion",
-          "ru": "§7Требуется Способность: §fИскажение",
+          "ru": "§7Требуется способность: §fИскажение",
           "id": "descriptio-005"
         }
       ],
       "properties": [
         {
           "en": "§f<num>§8 §3<em> §7Area of Effect and §f<num>%§8 §c<em> §7Damage.",
-          "ru": "§7§f<num>§8 <em> §7Зону Поражения и §f<num>%§8 <em> §7Урона.",
+          "ru": "§7§f<num>§8 <em> §7к Зоне Поражения и §f<num>%§8 <em> §7к Урону.",
           "id": "propertie-001"
         },
         {
@@ -2444,7 +2454,7 @@
         },
         {
           "en": "§7Required Ability: §fIce Snake",
-          "ru": "§7Требуется Способность: §fЛедяная Змея",
+          "ru": "§7Требуется способность: §fЛедяная Змея",
           "id": "descriptio-004"
         }
       ],
@@ -2544,7 +2554,7 @@
         },
         {
           "en": "§7Required Ability: §fHeal",
-          "ru": "§7Требуется Способность: §fЛечение",
+          "ru": "§7Требуется способность: §fЛечение",
           "id": "descriptio-003"
         }
       ],
@@ -2609,7 +2619,7 @@
         },
         {
           "en": "§7to §f<num> §bDistortion §#D599FF<em>§7 per §f<num>s§7.",
-          "ru": "§7§f<num>§r§7 §bИскажения§r§7 <em> за §f§f<num>с§7.§r§7",
+          "ru": "§7§f<abs>§7 §bИскажения §#D599FF<em>§7 за §f<num>с§7.",
           "id": "descriptio-002"
         },
         {
@@ -2619,7 +2629,7 @@
         },
         {
           "en": "§7Required Ability: §fDistortion",
-          "ru": "§7Требуется Способность: §fИскажение",
+          "ru": "§7Требуется способность: §fИскажение",
           "id": "descriptio-004"
         }
       ],
@@ -2681,7 +2691,7 @@
         },
         {
           "en": "§bMana Bank ✺§7 by §f<num>§7.",
-          "ru": "§bБанка Маны ✺§7 на §f<num>§7.",
+          "ru": "§bБанка Маны ✺§7 на §f<abs>§7.",
           "id": "descriptio-002"
         },
         {
@@ -2691,7 +2701,7 @@
         },
         {
           "en": "§7Required Ability: §fArcane Transfer",
-          "ru": "§7Требуется Способность: §fАрканная Передача",
+          "ru": "§7Требуется способность: §fАрканная Передача",
           "id": "descriptio-004"
         }
       ],
@@ -2755,7 +2765,7 @@
         },
         {
           "en": "§7Required Ability: §fTeleport",
-          "ru": "§7Требуется Способность: §fТелепорт",
+          "ru": "§7Требуется способность: §fТелепорт",
           "id": "descriptio-002"
         }
       ],
@@ -2864,6 +2874,11 @@
           "en": "§7Ability Points: §f<num>",
           "ru": "§7Очки Способностей: §f<num>",
           "id": "propertie-005"
+        },
+        {
+          "en": "§7<em> §7Effect: §f<num>% §7Damage Bonus (§a<em>§7) to Allies",
+          "ru": "§e<em> §7Эффект: §f<num>% §7Бонус к Урону (§a<em>§7) на союзников",
+          "id": "api-eff-dmg"
         }
       ],
       "requirements": [
@@ -2922,7 +2937,7 @@
         },
         {
           "en": "§7Required Ability: §fIce Snake",
-          "ru": "§7Требуется Способность: §fЛедяная Змея",
+          "ru": "§7Требуется способность: §fЛедяная Змея",
           "id": "descriptio-002"
         }
       ],
@@ -3006,7 +3021,7 @@
         },
         {
           "en": "§7Required Ability: §fArcane Transfer",
-          "ru": "§7Требуется Способность: §fАрканная Передача",
+          "ru": "§7Требуется способность: §fАрканная Передача",
           "id": "descriptio-005"
         },
         {
@@ -3210,7 +3225,7 @@
         },
         {
           "en": "§7For every §f<num>§7 §bDistortion §#D599FF<em>§7, §b§nVacuokinesis",
-          "ru": "§7За каждые §f<num>§r§7 §bИскажения§r§7 <em>§7 §nВакуокинез§r§7",
+          "ru": "§7За §f<abs>§7 ед. §bИскажения §#D599FF<em>§7 §nВакуокинез§7",
           "id": "descriptio-003"
         },
         {
@@ -3220,14 +3235,14 @@
         },
         {
           "en": "§7Required Ability: §fDistortion",
-          "ru": "§7Требуется Способность: §fИскажение",
+          "ru": "§7Требуется способность: §fИскажение",
           "id": "descriptio-005"
         }
       ],
       "properties": [
         {
           "en": "§7deals §f<num>%§8 §c<em> §7Damage.",
-          "ru": "§7наносит §f<num>%§8 <em> §7Урона.",
+          "ru": "§7наносит на §f<abs>%§8 <em> §7больше урона.",
           "id": "propertie-001"
         },
         {
@@ -3300,7 +3315,7 @@
       "description": [
         {
           "en": "§7§7§nIce Snake§7 will summon §f<num>§7 snakes.",
-          "ru": "§7§nЛедяная Змея§r§7 призывает §f<num>§r§7 змеи.",
+          "ru": "§7§nЛедяная Змея§7 призывает §f<num>§7 <pl:змею|змеи|змей>.",
           "id": "descriptio-001"
         },
         {
@@ -3315,7 +3330,7 @@
         },
         {
           "en": "§7Required Ability: §fIce Snake",
-          "ru": "§7Требуется Способность: §fЛедяная Змея",
+          "ru": "§7Требуется способность: §fЛедяная Змея",
           "id": "descriptio-004"
         }
       ],
@@ -3475,12 +3490,12 @@
         },
         {
           "en": "§7§7pulsing §f<num>§7 more times for greater healing.",
-          "ru": "§7пульсируя §f<num>§r§7 раза для большего лечения.",
+          "ru": "§7пульсируя ещё §f<abs>§7 <pl:раз|раза|раз> и восстанавливая больше здоровья.",
           "id": "descriptio-002"
         },
         {
           "en": "§cUnlocking will block:",
-          "ru": "§cОткроет, но заблокирует:",
+          "ru": "§cОткрытие заблокирует:",
           "id": "descriptio-003"
         },
         {
@@ -3490,7 +3505,7 @@
         },
         {
           "en": "§7Required Ability: §fHeal",
-          "ru": "§7Требуется Способность: §fЛечение",
+          "ru": "§7Требуется способность: §fЛечение",
           "id": "descriptio-006"
         },
         {
@@ -3581,17 +3596,17 @@
       "description": [
         {
           "en": "§7§7Casting §7§nMeteor§7 summons an additional",
-          "ru": "§7§nМетеор§7 призывает рядом с целью",
+          "ru": "§7Применение §nМетеора§7 призывает дополнительный",
           "id": "descriptio-001"
         },
         {
           "en": "§7§7meteor near the target location for",
-          "ru": "§7ещё один метеор",
+          "ru": "§7метеор рядом с выбранной целью",
           "id": "descriptio-002"
         },
         {
           "en": "§7every §f<num>§7 §bDistortion §#D599FF<em>§7 you have.",
-          "ru": "§7за каждые §f<num>§7 §bИскажения §#D599FF<em>§7 у вас.",
+          "ru": "§7за каждые §f<num>§7 ед. §bИскажения §#D599FF<em>§7 у вас.",
           "id": "descriptio-003"
         },
         {
@@ -3606,7 +3621,7 @@
         },
         {
           "en": "§cUnlocking will block:",
-          "ru": "§cОткроет, но заблокирует:",
+          "ru": "§cОткрытие заблокирует:",
           "id": "descriptio-006"
         },
         {
@@ -3616,7 +3631,7 @@
         },
         {
           "en": "§7Required Ability: §fDistortion",
-          "ru": "§7Требуется Способность: §fИскажение",
+          "ru": "§7Требуется способность: §fИскажение",
           "id": "descriptio-010"
         }
       ],
@@ -3628,17 +3643,17 @@
         },
         {
           "en": "§7smaller, dealing §c<num>%§7 §c<em> §7Damage and",
-          "ru": "§7меньше: §c<num>%§7 §c<em> §7урона и",
+          "ru": "§7меньше, нанося на §c<abs>%§7 §c<em> §7меньше урона и",
           "id": "propertie-002"
         },
         {
           "en": "§7losing §c<num>%§7 §3<em> §7Area of Effect.",
-          "ru": "§c<num>%§7 §3<em> §7зоны поражения.",
+          "ru": "§7теряя §c<abs>%§7 §3<em> §7зоны поражения.",
           "id": "propertie-003"
         },
         {
           "en": "§7<em> §7Target Radius: §f<num> Blocks §7(Circle-Shaped)",
-          "ru": "<em> §7Радиус Цели: §f<num> Блок §7(Круг)",
+          "ru": "<em> §7Радиус Цели: §f<num> Блок<pl:|а|ов> §7(Круг)",
           "id": "propertie-004"
         },
         {
@@ -3693,7 +3708,7 @@
       "description": [
         {
           "en": "§7§nPyrokinesis§7 will add §f<num>§7 Mana every",
-          "ru": "§7§nПирокинез§r§7 добавляет §f<num>§r§7 маны каждые",
+          "ru": "§7§nПирокинез§7 добавляет §f<abs>§7 Маны каждые",
           "id": "descriptio-001"
         },
         {
@@ -3713,7 +3728,7 @@
         },
         {
           "en": "§7Required Ability: §fPyrokinesis",
-          "ru": "§7Требуется Способность: §fПирокинез",
+          "ru": "§7Требуется способность: §fПирокинез",
           "id": "descriptio-005"
         }
       ],
@@ -3773,12 +3788,12 @@
       "description": [
         {
           "en": "§7§7Increases the health of §nOphanim§7's",
-          "ru": "§7Здоровье сфер §nОфаним§7",
+          "ru": "§7Увеличивает здоровье сфер §nОфаним§7",
           "id": "descriptio-001"
         },
         {
           "en": "§7orbs by §f<num>§7 and reduces the",
-          "ru": "§7растёт на §f<num>§7, а урон, который",
+          "ru": "§7на §f<abs>§7 и снижает урон,",
           "id": "descriptio-002"
         },
         {
@@ -3788,14 +3803,14 @@
         },
         {
           "en": "§7Required Ability: §fOphanim",
-          "ru": "§7Требуется Способность: §fОфаним",
+          "ru": "§7Требуется способность: §fОфаним",
           "id": "descriptio-004"
         }
       ],
       "properties": [
         {
           "en": "§7damage they take when attacking by §f<num>%§7.",
-          "ru": "§7они получают при атаке: §f<num>%§7.",
+          "ru": "§7получаемый ими при атаке, на §f<abs>%§7.",
           "id": "propertie-001"
         },
         {
@@ -3855,7 +3870,7 @@
         },
         {
           "en": "§7Required Ability: §fOphanim",
-          "ru": "§7Требуется Способность: §fОфаним",
+          "ru": "§7Требуется способность: §fОфаним",
           "id": "descriptio-002"
         }
       ],
@@ -3949,7 +3964,7 @@
         },
         {
           "en": "§7§7damages enemies upon contact. (Max <num> orbs)",
-          "ru": "§7ранит врагов при касании. §8(Максимум <num> сферы)",
+          "ru": "§7наносит урон врагам при касании. §8(Макс. <num> <pl:сфера|сферы|сфер>)",
           "id": "propertie-002"
         },
         {
@@ -4066,7 +4081,7 @@
         },
         {
           "en": "§7for §f<num>s§7 upon leaving its area.",
-          "ru": "§7§f§f<num>с§7§r§7 после выхода из его области.",
+          "ru": "§f<num>с§7 после выхода из его области.",
           "id": "descriptio-007"
         },
         {
@@ -4076,7 +4091,7 @@
         },
         {
           "en": "§7Required Ability: §fDistortion",
-          "ru": "§7Требуется Способность: §fИскажение",
+          "ru": "§7Требуется способность: §fИскажение",
           "id": "descriptio-009"
         },
         {
@@ -4096,14 +4111,14 @@
         },
         {
           "en": "§7by §f<num>%§7 while standing in it.",
-          "ru": "§7на §f<num>%§7, пока вы стоите в нём.",
+          "ru": "§7на §f<abs>%§7, пока вы стоите в нём.",
           "id": "update-2611-5"
         }
       ],
       "properties": [
         {
           "en": "§7your §bDistortion §#D599FF<em>§7 gain by §f<num>%§7 and reduces",
-          "ru": "§7накопление §bИскажения§r§7 <em>§7 на §f<num>%§r§7 и снижает",
+          "ru": "§7накопление §bИскажения §#D599FF<em>§7 на §f<abs>%§7 и снижает",
           "id": "propertie-001"
         },
         {
@@ -4223,7 +4238,7 @@
         },
         {
           "en": "§7Required Ability: §fHeal",
-          "ru": "§7Требуется Способность: §fЛечение",
+          "ru": "§7Требуется способность: §fЛечение",
           "id": "descriptio-004"
         },
         {
@@ -4322,7 +4337,7 @@
         },
         {
           "en": "§bMana Bank ✺§7 by §f<num>§7.",
-          "ru": "§bБанка Маны ✺§7 на §f<num>§7.",
+          "ru": "§bБанка Маны ✺§7 на §f<abs>§7.",
           "id": "descriptio-002"
         },
         {
@@ -4332,7 +4347,7 @@
         },
         {
           "en": "§7Required Ability: §fArcane Transfer",
-          "ru": "§7Требуется Способность: §fАрканная Передача",
+          "ru": "§7Требуется способность: §fАрканная Передача",
           "id": "descriptio-004"
         }
       ],
@@ -4396,7 +4411,7 @@
         },
         {
           "en": "§7Required Ability: §fMeteor",
-          "ru": "§7Требуется Способность: §fМетеор",
+          "ru": "§7Требуется способность: §fМетеор",
           "id": "descriptio-002"
         }
       ],
@@ -4486,7 +4501,7 @@
         },
         {
           "en": "§7Required Ability: §fDimensional Tear",
-          "ru": "§7Требуется Способность: §fПространственный Разрыв",
+          "ru": "§7Требуется способность: §fПространственный Разрыв",
           "id": "descriptio-006"
         }
       ],
@@ -4579,7 +4594,7 @@
         },
         {
           "en": "§7Required Ability: §fIce Snake",
-          "ru": "§7Требуется Способность: §fЛедяная Змея",
+          "ru": "§7Требуется способность: §fЛедяная Змея",
           "id": "descriptio-002"
         }
       ],
@@ -4646,7 +4661,7 @@
         },
         {
           "en": "§cUnlocking will block:",
-          "ru": "§cОткроет, но заблокирует:",
+          "ru": "§cОткрытие заблокирует:",
           "id": "descriptio-002"
         },
         {
@@ -4656,7 +4671,7 @@
         },
         {
           "en": "§7Required Ability: §fMeteor",
-          "ru": "§7Требуется Способность: §fМетеор",
+          "ru": "§7Требуется способность: §fМетеор",
           "id": "descriptio-005"
         },
         {
@@ -4740,7 +4755,7 @@
         },
         {
           "en": "§7§7the last §f<num> §7spells you've cast in order.",
-          "ru": "§7последние §f<num> §7применённых вами заклинания по порядку.",
+          "ru": "§7последние §f<num>§7 применённых заклинания по порядку.",
           "id": "descriptio-003"
         },
         {
@@ -4815,7 +4830,7 @@
         },
         {
           "en": "§7from §nOphanim§7 by §f<num>§7.",
-          "ru": "§7§nОфаним§r§7 на §f<num>§r§7.",
+          "ru": "§7§nОфаним§7 на §f<abs>§7.",
           "id": "descriptio-002"
         },
         {
@@ -4825,7 +4840,7 @@
         },
         {
           "en": "§7Required Ability: §fOphanim",
-          "ru": "§7Требуется Способность: §fОфаним",
+          "ru": "§7Требуется способность: §fОфаним",
           "id": "descriptio-004"
         }
       ],
@@ -4895,7 +4910,7 @@
         },
         {
           "en": "§7Required Ability: §fIce Snake",
-          "ru": "§7Требуется Способность: §fЛедяная Змея",
+          "ru": "§7Требуется способность: §fЛедяная Змея",
           "id": "descriptio-003"
         }
       ],
@@ -5021,7 +5036,7 @@
       "properties": [
         {
           "en": "§7§8(You lose <num>% Walk Speed Bonus every second",
-          "ru": "§8(бонус к скорости теряет <num>% каждую секунду,",
+          "ru": "§8(бонус скорости снижается на <num>% в секунду,",
           "id": "propertie-001"
         },
         {
@@ -5088,12 +5103,12 @@
       "description": [
         {
           "en": "§7§7§nIce Snake§7 will freeze enemies for §f<num>s§7.",
-          "ru": "§7§nЛедяная Змея§r§7 замораживает врагов на §f§f<num>с§7§r§7.",
+          "ru": "§7§nЛедяная Змея§7 замораживает врагов на §f<num>с§7.",
           "id": "descriptio-001"
         },
         {
           "en": "§7Required Ability: §fIce Snake",
-          "ru": "§7Требуется Способность: §fЛедяная Змея",
+          "ru": "§7Требуется способность: §fЛедяная Змея",
           "id": "descriptio-002"
         }
       ],
@@ -5168,7 +5183,7 @@
         },
         {
           "en": "§7Required Ability: §fSunshower",
-          "ru": "§7Требуется Способность: §fСолнечный Ливень",
+          "ru": "§7Требуется способность: §fСолнечный Ливень",
           "id": "descriptio-003"
         },
         {
@@ -5178,7 +5193,7 @@
         },
         {
           "en": "§7but only lasts for §f<num>%§7 of §nHeal§7's duration.",
-          "ru": "§7но длится лишь §f<num>%§7 от длительности §nИсцеления§7.",
+          "ru": "§7но длится лишь §f<num>%§7 от длительности §nЛечения§7.",
           "id": "descriptio-005"
         }
       ],
@@ -5207,6 +5222,11 @@
           "en": "§7Ability Points: §f<num>",
           "ru": "§7Очки Способностей: §f<num>",
           "id": "propertie-005"
+        },
+        {
+          "en": "§c<em> §7Total Damage: §f<num>% §8(of your DPS, per hit)",
+          "ru": "§c<em> §7Общий Урон: §f<num>% §8(от вашего DPS, за удар)",
+          "id": "api-tot-hit"
         }
       ],
       "requirements": [
@@ -5263,7 +5283,7 @@
         },
         {
           "en": "§7§nTime Dilation§7 from decaying for <num>s.",
-          "ru": "§7убывание §nРасширения Времени§r§7 на §f§f<num>с§7.§r§7",
+          "ru": "§7убывание §nРасширения Времени§7 на §f<num>с§7.",
           "id": "descriptio-003"
         },
         {
@@ -5273,7 +5293,7 @@
         },
         {
           "en": "§7Required Ability: §fTime Dilation",
-          "ru": "§7Требуется Способность: §fРасширение Времени",
+          "ru": "§7Требуется способность: §fРасширение Времени",
           "id": "descriptio-005"
         }
       ],
@@ -5338,7 +5358,7 @@
       "description": [
         {
           "en": "§7§7§nMeteor§7, §nIce Snake§7, and §nEtheric Slash§7 will add §f<num>§7 Mana to",
-          "ru": "§7§nМетеор§r§7, §nЛедяная Змея§r§7 и §nЭфирный Разрез§r§7 добавляют §f<num>§r§7 Маны в",
+          "ru": "§7§nМетеор§7, §nЛедяная Змея§7 и §nЭфирный Разрез§7 добавляют §f<abs>§7 Маны в",
           "id": "descriptio-001"
         },
         {
@@ -5348,12 +5368,12 @@
         },
         {
           "en": "§7Frozen Tornado and Meteor Shower will add <num> Mana.",
-          "ru": "§7§nЛедяной Торнадо§r§7 и §nМетеоритный Дождь§r§7 добавляют §f<num>§r§7 Маны.",
+          "ru": "§7§nЛедяной Торнадо§7 и §nМетеоритный Дождь§7 добавляют §f<abs>§7 Маны.",
           "id": "descriptio-003"
         },
         {
           "en": "§7§7§nArcane Restoration§7 will restore mana §f<num>s §7faster.",
-          "ru": "§7§nАрканное Восстановление§r§7 восстанавливает ману на §f<num>с§r§7 быстрее.",
+          "ru": "§7§nАрканное Восстановление§7 восстанавливает ману на §f<abs>с§7 быстрее.",
           "id": "descriptio-004"
         },
         {
@@ -5363,12 +5383,12 @@
         },
         {
           "en": "§7Required Ability: §fArcane Transfer",
-          "ru": "§7Требуется Способность: §fАрканная Передача",
+          "ru": "§7Требуется способность: §fАрканная Передача",
           "id": "descriptio-006"
         },
         {
           "en": "§7§nFrost Dragon's Breath will add §f§n<num> Mana.",
-          "ru": "§7§nДыхание Ледяного Дракона§7 добавляет §f<num>§7 Маны.",
+          "ru": "§7§nДыхание Ледяного Дракона§7 добавляет §f<abs>§7 Маны.",
           "id": "update-2611-3"
         }
       ],
@@ -5432,7 +5452,7 @@
         },
         {
           "en": "§7from §nOphanim§7 by §f<num>§7.",
-          "ru": "§7§nОфаним§r§7 на §f<num>§r§7.",
+          "ru": "§7§nОфаним§7 на §f<abs>§7.",
           "id": "descriptio-002"
         },
         {
@@ -5442,7 +5462,7 @@
         },
         {
           "en": "§7Required Ability: §fResilient Light",
-          "ru": "§7Требуется Способность: §fСтойкий Свет",
+          "ru": "§7Требуется способность: §fСтойкий Свет",
           "id": "descriptio-004"
         },
         {
@@ -5452,12 +5472,12 @@
         },
         {
           "en": "§7§nOphanim§7 by §f<num>%§7 and reduce the damage",
-          "ru": "§7§nОфанима§7 на §f<num>%§7 и снижает урон,",
+          "ru": "§7§nОфаним§7 на §f<abs>%§7 и снижает урон,",
           "id": "descriptio-006"
         },
         {
           "en": "§7they take when attacking by §f<num>%§7.",
-          "ru": "§7получаемый ими при атаке, на §f<num>%§7.",
+          "ru": "§7получаемый ими при атаке, на §f<abs>%§7.",
           "id": "descriptio-007"
         }
       ],
@@ -5521,7 +5541,7 @@
         },
         {
           "en": "§7You gain §f<num>§7 §bDistortion §#D599FF<em>§7 for every enemy weakened.",
-          "ru": "§7Вы получаете §f<num>§7 §bИскажения §#D599FF<em>§7 за каждого ослабленного врага.",
+          "ru": "§7Вы получаете §f<abs>§7 §bИскажения §#D599FF<em>§7 за каждого ослабленного врага.",
           "id": "descriptio-002"
         },
         {
@@ -5531,7 +5551,7 @@
         },
         {
           "en": "§7Required Ability: §fDistortion",
-          "ru": "§7Требуется Способность: §fИскажение",
+          "ru": "§7Требуется способность: §fИскажение",
           "id": "descriptio-004"
         },
         {
@@ -5627,7 +5647,7 @@
         },
         {
           "en": "§7Required Ability: §fDistortion",
-          "ru": "§7Требуется Способность: §fИскажение",
+          "ru": "§7Требуется способность: §fИскажение",
           "id": "descriptio-002"
         },
         {
@@ -5639,7 +5659,7 @@
       "properties": [
         {
           "en": "§7Increase the effects gained from §bDistortion §#D599FF<em>§7 by §f<num>%§7.",
-          "ru": "§7Усиливает эффекты от §bИскажения§r§7 <em>§7 на §f<num>%§r§7.",
+          "ru": "§7Усиливает эффекты от §bИскажения §#D599FF<em>§7 на §f<abs>%§7.",
           "id": "propertie-001"
         },
         {
@@ -5706,7 +5726,7 @@
         },
         {
           "en": "§bMana Bank ✺§7 by §f<num>§7.",
-          "ru": "§bБанка Маны ✺§7 на §f<num>§7.",
+          "ru": "§bБанка Маны ✺§7 на §f<abs>§7.",
           "id": "descriptio-002"
         },
         {
@@ -5716,7 +5736,7 @@
         },
         {
           "en": "§7Required Ability: §fArcane Transfer",
-          "ru": "§7Требуется Способность: §fАрканная Передача",
+          "ru": "§7Требуется способность: §fАрканная Передача",
           "id": "descriptio-004"
         }
       ],
@@ -5776,7 +5796,7 @@
         },
         {
           "en": "§7from §nOphanim§7 by §f<num>§7 and",
-          "ru": "§7§nОфаним§r§7 на §f<num>§r§7 и",
+          "ru": "§7§nОфаним§7 на §f<abs>§7 и",
           "id": "descriptio-002"
         },
         {
@@ -5791,7 +5811,7 @@
         },
         {
           "en": "§7Required Ability: §fOphanim",
-          "ru": "§7Требуется Способность: §fОфаним",
+          "ru": "§7Требуется способность: §fОфаним",
           "id": "descriptio-005"
         }
       ],
@@ -5873,24 +5893,24 @@
         },
         {
           "en": "§cUnlocking will block:",
-          "ru": "§cОткроет, но заблокирует:",
+          "ru": "§cОткрытие заблокирует:",
           "id": "descriptio-002"
         },
         {
           "en": "§7Required Ability: §fMeteor",
-          "ru": "§7Требуется Способность: §fМетеор",
+          "ru": "§7Требуется способность: §fМетеор",
           "id": "descriptio-004"
         },
         {
           "en": "§7Increase §nOphanim§7's damage and increase its speed by §f<num>%§7.",
-          "ru": "§7Увеличивает урон §nОфанима§7 и его скорость на §f<num>%§7.",
+          "ru": "§7Увеличивает урон §nОфаним§7 и его скорость на §f<abs>%§7.",
           "id": "descriptio-004"
         }
       ],
       "properties": [
         {
           "en": "§7§nMeteor Shower§7 summons meteors §f<num>%§7 faster.",
-          "ru": "§7§nМетеоритный Дождь§r§7 призывает метеоры на §f<num>%§7 быстрее.",
+          "ru": "§7§nМетеоритный Дождь§7 призывает метеоры на §f<abs>%§7 быстрее.",
           "id": "propertie-001"
         },
         {
@@ -5920,7 +5940,7 @@
         },
         {
           "en": "§7<em> §7Total Damage: §f<num>% §8(of your DPS, for Ophanim)",
-          "ru": "§7<em> §7Общий Урон: §f<num>% §8(от вашего DPS, для Офанима)",
+          "ru": "§7<em> §7Общий Урон: §f<num>% §8(от вашего DPS, для Офаним)",
           "id": "propertie-007"
         }
       ],
@@ -5987,7 +6007,7 @@
         },
         {
           "en": "§7reaches further and your §bDistortion §#D599FF<em>§7 stops decaying.",
-          "ru": "§7достигает дальше, а §bИскажение§r§7 <em>§7 перестаёт убывать.",
+          "ru": "§7бьёт дальше, а §bИскажение §#D599FF<em>§7 перестаёт убывать.",
           "id": "descriptio-004"
         },
         {
@@ -5997,7 +6017,7 @@
         },
         {
           "en": "§7Required Ability: §fDimensional Tear",
-          "ru": "§7Требуется Способность: §fПространственный Разрыв",
+          "ru": "§7Требуется способность: §fПространственный Разрыв",
           "id": "descriptio-006"
         },
         {
@@ -6203,7 +6223,7 @@
         },
         {
           "en": "§7Required Ability: §fHeal",
-          "ru": "§7Требуется Способность: §fЛечение",
+          "ru": "§7Требуется способность: §fЛечение",
           "id": "descriptio-002"
         }
       ],
@@ -6275,7 +6295,7 @@
         },
         {
           "en": "§7you §f<num> §7Mana over §f<num>s§7.",
-          "ru": "§7§f<num>§r§7 Маны за §f<num>с§r§7.",
+          "ru": "§7§f<abs>§7 Маны за §f<num>с§7.",
           "id": "descriptio-003"
         },
         {
@@ -6385,7 +6405,7 @@
         },
         {
           "en": "§7Required Ability: §fArcane Transfer",
-          "ru": "§7Требуется Способность: §fАрканная Передача",
+          "ru": "§7Требуется способность: §fАрканная Передача",
           "id": "descriptio-009"
         },
         {
@@ -6492,7 +6512,7 @@
         },
         {
           "en": "§7from §nLightweaver§7 by §f<num>§7.",
-          "ru": "§7§nТкача Света§7 на §f<num>§7.",
+          "ru": "§7§nТкача Света§7 на §f<abs>§7.",
           "id": "descriptio-002"
         },
         {
@@ -6502,7 +6522,7 @@
         },
         {
           "en": "§7Required Ability: §fLightweaver",
-          "ru": "§7Требуется Способность: §fТкач Света",
+          "ru": "§7Требуется способность: §fТкач Света",
           "id": "descriptio-004"
         }
       ],
@@ -6557,12 +6577,12 @@
       "description": [
         {
           "en": "§7§nChaos Explosion§7 will cast §f<num> §7spells.",
-          "ru": "§7§nХаотический Взрыв§r§7 выпускает §f<num>§r§7 заклинания.",
+          "ru": "§7§nХаотический Взрыв§7 выпускает на §f<abs>§7 <pl:заклинание|заклинания|заклинаний> больше.",
           "id": "descriptio-001"
         },
         {
           "en": "§7Required Ability: §fChaos Explosion",
-          "ru": "§7Требуется Способность: §fХаотический Взрыв",
+          "ru": "§7Требуется способность: §fХаотический Взрыв",
           "id": "descriptio-002"
         }
       ],
@@ -6650,7 +6670,7 @@
         },
         {
           "en": "§7Required Ability: §fLightweaver",
-          "ru": "§7Требуется Способность: §fТкач Света",
+          "ru": "§7Требуется способность: §fТкач Света",
           "id": "descriptio-007"
         },
         {
@@ -6741,7 +6761,7 @@
         },
         {
           "en": "§7longer and grants §f<num> §bDistortion §#D599FF<em>§7 every",
-          "ru": "§7дольше и даёт §f<num> §bИскажения §#D599FF<em>§7 при каждом",
+          "ru": "§7дольше и даёт §f<abs> §bИскажения §#D599FF<em>§7 при каждом",
           "id": "descriptio-004"
         },
         {
@@ -6756,7 +6776,7 @@
         },
         {
           "en": "§7Required Ability: §fDimensional Tear",
-          "ru": "§7Требуется Способность: §fПространственный Разрыв",
+          "ru": "§7Требуется способность: §fПространственный Разрыв",
           "id": "descriptio-007"
         },
         {
@@ -6768,7 +6788,7 @@
       "properties": [
         {
           "en": "§7§7§nTime Vortex§7 deals damage §f<num>%§7 faster, lasts",
-          "ru": "§7§nВременной Вихрь§7 наносит урон на §f<num>%§7 быстрее, длится",
+          "ru": "§7§nВременной Вихрь§7 наносит урон на §f<abs>%§7 быстрее, длится",
           "id": "propertie-001"
         },
         {
@@ -6847,7 +6867,7 @@
         },
         {
           "en": "§7Required Ability: §fArcane Transfer",
-          "ru": "§7Требуется Способность: §fАрканная Передача",
+          "ru": "§7Требуется способность: §fАрканная Передача",
           "id": "descriptio-003"
         },
         {
@@ -7003,29 +7023,29 @@
         },
         {
           "en": "§7Required Ability: §fIce Snake",
-          "ru": "§7Требуется Способность: §fЛедяная Змея",
+          "ru": "§7Требуется способность: §fЛедяная Змея",
           "id": "descriptio-005"
         },
         {
           "en": "§7§nFrost Dragon's Breath§7 attacks §f<num>s§7 faster",
-          "ru": "§7§nДыхание Ледяного Дракона§7 атакует на §f<num>с§7 быстрее,",
+          "ru": "§7§nДыхание Ледяного Дракона§7 атакует на §f<abs>с§7 быстрее,",
           "id": "update-2611-5"
         },
         {
           "en": "§7but gains §f<num>s§7 duration per cast and §f<num>",
-          "ru": "§7получает §f<num>с§7 длительности за применение и §f<num>",
+          "ru": "§7но теряет §f<abs>с§7 длительности и даёт на §f<abs>§7 меньше",
           "id": "update-2611-6"
         },
         {
           "en": "§bMana Bank ✺§7 per hit.",
-          "ru": "§bБанка Маны ✺§7 за попадание.",
+          "ru": "§7в §bБанк Маны ✺§7 за попадание.",
           "id": "update-2611-7"
         }
       ],
       "properties": [
         {
           "en": "§7by an additional §f<num>%§7 every time",
-          "ru": "§7ещё на §f<num>%§7 каждый раз,",
+          "ru": "§7ещё на §f<abs>%§7 каждый раз,",
           "id": "propertie-001"
         },
         {
@@ -7096,7 +7116,7 @@
       "description": [
         {
           "en": "§7§nLightweaver§7 applies §f<num> §bCrystallized §#B8FEFF<em>",
-          "ru": "§7§nТкач Света§7 накладывает §f<num> §bКристаллизации §#B8FEFF<em>",
+          "ru": "§7§nТкач Света§7 накладывает §f<abs> §bКристаллизации §#B8FEFF<em>",
           "id": "descriptio-001"
         },
         {
@@ -7126,7 +7146,7 @@
         },
         {
           "en": "§7a rate of §f<num>§7 every second if",
-          "ru": "§7(§f<num>§7 в секунду), если её",
+          "ru": "§7со скоростью §f<abs>§7 в секунду, если её",
           "id": "descriptio-007"
         },
         {
@@ -7141,7 +7161,7 @@
         },
         {
           "en": "§7Required Ability: §fLightweaver",
-          "ru": "§7Требуется Способность: §fТкач Света",
+          "ru": "§7Требуется способность: §fТкач Света",
           "id": "descriptio-010"
         },
         {
@@ -7245,7 +7265,7 @@
         },
         {
           "en": "§7Required Ability: §fOphanim",
-          "ru": "§7Требуется Способность: §fОфаним",
+          "ru": "§7Требуется способность: §fОфаним",
           "id": "descriptio-002"
         }
       ],
@@ -7343,7 +7363,7 @@
         },
         {
           "en": "§bDistortion §#D599FF<em>§7 by §f<num>§7.",
-          "ru": "§bИскажение §#D599FF<em>§7 на §f<num>§7.",
+          "ru": "§bИскажение §#D599FF<em>§7 на §f<abs>§7.",
           "id": "descriptio-006"
         },
         {
@@ -7353,7 +7373,7 @@
         },
         {
           "en": "§7Required Ability: §fDimensional Tear",
-          "ru": "§7Требуется Способность: §fПространственный Разрыв",
+          "ru": "§7Требуется способность: §fПространственный Разрыв",
           "id": "descriptio-008"
         }
       ],
@@ -7448,17 +7468,17 @@
         },
         {
           "en": "§7For every §f<num>§7 §bDistortion §#D599FF<em>§7, the",
-          "ru": "§7За каждые §f<num>§7 §bИскажения §#D599FF<em>§7",
+          "ru": "§7За §f<abs>§7 ед. §bИскажения §#D599FF<em>§7",
           "id": "descriptio-003"
         },
         {
           "en": "§7mana is refunded §f<num>s§7 faster.",
-          "ru": "§7мана возвращается быстрее: §f<num>с§7.",
+          "ru": "§7мана возвращается на §f<abs>с§7 быстрее.",
           "id": "descriptio-004"
         },
         {
           "en": "§cUnlocking will block:",
-          "ru": "§cОткроет, но заблокирует:",
+          "ru": "§cОткрытие заблокирует:",
           "id": "descriptio-005"
         },
         {
@@ -7468,7 +7488,7 @@
         },
         {
           "en": "§7Required Ability: §fDistortion",
-          "ru": "§7Требуется Способность: §fИскажение",
+          "ru": "§7Требуется способность: §fИскажение",
           "id": "descriptio-008"
         }
       ],
@@ -7551,14 +7571,14 @@
         },
         {
           "en": "§7Required Ability: §fJudrajim",
-          "ru": "§7Требуется Способность: §fДжудраджим",
+          "ru": "§7Требуется способность: §fДжудраджим",
           "id": "descriptio-004"
         }
       ],
       "properties": [
         {
           "en": "§7consume §bUnstable §#7A3CFF<em> §7to deal §f<num>%§7 damage.",
-          "ru": "§7расходуют §bНестабильность §#7A3CFF<em> §7и наносят §f<num>%§7 урона.",
+          "ru": "§7поглощают §bНестабильность §#7A3CFF<em>§7 и наносят на §f<abs>%§7 больше урона.",
           "id": "propertie-001"
         },
         {
@@ -7631,7 +7651,7 @@
         },
         {
           "en": "§7Required Ability: §fCrystallize",
-          "ru": "§7Требуется Способность: §fКристаллизация",
+          "ru": "§7Требуется способность: §fКристаллизация",
           "id": "descriptio-005"
         }
       ],
@@ -7713,7 +7733,7 @@
         },
         {
           "en": "§cUnlocking will block:",
-          "ru": "§cОткроет, но заблокирует:",
+          "ru": "§cОткрытие заблокирует:",
           "id": "descriptio-005"
         },
         {
@@ -8154,7 +8174,7 @@
         },
         {
           "en": "§7While it is overloaded, it deals §f<num>%§7 increased",
-          "ru": "§7Перегруженный Разрыв наносит §f<num>%§7",
+          "ru": "§7В перегрузке он наносит на §f<abs>%§7 больше",
           "id": "propertie-002"
         },
         {
@@ -8266,17 +8286,17 @@
       "properties": [
         {
           "en": "§c<em> §7Total Damage: §f+<num>% §8(of your DPS)",
-          "ru": "§c<em> §7Общий Урон: §f+<num>% §8(от вашего DPS)",
+          "ru": "§c<em> §7Общий Урон: §f+<abs>% §8(от вашего DPS)",
           "id": "propertie-001"
         },
         {
           "en": "§7  §8(§6<em> §8Damage: +<num>%)",
-          "ru": "§7  §8(§6<em> §8Физический: +<num>%)",
+          "ru": "§7  §8(§6<em> §8Физический: +<abs>%)",
           "id": "propertie-002"
         },
         {
           "en": "§7  §8(§c<em> §8Fire: +<num>%)",
-          "ru": "§7  §8(§c<em> §8Огонь: +<num>%)",
+          "ru": "§7  §8(§c<em> §8Огонь: +<abs>%)",
           "id": "propertie-003"
         },
         {
@@ -8293,6 +8313,11 @@
           "en": "§7  §8(§c<em> §8Fire: <num>%)",
           "ru": "§7  §8(§c<em> §8Огонь: <num>%)",
           "id": "propertie-006"
+        },
+        {
+          "en": "§c<em> §7Total Damage: §f<num>% §8(of your DPS)",
+          "ru": "§c<em> §7Общий Урон: §f<num>% §8(от вашего DPS)",
+          "id": "api-tot-dmg"
         }
       ]
     },
@@ -8317,7 +8342,7 @@
         },
         {
           "en": "§7dealing damage and granting §f+<num> §bMana Bank ✺",
-          "ru": "§7нанося урон и давая §f+<num> §bБанка Маны ✺",
+          "ru": "§7нанося урон и давая §f<abs>§7 в §bБанк Маны ✺",
           "id": "descriptio-003"
         },
         {
@@ -8327,7 +8352,7 @@
         },
         {
           "en": "§7The duration increases by §f+<num>s§7 with each",
-          "ru": "§7Длительность увеличивается на §f+<num>с§7 с каждым",
+          "ru": "§7Длительность увеличивается на §f<abs>с§7 с каждым",
           "id": "descriptio-005"
         },
         {
@@ -8337,29 +8362,29 @@
         },
         {
           "en": "§7dealing damage and granting §f<num> §bMana Bank ✺",
-          "ru": "§7нанося урон и давая §f<num> §bв Банк Маны ✺",
+          "ru": "§7нанося урон и давая §f<abs>§7 в §bБанк Маны ✺",
           "id": "descriptio-007"
         },
         {
           "en": "§7The duration increases by §f<num>s§7 with each",
-          "ru": "§7Длительность растёт на §f<num>с§7 с каждым",
+          "ru": "§7Длительность растёт на §f<abs>с§7 с каждым",
           "id": "descriptio-008"
         }
       ],
       "properties": [
         {
           "en": "§c<em> §7Total Damage: §f+<num>% §8(of your DPS)",
-          "ru": "§c<em> §7Общий Урон: §f+<num>% §8(от вашего DPS)",
+          "ru": "§c<em> §7Общий Урон: §f+<abs>% §8(от вашего DPS)",
           "id": "propertie-001"
         },
         {
           "en": "§7  §8(§6<em> §8Damage: +<num>%)",
-          "ru": "§7  §8(§6<em> §8Физический: +<num>%)",
+          "ru": "§7  §8(§6<em> §8Физический: +<abs>%)",
           "id": "propertie-002"
         },
         {
           "en": "§7  §8(§b<em> §8Water: +<num>)",
-          "ru": "§7  §8(§b<em> §8Вода: +<num>)",
+          "ru": "§7  §8(§b<em> §8Вода: +<abs>)",
           "id": "propertie-003"
         },
         {
@@ -8396,6 +8421,11 @@
           "en": "§7<em> §7Area of Effect: §f<num><num> Blocks §7(Cone-Shaped)",
           "ru": "§7<em> §7Зона Поражения: §f<num><num> Блоков §7(Конус)",
           "id": "propertie-010"
+        },
+        {
+          "en": "§c<em> §7Total Damage: §f<num>% §8(of your DPS)",
+          "ru": "§c<em> §7Общий Урон: §f<num>% §8(от вашего DPS)",
+          "id": "api-tot-dmg"
         }
       ]
     }
