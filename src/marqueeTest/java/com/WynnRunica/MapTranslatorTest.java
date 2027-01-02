@@ -14,7 +14,7 @@ public final class MapTranslatorTest {
                     "province mismatch: " + MapTranslator.translateLabel("The Province of Wynn"));
             check("Детлас".equals(MapTranslator.translateLabel("Detlas")),
                     "city mismatch: " + MapTranslator.translateLabel("Detlas"));
-            check("Идентификатор предметов".equals(MapTranslator.translatePoiName("Item Identifier")),
+            check("Опознаватель предметов".equals(MapTranslator.translatePoiName("Item Identifier")),
                     "service mismatch: " + MapTranslator.translatePoiName("Item Identifier"));
             check("Быстрое перемещение: Детлас".equals(MapTranslator.translatePoiName("Fast Travel: Detlas")),
                     "fast travel mismatch: " + MapTranslator.translatePoiName("Fast Travel: Detlas"));
